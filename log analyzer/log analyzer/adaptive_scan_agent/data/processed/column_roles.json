@@ -1,0 +1,30 @@
+{
+  "pattern_level.csv": {
+    "identifiers": [
+      "lot_id",
+      "die_id",
+      "die_type",
+      "pattern_id"
+    ],
+    "observed_raw_results": [
+      "total_records",
+      "pass_records",
+      "fail_records",
+      "failure_rate",
+      "pattern_failed",
+      "failing_vector_count",
+      "failing_vector_ids",
+      "first_failure_cycle",
+      "last_failure_cycle",
+      "HL_mismatch_count",
+      "LH_mismatch_count"
+    ],
+    "features_available_before_execution": [],
+    "current_die_observed_results": [],
+    "leakage_rule": "pattern_failed and the count, rate, vector, and cycle columns are observations after the pattern executed. They must not be used as features when predicting that same pattern on that same die. Historical features have to be computed later from other dies only."
+  },
+  "lot_pattern_frequency.csv": {
+    "statistic_role": "descriptive_aggregate_not_a_model_feature",
+    "leakage_rule": "Frequencies are computed from the full observed sample, including the die that would later be predicted. Do not feed this table to the model as features."
+  }
+}

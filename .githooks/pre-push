@@ -1,0 +1,2 @@
+#!/usr/bin/env sh
+python scripts/pre_push_check.py

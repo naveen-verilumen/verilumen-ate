@@ -1,0 +1,1010 @@
+{
+  "canonical_engine": "recommendation.phase4_engine.AdaptiveRecommendationEngine",
+  "training_seed": 42,
+  "evaluation_seeds": [
+    42,
+    7,
+    21,
+    100,
+    123
+  ],
+  "seed_controls": {
+    "evaluation_seed": "Random baseline uses RandomState(evaluation_seed + die index). The observation-order stress test uses the seed index to pick which static top-5 pattern runs first.",
+    "training_seed": "Fixed at 42. Logistic probabilities are the Phase 3 leave-one-die-out artifact. Forest is refit once with random_state=42. Neither is refit per evaluation seed.",
+    "naive_bayes": "Deterministic given the static prior and the unpermuted history tables."
+  },
+  "seed_summary": {
+    "sequential": {
+      "precision_at_5": {
+        "mean": 0.2,
+        "std": 0.0,
+        "median": 0.2,
+        "min": 0.2,
+        "max": 0.2,
+        "n": 5
+      },
+      "precision_at_10": {
+        "mean": 0.181481,
+        "std": 0.0,
+        "median": 0.181481,
+        "min": 0.181481,
+        "max": 0.181481,
+        "n": 5
+      },
+      "precision_at_20": {
+        "mean": 0.17963,
+        "std": 0.0,
+        "median": 0.17963,
+        "min": 0.17963,
+        "max": 0.17963,
+        "n": 5
+      },
+      "recall_at_5": {
+        "mean": 0.028571,
+        "std": 0.0,
+        "median": 0.028571,
+        "min": 0.028571,
+        "max": 0.028571,
+        "n": 5
+      },
+      "recall_at_10": {
+        "mean": 0.051852,
+        "std": 0.0,
+        "median": 0.051852,
+        "min": 0.051852,
+        "max": 0.051852,
+        "n": 5
+      },
+      "recall_at_20": {
+        "mean": 0.102646,
+        "std": 0.0,
+        "median": 0.102646,
+        "min": 0.102646,
+        "max": 0.102646,
+        "n": 5
+      },
+      "mean_rank": {
+        "mean": 100.02328,
+        "std": 0.0,
+        "median": 100.02328,
+        "min": 100.02328,
+        "max": 100.02328,
+        "n": 5
+      },
+      "mrr": {
+        "mean": 0.453086,
+        "std": 0.0,
+        "median": 0.453086,
+        "min": 0.453086,
+        "max": 0.453086,
+        "n": 5
+      },
+      "patterns_to_25pct": {
+        "mean": 48.62963,
+        "std": 0.0,
+        "median": 48.62963,
+        "min": 48.62963,
+        "max": 48.62963,
+        "n": 5
+      },
+      "patterns_to_50pct": {
+        "mean": 99.851852,
+        "std": 0.0,
+        "median": 99.851852,
+        "min": 99.851852,
+        "max": 99.851852,
+        "n": 5
+      },
+      "patterns_to_75pct": {
+        "mean": 151.555556,
+        "std": 0.0,
+        "median": 151.555556,
+        "min": 151.555556,
+        "max": 151.555556,
+        "n": 5
+      },
+      "patterns_to_90pct": {
+        "mean": 179.555556,
+        "std": 0.0,
+        "median": 179.555556,
+        "min": 179.555556,
+        "max": 179.555556,
+        "n": 5
+      },
+      "patterns_to_100pct": {
+        "mean": 197.259259,
+        "std": 0.0,
+        "median": 197.259259,
+        "min": 197.259259,
+        "max": 197.259259,
+        "n": 5
+      }
+    },
+    "random": {
+      "precision_at_5": {
+        "mean": 0.182222,
+        "std": 0.033325,
+        "median": 0.185185,
+        "min": 0.140741,
+        "max": 0.237037,
+        "n": 5
+      },
+      "precision_at_10": {
+        "mean": 0.182963,
+        "std": 0.027377,
+        "median": 0.188889,
+        "min": 0.137037,
+        "max": 0.214815,
+        "n": 5
+      },
+      "precision_at_20": {
+        "mean": 0.191481,
+        "std": 0.0235,
+        "median": 0.192593,
+        "min": 0.15,
+        "max": 0.22037,
+        "n": 5
+      },
+      "recall_at_5": {
+        "mean": 0.026032,
+        "std": 0.004761,
+        "median": 0.026455,
+        "min": 0.020106,
+        "max": 0.033862,
+        "n": 5
+      },
+      "recall_at_10": {
+        "mean": 0.052275,
+        "std": 0.007822,
+        "median": 0.053968,
+        "min": 0.039153,
+        "max": 0.061376,
+        "n": 5
+      },
+      "recall_at_20": {
+        "mean": 0.109418,
+        "std": 0.013429,
+        "median": 0.110053,
+        "min": 0.085714,
+        "max": 0.125926,
+        "n": 5
+      },
+      "mean_rank": {
+        "mean": 99.929947,
+        "std": 1.541248,
+        "median": 99.095238,
+        "min": 98.485714,
+        "max": 102.575661,
+        "n": 5
+      },
+      "mrr": {
+        "mean": 0.371351,
+        "std": 0.074894,
+        "median": 0.352631,
+        "min": 0.285551,
+        "max": 0.503867,
+        "n": 5
+      },
+      "patterns_to_25pct": {
+        "mean": 47.637037,
+        "std": 1.816462,
+        "median": 46.888889,
+        "min": 46.037037,
+        "max": 51.185185,
+        "n": 5
+      },
+      "patterns_to_50pct": {
+        "mean": 99.666667,
+        "std": 3.28383,
+        "median": 98.0,
+        "min": 96.185185,
+        "max": 104.851852,
+        "n": 5
+      },
+      "patterns_to_75pct": {
+        "mean": 152.037037,
+        "std": 1.331068,
+        "median": 152.074074,
+        "min": 149.62963,
+        "max": 153.444444,
+        "n": 5
+      },
+      "patterns_to_90pct": {
+        "mean": 179.051852,
+        "std": 1.311885,
+        "median": 179.296296,
+        "min": 176.666667,
+        "max": 180.592593,
+        "n": 5
+      },
+      "patterns_to_100pct": {
+        "mean": 195.644444,
+        "std": 0.169887,
+        "median": 195.703704,
+        "min": 195.444444,
+        "max": 195.851852,
+        "n": 5
+      }
+    },
+    "logistic_static": {
+      "precision_at_5": {
+        "mean": 0.118519,
+        "std": 0.0,
+        "median": 0.118519,
+        "min": 0.118519,
+        "max": 0.118519,
+        "n": 5
+      },
+      "precision_at_10": {
+        "mean": 0.125926,
+        "std": 0.0,
+        "median": 0.125926,
+        "min": 0.125926,
+        "max": 0.125926,
+        "n": 5
+      },
+      "precision_at_20": {
+        "mean": 0.146296,
+        "std": 0.0,
+        "median": 0.146296,
+        "min": 0.146296,
+        "max": 0.146296,
+        "n": 5
+      },
+      "recall_at_5": {
+        "mean": 0.016931,
+        "std": 0.0,
+        "median": 0.016931,
+        "min": 0.016931,
+        "max": 0.016931,
+        "n": 5
+      },
+      "recall_at_10": {
+        "mean": 0.035979,
+        "std": 0.0,
+        "median": 0.035979,
+        "min": 0.035979,
+        "max": 0.035979,
+        "n": 5
+      },
+      "recall_at_20": {
+        "mean": 0.083598,
+        "std": 0.0,
+        "median": 0.083598,
+        "min": 0.083598,
+        "max": 0.083598,
+        "n": 5
+      },
+      "mean_rank": {
+        "mean": 100.863492,
+        "std": 0.0,
+        "median": 100.863492,
+        "min": 100.863492,
+        "max": 100.863492,
+        "n": 5
+      },
+      "mrr": {
+        "mean": 0.295498,
+        "std": 0.0,
+        "median": 0.295498,
+        "min": 0.295498,
+        "max": 0.295498,
+        "n": 5
+      },
+      "patterns_to_25pct": {
+        "mean": 58.333333,
+        "std": 0.0,
+        "median": 58.333333,
+        "min": 58.333333,
+        "max": 58.333333,
+        "n": 5
+      },
+      "patterns_to_50pct": {
+        "mean": 102.888889,
+        "std": 0.0,
+        "median": 102.888889,
+        "min": 102.888889,
+        "max": 102.888889,
+        "n": 5
+      },
+      "patterns_to_75pct": {
+        "mean": 143.481481,
+        "std": 0.0,
+        "median": 143.481481,
+        "min": 143.481481,
+        "max": 143.481481,
+        "n": 5
+      },
+      "patterns_to_90pct": {
+        "mean": 170.555556,
+        "std": 0.0,
+        "median": 170.555556,
+        "min": 170.555556,
+        "max": 170.555556,
+        "n": 5
+      },
+      "patterns_to_100pct": {
+        "mean": 190.777778,
+        "std": 0.0,
+        "median": 190.777778,
+        "min": 190.777778,
+        "max": 190.777778,
+        "n": 5
+      }
+    },
+    "random_forest_static": {
+      "precision_at_5": {
+        "mean": 0.162963,
+        "std": 0.0,
+        "median": 0.162963,
+        "min": 0.162963,
+        "max": 0.162963,
+        "n": 5
+      },
+      "precision_at_10": {
+        "mean": 0.177778,
+        "std": 0.0,
+        "median": 0.177778,
+        "min": 0.177778,
+        "max": 0.177778,
+        "n": 5
+      },
+      "precision_at_20": {
+        "mean": 0.183333,
+        "std": 0.0,
+        "median": 0.183333,
+        "min": 0.183333,
+        "max": 0.183333,
+        "n": 5
+      },
+      "recall_at_5": {
+        "mean": 0.02328,
+        "std": 0.0,
+        "median": 0.02328,
+        "min": 0.02328,
+        "max": 0.02328,
+        "n": 5
+      },
+      "recall_at_10": {
+        "mean": 0.050794,
+        "std": 0.0,
+        "median": 0.050794,
+        "min": 0.050794,
+        "max": 0.050794,
+        "n": 5
+      },
+      "recall_at_20": {
+        "mean": 0.104762,
+        "std": 0.0,
+        "median": 0.104762,
+        "min": 0.104762,
+        "max": 0.104762,
+        "n": 5
+      },
+      "mean_rank": {
+        "mean": 91.701587,
+        "std": 0.0,
+        "median": 91.701587,
+        "min": 91.701587,
+        "max": 91.701587,
+        "n": 5
+      },
+      "mrr": {
+        "mean": 0.320921,
+        "std": 0.0,
+        "median": 0.320921,
+        "min": 0.320921,
+        "max": 0.320921,
+        "n": 5
+      },
+      "patterns_to_25pct": {
+        "mean": 44.814815,
+        "std": 0.0,
+        "median": 44.814815,
+        "min": 44.814815,
+        "max": 44.814815,
+        "n": 5
+      },
+      "patterns_to_50pct": {
+        "mean": 86.592593,
+        "std": 0.0,
+        "median": 86.592593,
+        "min": 86.592593,
+        "max": 86.592593,
+        "n": 5
+      },
+      "patterns_to_75pct": {
+        "mean": 135.148148,
+        "std": 0.0,
+        "median": 135.148148,
+        "min": 135.148148,
+        "max": 135.148148,
+        "n": 5
+      },
+      "patterns_to_90pct": {
+        "mean": 168.666667,
+        "std": 0.0,
+        "median": 168.666667,
+        "min": 168.666667,
+        "max": 168.666667,
+        "n": 5
+      },
+      "patterns_to_100pct": {
+        "mean": 193.259259,
+        "std": 0.0,
+        "median": 193.259259,
+        "min": 193.259259,
+        "max": 193.259259,
+        "n": 5
+      }
+    },
+    "logistic_naive_bayes": {
+      "precision_at_5": {
+        "mean": 0.259259,
+        "std": 0.0,
+        "median": 0.259259,
+        "min": 0.259259,
+        "max": 0.259259,
+        "n": 5
+      },
+      "precision_at_10": {
+        "mean": 0.303704,
+        "std": 0.0,
+        "median": 0.303704,
+        "min": 0.303704,
+        "max": 0.303704,
+        "n": 5
+      },
+      "precision_at_20": {
+        "mean": 0.338889,
+        "std": 0.0,
+        "median": 0.338889,
+        "min": 0.338889,
+        "max": 0.338889,
+        "n": 5
+      },
+      "recall_at_5": {
+        "mean": 0.037037,
+        "std": 0.0,
+        "median": 0.037037,
+        "min": 0.037037,
+        "max": 0.037037,
+        "n": 5
+      },
+      "recall_at_10": {
+        "mean": 0.086772,
+        "std": 0.0,
+        "median": 0.086772,
+        "min": 0.086772,
+        "max": 0.086772,
+        "n": 5
+      },
+      "recall_at_20": {
+        "mean": 0.193651,
+        "std": 0.0,
+        "median": 0.193651,
+        "min": 0.193651,
+        "max": 0.193651,
+        "n": 5
+      },
+      "mean_rank": {
+        "mean": 59.22963,
+        "std": 0.0,
+        "median": 59.22963,
+        "min": 59.22963,
+        "max": 59.22963,
+        "n": 5
+      },
+      "mrr": {
+        "mean": 0.381878,
+        "std": 0.0,
+        "median": 0.381878,
+        "min": 0.381878,
+        "max": 0.381878,
+        "n": 5
+      },
+      "patterns_to_25pct": {
+        "mean": 29.0,
+        "std": 0.0,
+        "median": 29.0,
+        "min": 29.0,
+        "max": 29.0,
+        "n": 5
+      },
+      "patterns_to_50pct": {
+        "mean": 56.703704,
+        "std": 0.0,
+        "median": 56.703704,
+        "min": 56.703704,
+        "max": 56.703704,
+        "n": 5
+      },
+      "patterns_to_75pct": {
+        "mean": 81.962963,
+        "std": 0.0,
+        "median": 81.962963,
+        "min": 81.962963,
+        "max": 81.962963,
+        "n": 5
+      },
+      "patterns_to_90pct": {
+        "mean": 110.037037,
+        "std": 0.0,
+        "median": 110.037037,
+        "min": 110.037037,
+        "max": 110.037037,
+        "n": 5
+      },
+      "patterns_to_100pct": {
+        "mean": 153.703704,
+        "std": 0.0,
+        "median": 153.703704,
+        "min": 153.703704,
+        "max": 153.703704,
+        "n": 5
+      }
+    },
+    "random_forest_naive_bayes": {
+      "precision_at_5": {
+        "mean": 0.274074,
+        "std": 0.0,
+        "median": 0.274074,
+        "min": 0.274074,
+        "max": 0.274074,
+        "n": 5
+      },
+      "precision_at_10": {
+        "mean": 0.348148,
+        "std": 0.0,
+        "median": 0.348148,
+        "min": 0.348148,
+        "max": 0.348148,
+        "n": 5
+      },
+      "precision_at_20": {
+        "mean": 0.362963,
+        "std": 0.0,
+        "median": 0.362963,
+        "min": 0.362963,
+        "max": 0.362963,
+        "n": 5
+      },
+      "recall_at_5": {
+        "mean": 0.039153,
+        "std": 0.0,
+        "median": 0.039153,
+        "min": 0.039153,
+        "max": 0.039153,
+        "n": 5
+      },
+      "recall_at_10": {
+        "mean": 0.099471,
+        "std": 0.0,
+        "median": 0.099471,
+        "min": 0.099471,
+        "max": 0.099471,
+        "n": 5
+      },
+      "recall_at_20": {
+        "mean": 0.207407,
+        "std": 0.0,
+        "median": 0.207407,
+        "min": 0.207407,
+        "max": 0.207407,
+        "n": 5
+      },
+      "mean_rank": {
+        "mean": 57.549206,
+        "std": 0.0,
+        "median": 57.549206,
+        "min": 57.549206,
+        "max": 57.549206,
+        "n": 5
+      },
+      "mrr": {
+        "mean": 0.378718,
+        "std": 0.0,
+        "median": 0.378718,
+        "min": 0.378718,
+        "max": 0.378718,
+        "n": 5
+      },
+      "patterns_to_25pct": {
+        "mean": 26.555556,
+        "std": 0.0,
+        "median": 26.555556,
+        "min": 26.555556,
+        "max": 26.555556,
+        "n": 5
+      },
+      "patterns_to_50pct": {
+        "mean": 53.888889,
+        "std": 0.0,
+        "median": 53.888889,
+        "min": 53.888889,
+        "max": 53.888889,
+        "n": 5
+      },
+      "patterns_to_75pct": {
+        "mean": 80.481481,
+        "std": 0.0,
+        "median": 80.481481,
+        "min": 80.481481,
+        "max": 80.481481,
+        "n": 5
+      },
+      "patterns_to_90pct": {
+        "mean": 109.37037,
+        "std": 0.0,
+        "median": 109.37037,
+        "min": 109.37037,
+        "max": 109.37037,
+        "n": 5
+      },
+      "patterns_to_100pct": {
+        "mean": 156.518519,
+        "std": 0.0,
+        "median": 156.518519,
+        "min": 156.518519,
+        "max": 156.518519,
+        "n": 5
+      }
+    }
+  },
+  "ablation_rows": [
+    {
+      "precision_at_5": 0.162963,
+      "precision_at_10": 0.177778,
+      "precision_at_20": 0.183333,
+      "recall_at_5": 0.02328,
+      "recall_at_10": 0.050794,
+      "recall_at_20": 0.104762,
+      "mean_rank": 91.701587,
+      "mrr": 0.320921,
+      "patterns_to_25pct": 44.814815,
+      "patterns_to_50pct": 86.592593,
+      "patterns_to_75pct": 135.148148,
+      "patterns_to_90pct": 168.666667,
+      "patterns_to_100pct": 193.259259,
+      "name": "A_static_forest",
+      "method": "A_static_forest"
+    },
+    {
+      "precision_at_5": 0.274074,
+      "precision_at_10": 0.348148,
+      "precision_at_20": 0.362963,
+      "recall_at_5": 0.039153,
+      "recall_at_10": 0.099471,
+      "recall_at_20": 0.207407,
+      "mean_rank": 57.549206,
+      "mrr": 0.378718,
+      "patterns_to_25pct": 26.555556,
+      "patterns_to_50pct": 53.888889,
+      "patterns_to_75pct": 80.481481,
+      "patterns_to_90pct": 109.37037,
+      "patterns_to_100pct": 156.518519,
+      "name": "B_forest_naive_bayes",
+      "method": "B_forest_naive_bayes"
+    },
+    {
+      "precision_at_5": 0.162963,
+      "precision_at_10": 0.177778,
+      "precision_at_20": 0.183333,
+      "recall_at_5": 0.02328,
+      "recall_at_10": 0.050794,
+      "recall_at_20": 0.104762,
+      "mean_rank": 91.701587,
+      "mrr": 0.320921,
+      "patterns_to_25pct": 44.814815,
+      "patterns_to_50pct": 86.592593,
+      "patterns_to_75pct": 135.148148,
+      "patterns_to_90pct": 168.666667,
+      "patterns_to_100pct": 193.259259,
+      "name": "C_observations_disabled",
+      "method": "C_observations_disabled"
+    },
+    {
+      "precision_at_5": 0.162963,
+      "precision_at_10": 0.177778,
+      "precision_at_20": 0.183333,
+      "recall_at_5": 0.02328,
+      "recall_at_10": 0.050794,
+      "recall_at_20": 0.104762,
+      "mean_rank": 91.701587,
+      "mrr": 0.320921,
+      "patterns_to_25pct": 44.814815,
+      "patterns_to_50pct": 86.592593,
+      "patterns_to_75pct": 135.148148,
+      "patterns_to_90pct": 168.666667,
+      "patterns_to_100pct": 193.259259,
+      "name": "D_historical_evidence_disabled",
+      "method": "D_historical_evidence_disabled"
+    },
+    {
+      "precision_at_5": 0.207407,
+      "precision_at_10": 0.259259,
+      "precision_at_20": 0.238889,
+      "recall_at_5": 0.02963,
+      "recall_at_10": 0.074074,
+      "recall_at_20": 0.136508,
+      "mean_rank": 98.889947,
+      "mrr": 0.377441,
+      "patterns_to_25pct": 47.481481,
+      "patterns_to_50pct": 101.37037,
+      "patterns_to_75pct": 147.740741,
+      "patterns_to_90pct": 172.666667,
+      "patterns_to_100pct": 193.037037,
+      "name": "E_shuffled_observations",
+      "method": "E_shuffled_observations"
+    },
+    {
+      "precision_at_5": 0.162963,
+      "precision_at_10": 0.177778,
+      "precision_at_20": 0.183333,
+      "recall_at_5": 0.02328,
+      "recall_at_10": 0.050794,
+      "recall_at_20": 0.104762,
+      "mean_rank": 91.701587,
+      "mrr": 0.320921,
+      "patterns_to_25pct": 44.814815,
+      "patterns_to_50pct": 86.592593,
+      "patterns_to_75pct": 135.148148,
+      "patterns_to_90pct": 168.666667,
+      "patterns_to_100pct": 193.259259,
+      "name": "F_static_removal_only",
+      "method": "F_static_removal_only"
+    }
+  ],
+  "ablation_dependence": {
+    "dies": 54,
+    "observations_disabled_match": 54,
+    "removal_match": 54,
+    "history_disabled_match": 54,
+    "history_disabled_patterns_to_50pct": 86.592593,
+    "shuffled_patterns_to_50pct": 101.37037
+  },
+  "negative_control": {
+    "real_patterns_to_50pct": 53.888889,
+    "static_patterns_to_50pct": 86.592593,
+    "permuted_mean_patterns_to_50pct": 98.851852,
+    "permuted_std_patterns_to_50pct": 3.358996,
+    "permuted_min_patterns_to_50pct": 94.925926,
+    "permuted_max_patterns_to_50pct": 104.0
+  },
+  "observation_order": {
+    "canonical_digest_identical": true,
+    "canonical_digest": "a4d8dd84575113c46123b12ac84d0e42ed33e74b8a75fbe5a440aaa393913a64",
+    "stress_mean_patterns_to_50pct": 52.614815,
+    "stress_std_patterns_to_50pct": 1.37039,
+    "stress_min_patterns_to_50pct": 50.518519,
+    "stress_max_patterns_to_50pct": 53.888889
+  },
+  "reproducibility": {
+    "identical": true,
+    "dies": 54,
+    "compared": [
+      "selected_pattern",
+      "observed_compare_result",
+      "adaptive_score_before_reveal"
+    ]
+  },
+  "paired": {
+    "mean": 32.703704,
+    "std": 20.084663,
+    "median": 36.0,
+    "min": -2.0,
+    "max": 67.0,
+    "n": 27,
+    "improved": 25,
+    "tied": 1,
+    "hurt": 1
+  },
+  "cases": {
+    "most_improved": [
+      {
+        "lot_id": "LOT_1",
+        "die_id": "DIE_04",
+        "lot_directory": "LOT_1_Center",
+        "die_filename": "DIE_04_FAIL",
+        "positives": 35,
+        "first_observed_result": "PASS",
+        "first_change_step": 1,
+        "static_patterns_to_50pct": 123,
+        "adaptive_patterns_to_50pct": 56,
+        "difference": 67.0,
+        "static_precision_at_10": 0.1,
+        "adaptive_precision_at_10": 0.4,
+        "static_mean_rank": 110.085714,
+        "adaptive_mean_rank": 67.942857
+      },
+      {
+        "lot_id": "LOT_6",
+        "die_id": "DIE_06",
+        "lot_directory": "LOT_6_Near-Full",
+        "die_filename": "DIE_06_FAIL",
+        "positives": 35,
+        "first_observed_result": "PASS",
+        "first_change_step": 1,
+        "static_patterns_to_50pct": 107,
+        "adaptive_patterns_to_50pct": 42,
+        "difference": 65.0,
+        "static_precision_at_10": 0.1,
+        "adaptive_precision_at_10": 0.4,
+        "static_mean_rank": 99.142857,
+        "adaptive_mean_rank": 48.114286
+      },
+      {
+        "lot_id": "LOT_8",
+        "die_id": "DIE_04",
+        "lot_directory": "LOT_8_Random",
+        "die_filename": "DIE_04_FAIL",
+        "positives": 35,
+        "first_observed_result": "PASS",
+        "first_change_step": 1,
+        "static_patterns_to_50pct": 113,
+        "adaptive_patterns_to_50pct": 49,
+        "difference": 64.0,
+        "static_precision_at_10": 0.1,
+        "adaptive_precision_at_10": 0.2,
+        "static_mean_rank": 105.714286,
+        "adaptive_mean_rank": 63.857143
+      },
+      {
+        "lot_id": "LOT_1",
+        "die_id": "DIE_06",
+        "lot_directory": "LOT_1_Center",
+        "die_filename": "DIE_06_FAIL",
+        "positives": 35,
+        "first_observed_result": "PASS",
+        "first_change_step": 1,
+        "static_patterns_to_50pct": 111,
+        "adaptive_patterns_to_50pct": 54,
+        "difference": 57.0,
+        "static_precision_at_10": 0.2,
+        "adaptive_precision_at_10": 0.2,
+        "static_mean_rank": 101.857143,
+        "adaptive_mean_rank": 59.0
+      },
+      {
+        "lot_id": "LOT_4",
+        "die_id": "DIE_05",
+        "lot_directory": "LOT_4_Edge-Ring",
+        "die_filename": "DIE_05_FAIL",
+        "positives": 35,
+        "first_observed_result": "FAIL",
+        "first_change_step": 1,
+        "static_patterns_to_50pct": 99,
+        "adaptive_patterns_to_50pct": 45,
+        "difference": 54.0,
+        "static_precision_at_10": 0.2,
+        "adaptive_precision_at_10": 0.7,
+        "static_mean_rank": 99.942857,
+        "adaptive_mean_rank": 49.6
+      }
+    ],
+    "least_improved": [
+      {
+        "lot_id": "LOT_3",
+        "die_id": "DIE_05",
+        "lot_directory": "LOT_3_Edge-Loc",
+        "die_filename": "DIE_05_FAIL",
+        "positives": 35,
+        "first_observed_result": "PASS",
+        "first_change_step": 1,
+        "static_patterns_to_50pct": 62,
+        "adaptive_patterns_to_50pct": 62,
+        "difference": 0.0,
+        "static_precision_at_10": 0.2,
+        "adaptive_precision_at_10": 0.3,
+        "static_mean_rank": 83.742857,
+        "adaptive_mean_rank": 63.942857
+      },
+      {
+        "lot_id": "LOT_8",
+        "die_id": "DIE_05",
+        "lot_directory": "LOT_8_Random",
+        "die_filename": "DIE_05_FAIL",
+        "positives": 35,
+        "first_observed_result": "PASS",
+        "first_change_step": 1,
+        "static_patterns_to_50pct": 79,
+        "adaptive_patterns_to_50pct": 75,
+        "difference": 4.0,
+        "static_precision_at_10": 0.0,
+        "adaptive_precision_at_10": 0.4,
+        "static_mean_rank": 100.8,
+        "adaptive_mean_rank": 78.114286
+      },
+      {
+        "lot_id": "LOT_6",
+        "die_id": "DIE_04",
+        "lot_directory": "LOT_6_Near-Full",
+        "die_filename": "DIE_04_FAIL",
+        "positives": 35,
+        "first_observed_result": "PASS",
+        "first_change_step": 1,
+        "static_patterns_to_50pct": 98,
+        "adaptive_patterns_to_50pct": 92,
+        "difference": 6.0,
+        "static_precision_at_10": 0.3,
+        "adaptive_precision_at_10": 0.3,
+        "static_mean_rank": 92.542857,
+        "adaptive_mean_rank": 74.828571
+      },
+      {
+        "lot_id": "LOT_2",
+        "die_id": "DIE_05",
+        "lot_directory": "LOT_2_Donut",
+        "die_filename": "DIE_05_FAIL",
+        "positives": 35,
+        "first_observed_result": "FAIL",
+        "first_change_step": 1,
+        "static_patterns_to_50pct": 58,
+        "adaptive_patterns_to_50pct": 49,
+        "difference": 9.0,
+        "static_precision_at_10": 0.3,
+        "adaptive_precision_at_10": 0.4,
+        "static_mean_rank": 66.371429,
+        "adaptive_mean_rank": 49.028571
+      },
+      {
+        "lot_id": "LOT_7",
+        "die_id": "DIE_04",
+        "lot_directory": "LOT_7_Normal",
+        "die_filename": "DIE_04_FAIL",
+        "positives": 35,
+        "first_observed_result": "PASS",
+        "first_change_step": 1,
+        "static_patterns_to_50pct": 83,
+        "adaptive_patterns_to_50pct": 68,
+        "difference": 15.0,
+        "static_precision_at_10": 0.4,
+        "adaptive_precision_at_10": 0.1,
+        "static_mean_rank": 88.885714,
+        "adaptive_mean_rank": 65.771429
+      }
+    ],
+    "hurt": [
+      {
+        "lot_id": "LOT_4",
+        "die_id": "DIE_06",
+        "lot_directory": "LOT_4_Edge-Ring",
+        "die_filename": "DIE_06_FAIL",
+        "positives": 35,
+        "first_observed_result": "PASS",
+        "first_change_step": 1,
+        "static_patterns_to_50pct": 91,
+        "adaptive_patterns_to_50pct": 93,
+        "difference": -2.0,
+        "static_precision_at_10": 0.0,
+        "adaptive_precision_at_10": 0.4,
+        "static_mean_rank": 94.085714,
+        "adaptive_mean_rank": 80.771429
+      }
+    ]
+  },
+  "leakage_checks": {
+    "held_out_target_modification_leaves_history_tables_unchanged": true,
+    "hidden_label_flip_leaves_the_next_recommendation_unchanged": true,
+    "future_outcomes_are_recorded_only_after_selection": true,
+    "held_out_die_is_absent_from_every_lodo_history": true,
+    "sidecar_names_are_absent_from_model_features": true,
+    "filename_good_fail_is_absent_from_model_features": true
+  },
+  "phase4_reference": {
+    "forest_naive_bayes_patterns_to_50pct": 53.8889,
+    "note": "Phase 4 reported 53.9. Phase 5 recomputes forest from the same training seed."
+  },
+  "answers": [
+    "On this synthetic dataset, forest + naive Bayes patterns-to-50% stays at 53.89 across seeds [42, 7, 21, 100, 123] (std 0.00). The evaluation seed does not retrain the static models, so this stability is reproducibility of a deterministic policy, not an average over retrained forests. The random baseline does move: patterns-to-50% ranges from 96.19 to 104.85.",
+    "By patterns-to-50%, the order is random_forest_naive_bayes, logistic_naive_bayes, random_forest_static, random, sequential, logistic_static. By precision at 10, the order is random_forest_naive_bayes, logistic_naive_bayes, random, sequential, random_forest_static, logistic_static. Forest static patterns-to-50% is 86.59. The Phase 4 second-stage model is not re-selected in this phase.",
+    "Turning current-die observations off matches static forest on 54 of 54 dies. Removing executed patterns from the frozen ranking matches static forest on 54 of 54 dies. Zeroing the historical likelihood ratios matches static forest on 54 of 54 dies and reaches patterns-to-50% 86.59. Shuffling the revealed compare result, while preserving how many patterns compare-fail, moves patterns-to-50% to 101.37.",
+    "The real forest + naive Bayes gain over static forest is 32.70 patterns. After permuting history labels, the mean gain is -12.26 patterns (permuted patterns-to-50% 98.85 versus static 86.59). The advantage shrinks by more than half, which is the expected pattern when the update is using historical co-occurrence.",
+    "Held-out label edits leave history tables unchanged, flipping the hidden structured label leaves the next recommendation unchanged, and the feature lists do not include ground_truth, generation_config, manifest, or filename GOOD/FAIL. The recorded leakage checks all passed.",
+    "The canonical execution digest is identical across the five evaluation seeds. Forcing the first execution to be one of the static top five, then returning control to the engine, gives patterns-to-50% from 50.52 to 53.89 (mean 52.61).",
+    "On this synthetic dataset the largest patterns-to-50% gains versus static forest are LOT_1 DIE_04 (difference 67.00), LOT_6 DIE_06 (difference 65.00), LOT_8 DIE_04 (difference 64.00), LOT_1 DIE_06 (difference 57.00), LOT_4 DIE_05 (difference 54.00). Improved dies: 25.",
+    "The smallest non-negative gains are LOT_3 DIE_05 (difference 0.00), LOT_8 DIE_05 (difference 4.00), LOT_6 DIE_04 (difference 6.00), LOT_2 DIE_05 (difference 9.00), LOT_7 DIE_04 (difference 15.00). The adaptive order is slower on LOT_4 DIE_06 (difference -2.00). Tied dies: 1.",
+    "The compare PASS/FAIL observation on these generated logs lines up with the structured-versus-background gap measured in Phase 2. A model that uses that observation can look strong here and still be unproven on real tester hardware.",
+    "The robustness checks support moving to the next engineering phase on this synthetic dataset: leakage checks passed, the policy repeats exactly, and the negative control behaves as a broken-history experiment should."
+  ]
+}

@@ -18,6 +18,8 @@ import { WaferMap } from "@/components/wafer/WaferMap";
 import { YieldSummary } from "@/components/wafer/YieldSummary";
 import { AICopilotDrawer } from "@/components/mcp/AICopilotDrawer";
 import { MultiAgentTelemetryCockpit } from "@/components/dashboard/MultiAgentTelemetryCockpit";
+import { TestTimeAnalyticsView } from "@/components/testtime/TestTimeAnalyticsView";
+import { AGENT_EMBED_URLS } from "@/lib/agentEmbedUrls";
 import {
   Sparkles,
   Activity,
@@ -26,6 +28,7 @@ import {
   X,
   LayoutDashboard,
   Clock,
+  Timer,
   Sliders,
   RotateCcw,
   FileCode,
@@ -42,6 +45,7 @@ import versionData from "@/version.json";
 
 type TabType =
   | "overview"
+  | "test_time_window"
   | "dtl"
   | "log_analyzer"
   | "shmoo"
@@ -215,8 +219,8 @@ export function DashboardShell() {
 
             {/* Navigation List */}
             <div className="flex-1 overflow-y-auto p-4 space-y-5 custom-scrollbar">
-              {/* SYSTEM OVERVIEW */}
-              <div>
+              {/* SYSTEM OVERVIEW & TEST TIME (Placed above and separate from autonomous agents) */}
+              <div className="space-y-1.5">
                 <button
                   onClick={() => {
                     setActiveTab("overview");
@@ -233,6 +237,32 @@ export function DashboardShell() {
                     <span className="text-sm font-semibold">Overview</span>
                   </div>
                   {activeTab === "overview" && (
+                    <span className="h-2 w-2 rounded-full bg-[var(--cyan,#6bc1f2)]" />
+                  )}
+                </button>
+
+                {/* TEST TIME TAB (Placed below Overview, not with agents section) */}
+                <button
+                  onClick={() => {
+                    setActiveTab("test_time_window");
+                    setIsSidebarOpen(false);
+                  }}
+                  className={`flex items-center justify-between w-full rounded-xl px-4 py-3.5 text-left transition-all ${
+                    activeTab === "test_time_window"
+                      ? "bg-[rgba(107,193,242,0.12)] border border-[rgba(107,193,242,0.3)] text-white shadow-sm"
+                      : "text-slate-200 hover:bg-white/[0.04] hover:text-white border border-transparent"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <Timer className="h-4 w-4 text-[var(--cyan,#6bc1f2)]" />
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-semibold">Test time</span>
+                      <span className="rounded bg-sky-500/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-sky-300 border border-sky-500/30">
+                        TTO
+                      </span>
+                    </div>
+                  </div>
+                  {activeTab === "test_time_window" && (
                     <span className="h-2 w-2 rounded-full bg-[var(--cyan,#6bc1f2)]" />
                   )}
                 </button>
@@ -306,6 +336,34 @@ export function DashboardShell() {
             <span>Agents</span>
           </button>
 
+          {/* Direct System View Switcher: Overview <-> Test Time Window */}
+          <div className="flex items-center gap-1 rounded-lg border border-[var(--line,#1a2433)] bg-[var(--panel-2,#08101a)] p-1">
+            <button
+              onClick={() => setActiveTab("overview")}
+              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-all ${
+                activeTab === "overview"
+                  ? "bg-sky-500/15 text-white border border-sky-500/30 shadow-xs"
+                  : "text-slate-400 hover:text-slate-200"
+              }`}
+            >
+              Overview
+            </button>
+            <button
+              onClick={() => setActiveTab("test_time_window")}
+              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-all flex items-center gap-1.5 ${
+                activeTab === "test_time_window"
+                  ? "bg-sky-500/15 text-white border border-sky-500/30 shadow-xs"
+                  : "text-slate-400 hover:text-slate-200"
+              }`}
+            >
+              <Timer className="h-3.5 w-3.5 text-[var(--cyan,#6bc1f2)]" />
+              <span>Test Time</span>
+              <span className="rounded bg-sky-500/20 px-1 py-0.2 font-mono text-[9px] font-bold text-sky-300">
+                TTO
+              </span>
+            </button>
+          </div>
+
           <VerilumenBrand size="header" />
           <span className="rounded bg-sky-950/70 px-2 py-0.5 font-mono text-[11px] font-semibold text-sky-400 border border-sky-800/40">
             v{displayVersion}
@@ -356,6 +414,8 @@ export function DashboardShell() {
             <TestFloorEventLog />
           </div>
         </>
+      ) : activeTab === "test_time_window" ? (
+        <TestTimeAnalyticsView />
       ) : (
         <div className="vl-surface-deep relative flex flex-col overflow-hidden rounded-xl border border-[var(--line)] p-5 shadow-2xl">
           {/* Top Bar with Microservice Title & One-Click AI Action Buttons */}
@@ -518,28 +578,35 @@ export function DashboardShell() {
               >
                 ← Overview
               </button>
+              <button
+                onClick={() => setActiveTab("test_time_window")}
+                className="rounded-lg border border-sky-800/50 bg-sky-950/40 px-3.5 py-1.5 text-xs font-semibold text-sky-300 transition-colors hover:bg-sky-900/50 ml-1.5 flex items-center gap-1.5"
+              >
+                <Timer className="h-3 w-3 text-[var(--cyan,#6bc1f2)]" />
+                <span>Test Time (TTO)</span>
+              </button>
             </div>
           </div>
 
           <iframe
             src={
               activeTab === "dtl"
-                ? "http://127.0.0.1:5174/three-month"
+                ? AGENT_EMBED_URLS.dtl
                 : activeTab === "log_analyzer"
-                ? "http://127.0.0.1:5177"
+                ? AGENT_EMBED_URLS.log_analyzer
                 : activeTab === "shmoo"
-                ? "http://127.0.0.1:5000"
+                ? AGENT_EMBED_URLS.shmoo
                 : activeTab === "ra_advisor"
-                ? "http://127.0.0.1:8005"
+                ? AGENT_EMBED_URLS.ra_advisor
                 : activeTab === "retest"
-                ? "http://127.0.0.1:5175"
+                ? AGENT_EMBED_URLS.retest
                 : activeTab === "stil"
-                ? "http://127.0.0.1:8765"
+                ? AGENT_EMBED_URLS.stil
                 : activeTab === "test_time"
-                ? "http://127.0.0.1:8787"
+                ? AGENT_EMBED_URLS.test_time
                 : activeTab === "yield"
-                ? "http://127.0.0.1:5176"
-                : "http://127.0.0.1:5000"
+                ? AGENT_EMBED_URLS.yield
+                : AGENT_EMBED_URLS.shmoo
             }
             className="h-[calc(100vh-220px)] min-h-[640px] w-full rounded-lg border-0 bg-transparent"
             title="Embedded Suite Microservice"

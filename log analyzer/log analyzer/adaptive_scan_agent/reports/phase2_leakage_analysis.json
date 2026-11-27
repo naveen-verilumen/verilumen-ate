@@ -1,0 +1,79 @@
+{
+  "primary_split": "leave_one_die_out",
+  "secondary_split": "leave_one_lot_out",
+  "leave_one_die_out": {
+    "folds": 54,
+    "history_dies_per_fold": [
+      53
+    ],
+    "same_lot_history_dies_per_fold": [
+      5
+    ],
+    "target_in_history": 0
+  },
+  "leave_one_lot_out": {
+    "folds": 9,
+    "history_dies_per_fold": [
+      48
+    ],
+    "same_lot_history_dies_per_fold": [
+      0
+    ],
+    "held_out_lot_in_history": 0
+  },
+  "forbidden_feature_columns": [
+    "structured_pattern_failure",
+    "pattern_failed",
+    "fail_records",
+    "pass_records",
+    "failure_rate",
+    "failing_vector_count",
+    "failing_vector_ids",
+    "first_failure_cycle",
+    "last_failure_cycle",
+    "HL_mismatch_count",
+    "LH_mismatch_count",
+    "filename_quality_class",
+    "ground_truth_failed_patterns",
+    "ground_truth_failure_profile",
+    "generator_fail_channels",
+    "generator_fail_mode"
+  ],
+  "initial_feature_columns": [
+    "pattern_id",
+    "historical_structured_failure_count",
+    "historical_structured_failure_rate",
+    "historical_structured_lot_count",
+    "historical_mean_fail_records_on_structured_hits",
+    "historical_vector_ids_seen_on_structured_hits"
+  ],
+  "same_lot_feature_columns": [
+    "same_lot_historical_structured_failure_count",
+    "same_lot_historical_structured_failure_rate"
+  ],
+  "adaptive_feature_columns": [
+    "patterns_already_executed",
+    "structured_or_compare_failures_observed",
+    "current_die_observed_compare_failure_rate",
+    "observed_failing_vector_ids",
+    "observed_mismatch_counts",
+    "overlap_with_historical_structured_patterns"
+  ],
+  "same_lot_features_in_primary_split": true,
+  "same_lot_features_in_secondary_split": false,
+  "chronology": "START_TIME is not a proven test order. History is the complement of the holdout, not an earlier timestamp.",
+  "structured_pattern_set_overlap": {
+    "within_lot": {
+      "pairs": 27,
+      "min": 0.014492753623188406,
+      "mean": 0.08243125229068526,
+      "max": 0.2727272727272727
+    },
+    "across_lots": {
+      "pairs": 324,
+      "min": 0.0,
+      "mean": 0.10522065549700362,
+      "max": 0.37254901960784315
+    }
+  }
+}

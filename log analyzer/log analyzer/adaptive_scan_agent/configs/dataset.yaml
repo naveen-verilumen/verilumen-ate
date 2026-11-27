@@ -1,0 +1,47 @@
+# Phase 1 dataset contract.
+# Discovered from the supplied scan logs. This file is not a generator config.
+# ground_truth.json and manifest.json are not inputs to analysis.
+
+# The supplied logs were renamed from logs_by_sv to "new logs 1k".
+# data/raw/logs_by_sv is an obsolete junction and must not be used.
+# Override this with ADAPTIVE_SCAN_RAW_ROOT.
+raw_root: ../new logs 1k
+
+geometry:
+  patterns_per_die: 200
+  vectors_per_pattern: 23
+  records_per_vector: 234
+  # Pattern p (1-based) occupies one contiguous block of
+  # vectors_per_pattern * records_per_vector cycles, starting at
+  # (p - 1) * cycle_stride + 1.
+  # Pattern 1 uses cycles 1..5382. Pattern 2 starts at cycle 2000017.
+  cycle_stride: 2000016
+
+pattern_prefix: "patterns.pat_scan_"
+allowed_states: ["H", "L"]
+allowed_statuses: ["PASS", "FAIL"]
+footer_line: "[message:10:ScanTestLong] Executing test suite done: Main.Scan.ScanTestLong"
+
+inventory:
+  lots: 9
+  dies: 54
+  good_dies: 27
+  fail_dies: 27
+  dies_per_lot: 6
+  good_dies_per_lot: 3
+  fail_dies_per_lot: 3
+  lot_names:
+    - LOT_1_Center
+    - LOT_2_Donut
+    - LOT_3_Edge-Loc
+    - LOT_4_Edge-Ring
+    - LOT_5_Local
+    - LOT_6_Near-Full
+    - LOT_7_Normal
+    - LOT_8_Random
+    - LOT_9_Scratch
+
+fail_die_rules:
+  failing_patterns: 35
+  non_failing_patterns: 165
+  failing_pattern_rate: 0.175

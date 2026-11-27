@@ -4,6 +4,10 @@ LSTM that compresses a scan-pattern sequence into a fixed-size state.
 Supports neural-net Dropout (randomly zeros hidden units during forward).
 Dropout regularizes embeddings; it does not by itself shrink ATE vector memory.
 ATE RAM reduction still comes from pattern subset selection (pattern keep ratio).
+
+Weights are random until trained via train_lstm_compressor.py and loaded by
+pattern_selector.embed_patterns. Untrained weights act as a fixed random
+projection; diversity_ranking remains the actual selector.
 """
 
 from __future__ import annotations

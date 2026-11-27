@@ -1,0 +1,5953 @@
+{
+  "model_version": "initial-static-logistic-v1",
+  "dataset_version": "structured-pattern-failure-phase2-v1",
+  "random_seed": 42,
+  "decision_threshold": 0.5,
+  "class_weight": "balanced",
+  "preprocessing": [
+    "SimpleImputer(strategy=median) fit on the training fold",
+    "StandardScaler fit on the training fold, logistic regression only",
+    "LogisticRegression(solver=lbfgs, class_weight=balanced)"
+  ],
+  "split_strategy": {
+    "primary": "leave_one_die_out",
+    "secondary": "leave_one_lot_out",
+    "training_feature_rule": "For held-out die D, each training die E is featurized from the history partition with both D and E removed. D is scored from every die except D. Leave-one-lot-out removes the whole lot and omits same-lot features."
+  },
+  "dataset": {
+    "rows": 10800,
+    "dies": 54,
+    "patterns": 200,
+    "positives": 945,
+    "negatives": 9855,
+    "positive_rate": 0.0875
+  },
+  "features_used_lodo": [
+    "pattern_id",
+    "historical_structured_failure_count",
+    "historical_structured_failure_rate",
+    "historical_structured_lot_count",
+    "historical_mean_fail_records_on_structured_hits",
+    "hist_vector_1",
+    "hist_vector_2",
+    "hist_vector_3",
+    "hist_vector_4",
+    "hist_vector_5",
+    "hist_vector_6",
+    "hist_vector_7",
+    "hist_vector_8",
+    "hist_vector_9",
+    "hist_vector_10",
+    "hist_vector_11",
+    "hist_vector_12",
+    "hist_vector_13",
+    "hist_vector_14",
+    "hist_vector_15",
+    "hist_vector_16",
+    "hist_vector_17",
+    "hist_vector_18",
+    "hist_vector_19",
+    "hist_vector_20",
+    "hist_vector_21",
+    "hist_vector_22",
+    "hist_vector_23",
+    "same_lot_historical_structured_failure_count",
+    "same_lot_historical_structured_failure_rate"
+  ],
+  "features_used_lolo": [
+    "pattern_id",
+    "historical_structured_failure_count",
+    "historical_structured_failure_rate",
+    "historical_structured_lot_count",
+    "historical_mean_fail_records_on_structured_hits",
+    "hist_vector_1",
+    "hist_vector_2",
+    "hist_vector_3",
+    "hist_vector_4",
+    "hist_vector_5",
+    "hist_vector_6",
+    "hist_vector_7",
+    "hist_vector_8",
+    "hist_vector_9",
+    "hist_vector_10",
+    "hist_vector_11",
+    "hist_vector_12",
+    "hist_vector_13",
+    "hist_vector_14",
+    "hist_vector_15",
+    "hist_vector_16",
+    "hist_vector_17",
+    "hist_vector_18",
+    "hist_vector_19",
+    "hist_vector_20",
+    "hist_vector_21",
+    "hist_vector_22",
+    "hist_vector_23"
+  ],
+  "vector_encoding": "hist_vector_1..hist_vector_23 encode historical_vector_ids_seen_on_structured_hits",
+  "features_rejected": [
+    "structured_pattern_failure",
+    "pattern_failed",
+    "fail_records",
+    "pass_records",
+    "failure_rate",
+    "failing_vector_count",
+    "failing_vector_ids",
+    "first_failure_cycle",
+    "last_failure_cycle",
+    "HL_mismatch_count",
+    "LH_mismatch_count",
+    "filename_quality_class",
+    "ground_truth_failed_patterns",
+    "ground_truth_failure_profile",
+    "generator_fail_channels",
+    "generator_fail_mode",
+    "patterns_already_executed",
+    "structured_or_compare_failures_observed",
+    "current_die_observed_compare_failure_rate",
+    "observed_failing_vector_ids",
+    "observed_mismatch_counts",
+    "overlap_with_historical_structured_patterns",
+    "current_die_fail_count",
+    "current_die_failure_rate",
+    "current_die_cycles",
+    "current_die_vector_ids",
+    "filename_GOOD_FAIL"
+  ],
+  "approved_conceptual_features": [
+    "pattern_id",
+    "historical_structured_failure_count",
+    "historical_structured_failure_rate",
+    "historical_structured_lot_count",
+    "historical_mean_fail_records_on_structured_hits",
+    "historical_vector_ids_seen_on_structured_hits",
+    "same_lot_historical_structured_failure_count",
+    "same_lot_historical_structured_failure_rate"
+  ],
+  "lodo_logistic_regression": {
+    "model": "logistic_regression",
+    "split": "lodo",
+    "n_folds": 54,
+    "feature_names": [
+      "pattern_id",
+      "historical_structured_failure_count",
+      "historical_structured_failure_rate",
+      "historical_structured_lot_count",
+      "historical_mean_fail_records_on_structured_hits",
+      "hist_vector_1",
+      "hist_vector_2",
+      "hist_vector_3",
+      "hist_vector_4",
+      "hist_vector_5",
+      "hist_vector_6",
+      "hist_vector_7",
+      "hist_vector_8",
+      "hist_vector_9",
+      "hist_vector_10",
+      "hist_vector_11",
+      "hist_vector_12",
+      "hist_vector_13",
+      "hist_vector_14",
+      "hist_vector_15",
+      "hist_vector_16",
+      "hist_vector_17",
+      "hist_vector_18",
+      "hist_vector_19",
+      "hist_vector_20",
+      "hist_vector_21",
+      "hist_vector_22",
+      "hist_vector_23",
+      "same_lot_historical_structured_failure_count",
+      "same_lot_historical_structured_failure_rate"
+    ],
+    "include_same_lot": true,
+    "classification": {
+      "roc_auc": 0.536337,
+      "pr_auc": 0.0902,
+      "precision": 0.098367,
+      "recall": 0.573545,
+      "f1": 0.167932,
+      "brier": 0.24372,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "matrix": [
+          [
+            4887,
+            4968
+          ],
+          [
+            403,
+            542
+          ]
+        ]
+      },
+      "decision_threshold": 0.5,
+      "calibration_bins": [
+        {
+          "low": 0.0,
+          "high": 0.1,
+          "count": 0,
+          "mean_predicted": null,
+          "fraction_positive": null
+        },
+        {
+          "low": 0.1,
+          "high": 0.2,
+          "count": 16,
+          "mean_predicted": 0.179822,
+          "fraction_positive": 0.0
+        },
+        {
+          "low": 0.2,
+          "high": 0.3,
+          "count": 410,
+          "mean_predicted": 0.264721,
+          "fraction_positive": 0.041463
+        },
+        {
+          "low": 0.3,
+          "high": 0.4,
+          "count": 2146,
+          "mean_predicted": 0.364337,
+          "fraction_positive": 0.055918
+        },
+        {
+          "low": 0.4,
+          "high": 0.5,
+          "count": 2718,
+          "mean_predicted": 0.450901,
+          "fraction_positive": 0.097866
+        },
+        {
+          "low": 0.5,
+          "high": 0.6,
+          "count": 4496,
+          "mean_predicted": 0.548636,
+          "fraction_positive": 0.10298
+        },
+        {
+          "low": 0.6,
+          "high": 0.7,
+          "count": 1008,
+          "mean_predicted": 0.62689,
+          "fraction_positive": 0.078373
+        },
+        {
+          "low": 0.7,
+          "high": 0.8,
+          "count": 6,
+          "mean_predicted": 0.711302,
+          "fraction_positive": 0.0
+        },
+        {
+          "low": 0.8,
+          "high": 0.9,
+          "count": 0,
+          "mean_predicted": null,
+          "fraction_positive": null
+        },
+        {
+          "low": 0.9,
+          "high": 1.0,
+          "count": 0,
+          "mean_predicted": null,
+          "fraction_positive": null
+        }
+      ]
+    },
+    "ranking": {
+      "dies": 54,
+      "dies_with_structured_failures": 27,
+      "dies_without_structured_failures": 27,
+      "macro_precision_at_5_all_dies": 0.059259,
+      "macro_recall_at_5_dies_with_positives": 0.016931,
+      "macro_precision_at_5_dies_with_positives": 0.118519,
+      "macro_precision_at_10_all_dies": 0.062963,
+      "macro_recall_at_10_dies_with_positives": 0.035979,
+      "macro_precision_at_10_dies_with_positives": 0.125926,
+      "macro_precision_at_20_all_dies": 0.073148,
+      "macro_recall_at_20_dies_with_positives": 0.083598,
+      "macro_precision_at_20_dies_with_positives": 0.146296,
+      "mean_rank_of_positives": 100.863492,
+      "mrr_first_positive": 0.295498,
+      "mean_reciprocal_rank_of_positives": 0.024792,
+      "patterns_to_25pct": 58.333333,
+      "patterns_to_50pct": 102.888889,
+      "patterns_to_75pct": 143.481481,
+      "patterns_to_90pct": 170.555556,
+      "patterns_to_100pct": 190.777778,
+      "mean_cumulative_fraction_by_patterns_executed": [
+        0.003175,
+        0.007407,
+        0.012698,
+        0.013757,
+        0.016931,
+        0.020106,
+        0.026455,
+        0.026455,
+        0.033862,
+        0.035979,
+        0.039153,
+        0.044444,
+        0.051852,
+        0.053968,
+        0.063492,
+        0.066667,
+        0.070899,
+        0.077249,
+        0.08254,
+        0.083598,
+        0.086772,
+        0.087831,
+        0.088889,
+        0.092063,
+        0.099471,
+        0.103704,
+        0.107937,
+        0.113228,
+        0.118519,
+        0.120635,
+        0.12381,
+        0.129101,
+        0.134392,
+        0.141799,
+        0.14709,
+        0.149206,
+        0.153439,
+        0.156614,
+        0.162963,
+        0.167196,
+        0.17037,
+        0.172487,
+        0.178836,
+        0.179894,
+        0.184127,
+        0.189418,
+        0.191534,
+        0.195767,
+        0.201058,
+        0.206349,
+        0.21164,
+        0.213757,
+        0.217989,
+        0.225397,
+        0.228571,
+        0.232804,
+        0.239153,
+        0.246561,
+        0.25291,
+        0.258201,
+        0.263492,
+        0.266667,
+        0.274074,
+        0.281481,
+        0.285714,
+        0.291005,
+        0.29418,
+        0.302646,
+        0.308995,
+        0.315344,
+        0.322751,
+        0.325926,
+        0.334392,
+        0.340741,
+        0.34709,
+        0.357672,
+        0.362963,
+        0.366138,
+        0.37037,
+        0.374603,
+        0.377778,
+        0.385185,
+        0.390476,
+        0.398942,
+        0.403175,
+        0.408466,
+        0.412698,
+        0.420106,
+        0.430688,
+        0.434921,
+        0.440212,
+        0.447619,
+        0.453968,
+        0.461376,
+        0.466667,
+        0.474074,
+        0.48254,
+        0.492063,
+        0.496296,
+        0.50582,
+        0.511111,
+        0.519577,
+        0.524868,
+        0.529101,
+        0.531217,
+        0.538624,
+        0.543915,
+        0.549206,
+        0.553439,
+        0.561905,
+        0.568254,
+        0.57672,
+        0.580952,
+        0.586243,
+        0.593651,
+        0.596825,
+        0.6,
+        0.603175,
+        0.609524,
+        0.614815,
+        0.621164,
+        0.627513,
+        0.632804,
+        0.638095,
+        0.642328,
+        0.647619,
+        0.651852,
+        0.658201,
+        0.663492,
+        0.669841,
+        0.675132,
+        0.68254,
+        0.693122,
+        0.699471,
+        0.706878,
+        0.714286,
+        0.720635,
+        0.726984,
+        0.729101,
+        0.73545,
+        0.740741,
+        0.748148,
+        0.756614,
+        0.765079,
+        0.77037,
+        0.775661,
+        0.779894,
+        0.782011,
+        0.786243,
+        0.787302,
+        0.793651,
+        0.798942,
+        0.8,
+        0.805291,
+        0.810582,
+        0.814815,
+        0.822222,
+        0.82328,
+        0.827513,
+        0.828571,
+        0.832804,
+        0.842328,
+        0.848677,
+        0.855026,
+        0.858201,
+        0.867725,
+        0.871958,
+        0.877249,
+        0.885714,
+        0.888889,
+        0.892063,
+        0.89418,
+        0.897354,
+        0.897354,
+        0.899471,
+        0.902646,
+        0.907937,
+        0.910053,
+        0.911111,
+        0.915344,
+        0.91746,
+        0.921693,
+        0.924868,
+        0.928042,
+        0.933333,
+        0.937566,
+        0.941799,
+        0.946032,
+        0.94709,
+        0.953439,
+        0.95873,
+        0.962963,
+        0.966138,
+        0.972487,
+        0.977778,
+        0.985185,
+        0.98836,
+        0.992593,
+        0.996825,
+        1.0
+      ]
+    },
+    "per_die": [
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 0,
+        "lot_id": "LOT_1",
+        "die_id": "DIE_01",
+        "fold_id": "lodo:LOT_1:DIE_01"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 1,
+        "lot_id": "LOT_1",
+        "die_id": "DIE_02",
+        "fold_id": "lodo:LOT_1:DIE_02"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 2,
+        "lot_id": "LOT_1",
+        "die_id": "DIE_03",
+        "fold_id": "lodo:LOT_1:DIE_03"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.1,
+          "recall_at_20": 0.057143,
+          "mean_rank_of_positives": 109.628571,
+          "mrr_first_positive": 0.5,
+          "mean_reciprocal_rank_of_positives": 0.027345
+        },
+        "capture": {
+          "patterns_to_25pct": 64,
+          "patterns_to_50pct": 117,
+          "patterns_to_75pct": 162,
+          "patterns_to_90pct": 168,
+          "patterns_to_100pct": 198,
+          "positives": 35
+        },
+        "die_index": 3,
+        "lot_id": "LOT_1",
+        "die_id": "DIE_04",
+        "fold_id": "lodo:LOT_1:DIE_04"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.2,
+          "recall_at_10": 0.057143,
+          "precision_at_20": 0.1,
+          "recall_at_20": 0.057143,
+          "mean_rank_of_positives": 89.428571,
+          "mrr_first_positive": 0.2,
+          "mean_reciprocal_rank_of_positives": 0.023963
+        },
+        "capture": {
+          "patterns_to_25pct": 43,
+          "patterns_to_50pct": 84,
+          "patterns_to_75pct": 135,
+          "patterns_to_90pct": 154,
+          "patterns_to_100pct": 169,
+          "positives": 35
+        },
+        "die_index": 4,
+        "lot_id": "LOT_1",
+        "die_id": "DIE_05",
+        "fold_id": "lodo:LOT_1:DIE_05"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.15,
+          "recall_at_20": 0.085714,
+          "mean_rank_of_positives": 102.228571,
+          "mrr_first_positive": 0.142857,
+          "mean_reciprocal_rank_of_positives": 0.020221
+        },
+        "capture": {
+          "patterns_to_25pct": 43,
+          "patterns_to_50pct": 112,
+          "patterns_to_75pct": 146,
+          "patterns_to_90pct": 177,
+          "patterns_to_100pct": 196,
+          "positives": 35
+        },
+        "die_index": 5,
+        "lot_id": "LOT_1",
+        "die_id": "DIE_06",
+        "fold_id": "lodo:LOT_1:DIE_06"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 6,
+        "lot_id": "LOT_2",
+        "die_id": "DIE_01",
+        "fold_id": "lodo:LOT_2:DIE_01"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 7,
+        "lot_id": "LOT_2",
+        "die_id": "DIE_02",
+        "fold_id": "lodo:LOT_2:DIE_02"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 8,
+        "lot_id": "LOT_2",
+        "die_id": "DIE_03",
+        "fold_id": "lodo:LOT_2:DIE_03"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_20": 0.05,
+          "recall_at_20": 0.028571,
+          "mean_rank_of_positives": 121.171429,
+          "mrr_first_positive": 0.066667,
+          "mean_reciprocal_rank_of_positives": 0.01301
+        },
+        "capture": {
+          "patterns_to_25pct": 75,
+          "patterns_to_50pct": 126,
+          "patterns_to_75pct": 166,
+          "patterns_to_90pct": 196,
+          "patterns_to_100pct": 200,
+          "positives": 35
+        },
+        "die_index": 9,
+        "lot_id": "LOT_2",
+        "die_id": "DIE_04",
+        "fold_id": "lodo:LOT_2:DIE_04"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.057143,
+          "precision_at_10": 0.3,
+          "recall_at_10": 0.085714,
+          "precision_at_20": 0.25,
+          "recall_at_20": 0.142857,
+          "mean_rank_of_positives": 80.428571,
+          "mrr_first_positive": 1.0,
+          "mean_reciprocal_rank_of_positives": 0.05297
+        },
+        "capture": {
+          "patterns_to_25pct": 39,
+          "patterns_to_50pct": 74,
+          "patterns_to_75pct": 115,
+          "patterns_to_90pct": 144,
+          "patterns_to_100pct": 194,
+          "positives": 35
+        },
+        "die_index": 10,
+        "lot_id": "LOT_2",
+        "die_id": "DIE_05",
+        "fold_id": "lodo:LOT_2:DIE_05"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.2,
+          "recall_at_20": 0.114286,
+          "mean_rank_of_positives": 111.914286,
+          "mrr_first_positive": 0.1,
+          "mean_reciprocal_rank_of_positives": 0.017293
+        },
+        "capture": {
+          "patterns_to_25pct": 68,
+          "patterns_to_50pct": 132,
+          "patterns_to_75pct": 159,
+          "patterns_to_90pct": 177,
+          "patterns_to_100pct": 200,
+          "positives": 35
+        },
+        "die_index": 11,
+        "lot_id": "LOT_2",
+        "die_id": "DIE_06",
+        "fold_id": "lodo:LOT_2:DIE_06"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 12,
+        "lot_id": "LOT_3",
+        "die_id": "DIE_01",
+        "fold_id": "lodo:LOT_3:DIE_01"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 13,
+        "lot_id": "LOT_3",
+        "die_id": "DIE_02",
+        "fold_id": "lodo:LOT_3:DIE_02"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 14,
+        "lot_id": "LOT_3",
+        "die_id": "DIE_03",
+        "fold_id": "lodo:LOT_3:DIE_03"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.5,
+          "recall_at_10": 0.142857,
+          "precision_at_20": 0.25,
+          "recall_at_20": 0.142857,
+          "mean_rank_of_positives": 83.114286,
+          "mrr_first_positive": 0.2,
+          "mean_reciprocal_rank_of_positives": 0.032573
+        },
+        "capture": {
+          "patterns_to_25pct": 38,
+          "patterns_to_50pct": 84,
+          "patterns_to_75pct": 123,
+          "patterns_to_90pct": 151,
+          "patterns_to_100pct": 195,
+          "positives": 35
+        },
+        "die_index": 15,
+        "lot_id": "LOT_3",
+        "die_id": "DIE_04",
+        "fold_id": "lodo:LOT_3:DIE_04"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.15,
+          "recall_at_20": 0.085714,
+          "mean_rank_of_positives": 94.771429,
+          "mrr_first_positive": 0.142857,
+          "mean_reciprocal_rank_of_positives": 0.020056
+        },
+        "capture": {
+          "patterns_to_25pct": 44,
+          "patterns_to_50pct": 100,
+          "patterns_to_75pct": 143,
+          "patterns_to_90pct": 164,
+          "patterns_to_100pct": 194,
+          "positives": 35
+        },
+        "die_index": 16,
+        "lot_id": "LOT_3",
+        "die_id": "DIE_05",
+        "fold_id": "lodo:LOT_3:DIE_05"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.25,
+          "recall_at_20": 0.142857,
+          "mean_rank_of_positives": 89.657143,
+          "mrr_first_positive": 1.0,
+          "mean_reciprocal_rank_of_positives": 0.047524
+        },
+        "capture": {
+          "patterns_to_25pct": 46,
+          "patterns_to_50pct": 88,
+          "patterns_to_75pct": 134,
+          "patterns_to_90pct": 173,
+          "patterns_to_100pct": 195,
+          "positives": 35
+        },
+        "die_index": 17,
+        "lot_id": "LOT_3",
+        "die_id": "DIE_06",
+        "fold_id": "lodo:LOT_3:DIE_06"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 18,
+        "lot_id": "LOT_4",
+        "die_id": "DIE_01",
+        "fold_id": "lodo:LOT_4:DIE_01"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 19,
+        "lot_id": "LOT_4",
+        "die_id": "DIE_02",
+        "fold_id": "lodo:LOT_4:DIE_02"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 20,
+        "lot_id": "LOT_4",
+        "die_id": "DIE_03",
+        "fold_id": "lodo:LOT_4:DIE_03"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.15,
+          "recall_at_20": 0.085714,
+          "mean_rank_of_positives": 104.257143,
+          "mrr_first_positive": 0.111111,
+          "mean_reciprocal_rank_of_positives": 0.018085
+        },
+        "capture": {
+          "patterns_to_25pct": 62,
+          "patterns_to_50pct": 99,
+          "patterns_to_75pct": 143,
+          "patterns_to_90pct": 191,
+          "patterns_to_100pct": 199,
+          "positives": 35
+        },
+        "die_index": 21,
+        "lot_id": "LOT_4",
+        "die_id": "DIE_04",
+        "fold_id": "lodo:LOT_4:DIE_04"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.3,
+          "recall_at_10": 0.085714,
+          "precision_at_20": 0.3,
+          "recall_at_20": 0.171429,
+          "mean_rank_of_positives": 88.342857,
+          "mrr_first_positive": 1.0,
+          "mean_reciprocal_rank_of_positives": 0.051594
+        },
+        "capture": {
+          "patterns_to_25pct": 62,
+          "patterns_to_50pct": 96,
+          "patterns_to_75pct": 122,
+          "patterns_to_90pct": 143,
+          "patterns_to_100pct": 162,
+          "positives": 35
+        },
+        "die_index": 22,
+        "lot_id": "LOT_4",
+        "die_id": "DIE_05",
+        "fold_id": "lodo:LOT_4:DIE_05"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.2,
+          "recall_at_10": 0.057143,
+          "precision_at_20": 0.15,
+          "recall_at_20": 0.085714,
+          "mean_rank_of_positives": 90.571429,
+          "mrr_first_positive": 0.333333,
+          "mean_reciprocal_rank_of_positives": 0.028651
+        },
+        "capture": {
+          "patterns_to_25pct": 56,
+          "patterns_to_50pct": 83,
+          "patterns_to_75pct": 137,
+          "patterns_to_90pct": 182,
+          "patterns_to_100pct": 191,
+          "positives": 35
+        },
+        "die_index": 23,
+        "lot_id": "LOT_4",
+        "die_id": "DIE_06",
+        "fold_id": "lodo:LOT_4:DIE_06"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 24,
+        "lot_id": "LOT_5",
+        "die_id": "DIE_01",
+        "fold_id": "lodo:LOT_5:DIE_01"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 25,
+        "lot_id": "LOT_5",
+        "die_id": "DIE_02",
+        "fold_id": "lodo:LOT_5:DIE_02"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 26,
+        "lot_id": "LOT_5",
+        "die_id": "DIE_03",
+        "fold_id": "lodo:LOT_5:DIE_03"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.2,
+          "recall_at_20": 0.114286,
+          "mean_rank_of_positives": 97.085714,
+          "mrr_first_positive": 0.111111,
+          "mean_reciprocal_rank_of_positives": 0.018735
+        },
+        "capture": {
+          "patterns_to_25pct": 49,
+          "patterns_to_50pct": 95,
+          "patterns_to_75pct": 131,
+          "patterns_to_90pct": 177,
+          "patterns_to_100pct": 197,
+          "positives": 35
+        },
+        "die_index": 27,
+        "lot_id": "LOT_5",
+        "die_id": "DIE_04",
+        "fold_id": "lodo:LOT_5:DIE_04"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_20": 0.0,
+          "recall_at_20": 0.0,
+          "mean_rank_of_positives": 98.257143,
+          "mrr_first_positive": 0.037037,
+          "mean_reciprocal_rank_of_positives": 0.012824
+        },
+        "capture": {
+          "patterns_to_25pct": 64,
+          "patterns_to_50pct": 100,
+          "patterns_to_75pct": 131,
+          "patterns_to_90pct": 149,
+          "patterns_to_100pct": 185,
+          "positives": 35
+        },
+        "die_index": 28,
+        "lot_id": "LOT_5",
+        "die_id": "DIE_05",
+        "fold_id": "lodo:LOT_5:DIE_05"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.6,
+          "recall_at_5": 0.085714,
+          "precision_at_10": 0.4,
+          "recall_at_10": 0.114286,
+          "precision_at_20": 0.25,
+          "recall_at_20": 0.142857,
+          "mean_rank_of_positives": 96.114286,
+          "mrr_first_positive": 0.5,
+          "mean_reciprocal_rank_of_positives": 0.046277
+        },
+        "capture": {
+          "patterns_to_25pct": 53,
+          "patterns_to_50pct": 97,
+          "patterns_to_75pct": 140,
+          "patterns_to_90pct": 183,
+          "patterns_to_100pct": 196,
+          "positives": 35
+        },
+        "die_index": 29,
+        "lot_id": "LOT_5",
+        "die_id": "DIE_06",
+        "fold_id": "lodo:LOT_5:DIE_06"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 30,
+        "lot_id": "LOT_6",
+        "die_id": "DIE_01",
+        "fold_id": "lodo:LOT_6:DIE_01"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 31,
+        "lot_id": "LOT_6",
+        "die_id": "DIE_02",
+        "fold_id": "lodo:LOT_6:DIE_02"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 32,
+        "lot_id": "LOT_6",
+        "die_id": "DIE_03",
+        "fold_id": "lodo:LOT_6:DIE_03"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_20": 0.0,
+          "recall_at_20": 0.0,
+          "mean_rank_of_positives": 130.742857,
+          "mrr_first_positive": 0.030303,
+          "mean_reciprocal_rank_of_positives": 0.009409
+        },
+        "capture": {
+          "patterns_to_25pct": 93,
+          "patterns_to_50pct": 139,
+          "patterns_to_75pct": 166,
+          "patterns_to_90pct": 193,
+          "patterns_to_100pct": 200,
+          "positives": 35
+        },
+        "die_index": 33,
+        "lot_id": "LOT_6",
+        "die_id": "DIE_04",
+        "fold_id": "lodo:LOT_6:DIE_04"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.15,
+          "recall_at_20": 0.085714,
+          "mean_rank_of_positives": 93.771429,
+          "mrr_first_positive": 0.5,
+          "mean_reciprocal_rank_of_positives": 0.029525
+        },
+        "capture": {
+          "patterns_to_25pct": 60,
+          "patterns_to_50pct": 97,
+          "patterns_to_75pct": 134,
+          "patterns_to_90pct": 155,
+          "patterns_to_100pct": 187,
+          "positives": 35
+        },
+        "die_index": 34,
+        "lot_id": "LOT_6",
+        "die_id": "DIE_05",
+        "fold_id": "lodo:LOT_6:DIE_05"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_20": 0.05,
+          "recall_at_20": 0.028571,
+          "mean_rank_of_positives": 126.142857,
+          "mrr_first_positive": 0.083333,
+          "mean_reciprocal_rank_of_positives": 0.011599
+        },
+        "capture": {
+          "patterns_to_25pct": 86,
+          "patterns_to_50pct": 127,
+          "patterns_to_75pct": 181,
+          "patterns_to_90pct": 195,
+          "patterns_to_100pct": 199,
+          "positives": 35
+        },
+        "die_index": 35,
+        "lot_id": "LOT_6",
+        "die_id": "DIE_06",
+        "fold_id": "lodo:LOT_6:DIE_06"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 36,
+        "lot_id": "LOT_7",
+        "die_id": "DIE_01",
+        "fold_id": "lodo:LOT_7:DIE_01"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 37,
+        "lot_id": "LOT_7",
+        "die_id": "DIE_02",
+        "fold_id": "lodo:LOT_7:DIE_02"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 38,
+        "lot_id": "LOT_7",
+        "die_id": "DIE_03",
+        "fold_id": "lodo:LOT_7:DIE_03"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.1,
+          "recall_at_20": 0.057143,
+          "mean_rank_of_positives": 102.714286,
+          "mrr_first_positive": 0.111111,
+          "mean_reciprocal_rank_of_positives": 0.016303
+        },
+        "capture": {
+          "patterns_to_25pct": 61,
+          "patterns_to_50pct": 89,
+          "patterns_to_75pct": 145,
+          "patterns_to_90pct": 180,
+          "patterns_to_100pct": 188,
+          "positives": 35
+        },
+        "die_index": 39,
+        "lot_id": "LOT_7",
+        "die_id": "DIE_04",
+        "fold_id": "lodo:LOT_7:DIE_04"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_20": 0.0,
+          "recall_at_20": 0.0,
+          "mean_rank_of_positives": 94.628571,
+          "mrr_first_positive": 0.047619,
+          "mean_reciprocal_rank_of_positives": 0.014374
+        },
+        "capture": {
+          "patterns_to_25pct": 54,
+          "patterns_to_50pct": 91,
+          "patterns_to_75pct": 135,
+          "patterns_to_90pct": 155,
+          "patterns_to_100pct": 168,
+          "positives": 35
+        },
+        "die_index": 40,
+        "lot_id": "LOT_7",
+        "die_id": "DIE_05",
+        "fold_id": "lodo:LOT_7:DIE_05"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.2,
+          "recall_at_20": 0.114286,
+          "mean_rank_of_positives": 110.114286,
+          "mrr_first_positive": 0.333333,
+          "mean_reciprocal_rank_of_positives": 0.025351
+        },
+        "capture": {
+          "patterns_to_25pct": 56,
+          "patterns_to_50pct": 124,
+          "patterns_to_75pct": 163,
+          "patterns_to_90pct": 180,
+          "patterns_to_100pct": 196,
+          "positives": 35
+        },
+        "die_index": 41,
+        "lot_id": "LOT_7",
+        "die_id": "DIE_06",
+        "fold_id": "lodo:LOT_7:DIE_06"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 42,
+        "lot_id": "LOT_8",
+        "die_id": "DIE_01",
+        "fold_id": "lodo:LOT_8:DIE_01"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 43,
+        "lot_id": "LOT_8",
+        "die_id": "DIE_02",
+        "fold_id": "lodo:LOT_8:DIE_02"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 44,
+        "lot_id": "LOT_8",
+        "die_id": "DIE_03",
+        "fold_id": "lodo:LOT_8:DIE_03"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_20": 0.15,
+          "recall_at_20": 0.085714,
+          "mean_rank_of_positives": 113.085714,
+          "mrr_first_positive": 0.083333,
+          "mean_reciprocal_rank_of_positives": 0.016249
+        },
+        "capture": {
+          "patterns_to_25pct": 66,
+          "patterns_to_50pct": 109,
+          "patterns_to_75pct": 164,
+          "patterns_to_90pct": 192,
+          "patterns_to_100pct": 198,
+          "positives": 35
+        },
+        "die_index": 45,
+        "lot_id": "LOT_8",
+        "die_id": "DIE_04",
+        "fold_id": "lodo:LOT_8:DIE_04"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.3,
+          "recall_at_20": 0.171429,
+          "mean_rank_of_positives": 82.114286,
+          "mrr_first_positive": 0.333333,
+          "mean_reciprocal_rank_of_positives": 0.030438
+        },
+        "capture": {
+          "patterns_to_25pct": 39,
+          "patterns_to_50pct": 83,
+          "patterns_to_75pct": 130,
+          "patterns_to_90pct": 156,
+          "patterns_to_100pct": 171,
+          "positives": 35
+        },
+        "die_index": 46,
+        "lot_id": "LOT_8",
+        "die_id": "DIE_05",
+        "fold_id": "lodo:LOT_8:DIE_05"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.2,
+          "recall_at_10": 0.057143,
+          "precision_at_20": 0.1,
+          "recall_at_20": 0.057143,
+          "mean_rank_of_positives": 114.857143,
+          "mrr_first_positive": 0.5,
+          "mean_reciprocal_rank_of_positives": 0.02992
+        },
+        "capture": {
+          "patterns_to_25pct": 53,
+          "patterns_to_50pct": 128,
+          "patterns_to_75pct": 169,
+          "patterns_to_90pct": 190,
+          "patterns_to_100pct": 196,
+          "positives": 35
+        },
+        "die_index": 47,
+        "lot_id": "LOT_8",
+        "die_id": "DIE_06",
+        "fold_id": "lodo:LOT_8:DIE_06"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 48,
+        "lot_id": "LOT_9",
+        "die_id": "DIE_01",
+        "fold_id": "lodo:LOT_9:DIE_01"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 49,
+        "lot_id": "LOT_9",
+        "die_id": "DIE_02",
+        "fold_id": "lodo:LOT_9:DIE_02"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 50,
+        "lot_id": "LOT_9",
+        "die_id": "DIE_03",
+        "fold_id": "lodo:LOT_9:DIE_03"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.15,
+          "recall_at_20": 0.085714,
+          "mean_rank_of_positives": 108.371429,
+          "mrr_first_positive": 0.111111,
+          "mean_reciprocal_rank_of_positives": 0.016075
+        },
+        "capture": {
+          "patterns_to_25pct": 68,
+          "patterns_to_50pct": 111,
+          "patterns_to_75pct": 144,
+          "patterns_to_90pct": 180,
+          "patterns_to_100pct": 199,
+          "positives": 35
+        },
+        "die_index": 51,
+        "lot_id": "LOT_9",
+        "die_id": "DIE_04",
+        "fold_id": "lodo:LOT_9:DIE_04"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_20": 0.1,
+          "recall_at_20": 0.057143,
+          "mean_rank_of_positives": 91.6,
+          "mrr_first_positive": 0.066667,
+          "mean_reciprocal_rank_of_positives": 0.016211
+        },
+        "capture": {
+          "patterns_to_25pct": 60,
+          "patterns_to_50pct": 97,
+          "patterns_to_75pct": 120,
+          "patterns_to_90pct": 144,
+          "patterns_to_100pct": 187,
+          "positives": 35
+        },
+        "die_index": 52,
+        "lot_id": "LOT_9",
+        "die_id": "DIE_05",
+        "fold_id": "lodo:LOT_9:DIE_05"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.1,
+          "recall_at_20": 0.057143,
+          "mean_rank_of_positives": 98.2,
+          "mrr_first_positive": 0.333333,
+          "mean_reciprocal_rank_of_positives": 0.02281
+        },
+        "capture": {
+          "patterns_to_25pct": 73,
+          "patterns_to_50pct": 96,
+          "patterns_to_75pct": 136,
+          "patterns_to_90pct": 156,
+          "patterns_to_100pct": 191,
+          "positives": 35
+        },
+        "die_index": 53,
+        "lot_id": "LOT_9",
+        "die_id": "DIE_06",
+        "fold_id": "lodo:LOT_9:DIE_06"
+      }
+    ],
+    "violations": {
+      "holdout_in_history": 0,
+      "held_out_lot_in_history": 0,
+      "same_lot_columns_used_when_forbidden": 0,
+      "predictions_per_die_not_200": 0,
+      "probability_outside_unit_interval": 0,
+      "rank_set_not_1_to_200": 0
+    },
+    "coefficients": [
+      {
+        "feature": "same_lot_historical_structured_failure_rate",
+        "mean_standardized_coefficient": -0.53842,
+        "std_across_folds": 1.373096,
+        "mean_absolute_coefficient": 0.53842
+      },
+      {
+        "feature": "same_lot_historical_structured_failure_count",
+        "mean_standardized_coefficient": 0.18231,
+        "std_across_folds": 1.359028,
+        "mean_absolute_coefficient": 0.18231
+      },
+      {
+        "feature": "historical_structured_lot_count",
+        "mean_standardized_coefficient": -0.112208,
+        "std_across_folds": 0.03221,
+        "mean_absolute_coefficient": 0.112208
+      },
+      {
+        "feature": "hist_vector_19",
+        "mean_standardized_coefficient": 0.094479,
+        "std_across_folds": 0.014084,
+        "mean_absolute_coefficient": 0.094479
+      },
+      {
+        "feature": "hist_vector_20",
+        "mean_standardized_coefficient": 0.088614,
+        "std_across_folds": 0.02329,
+        "mean_absolute_coefficient": 0.088614
+      },
+      {
+        "feature": "historical_structured_failure_rate",
+        "mean_standardized_coefficient": 0.08301,
+        "std_across_folds": 0.018654,
+        "mean_absolute_coefficient": 0.08301
+      },
+      {
+        "feature": "historical_structured_failure_count",
+        "mean_standardized_coefficient": 0.08301,
+        "std_across_folds": 0.018654,
+        "mean_absolute_coefficient": 0.08301
+      },
+      {
+        "feature": "hist_vector_4",
+        "mean_standardized_coefficient": -0.079193,
+        "std_across_folds": 0.015839,
+        "mean_absolute_coefficient": 0.079193
+      },
+      {
+        "feature": "hist_vector_15",
+        "mean_standardized_coefficient": 0.071389,
+        "std_across_folds": 0.015586,
+        "mean_absolute_coefficient": 0.071389
+      },
+      {
+        "feature": "historical_mean_fail_records_on_structured_hits",
+        "mean_standardized_coefficient": 0.070224,
+        "std_across_folds": 0.019085,
+        "mean_absolute_coefficient": 0.070224
+      },
+      {
+        "feature": "hist_vector_21",
+        "mean_standardized_coefficient": -0.065761,
+        "std_across_folds": 0.01107,
+        "mean_absolute_coefficient": 0.065761
+      },
+      {
+        "feature": "hist_vector_1",
+        "mean_standardized_coefficient": 0.06525,
+        "std_across_folds": 0.017188,
+        "mean_absolute_coefficient": 0.06525
+      },
+      {
+        "feature": "hist_vector_3",
+        "mean_standardized_coefficient": -0.059254,
+        "std_across_folds": 0.01653,
+        "mean_absolute_coefficient": 0.059254
+      },
+      {
+        "feature": "hist_vector_10",
+        "mean_standardized_coefficient": -0.055117,
+        "std_across_folds": 0.02112,
+        "mean_absolute_coefficient": 0.055117
+      },
+      {
+        "feature": "hist_vector_22",
+        "mean_standardized_coefficient": -0.048105,
+        "std_across_folds": 0.013322,
+        "mean_absolute_coefficient": 0.048105
+      },
+      {
+        "feature": "hist_vector_13",
+        "mean_standardized_coefficient": -0.04509,
+        "std_across_folds": 0.01138,
+        "mean_absolute_coefficient": 0.04509
+      },
+      {
+        "feature": "hist_vector_16",
+        "mean_standardized_coefficient": -0.042364,
+        "std_across_folds": 0.013483,
+        "mean_absolute_coefficient": 0.042364
+      },
+      {
+        "feature": "hist_vector_18",
+        "mean_standardized_coefficient": -0.02603,
+        "std_across_folds": 0.014307,
+        "mean_absolute_coefficient": 0.02603
+      },
+      {
+        "feature": "hist_vector_17",
+        "mean_standardized_coefficient": -0.024502,
+        "std_across_folds": 0.016529,
+        "mean_absolute_coefficient": 0.024502
+      },
+      {
+        "feature": "hist_vector_23",
+        "mean_standardized_coefficient": -0.022412,
+        "std_across_folds": 0.012966,
+        "mean_absolute_coefficient": 0.022412
+      },
+      {
+        "feature": "hist_vector_8",
+        "mean_standardized_coefficient": -0.019936,
+        "std_across_folds": 0.013871,
+        "mean_absolute_coefficient": 0.019936
+      },
+      {
+        "feature": "pattern_id",
+        "mean_standardized_coefficient": 0.016784,
+        "std_across_folds": 0.004903,
+        "mean_absolute_coefficient": 0.016784
+      },
+      {
+        "feature": "hist_vector_5",
+        "mean_standardized_coefficient": -0.013179,
+        "std_across_folds": 0.017301,
+        "mean_absolute_coefficient": 0.013179
+      },
+      {
+        "feature": "hist_vector_7",
+        "mean_standardized_coefficient": 0.01027,
+        "std_across_folds": 0.012573,
+        "mean_absolute_coefficient": 0.01027
+      },
+      {
+        "feature": "hist_vector_12",
+        "mean_standardized_coefficient": -0.009896,
+        "std_across_folds": 0.01421,
+        "mean_absolute_coefficient": 0.009896
+      },
+      {
+        "feature": "hist_vector_11",
+        "mean_standardized_coefficient": -0.008576,
+        "std_across_folds": 0.013707,
+        "mean_absolute_coefficient": 0.008576
+      },
+      {
+        "feature": "hist_vector_9",
+        "mean_standardized_coefficient": -0.006698,
+        "std_across_folds": 0.012323,
+        "mean_absolute_coefficient": 0.006698
+      },
+      {
+        "feature": "hist_vector_14",
+        "mean_standardized_coefficient": 0.004347,
+        "std_across_folds": 0.015923,
+        "mean_absolute_coefficient": 0.004347
+      },
+      {
+        "feature": "hist_vector_6",
+        "mean_standardized_coefficient": 0.003334,
+        "std_across_folds": 0.016694,
+        "mean_absolute_coefficient": 0.003334
+      },
+      {
+        "feature": "hist_vector_2",
+        "mean_standardized_coefficient": 0.001583,
+        "std_across_folds": 0.015583,
+        "mean_absolute_coefficient": 0.001583
+      }
+    ]
+  },
+  "lodo_random_forest": {
+    "model": "random_forest",
+    "split": "lodo",
+    "n_folds": 54,
+    "feature_names": [
+      "pattern_id",
+      "historical_structured_failure_count",
+      "historical_structured_failure_rate",
+      "historical_structured_lot_count",
+      "historical_mean_fail_records_on_structured_hits",
+      "hist_vector_1",
+      "hist_vector_2",
+      "hist_vector_3",
+      "hist_vector_4",
+      "hist_vector_5",
+      "hist_vector_6",
+      "hist_vector_7",
+      "hist_vector_8",
+      "hist_vector_9",
+      "hist_vector_10",
+      "hist_vector_11",
+      "hist_vector_12",
+      "hist_vector_13",
+      "hist_vector_14",
+      "hist_vector_15",
+      "hist_vector_16",
+      "hist_vector_17",
+      "hist_vector_18",
+      "hist_vector_19",
+      "hist_vector_20",
+      "hist_vector_21",
+      "hist_vector_22",
+      "hist_vector_23",
+      "same_lot_historical_structured_failure_count",
+      "same_lot_historical_structured_failure_rate"
+    ],
+    "include_same_lot": true,
+    "classification": {
+      "roc_auc": 0.584755,
+      "pr_auc": 0.102668,
+      "precision": 0.082192,
+      "recall": 0.07619,
+      "f1": 0.079077,
+      "brier": 0.158113,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "matrix": [
+          [
+            9051,
+            804
+          ],
+          [
+            873,
+            72
+          ]
+        ]
+      },
+      "decision_threshold": 0.5,
+      "calibration_bins": [
+        {
+          "low": 0.0,
+          "high": 0.1,
+          "count": 39,
+          "mean_predicted": 0.082551,
+          "fraction_positive": 0.051282
+        },
+        {
+          "low": 0.1,
+          "high": 0.2,
+          "count": 683,
+          "mean_predicted": 0.167658,
+          "fraction_positive": 0.038067
+        },
+        {
+          "low": 0.2,
+          "high": 0.3,
+          "count": 2740,
+          "mean_predicted": 0.257263,
+          "fraction_positive": 0.056569
+        },
+        {
+          "low": 0.3,
+          "high": 0.4,
+          "count": 3417,
+          "mean_predicted": 0.34921,
+          "fraction_positive": 0.096283
+        },
+        {
+          "low": 0.4,
+          "high": 0.5,
+          "count": 3045,
+          "mean_predicted": 0.447485,
+          "fraction_positive": 0.118555
+        },
+        {
+          "low": 0.5,
+          "high": 0.6,
+          "count": 844,
+          "mean_predicted": 0.529749,
+          "fraction_positive": 0.081754
+        },
+        {
+          "low": 0.6,
+          "high": 0.7,
+          "count": 30,
+          "mean_predicted": 0.619991,
+          "fraction_positive": 0.1
+        },
+        {
+          "low": 0.7,
+          "high": 0.8,
+          "count": 2,
+          "mean_predicted": 0.718029,
+          "fraction_positive": 0.0
+        },
+        {
+          "low": 0.8,
+          "high": 0.9,
+          "count": 0,
+          "mean_predicted": null,
+          "fraction_positive": null
+        },
+        {
+          "low": 0.9,
+          "high": 1.0,
+          "count": 0,
+          "mean_predicted": null,
+          "fraction_positive": null
+        }
+      ]
+    },
+    "ranking": {
+      "dies": 54,
+      "dies_with_structured_failures": 27,
+      "dies_without_structured_failures": 27,
+      "macro_precision_at_5_all_dies": 0.081481,
+      "macro_recall_at_5_dies_with_positives": 0.02328,
+      "macro_precision_at_5_dies_with_positives": 0.162963,
+      "macro_precision_at_10_all_dies": 0.088889,
+      "macro_recall_at_10_dies_with_positives": 0.050794,
+      "macro_precision_at_10_dies_with_positives": 0.177778,
+      "macro_precision_at_20_all_dies": 0.091667,
+      "macro_recall_at_20_dies_with_positives": 0.104762,
+      "macro_precision_at_20_dies_with_positives": 0.183333,
+      "mean_rank_of_positives": 91.701587,
+      "mrr_first_positive": 0.320921,
+      "mean_reciprocal_rank_of_positives": 0.028666,
+      "patterns_to_25pct": 44.814815,
+      "patterns_to_50pct": 86.592593,
+      "patterns_to_75pct": 135.148148,
+      "patterns_to_90pct": 168.666667,
+      "patterns_to_100pct": 193.259259,
+      "mean_cumulative_fraction_by_patterns_executed": [
+        0.004233,
+        0.005291,
+        0.007407,
+        0.016931,
+        0.02328,
+        0.030688,
+        0.032804,
+        0.037037,
+        0.046561,
+        0.050794,
+        0.053968,
+        0.060317,
+        0.066667,
+        0.073016,
+        0.075132,
+        0.083598,
+        0.088889,
+        0.093122,
+        0.101587,
+        0.104762,
+        0.111111,
+        0.119577,
+        0.12381,
+        0.128042,
+        0.133333,
+        0.138624,
+        0.144974,
+        0.151323,
+        0.155556,
+        0.160847,
+        0.169312,
+        0.174603,
+        0.177778,
+        0.182011,
+        0.189418,
+        0.196825,
+        0.203175,
+        0.208466,
+        0.212698,
+        0.219048,
+        0.22963,
+        0.235979,
+        0.243386,
+        0.247619,
+        0.250794,
+        0.255026,
+        0.266667,
+        0.274074,
+        0.280423,
+        0.284656,
+        0.293122,
+        0.299471,
+        0.311111,
+        0.316402,
+        0.321693,
+        0.324868,
+        0.334392,
+        0.341799,
+        0.346032,
+        0.352381,
+        0.362963,
+        0.366138,
+        0.373545,
+        0.378836,
+        0.382011,
+        0.385185,
+        0.387302,
+        0.391534,
+        0.394709,
+        0.401058,
+        0.410582,
+        0.422222,
+        0.42963,
+        0.431746,
+        0.433862,
+        0.44127,
+        0.449735,
+        0.451852,
+        0.459259,
+        0.465608,
+        0.470899,
+        0.478307,
+        0.484656,
+        0.487831,
+        0.49418,
+        0.500529,
+        0.507937,
+        0.513228,
+        0.519577,
+        0.522751,
+        0.530159,
+        0.532275,
+        0.538624,
+        0.541799,
+        0.54709,
+        0.554497,
+        0.55873,
+        0.562963,
+        0.566138,
+        0.567196,
+        0.569312,
+        0.57672,
+        0.580952,
+        0.585185,
+        0.592593,
+        0.597884,
+        0.606349,
+        0.609524,
+        0.612698,
+        0.619048,
+        0.622222,
+        0.624339,
+        0.631746,
+        0.639153,
+        0.645503,
+        0.65291,
+        0.657143,
+        0.663492,
+        0.666667,
+        0.670899,
+        0.679365,
+        0.68254,
+        0.689947,
+        0.693122,
+        0.698413,
+        0.704762,
+        0.707937,
+        0.712169,
+        0.719577,
+        0.72381,
+        0.724868,
+        0.730159,
+        0.734392,
+        0.737566,
+        0.741799,
+        0.748148,
+        0.751323,
+        0.756614,
+        0.759788,
+        0.766138,
+        0.771429,
+        0.778836,
+        0.783069,
+        0.785185,
+        0.78836,
+        0.795767,
+        0.803175,
+        0.809524,
+        0.814815,
+        0.815873,
+        0.820106,
+        0.825397,
+        0.827513,
+        0.831746,
+        0.839153,
+        0.845503,
+        0.847619,
+        0.848677,
+        0.855026,
+        0.858201,
+        0.861376,
+        0.865608,
+        0.870899,
+        0.875132,
+        0.879365,
+        0.88254,
+        0.884656,
+        0.887831,
+        0.893122,
+        0.897354,
+        0.900529,
+        0.903704,
+        0.907937,
+        0.911111,
+        0.913228,
+        0.915344,
+        0.918519,
+        0.921693,
+        0.922751,
+        0.926984,
+        0.932275,
+        0.93545,
+        0.937566,
+        0.941799,
+        0.944974,
+        0.946032,
+        0.948148,
+        0.952381,
+        0.955556,
+        0.959788,
+        0.962963,
+        0.966138,
+        0.969312,
+        0.973545,
+        0.975661,
+        0.984127,
+        0.989418,
+        0.992593,
+        0.994709,
+        1.0
+      ]
+    },
+    "per_die": [
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 0,
+        "lot_id": "LOT_1",
+        "die_id": "DIE_01",
+        "fold_id": "lodo:LOT_1:DIE_01"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 1,
+        "lot_id": "LOT_1",
+        "die_id": "DIE_02",
+        "fold_id": "lodo:LOT_1:DIE_02"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 2,
+        "lot_id": "LOT_1",
+        "die_id": "DIE_03",
+        "fold_id": "lodo:LOT_1:DIE_03"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.05,
+          "recall_at_20": 0.028571,
+          "mean_rank_of_positives": 110.085714,
+          "mrr_first_positive": 0.25,
+          "mean_reciprocal_rank_of_positives": 0.019127
+        },
+        "capture": {
+          "patterns_to_25pct": 60,
+          "patterns_to_50pct": 123,
+          "patterns_to_75pct": 149,
+          "patterns_to_90pct": 180,
+          "patterns_to_100pct": 198,
+          "positives": 35
+        },
+        "die_index": 3,
+        "lot_id": "LOT_1",
+        "die_id": "DIE_04",
+        "fold_id": "lodo:LOT_1:DIE_04"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.2,
+          "recall_at_10": 0.057143,
+          "precision_at_20": 0.25,
+          "recall_at_20": 0.142857,
+          "mean_rank_of_positives": 83.828571,
+          "mrr_first_positive": 0.333333,
+          "mean_reciprocal_rank_of_positives": 0.030333
+        },
+        "capture": {
+          "patterns_to_25pct": 43,
+          "patterns_to_50pct": 82,
+          "patterns_to_75pct": 122,
+          "patterns_to_90pct": 143,
+          "patterns_to_100pct": 200,
+          "positives": 35
+        },
+        "die_index": 4,
+        "lot_id": "LOT_1",
+        "die_id": "DIE_05",
+        "fold_id": "lodo:LOT_1:DIE_05"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.2,
+          "recall_at_10": 0.057143,
+          "precision_at_20": 0.2,
+          "recall_at_20": 0.114286,
+          "mean_rank_of_positives": 101.857143,
+          "mrr_first_positive": 0.2,
+          "mean_reciprocal_rank_of_positives": 0.023031
+        },
+        "capture": {
+          "patterns_to_25pct": 66,
+          "patterns_to_50pct": 111,
+          "patterns_to_75pct": 141,
+          "patterns_to_90pct": 156,
+          "patterns_to_100pct": 185,
+          "positives": 35
+        },
+        "die_index": 5,
+        "lot_id": "LOT_1",
+        "die_id": "DIE_06",
+        "fold_id": "lodo:LOT_1:DIE_06"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 6,
+        "lot_id": "LOT_2",
+        "die_id": "DIE_01",
+        "fold_id": "lodo:LOT_2:DIE_01"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 7,
+        "lot_id": "LOT_2",
+        "die_id": "DIE_02",
+        "fold_id": "lodo:LOT_2:DIE_02"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 8,
+        "lot_id": "LOT_2",
+        "die_id": "DIE_03",
+        "fold_id": "lodo:LOT_2:DIE_03"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.1,
+          "recall_at_20": 0.057143,
+          "mean_rank_of_positives": 100.514286,
+          "mrr_first_positive": 0.1,
+          "mean_reciprocal_rank_of_positives": 0.01799
+        },
+        "capture": {
+          "patterns_to_25pct": 52,
+          "patterns_to_50pct": 96,
+          "patterns_to_75pct": 146,
+          "patterns_to_90pct": 191,
+          "patterns_to_100pct": 200,
+          "positives": 35
+        },
+        "die_index": 9,
+        "lot_id": "LOT_2",
+        "die_id": "DIE_04",
+        "fold_id": "lodo:LOT_2:DIE_04"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.6,
+          "recall_at_5": 0.085714,
+          "precision_at_10": 0.3,
+          "recall_at_10": 0.085714,
+          "precision_at_20": 0.35,
+          "recall_at_20": 0.2,
+          "mean_rank_of_positives": 66.371429,
+          "mrr_first_positive": 1.0,
+          "mean_reciprocal_rank_of_positives": 0.062395
+        },
+        "capture": {
+          "patterns_to_25pct": 27,
+          "patterns_to_50pct": 58,
+          "patterns_to_75pct": 99,
+          "patterns_to_90pct": 119,
+          "patterns_to_100pct": 197,
+          "positives": 35
+        },
+        "die_index": 10,
+        "lot_id": "LOT_2",
+        "die_id": "DIE_05",
+        "fold_id": "lodo:LOT_2:DIE_05"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.1,
+          "recall_at_20": 0.057143,
+          "mean_rank_of_positives": 95.371429,
+          "mrr_first_positive": 0.25,
+          "mean_reciprocal_rank_of_positives": 0.023653
+        },
+        "capture": {
+          "patterns_to_25pct": 43,
+          "patterns_to_50pct": 76,
+          "patterns_to_75pct": 153,
+          "patterns_to_90pct": 189,
+          "patterns_to_100pct": 200,
+          "positives": 35
+        },
+        "die_index": 11,
+        "lot_id": "LOT_2",
+        "die_id": "DIE_06",
+        "fold_id": "lodo:LOT_2:DIE_06"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 12,
+        "lot_id": "LOT_3",
+        "die_id": "DIE_01",
+        "fold_id": "lodo:LOT_3:DIE_01"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 13,
+        "lot_id": "LOT_3",
+        "die_id": "DIE_02",
+        "fold_id": "lodo:LOT_3:DIE_02"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 14,
+        "lot_id": "LOT_3",
+        "die_id": "DIE_03",
+        "fold_id": "lodo:LOT_3:DIE_03"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.15,
+          "recall_at_20": 0.085714,
+          "mean_rank_of_positives": 85.828571,
+          "mrr_first_positive": 0.125,
+          "mean_reciprocal_rank_of_positives": 0.021189
+        },
+        "capture": {
+          "patterns_to_25pct": 42,
+          "patterns_to_50pct": 73,
+          "patterns_to_75pct": 125,
+          "patterns_to_90pct": 173,
+          "patterns_to_100pct": 196,
+          "positives": 35
+        },
+        "die_index": 15,
+        "lot_id": "LOT_3",
+        "die_id": "DIE_04",
+        "fold_id": "lodo:LOT_3:DIE_04"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.2,
+          "recall_at_10": 0.057143,
+          "precision_at_20": 0.25,
+          "recall_at_20": 0.142857,
+          "mean_rank_of_positives": 83.742857,
+          "mrr_first_positive": 0.166667,
+          "mean_reciprocal_rank_of_positives": 0.025318
+        },
+        "capture": {
+          "patterns_to_25pct": 37,
+          "patterns_to_50pct": 62,
+          "patterns_to_75pct": 126,
+          "patterns_to_90pct": 173,
+          "patterns_to_100pct": 199,
+          "positives": 35
+        },
+        "die_index": 16,
+        "lot_id": "LOT_3",
+        "die_id": "DIE_05",
+        "fold_id": "lodo:LOT_3:DIE_05"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.3,
+          "recall_at_20": 0.171429,
+          "mean_rank_of_positives": 83.228571,
+          "mrr_first_positive": 0.1,
+          "mean_reciprocal_rank_of_positives": 0.0242
+        },
+        "capture": {
+          "patterns_to_25pct": 40,
+          "patterns_to_50pct": 72,
+          "patterns_to_75pct": 124,
+          "patterns_to_90pct": 175,
+          "patterns_to_100pct": 194,
+          "positives": 35
+        },
+        "die_index": 17,
+        "lot_id": "LOT_3",
+        "die_id": "DIE_06",
+        "fold_id": "lodo:LOT_3:DIE_06"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 18,
+        "lot_id": "LOT_4",
+        "die_id": "DIE_01",
+        "fold_id": "lodo:LOT_4:DIE_01"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 19,
+        "lot_id": "LOT_4",
+        "die_id": "DIE_02",
+        "fold_id": "lodo:LOT_4:DIE_02"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 20,
+        "lot_id": "LOT_4",
+        "die_id": "DIE_03",
+        "fold_id": "lodo:LOT_4:DIE_03"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.1,
+          "recall_at_20": 0.057143,
+          "mean_rank_of_positives": 111.028571,
+          "mrr_first_positive": 0.2,
+          "mean_reciprocal_rank_of_positives": 0.018675
+        },
+        "capture": {
+          "patterns_to_25pct": 71,
+          "patterns_to_50pct": 113,
+          "patterns_to_75pct": 164,
+          "patterns_to_90pct": 192,
+          "patterns_to_100pct": 200,
+          "positives": 35
+        },
+        "die_index": 21,
+        "lot_id": "LOT_4",
+        "die_id": "DIE_04",
+        "fold_id": "lodo:LOT_4:DIE_04"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.2,
+          "recall_at_10": 0.057143,
+          "precision_at_20": 0.2,
+          "recall_at_20": 0.114286,
+          "mean_rank_of_positives": 99.942857,
+          "mrr_first_positive": 1.0,
+          "mean_reciprocal_rank_of_positives": 0.047094
+        },
+        "capture": {
+          "patterns_to_25pct": 53,
+          "patterns_to_50pct": 99,
+          "patterns_to_75pct": 149,
+          "patterns_to_90pct": 169,
+          "patterns_to_100pct": 196,
+          "positives": 35
+        },
+        "die_index": 22,
+        "lot_id": "LOT_4",
+        "die_id": "DIE_05",
+        "fold_id": "lodo:LOT_4:DIE_05"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_20": 0.1,
+          "recall_at_20": 0.057143,
+          "mean_rank_of_positives": 94.085714,
+          "mrr_first_positive": 0.076923,
+          "mean_reciprocal_rank_of_positives": 0.015948
+        },
+        "capture": {
+          "patterns_to_25pct": 51,
+          "patterns_to_50pct": 91,
+          "patterns_to_75pct": 136,
+          "patterns_to_90pct": 151,
+          "patterns_to_100pct": 181,
+          "positives": 35
+        },
+        "die_index": 23,
+        "lot_id": "LOT_4",
+        "die_id": "DIE_06",
+        "fold_id": "lodo:LOT_4:DIE_06"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 24,
+        "lot_id": "LOT_5",
+        "die_id": "DIE_01",
+        "fold_id": "lodo:LOT_5:DIE_01"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 25,
+        "lot_id": "LOT_5",
+        "die_id": "DIE_02",
+        "fold_id": "lodo:LOT_5:DIE_02"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 26,
+        "lot_id": "LOT_5",
+        "die_id": "DIE_03",
+        "fold_id": "lodo:LOT_5:DIE_03"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.057143,
+          "precision_at_10": 0.3,
+          "recall_at_10": 0.085714,
+          "precision_at_20": 0.2,
+          "recall_at_20": 0.114286,
+          "mean_rank_of_positives": 89.657143,
+          "mrr_first_positive": 1.0,
+          "mean_reciprocal_rank_of_positives": 0.052108
+        },
+        "capture": {
+          "patterns_to_25pct": 43,
+          "patterns_to_50pct": 93,
+          "patterns_to_75pct": 121,
+          "patterns_to_90pct": 165,
+          "patterns_to_100pct": 192,
+          "positives": 35
+        },
+        "die_index": 27,
+        "lot_id": "LOT_5",
+        "die_id": "DIE_04",
+        "fold_id": "lodo:LOT_5:DIE_04"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.057143,
+          "precision_at_10": 0.4,
+          "recall_at_10": 0.114286,
+          "precision_at_20": 0.35,
+          "recall_at_20": 0.2,
+          "mean_rank_of_positives": 69.171429,
+          "mrr_first_positive": 1.0,
+          "mean_reciprocal_rank_of_positives": 0.060554
+        },
+        "capture": {
+          "patterns_to_25pct": 30,
+          "patterns_to_50pct": 63,
+          "patterns_to_75pct": 94,
+          "patterns_to_90pct": 143,
+          "patterns_to_100pct": 194,
+          "positives": 35
+        },
+        "die_index": 28,
+        "lot_id": "LOT_5",
+        "die_id": "DIE_05",
+        "fold_id": "lodo:LOT_5:DIE_05"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.3,
+          "recall_at_10": 0.085714,
+          "precision_at_20": 0.2,
+          "recall_at_20": 0.114286,
+          "mean_rank_of_positives": 90.057143,
+          "mrr_first_positive": 0.2,
+          "mean_reciprocal_rank_of_positives": 0.027516
+        },
+        "capture": {
+          "patterns_to_25pct": 47,
+          "patterns_to_50pct": 87,
+          "patterns_to_75pct": 128,
+          "patterns_to_90pct": 174,
+          "patterns_to_100pct": 197,
+          "positives": 35
+        },
+        "die_index": 29,
+        "lot_id": "LOT_5",
+        "die_id": "DIE_06",
+        "fold_id": "lodo:LOT_5:DIE_06"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 30,
+        "lot_id": "LOT_6",
+        "die_id": "DIE_01",
+        "fold_id": "lodo:LOT_6:DIE_01"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 31,
+        "lot_id": "LOT_6",
+        "die_id": "DIE_02",
+        "fold_id": "lodo:LOT_6:DIE_02"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 32,
+        "lot_id": "LOT_6",
+        "die_id": "DIE_03",
+        "fold_id": "lodo:LOT_6:DIE_03"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.3,
+          "recall_at_10": 0.085714,
+          "precision_at_20": 0.15,
+          "recall_at_20": 0.085714,
+          "mean_rank_of_positives": 92.542857,
+          "mrr_first_positive": 0.333333,
+          "mean_reciprocal_rank_of_positives": 0.029158
+        },
+        "capture": {
+          "patterns_to_25pct": 52,
+          "patterns_to_50pct": 98,
+          "patterns_to_75pct": 129,
+          "patterns_to_90pct": 156,
+          "patterns_to_100pct": 174,
+          "positives": 35
+        },
+        "die_index": 33,
+        "lot_id": "LOT_6",
+        "die_id": "DIE_04",
+        "fold_id": "lodo:LOT_6:DIE_04"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.3,
+          "recall_at_10": 0.085714,
+          "precision_at_20": 0.15,
+          "recall_at_20": 0.085714,
+          "mean_rank_of_positives": 77.771429,
+          "mrr_first_positive": 0.25,
+          "mean_reciprocal_rank_of_positives": 0.028107
+        },
+        "capture": {
+          "patterns_to_25pct": 41,
+          "patterns_to_50pct": 71,
+          "patterns_to_75pct": 113,
+          "patterns_to_90pct": 145,
+          "patterns_to_100pct": 169,
+          "positives": 35
+        },
+        "die_index": 34,
+        "lot_id": "LOT_6",
+        "die_id": "DIE_05",
+        "fold_id": "lodo:LOT_6:DIE_05"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.2,
+          "recall_at_20": 0.114286,
+          "mean_rank_of_positives": 99.142857,
+          "mrr_first_positive": 0.142857,
+          "mean_reciprocal_rank_of_positives": 0.02177
+        },
+        "capture": {
+          "patterns_to_25pct": 42,
+          "patterns_to_50pct": 107,
+          "patterns_to_75pct": 146,
+          "patterns_to_90pct": 169,
+          "patterns_to_100pct": 193,
+          "positives": 35
+        },
+        "die_index": 35,
+        "lot_id": "LOT_6",
+        "die_id": "DIE_06",
+        "fold_id": "lodo:LOT_6:DIE_06"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 36,
+        "lot_id": "LOT_7",
+        "die_id": "DIE_01",
+        "fold_id": "lodo:LOT_7:DIE_01"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 37,
+        "lot_id": "LOT_7",
+        "die_id": "DIE_02",
+        "fold_id": "lodo:LOT_7:DIE_02"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 38,
+        "lot_id": "LOT_7",
+        "die_id": "DIE_03",
+        "fold_id": "lodo:LOT_7:DIE_03"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.4,
+          "recall_at_10": 0.114286,
+          "precision_at_20": 0.35,
+          "recall_at_20": 0.2,
+          "mean_rank_of_positives": 88.885714,
+          "mrr_first_positive": 0.5,
+          "mean_reciprocal_rank_of_positives": 0.041149
+        },
+        "capture": {
+          "patterns_to_25pct": 22,
+          "patterns_to_50pct": 83,
+          "patterns_to_75pct": 141,
+          "patterns_to_90pct": 182,
+          "patterns_to_100pct": 191,
+          "positives": 35
+        },
+        "die_index": 39,
+        "lot_id": "LOT_7",
+        "die_id": "DIE_04",
+        "fold_id": "lodo:LOT_7:DIE_04"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.2,
+          "recall_at_10": 0.057143,
+          "precision_at_20": 0.3,
+          "recall_at_20": 0.171429,
+          "mean_rank_of_positives": 71.942857,
+          "mrr_first_positive": 0.166667,
+          "mean_reciprocal_rank_of_positives": 0.029178
+        },
+        "capture": {
+          "patterns_to_25pct": 29,
+          "patterns_to_50pct": 63,
+          "patterns_to_75pct": 103,
+          "patterns_to_90pct": 178,
+          "patterns_to_100pct": 191,
+          "positives": 35
+        },
+        "die_index": 40,
+        "lot_id": "LOT_7",
+        "die_id": "DIE_05",
+        "fold_id": "lodo:LOT_7:DIE_05"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.057143,
+          "precision_at_10": 0.3,
+          "recall_at_10": 0.085714,
+          "precision_at_20": 0.2,
+          "recall_at_20": 0.114286,
+          "mean_rank_of_positives": 92.6,
+          "mrr_first_positive": 0.25,
+          "mean_reciprocal_rank_of_positives": 0.03237
+        },
+        "capture": {
+          "patterns_to_25pct": 42,
+          "patterns_to_50pct": 82,
+          "patterns_to_75pct": 145,
+          "patterns_to_90pct": 180,
+          "patterns_to_100pct": 198,
+          "positives": 35
+        },
+        "die_index": 41,
+        "lot_id": "LOT_7",
+        "die_id": "DIE_06",
+        "fold_id": "lodo:LOT_7:DIE_06"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 42,
+        "lot_id": "LOT_8",
+        "die_id": "DIE_01",
+        "fold_id": "lodo:LOT_8:DIE_01"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 43,
+        "lot_id": "LOT_8",
+        "die_id": "DIE_02",
+        "fold_id": "lodo:LOT_8:DIE_02"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 44,
+        "lot_id": "LOT_8",
+        "die_id": "DIE_03",
+        "fold_id": "lodo:LOT_8:DIE_03"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.15,
+          "recall_at_20": 0.085714,
+          "mean_rank_of_positives": 105.714286,
+          "mrr_first_positive": 0.25,
+          "mean_reciprocal_rank_of_positives": 0.02302
+        },
+        "capture": {
+          "patterns_to_25pct": 36,
+          "patterns_to_50pct": 113,
+          "patterns_to_75pct": 160,
+          "patterns_to_90pct": 178,
+          "patterns_to_100pct": 199,
+          "positives": 35
+        },
+        "die_index": 45,
+        "lot_id": "LOT_8",
+        "die_id": "DIE_04",
+        "fold_id": "lodo:LOT_8:DIE_04"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_20": 0.05,
+          "recall_at_20": 0.028571,
+          "mean_rank_of_positives": 100.8,
+          "mrr_first_positive": 0.0625,
+          "mean_reciprocal_rank_of_positives": 0.015639
+        },
+        "capture": {
+          "patterns_to_25pct": 48,
+          "patterns_to_50pct": 79,
+          "patterns_to_75pct": 157,
+          "patterns_to_90pct": 181,
+          "patterns_to_100pct": 196,
+          "positives": 35
+        },
+        "die_index": 46,
+        "lot_id": "LOT_8",
+        "die_id": "DIE_05",
+        "fold_id": "lodo:LOT_8:DIE_05"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_20": 0.2,
+          "recall_at_20": 0.114286,
+          "mean_rank_of_positives": 98.714286,
+          "mrr_first_positive": 0.090909,
+          "mean_reciprocal_rank_of_positives": 0.019692
+        },
+        "capture": {
+          "patterns_to_25pct": 47,
+          "patterns_to_50pct": 93,
+          "patterns_to_75pct": 152,
+          "patterns_to_90pct": 176,
+          "patterns_to_100pct": 187,
+          "positives": 35
+        },
+        "die_index": 47,
+        "lot_id": "LOT_8",
+        "die_id": "DIE_06",
+        "fold_id": "lodo:LOT_8:DIE_06"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 48,
+        "lot_id": "LOT_9",
+        "die_id": "DIE_01",
+        "fold_id": "lodo:LOT_9:DIE_01"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 49,
+        "lot_id": "LOT_9",
+        "die_id": "DIE_02",
+        "fold_id": "lodo:LOT_9:DIE_02"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 50,
+        "lot_id": "LOT_9",
+        "die_id": "DIE_03",
+        "fold_id": "lodo:LOT_9:DIE_03"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.2,
+          "recall_at_10": 0.057143,
+          "precision_at_20": 0.1,
+          "recall_at_20": 0.057143,
+          "mean_rank_of_positives": 103.542857,
+          "mrr_first_positive": 0.2,
+          "mean_reciprocal_rank_of_positives": 0.022416
+        },
+        "capture": {
+          "patterns_to_25pct": 48,
+          "patterns_to_50pct": 88,
+          "patterns_to_75pct": 156,
+          "patterns_to_90pct": 196,
+          "patterns_to_100pct": 200,
+          "positives": 35
+        },
+        "die_index": 51,
+        "lot_id": "LOT_9",
+        "die_id": "DIE_04",
+        "fold_id": "lodo:LOT_9:DIE_04"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.1,
+          "recall_at_20": 0.057143,
+          "mean_rank_of_positives": 90.371429,
+          "mrr_first_positive": 0.25,
+          "mean_reciprocal_rank_of_positives": 0.02168
+        },
+        "capture": {
+          "patterns_to_25pct": 50,
+          "patterns_to_50pct": 81,
+          "patterns_to_75pct": 136,
+          "patterns_to_90pct": 165,
+          "patterns_to_100pct": 196,
+          "positives": 35
+        },
+        "die_index": 52,
+        "lot_id": "LOT_9",
+        "die_id": "DIE_05",
+        "fold_id": "lodo:LOT_9:DIE_05"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.1,
+          "recall_at_20": 0.057143,
+          "mean_rank_of_positives": 89.142857,
+          "mrr_first_positive": 0.166667,
+          "mean_reciprocal_rank_of_positives": 0.020669
+        },
+        "capture": {
+          "patterns_to_25pct": 48,
+          "patterns_to_50pct": 81,
+          "patterns_to_75pct": 134,
+          "patterns_to_90pct": 155,
+          "patterns_to_100pct": 195,
+          "positives": 35
+        },
+        "die_index": 53,
+        "lot_id": "LOT_9",
+        "die_id": "DIE_06",
+        "fold_id": "lodo:LOT_9:DIE_06"
+      }
+    ],
+    "violations": {
+      "holdout_in_history": 0,
+      "held_out_lot_in_history": 0,
+      "same_lot_columns_used_when_forbidden": 0,
+      "predictions_per_die_not_200": 0,
+      "probability_outside_unit_interval": 0,
+      "rank_set_not_1_to_200": 0
+    }
+  },
+  "lolo_logistic_regression": {
+    "model": "logistic_regression",
+    "split": "lolo",
+    "n_folds": 9,
+    "feature_names": [
+      "pattern_id",
+      "historical_structured_failure_count",
+      "historical_structured_failure_rate",
+      "historical_structured_lot_count",
+      "historical_mean_fail_records_on_structured_hits",
+      "hist_vector_1",
+      "hist_vector_2",
+      "hist_vector_3",
+      "hist_vector_4",
+      "hist_vector_5",
+      "hist_vector_6",
+      "hist_vector_7",
+      "hist_vector_8",
+      "hist_vector_9",
+      "hist_vector_10",
+      "hist_vector_11",
+      "hist_vector_12",
+      "hist_vector_13",
+      "hist_vector_14",
+      "hist_vector_15",
+      "hist_vector_16",
+      "hist_vector_17",
+      "hist_vector_18",
+      "hist_vector_19",
+      "hist_vector_20",
+      "hist_vector_21",
+      "hist_vector_22",
+      "hist_vector_23"
+    ],
+    "include_same_lot": false,
+    "classification": {
+      "roc_auc": 0.474659,
+      "pr_auc": 0.082007,
+      "precision": 0.08172,
+      "recall": 0.402116,
+      "f1": 0.135836,
+      "brier": 0.247428,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "matrix": [
+          [
+            5585,
+            4270
+          ],
+          [
+            565,
+            380
+          ]
+        ]
+      },
+      "decision_threshold": 0.5,
+      "calibration_bins": [
+        {
+          "low": 0.0,
+          "high": 0.1,
+          "count": 0,
+          "mean_predicted": null,
+          "fraction_positive": null
+        },
+        {
+          "low": 0.1,
+          "high": 0.2,
+          "count": 0,
+          "mean_predicted": null,
+          "fraction_positive": null
+        },
+        {
+          "low": 0.2,
+          "high": 0.3,
+          "count": 12,
+          "mean_predicted": 0.28905,
+          "fraction_positive": 0.166667
+        },
+        {
+          "low": 0.3,
+          "high": 0.4,
+          "count": 480,
+          "mean_predicted": 0.375834,
+          "fraction_positive": 0.102083
+        },
+        {
+          "low": 0.4,
+          "high": 0.5,
+          "count": 5658,
+          "mean_predicted": 0.459777,
+          "fraction_positive": 0.090845
+        },
+        {
+          "low": 0.5,
+          "high": 0.6,
+          "count": 4254,
+          "mean_predicted": 0.535887,
+          "fraction_positive": 0.082746
+        },
+        {
+          "low": 0.6,
+          "high": 0.7,
+          "count": 384,
+          "mean_predicted": 0.622004,
+          "fraction_positive": 0.072917
+        },
+        {
+          "low": 0.7,
+          "high": 0.8,
+          "count": 12,
+          "mean_predicted": 0.710699,
+          "fraction_positive": 0.0
+        },
+        {
+          "low": 0.8,
+          "high": 0.9,
+          "count": 0,
+          "mean_predicted": null,
+          "fraction_positive": null
+        },
+        {
+          "low": 0.9,
+          "high": 1.0,
+          "count": 0,
+          "mean_predicted": null,
+          "fraction_positive": null
+        }
+      ]
+    },
+    "ranking": {
+      "dies": 54,
+      "dies_with_structured_failures": 27,
+      "dies_without_structured_failures": 27,
+      "macro_precision_at_5_all_dies": 0.077778,
+      "macro_recall_at_5_dies_with_positives": 0.022222,
+      "macro_precision_at_5_dies_with_positives": 0.155556,
+      "macro_precision_at_10_all_dies": 0.088889,
+      "macro_recall_at_10_dies_with_positives": 0.050794,
+      "macro_precision_at_10_dies_with_positives": 0.177778,
+      "macro_precision_at_20_all_dies": 0.075,
+      "macro_recall_at_20_dies_with_positives": 0.085714,
+      "macro_precision_at_20_dies_with_positives": 0.15,
+      "mean_rank_of_positives": 104.969312,
+      "mrr_first_positive": 0.335283,
+      "mean_reciprocal_rank_of_positives": 0.027283,
+      "patterns_to_25pct": 54.333333,
+      "patterns_to_50pct": 105.666667,
+      "patterns_to_75pct": 156.481481,
+      "patterns_to_90pct": 182.518519,
+      "patterns_to_100pct": 196.481481,
+      "mean_cumulative_fraction_by_patterns_executed": [
+        0.005291,
+        0.006349,
+        0.01164,
+        0.019048,
+        0.022222,
+        0.026455,
+        0.030688,
+        0.037037,
+        0.045503,
+        0.050794,
+        0.051852,
+        0.055026,
+        0.057143,
+        0.063492,
+        0.068783,
+        0.070899,
+        0.075132,
+        0.077249,
+        0.081481,
+        0.085714,
+        0.095238,
+        0.100529,
+        0.104762,
+        0.111111,
+        0.119577,
+        0.124868,
+        0.128042,
+        0.132275,
+        0.137566,
+        0.140741,
+        0.148148,
+        0.151323,
+        0.156614,
+        0.15873,
+        0.165079,
+        0.166138,
+        0.17037,
+        0.17672,
+        0.182011,
+        0.185185,
+        0.189418,
+        0.194709,
+        0.198942,
+        0.205291,
+        0.208466,
+        0.212698,
+        0.216931,
+        0.219048,
+        0.22328,
+        0.228571,
+        0.232804,
+        0.238095,
+        0.244444,
+        0.246561,
+        0.248677,
+        0.255026,
+        0.260317,
+        0.266667,
+        0.269841,
+        0.274074,
+        0.277249,
+        0.281481,
+        0.287831,
+        0.293122,
+        0.300529,
+        0.304762,
+        0.306878,
+        0.310053,
+        0.316402,
+        0.320635,
+        0.322751,
+        0.325926,
+        0.332275,
+        0.337566,
+        0.344974,
+        0.34709,
+        0.353439,
+        0.359788,
+        0.362963,
+        0.368254,
+        0.374603,
+        0.379894,
+        0.383069,
+        0.389418,
+        0.391534,
+        0.393651,
+        0.396825,
+        0.404233,
+        0.408466,
+        0.412698,
+        0.420106,
+        0.42328,
+        0.42963,
+        0.435979,
+        0.44127,
+        0.445503,
+        0.451852,
+        0.457143,
+        0.465608,
+        0.468783,
+        0.474074,
+        0.477249,
+        0.483598,
+        0.489947,
+        0.495238,
+        0.502646,
+        0.506878,
+        0.512169,
+        0.515344,
+        0.51746,
+        0.520635,
+        0.524868,
+        0.532275,
+        0.539683,
+        0.549206,
+        0.553439,
+        0.557672,
+        0.561905,
+        0.567196,
+        0.574603,
+        0.583069,
+        0.585185,
+        0.591534,
+        0.594709,
+        0.601058,
+        0.604233,
+        0.607407,
+        0.613757,
+        0.620106,
+        0.626455,
+        0.631746,
+        0.634921,
+        0.64127,
+        0.646561,
+        0.648677,
+        0.651852,
+        0.657143,
+        0.66455,
+        0.670899,
+        0.674074,
+        0.679365,
+        0.683598,
+        0.687831,
+        0.689947,
+        0.69418,
+        0.700529,
+        0.703704,
+        0.707937,
+        0.712169,
+        0.71746,
+        0.720635,
+        0.72381,
+        0.725926,
+        0.731217,
+        0.737566,
+        0.743915,
+        0.753439,
+        0.757672,
+        0.761905,
+        0.768254,
+        0.773545,
+        0.780952,
+        0.786243,
+        0.790476,
+        0.795767,
+        0.801058,
+        0.807407,
+        0.810582,
+        0.815873,
+        0.822222,
+        0.82963,
+        0.834921,
+        0.840212,
+        0.845503,
+        0.85291,
+        0.858201,
+        0.860317,
+        0.867725,
+        0.874074,
+        0.880423,
+        0.886772,
+        0.889947,
+        0.895238,
+        0.898413,
+        0.906878,
+        0.912169,
+        0.91746,
+        0.929101,
+        0.932275,
+        0.939683,
+        0.946032,
+        0.950265,
+        0.955556,
+        0.965079,
+        0.971429,
+        0.974603,
+        0.982011,
+        0.990476,
+        0.994709,
+        1.0
+      ]
+    },
+    "per_die": [
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 0,
+        "lot_id": "LOT_1",
+        "die_id": "DIE_01",
+        "fold_id": "lolo:LOT_1_Center"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 1,
+        "lot_id": "LOT_1",
+        "die_id": "DIE_02",
+        "fold_id": "lolo:LOT_1_Center"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 2,
+        "lot_id": "LOT_1",
+        "die_id": "DIE_03",
+        "fold_id": "lolo:LOT_1_Center"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.2,
+          "recall_at_10": 0.057143,
+          "precision_at_20": 0.2,
+          "recall_at_20": 0.114286,
+          "mean_rank_of_positives": 107.657143,
+          "mrr_first_positive": 0.166667,
+          "mean_reciprocal_rank_of_positives": 0.023303
+        },
+        "capture": {
+          "patterns_to_25pct": 40,
+          "patterns_to_50pct": 113,
+          "patterns_to_75pct": 171,
+          "patterns_to_90pct": 186,
+          "patterns_to_100pct": 200,
+          "positives": 35
+        },
+        "die_index": 3,
+        "lot_id": "LOT_1",
+        "die_id": "DIE_04",
+        "fold_id": "lolo:LOT_1_Center"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.6,
+          "recall_at_5": 0.085714,
+          "precision_at_10": 0.3,
+          "recall_at_10": 0.085714,
+          "precision_at_20": 0.25,
+          "recall_at_20": 0.142857,
+          "mean_rank_of_positives": 105.057143,
+          "mrr_first_positive": 0.333333,
+          "mean_reciprocal_rank_of_positives": 0.036486
+        },
+        "capture": {
+          "patterns_to_25pct": 42,
+          "patterns_to_50pct": 114,
+          "patterns_to_75pct": 160,
+          "patterns_to_90pct": 193,
+          "patterns_to_100pct": 196,
+          "positives": 35
+        },
+        "die_index": 4,
+        "lot_id": "LOT_1",
+        "die_id": "DIE_05",
+        "fold_id": "lolo:LOT_1_Center"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.2,
+          "recall_at_10": 0.057143,
+          "precision_at_20": 0.1,
+          "recall_at_20": 0.057143,
+          "mean_rank_of_positives": 97.771429,
+          "mrr_first_positive": 0.125,
+          "mean_reciprocal_rank_of_positives": 0.019828
+        },
+        "capture": {
+          "patterns_to_25pct": 49,
+          "patterns_to_50pct": 95,
+          "patterns_to_75pct": 147,
+          "patterns_to_90pct": 186,
+          "patterns_to_100pct": 199,
+          "positives": 35
+        },
+        "die_index": 5,
+        "lot_id": "LOT_1",
+        "die_id": "DIE_06",
+        "fold_id": "lolo:LOT_1_Center"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 6,
+        "lot_id": "LOT_2",
+        "die_id": "DIE_01",
+        "fold_id": "lolo:LOT_2_Donut"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 7,
+        "lot_id": "LOT_2",
+        "die_id": "DIE_02",
+        "fold_id": "lolo:LOT_2_Donut"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 8,
+        "lot_id": "LOT_2",
+        "die_id": "DIE_03",
+        "fold_id": "lolo:LOT_2_Donut"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.15,
+          "recall_at_20": 0.085714,
+          "mean_rank_of_positives": 99.4,
+          "mrr_first_positive": 0.111111,
+          "mean_reciprocal_rank_of_positives": 0.018067
+        },
+        "capture": {
+          "patterns_to_25pct": 53,
+          "patterns_to_50pct": 97,
+          "patterns_to_75pct": 156,
+          "patterns_to_90pct": 176,
+          "patterns_to_100pct": 194,
+          "positives": 35
+        },
+        "die_index": 9,
+        "lot_id": "LOT_2",
+        "die_id": "DIE_04",
+        "fold_id": "lolo:LOT_2_Donut"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.05,
+          "recall_at_20": 0.028571,
+          "mean_rank_of_positives": 107.942857,
+          "mrr_first_positive": 0.333333,
+          "mean_reciprocal_rank_of_positives": 0.022959
+        },
+        "capture": {
+          "patterns_to_25pct": 56,
+          "patterns_to_50pct": 113,
+          "patterns_to_75pct": 159,
+          "patterns_to_90pct": 188,
+          "patterns_to_100pct": 192,
+          "positives": 35
+        },
+        "die_index": 10,
+        "lot_id": "LOT_2",
+        "die_id": "DIE_05",
+        "fold_id": "lolo:LOT_2_Donut"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.1,
+          "recall_at_20": 0.057143,
+          "mean_rank_of_positives": 104.285714,
+          "mrr_first_positive": 0.111111,
+          "mean_reciprocal_rank_of_positives": 0.016411
+        },
+        "capture": {
+          "patterns_to_25pct": 65,
+          "patterns_to_50pct": 100,
+          "patterns_to_75pct": 148,
+          "patterns_to_90pct": 174,
+          "patterns_to_100pct": 198,
+          "positives": 35
+        },
+        "die_index": 11,
+        "lot_id": "LOT_2",
+        "die_id": "DIE_06",
+        "fold_id": "lolo:LOT_2_Donut"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 12,
+        "lot_id": "LOT_3",
+        "die_id": "DIE_01",
+        "fold_id": "lolo:LOT_3_Edge-Loc"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 13,
+        "lot_id": "LOT_3",
+        "die_id": "DIE_02",
+        "fold_id": "lolo:LOT_3_Edge-Loc"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 14,
+        "lot_id": "LOT_3",
+        "die_id": "DIE_03",
+        "fold_id": "lolo:LOT_3_Edge-Loc"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.057143,
+          "precision_at_10": 0.3,
+          "recall_at_10": 0.085714,
+          "precision_at_20": 0.3,
+          "recall_at_20": 0.171429,
+          "mean_rank_of_positives": 92.0,
+          "mrr_first_positive": 1.0,
+          "mean_reciprocal_rank_of_positives": 0.054933
+        },
+        "capture": {
+          "patterns_to_25pct": 52,
+          "patterns_to_50pct": 90,
+          "patterns_to_75pct": 129,
+          "patterns_to_90pct": 173,
+          "patterns_to_100pct": 194,
+          "positives": 35
+        },
+        "die_index": 15,
+        "lot_id": "LOT_3",
+        "die_id": "DIE_04",
+        "fold_id": "lolo:LOT_3_Edge-Loc"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.05,
+          "recall_at_20": 0.028571,
+          "mean_rank_of_positives": 113.885714,
+          "mrr_first_positive": 0.125,
+          "mean_reciprocal_rank_of_positives": 0.014241
+        },
+        "capture": {
+          "patterns_to_25pct": 66,
+          "patterns_to_50pct": 102,
+          "patterns_to_75pct": 172,
+          "patterns_to_90pct": 188,
+          "patterns_to_100pct": 198,
+          "positives": 35
+        },
+        "die_index": 16,
+        "lot_id": "LOT_3",
+        "die_id": "DIE_05",
+        "fold_id": "lolo:LOT_3_Edge-Loc"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.057143,
+          "precision_at_10": 0.3,
+          "recall_at_10": 0.085714,
+          "precision_at_20": 0.2,
+          "recall_at_20": 0.114286,
+          "mean_rank_of_positives": 94.828571,
+          "mrr_first_positive": 1.0,
+          "mean_reciprocal_rank_of_positives": 0.052946
+        },
+        "capture": {
+          "patterns_to_25pct": 42,
+          "patterns_to_50pct": 82,
+          "patterns_to_75pct": 149,
+          "patterns_to_90pct": 179,
+          "patterns_to_100pct": 194,
+          "positives": 35
+        },
+        "die_index": 17,
+        "lot_id": "LOT_3",
+        "die_id": "DIE_06",
+        "fold_id": "lolo:LOT_3_Edge-Loc"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 18,
+        "lot_id": "LOT_4",
+        "die_id": "DIE_01",
+        "fold_id": "lolo:LOT_4_Edge-Ring"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 19,
+        "lot_id": "LOT_4",
+        "die_id": "DIE_02",
+        "fold_id": "lolo:LOT_4_Edge-Ring"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 20,
+        "lot_id": "LOT_4",
+        "die_id": "DIE_03",
+        "fold_id": "lolo:LOT_4_Edge-Ring"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.057143,
+          "precision_at_10": 0.3,
+          "recall_at_10": 0.085714,
+          "precision_at_20": 0.2,
+          "recall_at_20": 0.114286,
+          "mean_rank_of_positives": 100.085714,
+          "mrr_first_positive": 0.5,
+          "mean_reciprocal_rank_of_positives": 0.036733
+        },
+        "capture": {
+          "patterns_to_25pct": 41,
+          "patterns_to_50pct": 98,
+          "patterns_to_75pct": 167,
+          "patterns_to_90pct": 181,
+          "patterns_to_100pct": 198,
+          "positives": 35
+        },
+        "die_index": 21,
+        "lot_id": "LOT_4",
+        "die_id": "DIE_04",
+        "fold_id": "lolo:LOT_4_Edge-Ring"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.2,
+          "recall_at_10": 0.057143,
+          "precision_at_20": 0.2,
+          "recall_at_20": 0.114286,
+          "mean_rank_of_positives": 103.085714,
+          "mrr_first_positive": 0.25,
+          "mean_reciprocal_rank_of_positives": 0.025375
+        },
+        "capture": {
+          "patterns_to_25pct": 52,
+          "patterns_to_50pct": 89,
+          "patterns_to_75pct": 159,
+          "patterns_to_90pct": 187,
+          "patterns_to_100pct": 195,
+          "positives": 35
+        },
+        "die_index": 22,
+        "lot_id": "LOT_4",
+        "die_id": "DIE_05",
+        "fold_id": "lolo:LOT_4_Edge-Ring"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_20": 0.05,
+          "recall_at_20": 0.028571,
+          "mean_rank_of_positives": 100.2,
+          "mrr_first_positive": 0.052632,
+          "mean_reciprocal_rank_of_positives": 0.015541
+        },
+        "capture": {
+          "patterns_to_25pct": 56,
+          "patterns_to_50pct": 112,
+          "patterns_to_75pct": 150,
+          "patterns_to_90pct": 176,
+          "patterns_to_100pct": 197,
+          "positives": 35
+        },
+        "die_index": 23,
+        "lot_id": "LOT_4",
+        "die_id": "DIE_06",
+        "fold_id": "lolo:LOT_4_Edge-Ring"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 24,
+        "lot_id": "LOT_5",
+        "die_id": "DIE_01",
+        "fold_id": "lolo:LOT_5_Local"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 25,
+        "lot_id": "LOT_5",
+        "die_id": "DIE_02",
+        "fold_id": "lolo:LOT_5_Local"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 26,
+        "lot_id": "LOT_5",
+        "die_id": "DIE_03",
+        "fold_id": "lolo:LOT_5_Local"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.2,
+          "recall_at_10": 0.057143,
+          "precision_at_20": 0.1,
+          "recall_at_20": 0.057143,
+          "mean_rank_of_positives": 108.085714,
+          "mrr_first_positive": 0.25,
+          "mean_reciprocal_rank_of_positives": 0.022287
+        },
+        "capture": {
+          "patterns_to_25pct": 64,
+          "patterns_to_50pct": 118,
+          "patterns_to_75pct": 161,
+          "patterns_to_90pct": 178,
+          "patterns_to_100pct": 199,
+          "positives": 35
+        },
+        "die_index": 27,
+        "lot_id": "LOT_5",
+        "die_id": "DIE_04",
+        "fold_id": "lolo:LOT_5_Local"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_20": 0.05,
+          "recall_at_20": 0.028571,
+          "mean_rank_of_positives": 120.657143,
+          "mrr_first_positive": 0.071429,
+          "mean_reciprocal_rank_of_positives": 0.011984
+        },
+        "capture": {
+          "patterns_to_25pct": 75,
+          "patterns_to_50pct": 120,
+          "patterns_to_75pct": 164,
+          "patterns_to_90pct": 182,
+          "patterns_to_100pct": 198,
+          "positives": 35
+        },
+        "die_index": 28,
+        "lot_id": "LOT_5",
+        "die_id": "DIE_05",
+        "fold_id": "lolo:LOT_5_Local"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.2,
+          "recall_at_10": 0.057143,
+          "precision_at_20": 0.2,
+          "recall_at_20": 0.114286,
+          "mean_rank_of_positives": 107.228571,
+          "mrr_first_positive": 0.166667,
+          "mean_reciprocal_rank_of_positives": 0.021619
+        },
+        "capture": {
+          "patterns_to_25pct": 45,
+          "patterns_to_50pct": 126,
+          "patterns_to_75pct": 155,
+          "patterns_to_90pct": 178,
+          "patterns_to_100pct": 200,
+          "positives": 35
+        },
+        "die_index": 29,
+        "lot_id": "LOT_5",
+        "die_id": "DIE_06",
+        "fold_id": "lolo:LOT_5_Local"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 30,
+        "lot_id": "LOT_6",
+        "die_id": "DIE_01",
+        "fold_id": "lolo:LOT_6_Near-Full"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 31,
+        "lot_id": "LOT_6",
+        "die_id": "DIE_02",
+        "fold_id": "lolo:LOT_6_Near-Full"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 32,
+        "lot_id": "LOT_6",
+        "die_id": "DIE_03",
+        "fold_id": "lolo:LOT_6_Near-Full"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_20": 0.0,
+          "recall_at_20": 0.0,
+          "mean_rank_of_positives": 120.514286,
+          "mrr_first_positive": 0.047619,
+          "mean_reciprocal_rank_of_positives": 0.011935
+        },
+        "capture": {
+          "patterns_to_25pct": 75,
+          "patterns_to_50pct": 121,
+          "patterns_to_75pct": 175,
+          "patterns_to_90pct": 187,
+          "patterns_to_100pct": 194,
+          "positives": 35
+        },
+        "die_index": 33,
+        "lot_id": "LOT_6",
+        "die_id": "DIE_04",
+        "fold_id": "lolo:LOT_6_Near-Full"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.1,
+          "recall_at_20": 0.057143,
+          "mean_rank_of_positives": 113.171429,
+          "mrr_first_positive": 0.2,
+          "mean_reciprocal_rank_of_positives": 0.018249
+        },
+        "capture": {
+          "patterns_to_25pct": 66,
+          "patterns_to_50pct": 120,
+          "patterns_to_75pct": 155,
+          "patterns_to_90pct": 190,
+          "patterns_to_100pct": 198,
+          "positives": 35
+        },
+        "die_index": 34,
+        "lot_id": "LOT_6",
+        "die_id": "DIE_05",
+        "fold_id": "lolo:LOT_6_Near-Full"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_20": 0.05,
+          "recall_at_20": 0.028571,
+          "mean_rank_of_positives": 119.628571,
+          "mrr_first_positive": 0.05,
+          "mean_reciprocal_rank_of_positives": 0.012709
+        },
+        "capture": {
+          "patterns_to_25pct": 78,
+          "patterns_to_50pct": 130,
+          "patterns_to_75pct": 165,
+          "patterns_to_90pct": 182,
+          "patterns_to_100pct": 191,
+          "positives": 35
+        },
+        "die_index": 35,
+        "lot_id": "LOT_6",
+        "die_id": "DIE_06",
+        "fold_id": "lolo:LOT_6_Near-Full"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 36,
+        "lot_id": "LOT_7",
+        "die_id": "DIE_01",
+        "fold_id": "lolo:LOT_7_Normal"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 37,
+        "lot_id": "LOT_7",
+        "die_id": "DIE_02",
+        "fold_id": "lolo:LOT_7_Normal"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 38,
+        "lot_id": "LOT_7",
+        "die_id": "DIE_03",
+        "fold_id": "lolo:LOT_7_Normal"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.057143,
+          "precision_at_10": 0.2,
+          "recall_at_10": 0.057143,
+          "precision_at_20": 0.15,
+          "recall_at_20": 0.085714,
+          "mean_rank_of_positives": 102.942857,
+          "mrr_first_positive": 1.0,
+          "mean_reciprocal_rank_of_positives": 0.049999
+        },
+        "capture": {
+          "patterns_to_25pct": 72,
+          "patterns_to_50pct": 94,
+          "patterns_to_75pct": 152,
+          "patterns_to_90pct": 185,
+          "patterns_to_100pct": 200,
+          "positives": 35
+        },
+        "die_index": 39,
+        "lot_id": "LOT_7",
+        "die_id": "DIE_04",
+        "fold_id": "lolo:LOT_7_Normal"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_20": 0.0,
+          "recall_at_20": 0.0,
+          "mean_rank_of_positives": 113.371429,
+          "mrr_first_positive": 0.047619,
+          "mean_reciprocal_rank_of_positives": 0.013603
+        },
+        "capture": {
+          "patterns_to_25pct": 65,
+          "patterns_to_50pct": 123,
+          "patterns_to_75pct": 149,
+          "patterns_to_90pct": 181,
+          "patterns_to_100pct": 194,
+          "positives": 35
+        },
+        "die_index": 40,
+        "lot_id": "LOT_7",
+        "die_id": "DIE_05",
+        "fold_id": "lolo:LOT_7_Normal"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.057143,
+          "precision_at_10": 0.4,
+          "recall_at_10": 0.114286,
+          "precision_at_20": 0.35,
+          "recall_at_20": 0.2,
+          "mean_rank_of_positives": 94.085714,
+          "mrr_first_positive": 1.0,
+          "mean_reciprocal_rank_of_positives": 0.061461
+        },
+        "capture": {
+          "patterns_to_25pct": 26,
+          "patterns_to_50pct": 88,
+          "patterns_to_75pct": 169,
+          "patterns_to_90pct": 187,
+          "patterns_to_100pct": 197,
+          "positives": 35
+        },
+        "die_index": 41,
+        "lot_id": "LOT_7",
+        "die_id": "DIE_06",
+        "fold_id": "lolo:LOT_7_Normal"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 42,
+        "lot_id": "LOT_8",
+        "die_id": "DIE_01",
+        "fold_id": "lolo:LOT_8_Random"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 43,
+        "lot_id": "LOT_8",
+        "die_id": "DIE_02",
+        "fold_id": "lolo:LOT_8_Random"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 44,
+        "lot_id": "LOT_8",
+        "die_id": "DIE_03",
+        "fold_id": "lolo:LOT_8_Random"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.2,
+          "recall_at_10": 0.057143,
+          "precision_at_20": 0.2,
+          "recall_at_20": 0.114286,
+          "mean_rank_of_positives": 100.942857,
+          "mrr_first_positive": 0.25,
+          "mean_reciprocal_rank_of_positives": 0.025165
+        },
+        "capture": {
+          "patterns_to_25pct": 50,
+          "patterns_to_50pct": 106,
+          "patterns_to_75pct": 144,
+          "patterns_to_90pct": 185,
+          "patterns_to_100pct": 197,
+          "positives": 35
+        },
+        "die_index": 45,
+        "lot_id": "LOT_8",
+        "die_id": "DIE_04",
+        "fold_id": "lolo:LOT_8_Random"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.1,
+          "recall_at_10": 0.028571,
+          "precision_at_20": 0.15,
+          "recall_at_20": 0.085714,
+          "mean_rank_of_positives": 91.114286,
+          "mrr_first_positive": 0.333333,
+          "mean_reciprocal_rank_of_positives": 0.027992
+        },
+        "capture": {
+          "patterns_to_25pct": 33,
+          "patterns_to_50pct": 84,
+          "patterns_to_75pct": 139,
+          "patterns_to_90pct": 175,
+          "patterns_to_100pct": 193,
+          "positives": 35
+        },
+        "die_index": 46,
+        "lot_id": "LOT_8",
+        "die_id": "DIE_05",
+        "fold_id": "lolo:LOT_8_Random"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.2,
+          "recall_at_10": 0.057143,
+          "precision_at_20": 0.25,
+          "recall_at_20": 0.142857,
+          "mean_rank_of_positives": 111.2,
+          "mrr_first_positive": 0.111111,
+          "mean_reciprocal_rank_of_positives": 0.021002
+        },
+        "capture": {
+          "patterns_to_25pct": 44,
+          "patterns_to_50pct": 115,
+          "patterns_to_75pct": 179,
+          "patterns_to_90pct": 190,
+          "patterns_to_100pct": 200,
+          "positives": 35
+        },
+        "die_index": 47,
+        "lot_id": "LOT_8",
+        "die_id": "DIE_06",
+        "fold_id": "lolo:LOT_8_Random"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 48,
+        "lot_id": "LOT_9",
+        "die_id": "DIE_01",
+        "fold_id": "lolo:LOT_9_Scratch"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 49,
+        "lot_id": "LOT_9",
+        "die_id": "DIE_02",
+        "fold_id": "lolo:LOT_9_Scratch"
+      },
+      {
+        "positives": 0,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": null,
+          "precision_at_10": 0.0,
+          "recall_at_10": null,
+          "precision_at_20": 0.0,
+          "recall_at_20": null,
+          "mean_rank_of_positives": null,
+          "mrr_first_positive": null,
+          "mean_reciprocal_rank_of_positives": null
+        },
+        "capture": {
+          "patterns_to_25pct": null,
+          "patterns_to_50pct": null,
+          "patterns_to_75pct": null,
+          "patterns_to_90pct": null,
+          "patterns_to_100pct": null,
+          "positives": 0
+        },
+        "die_index": 50,
+        "lot_id": "LOT_9",
+        "die_id": "DIE_03",
+        "fold_id": "lolo:LOT_9_Scratch"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.4,
+          "recall_at_10": 0.114286,
+          "precision_at_20": 0.3,
+          "recall_at_20": 0.171429,
+          "mean_rank_of_positives": 104.8,
+          "mrr_first_positive": 0.25,
+          "mean_reciprocal_rank_of_positives": 0.032886
+        },
+        "capture": {
+          "patterns_to_25pct": 39,
+          "patterns_to_50pct": 108,
+          "patterns_to_75pct": 166,
+          "patterns_to_90pct": 194,
+          "patterns_to_100pct": 200,
+          "positives": 35
+        },
+        "die_index": 51,
+        "lot_id": "LOT_9",
+        "die_id": "DIE_04",
+        "fold_id": "lolo:LOT_9_Scratch"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.2,
+          "recall_at_5": 0.028571,
+          "precision_at_10": 0.2,
+          "recall_at_10": 0.057143,
+          "precision_at_20": 0.1,
+          "recall_at_20": 0.057143,
+          "mean_rank_of_positives": 109.428571,
+          "mrr_first_positive": 1.0,
+          "mean_reciprocal_rank_of_positives": 0.042293
+        },
+        "capture": {
+          "patterns_to_25pct": 73,
+          "patterns_to_50pct": 111,
+          "patterns_to_75pct": 151,
+          "patterns_to_90pct": 175,
+          "patterns_to_100pct": 191,
+          "positives": 35
+        },
+        "die_index": 52,
+        "lot_id": "LOT_9",
+        "die_id": "DIE_05",
+        "fold_id": "lolo:LOT_9_Scratch"
+      },
+      {
+        "positives": 35,
+        "at_k": {
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "precision_at_10": 0.4,
+          "recall_at_10": 0.114286,
+          "precision_at_20": 0.2,
+          "recall_at_20": 0.114286,
+          "mean_rank_of_positives": 90.8,
+          "mrr_first_positive": 0.166667,
+          "mean_reciprocal_rank_of_positives": 0.026643
+        },
+        "capture": {
+          "patterns_to_25pct": 48,
+          "patterns_to_50pct": 84,
+          "patterns_to_75pct": 134,
+          "patterns_to_90pct": 172,
+          "patterns_to_100pct": 198,
+          "positives": 35
+        },
+        "die_index": 53,
+        "lot_id": "LOT_9",
+        "die_id": "DIE_06",
+        "fold_id": "lolo:LOT_9_Scratch"
+      }
+    ],
+    "violations": {
+      "holdout_in_history": 0,
+      "held_out_lot_in_history": 0,
+      "same_lot_columns_used_when_forbidden": 0,
+      "predictions_per_die_not_200": 0,
+      "probability_outside_unit_interval": 0,
+      "rank_set_not_1_to_200": 0
+    },
+    "coefficients": [
+      {
+        "feature": "historical_structured_lot_count",
+        "mean_standardized_coefficient": -0.137615,
+        "std_across_folds": 0.033009,
+        "mean_absolute_coefficient": 0.137615
+      },
+      {
+        "feature": "hist_vector_20",
+        "mean_standardized_coefficient": 0.082231,
+        "std_across_folds": 0.044227,
+        "mean_absolute_coefficient": 0.082231
+      },
+      {
+        "feature": "hist_vector_19",
+        "mean_standardized_coefficient": 0.082136,
+        "std_across_folds": 0.041573,
+        "mean_absolute_coefficient": 0.082136
+      },
+      {
+        "feature": "hist_vector_4",
+        "mean_standardized_coefficient": -0.077756,
+        "std_across_folds": 0.034704,
+        "mean_absolute_coefficient": 0.077756
+      },
+      {
+        "feature": "hist_vector_21",
+        "mean_standardized_coefficient": -0.066792,
+        "std_across_folds": 0.034426,
+        "mean_absolute_coefficient": 0.066792
+      },
+      {
+        "feature": "historical_mean_fail_records_on_structured_hits",
+        "mean_standardized_coefficient": 0.05982,
+        "std_across_folds": 0.03784,
+        "mean_absolute_coefficient": 0.05982
+      },
+      {
+        "feature": "hist_vector_15",
+        "mean_standardized_coefficient": 0.0562,
+        "std_across_folds": 0.020238,
+        "mean_absolute_coefficient": 0.0562
+      },
+      {
+        "feature": "hist_vector_1",
+        "mean_standardized_coefficient": 0.055564,
+        "std_across_folds": 0.041493,
+        "mean_absolute_coefficient": 0.055564
+      },
+      {
+        "feature": "hist_vector_13",
+        "mean_standardized_coefficient": -0.04734,
+        "std_across_folds": 0.016147,
+        "mean_absolute_coefficient": 0.04734
+      },
+      {
+        "feature": "hist_vector_22",
+        "mean_standardized_coefficient": -0.04361,
+        "std_across_folds": 0.046906,
+        "mean_absolute_coefficient": 0.04361
+      },
+      {
+        "feature": "hist_vector_10",
+        "mean_standardized_coefficient": -0.04116,
+        "std_across_folds": 0.049837,
+        "mean_absolute_coefficient": 0.04116
+      },
+      {
+        "feature": "hist_vector_3",
+        "mean_standardized_coefficient": -0.03699,
+        "std_across_folds": 0.035906,
+        "mean_absolute_coefficient": 0.03699
+      },
+      {
+        "feature": "historical_structured_failure_rate",
+        "mean_standardized_coefficient": 0.03272,
+        "std_across_folds": 0.016085,
+        "mean_absolute_coefficient": 0.03272
+      },
+      {
+        "feature": "historical_structured_failure_count",
+        "mean_standardized_coefficient": 0.03272,
+        "std_across_folds": 0.016085,
+        "mean_absolute_coefficient": 0.03272
+      },
+      {
+        "feature": "hist_vector_16",
+        "mean_standardized_coefficient": -0.02793,
+        "std_across_folds": 0.020528,
+        "mean_absolute_coefficient": 0.02793
+      },
+      {
+        "feature": "hist_vector_18",
+        "mean_standardized_coefficient": -0.025887,
+        "std_across_folds": 0.033161,
+        "mean_absolute_coefficient": 0.025887
+      },
+      {
+        "feature": "hist_vector_17",
+        "mean_standardized_coefficient": -0.020921,
+        "std_across_folds": 0.024082,
+        "mean_absolute_coefficient": 0.020921
+      },
+      {
+        "feature": "hist_vector_8",
+        "mean_standardized_coefficient": -0.019943,
+        "std_across_folds": 0.027988,
+        "mean_absolute_coefficient": 0.019943
+      },
+      {
+        "feature": "hist_vector_6",
+        "mean_standardized_coefficient": 0.018303,
+        "std_across_folds": 0.042939,
+        "mean_absolute_coefficient": 0.018303
+      },
+      {
+        "feature": "hist_vector_23",
+        "mean_standardized_coefficient": -0.012291,
+        "std_across_folds": 0.028482,
+        "mean_absolute_coefficient": 0.012291
+      },
+      {
+        "feature": "hist_vector_9",
+        "mean_standardized_coefficient": -0.012201,
+        "std_across_folds": 0.031307,
+        "mean_absolute_coefficient": 0.012201
+      },
+      {
+        "feature": "hist_vector_7",
+        "mean_standardized_coefficient": 0.009327,
+        "std_across_folds": 0.024268,
+        "mean_absolute_coefficient": 0.009327
+      },
+      {
+        "feature": "hist_vector_12",
+        "mean_standardized_coefficient": -0.008812,
+        "std_across_folds": 0.03072,
+        "mean_absolute_coefficient": 0.008812
+      },
+      {
+        "feature": "hist_vector_11",
+        "mean_standardized_coefficient": -0.006324,
+        "std_across_folds": 0.03583,
+        "mean_absolute_coefficient": 0.006324
+      },
+      {
+        "feature": "hist_vector_2",
+        "mean_standardized_coefficient": 0.00304,
+        "std_across_folds": 0.036899,
+        "mean_absolute_coefficient": 0.00304
+      },
+      {
+        "feature": "pattern_id",
+        "mean_standardized_coefficient": 0.00262,
+        "std_across_folds": 0.007828,
+        "mean_absolute_coefficient": 0.00262
+      },
+      {
+        "feature": "hist_vector_14",
+        "mean_standardized_coefficient": 0.002517,
+        "std_across_folds": 0.041536,
+        "mean_absolute_coefficient": 0.002517
+      },
+      {
+        "feature": "hist_vector_5",
+        "mean_standardized_coefficient": 0.001262,
+        "std_across_folds": 0.05376,
+        "mean_absolute_coefficient": 0.001262
+      }
+    ]
+  },
+  "discovery": {
+    "sequential": {
+      "dies": 54,
+      "dies_with_structured_failures": 27,
+      "dies_without_structured_failures": 27,
+      "macro_precision_at_5_all_dies": 0.1,
+      "macro_recall_at_5_dies_with_positives": 0.028571,
+      "macro_precision_at_5_dies_with_positives": 0.2,
+      "macro_precision_at_10_all_dies": 0.090741,
+      "macro_recall_at_10_dies_with_positives": 0.051852,
+      "macro_precision_at_10_dies_with_positives": 0.181481,
+      "macro_precision_at_20_all_dies": 0.089815,
+      "macro_recall_at_20_dies_with_positives": 0.102646,
+      "macro_precision_at_20_dies_with_positives": 0.17963,
+      "mean_rank_of_positives": 100.02328,
+      "mrr_first_positive": 0.453086,
+      "mean_reciprocal_rank_of_positives": 0.03054,
+      "patterns_to_25pct": 48.62963,
+      "patterns_to_50pct": 99.851852,
+      "patterns_to_75pct": 151.555556,
+      "patterns_to_90pct": 179.555556,
+      "patterns_to_100pct": 197.259259,
+      "cumulative_fraction_at": {
+        "5": 0.028571,
+        "10": 0.051852,
+        "20": 0.102646,
+        "35": 0.174603,
+        "50": 0.250794,
+        "100": 0.504762,
+        "200": 1.0
+      }
+    },
+    "random": {
+      "dies": 54,
+      "dies_with_structured_failures": 27,
+      "dies_without_structured_failures": 27,
+      "macro_precision_at_5_all_dies": 0.118519,
+      "macro_recall_at_5_dies_with_positives": 0.033862,
+      "macro_precision_at_5_dies_with_positives": 0.237037,
+      "macro_precision_at_10_all_dies": 0.101852,
+      "macro_recall_at_10_dies_with_positives": 0.058201,
+      "macro_precision_at_10_dies_with_positives": 0.203704,
+      "macro_precision_at_20_all_dies": 0.102778,
+      "macro_recall_at_20_dies_with_positives": 0.11746,
+      "macro_precision_at_20_dies_with_positives": 0.205556,
+      "mean_rank_of_positives": 98.739683,
+      "mrr_first_positive": 0.503867,
+      "mean_reciprocal_rank_of_positives": 0.0349,
+      "patterns_to_25pct": 46.888889,
+      "patterns_to_50pct": 96.185185,
+      "patterns_to_75pct": 153.444444,
+      "patterns_to_90pct": 179.740741,
+      "patterns_to_100pct": 195.777778,
+      "cumulative_fraction_at": {
+        "5": 0.033862,
+        "10": 0.058201,
+        "20": 0.11746,
+        "35": 0.197884,
+        "50": 0.277249,
+        "100": 0.506878,
+        "200": 1.0
+      }
+    },
+    "logistic_regression": {
+      "dies": 54,
+      "dies_with_structured_failures": 27,
+      "dies_without_structured_failures": 27,
+      "macro_precision_at_5_all_dies": 0.059259,
+      "macro_recall_at_5_dies_with_positives": 0.016931,
+      "macro_precision_at_5_dies_with_positives": 0.118519,
+      "macro_precision_at_10_all_dies": 0.062963,
+      "macro_recall_at_10_dies_with_positives": 0.035979,
+      "macro_precision_at_10_dies_with_positives": 0.125926,
+      "macro_precision_at_20_all_dies": 0.073148,
+      "macro_recall_at_20_dies_with_positives": 0.083598,
+      "macro_precision_at_20_dies_with_positives": 0.146296,
+      "mean_rank_of_positives": 100.863492,
+      "mrr_first_positive": 0.295498,
+      "mean_reciprocal_rank_of_positives": 0.024792,
+      "patterns_to_25pct": 58.333333,
+      "patterns_to_50pct": 102.888889,
+      "patterns_to_75pct": 143.481481,
+      "patterns_to_90pct": 170.555556,
+      "patterns_to_100pct": 190.777778,
+      "cumulative_fraction_at": {
+        "5": 0.016931,
+        "10": 0.035979,
+        "20": 0.083598,
+        "35": 0.14709,
+        "50": 0.206349,
+        "100": 0.50582,
+        "200": 1.0
+      }
+    },
+    "random_forest": {
+      "dies": 54,
+      "dies_with_structured_failures": 27,
+      "dies_without_structured_failures": 27,
+      "macro_precision_at_5_all_dies": 0.081481,
+      "macro_recall_at_5_dies_with_positives": 0.02328,
+      "macro_precision_at_5_dies_with_positives": 0.162963,
+      "macro_precision_at_10_all_dies": 0.088889,
+      "macro_recall_at_10_dies_with_positives": 0.050794,
+      "macro_precision_at_10_dies_with_positives": 0.177778,
+      "macro_precision_at_20_all_dies": 0.091667,
+      "macro_recall_at_20_dies_with_positives": 0.104762,
+      "macro_precision_at_20_dies_with_positives": 0.183333,
+      "mean_rank_of_positives": 91.701587,
+      "mrr_first_positive": 0.320921,
+      "mean_reciprocal_rank_of_positives": 0.028666,
+      "patterns_to_25pct": 44.814815,
+      "patterns_to_50pct": 86.592593,
+      "patterns_to_75pct": 135.148148,
+      "patterns_to_90pct": 168.666667,
+      "patterns_to_100pct": 193.259259,
+      "cumulative_fraction_at": {
+        "5": 0.02328,
+        "10": 0.050794,
+        "20": 0.104762,
+        "35": 0.189418,
+        "50": 0.284656,
+        "100": 0.567196,
+        "200": 1.0
+      }
+    }
+  },
+  "model_selection": {
+    "selected": "logistic_regression",
+    "persisted_model": "logistic_regression",
+    "kept_logistic_regression": true,
+    "pr_auc_gain_forest_minus_logistic": 0.012468,
+    "patterns_earlier_at_50pct_forest": 16.296296,
+    "forest_precision_at_10": 0.177778,
+    "random_precision_at_10": 0.203704,
+    "improvement_rule": {
+      "pr_auc_gain_at_least": 0.02,
+      "and_precision_at_10_at_least_the_random_order": true,
+      "patterns_to_50pct_reported_but_not_sufficient_alone": 5.0
+    },
+    "reason": "Logistic regression remains the persisted baseline. Random forest has higher leave-one-die-out PR-AUC, a lower Brier score, and reaches 50% of structured failures in fewer patterns, but the PR-AUC gain is below 0.02 and its Precision@10 does not beat the deterministic random order. Logistic regression itself does not beat sequential or random ordering on early discovery."
+  },
+  "xgboost": "installed, but not added: logistic regression and random forest already cover the comparison",
+  "sanity_checks": {
+    "target_not_in_feature_matrix": true,
+    "current_die_outcome_not_in_feature_matrix": true,
+    "ground_truth_fields_not_in_feature_matrix": true,
+    "held_out_die_not_in_own_history": true,
+    "held_out_lot_not_in_lolo_history": true,
+    "two_hundred_predictions_per_die": true,
+    "probabilities_in_unit_interval": true,
+    "ranks_are_1_through_200_per_die": true,
+    "actual_target_used_only_as_label": true,
+    "historical_features_built_inside_each_fold": true,
+    "approved_feature_groups_only": true,
+    "dataset_keeps_observations_out_of_model_columns": true
+  },
+  "adaptive_engine": "not implemented"
+}

@@ -103,12 +103,14 @@ try {
   $env:VERILUMEN_OFFLINE = "1"
   $env:NEXT_PUBLIC_OFFLINE = "1"
   $env:NEXT_PUBLIC_API_BASE_URL = "/api"
+  $env:API_PROXY_TARGET = "http://127.0.0.1:8000"
   $env:NEXT_PUBLIC_WS_URL = "ws://127.0.0.1:8000/ws/test-floor"
   $env:NEXT_PUBLIC_KPI_M_BIST_SHMOO_URL = "http://127.0.0.1:5000"
-  $env:NEXT_PUBLIC_KPI_TEST_TIME_URL = "http://127.0.0.1:5173"
-  $env:NEXT_PUBLIC_KPI_RETEST_URL = "http://127.0.0.1:5175"
-  $env:NEXT_PUBLIC_KPI_DTL_URL = "http://127.0.0.1:5174/three-month"
-  $env:NEXT_PUBLIC_KPI_LOG_ANALYZER_URL = "http://127.0.0.1:5177"
+  $env:NEXT_PUBLIC_KPI_TEST_TIME_URL = "http://127.0.0.1:8787"
+  $env:NEXT_PUBLIC_KPI_RETEST_URL = "http://127.0.0.1:8002"
+  $env:NEXT_PUBLIC_KPI_DTL_URL = "http://127.0.0.1:8001/three-month"
+  $env:NEXT_PUBLIC_KPI_LOG_ANALYZER_URL = "http://127.0.0.1:8004"
+  $env:NEXT_PUBLIC_KPI_YIELD_URL = "http://127.0.0.1:8003"
   Remove-Item -Recurse -Force ".next" -ErrorAction SilentlyContinue
   Invoke-Native "next build" { npm run build }
 } finally {
@@ -148,7 +150,7 @@ if (Test-Path $demoSrc) {
 $stillSrc = Join-Path $RepoRoot "still"
 if (Test-Path $stillSrc) {
   Write-Host "==> Stage still"
-  & robocopy $stillSrc (Join-Path $SuiteDir "still") /E /NFL /NDL /NJH /NJS /nc /ns /np /XD node_modules .next dist venv .venv __pycache__ .git
+  & robocopy $stillSrc (Join-Path $SuiteDir "still") /E /NFL /NDL /NJH /NJS /nc /ns /np /XD node_modules .next dist venv .venv __pycache__ .git scratch
   $global:LASTEXITCODE = 0
 }
 
@@ -189,8 +191,19 @@ if (Test-Path $logAnalyzerSrc) {
   }
 }
 
-if (Test-Path (Join-Path $RepoRoot "mcp_router.py")) {
-  Copy-Item (Join-Path $RepoRoot "mcp_router.py") (Join-Path $SuiteDir "mcp_router.py") -Force
+$packagesSrc = Join-Path $RepoRoot "packages"
+if (Test-Path $packagesSrc) {
+  Write-Host "==> Stage packages"
+  & robocopy $packagesSrc (Join-Path $SuiteDir "packages") /E /NFL /NDL /NJH /NJS /nc /ns /np /XD __pycache__ .pytest_cache
+  if ($LASTEXITCODE -ge 8) { throw "robocopy packages failed: $LASTEXITCODE" }
+  $global:LASTEXITCODE = 0
+}
+
+foreach ($rootPy in @("unified_backend.py", "verilumen_secrets.py", "mcp_router.py", "mcp_server.py", "mcp_schemas.py", "mcp_prompts.py", "mcp_jobs.py", "version.json")) {
+  $srcFile = Join-Path $RepoRoot $rootPy
+  if (Test-Path $srcFile) {
+    Copy-Item $srcFile (Join-Path $SuiteDir $rootPy) -Force
+  }
 }
 
 # Next standalone + static assets (static/public must sit next to server.js)

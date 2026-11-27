@@ -1,3 +1,4 @@
+import hashlib
 import os
 import pickle
 import pandas as pd
@@ -9,6 +10,7 @@ from ..config.settings import (
     FEATURE_MATRIX_FORBIDDEN_COLS,
     MODEL_VERSION,
     ARTIFACTS_DIR,
+    DATA_FILES,
     IDENTIFIER_COLS,
     TARGET_COL,
     MONTH_12_OUTCOMES_FILE
@@ -43,6 +45,29 @@ from ..kpis.business_impact import (
 )
 
 ARTIFACT_FILE = os.path.join(ARTIFACTS_DIR, "model_artifacts.pkl")
+# Force a full retrain even when a valid cache exists.
+FORCE_RETRAIN = os.environ.get("RETEST_FORCE_RETRAIN", "").strip().lower() in (
+    "1",
+    "true",
+    "yes",
+)
+
+
+def _dataset_fingerprint() -> str:
+    """Hash Month 0/6 training workbook paths + sizes + mtimes + model version."""
+    h = hashlib.sha256()
+    h.update(MODEL_VERSION.encode("utf-8"))
+    for key in ("month_0", "month_6"):
+        path = DATA_FILES.get(key, "")
+        h.update(key.encode("utf-8"))
+        h.update(path.encode("utf-8"))
+        if path and os.path.isfile(path):
+            st = os.stat(path)
+            h.update(str(st.st_size).encode("utf-8"))
+            h.update(str(int(st.st_mtime)).encode("utf-8"))
+        else:
+            h.update(b"missing")
+    return h.hexdigest()
 
 
 class MLService:
@@ -95,11 +120,20 @@ class MLService:
         return calculate_time_and_cost_impact(framed, cost_per_hour=cost_per_hour)
 
     def _initialize_pipeline(self):
-        """Initializes and trains or loads the pipeline artifacts."""
+        """Load cached artifacts when dataset fingerprint matches; else train and cache."""
         df_m0 = self.datasets["month_0"]
         df_m6 = self.datasets["month_6"]
         df_combined = pd.concat([df_m0, df_m6], ignore_index=True)
+        fingerprint = _dataset_fingerprint()
 
+        if not FORCE_RETRAIN and self._try_load_artifacts(fingerprint, df_combined):
+            print(
+                f"[retest] Loaded cached model artifacts "
+                f"(version={self.model_version}, fingerprint={fingerprint[:12]}…)"
+            )
+            return
+
+        print("[retest] Training models (cache miss or RETEST_FORCE_RETRAIN=1)…")
         self.comparison_results = train_and_compare_models(df_m0, df_m6)
         self.model_name = self.comparison_results["best_model_name"]
         self.selection_reason = self.comparison_results.get("selection_reason", "")
@@ -109,14 +143,46 @@ class MLService:
 
         try:
             with open(ARTIFACT_FILE, "wb") as f:
-                pickle.dump({
-                    "model_name": self.model_name,
-                    "model_version": self.model_version,
-                    "final_model": self.final_model,
-                    "selection_reason": self.selection_reason,
-                }, f)
+                pickle.dump(
+                    {
+                        "model_name": self.model_name,
+                        "model_version": self.model_version,
+                        "final_model": self.final_model,
+                        "selection_reason": self.selection_reason,
+                        "comparison_results": self.comparison_results,
+                        "dataset_fingerprint": fingerprint,
+                    },
+                    f,
+                )
+            print(f"[retest] Cached artifacts → {ARTIFACT_FILE}")
         except Exception as e:
             print(f"Warning: Could not cache artifacts: {e}")
+
+    def _try_load_artifacts(self, fingerprint: str, df_combined: pd.DataFrame) -> bool:
+        if not os.path.isfile(ARTIFACT_FILE):
+            return False
+        try:
+            with open(ARTIFACT_FILE, "rb") as f:
+                payload = pickle.load(f)
+        except Exception as e:
+            print(f"[retest] Cache unreadable, will retrain: {e}")
+            return False
+
+        if payload.get("model_version") != self.model_version:
+            print("[retest] Cache model_version mismatch — retraining")
+            return False
+        if payload.get("dataset_fingerprint") != fingerprint:
+            print("[retest] Cache dataset fingerprint mismatch — retraining")
+            return False
+        if payload.get("final_model") is None:
+            return False
+
+        self.model_name = payload.get("model_name") or self.model_name
+        self.selection_reason = payload.get("selection_reason") or ""
+        self.final_model = payload["final_model"]
+        self.comparison_results = payload.get("comparison_results")
+        self.explainer = ModelExplainer(self.final_model, df_combined)
+        return True
 
     def get_model_info(self) -> Dict[str, Any]:
         """Returns metadata about the active ML model."""

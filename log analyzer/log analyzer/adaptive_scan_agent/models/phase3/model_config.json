@@ -1,0 +1,1624 @@
+{
+  "model_version": "initial-static-logistic-v1",
+  "dataset_version": "structured-pattern-failure-phase2-v1",
+  "random_seed": 42,
+  "decision_threshold": 0.5,
+  "class_weight": "balanced",
+  "solver": "lbfgs",
+  "preprocessing": [
+    "SimpleImputer(strategy=median) fit on the training fold",
+    "StandardScaler fit on the training fold, logistic regression only",
+    "LogisticRegression(solver=lbfgs, class_weight=balanced)"
+  ],
+  "split_strategy": {
+    "primary": "leave_one_die_out",
+    "secondary": "leave_one_lot_out",
+    "training_feature_rule": "For held-out die D, each training die E is featurized from the history partition with both D and E removed. D is scored from every die except D. Leave-one-lot-out removes the whole lot and omits same-lot features."
+  },
+  "selected_model": "logistic_regression",
+  "no_model_fit_on_all_dies": true,
+  "lodo_features": [
+    "pattern_id",
+    "historical_structured_failure_count",
+    "historical_structured_failure_rate",
+    "historical_structured_lot_count",
+    "historical_mean_fail_records_on_structured_hits",
+    "hist_vector_1",
+    "hist_vector_2",
+    "hist_vector_3",
+    "hist_vector_4",
+    "hist_vector_5",
+    "hist_vector_6",
+    "hist_vector_7",
+    "hist_vector_8",
+    "hist_vector_9",
+    "hist_vector_10",
+    "hist_vector_11",
+    "hist_vector_12",
+    "hist_vector_13",
+    "hist_vector_14",
+    "hist_vector_15",
+    "hist_vector_16",
+    "hist_vector_17",
+    "hist_vector_18",
+    "hist_vector_19",
+    "hist_vector_20",
+    "hist_vector_21",
+    "hist_vector_22",
+    "hist_vector_23",
+    "same_lot_historical_structured_failure_count",
+    "same_lot_historical_structured_failure_rate"
+  ],
+  "lolo_features": [
+    "pattern_id",
+    "historical_structured_failure_count",
+    "historical_structured_failure_rate",
+    "historical_structured_lot_count",
+    "historical_mean_fail_records_on_structured_hits",
+    "hist_vector_1",
+    "hist_vector_2",
+    "hist_vector_3",
+    "hist_vector_4",
+    "hist_vector_5",
+    "hist_vector_6",
+    "hist_vector_7",
+    "hist_vector_8",
+    "hist_vector_9",
+    "hist_vector_10",
+    "hist_vector_11",
+    "hist_vector_12",
+    "hist_vector_13",
+    "hist_vector_14",
+    "hist_vector_15",
+    "hist_vector_16",
+    "hist_vector_17",
+    "hist_vector_18",
+    "hist_vector_19",
+    "hist_vector_20",
+    "hist_vector_21",
+    "hist_vector_22",
+    "hist_vector_23"
+  ],
+  "lodo_folds": [
+    {
+      "fold_id": "lodo:LOT_1:DIE_01",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_1",
+          "die_id": "DIE_01",
+          "lot_directory": "LOT_1_Center",
+          "die_filename": "DIE_01_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_1_DIE_01.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_1:DIE_02",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_1",
+          "die_id": "DIE_02",
+          "lot_directory": "LOT_1_Center",
+          "die_filename": "DIE_02_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_1_DIE_02.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_1:DIE_03",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_1",
+          "die_id": "DIE_03",
+          "lot_directory": "LOT_1_Center",
+          "die_filename": "DIE_03_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_1_DIE_03.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_1:DIE_04",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_1",
+          "die_id": "DIE_04",
+          "lot_directory": "LOT_1_Center",
+          "die_filename": "DIE_04_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_1_DIE_04.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_1:DIE_05",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_1",
+          "die_id": "DIE_05",
+          "lot_directory": "LOT_1_Center",
+          "die_filename": "DIE_05_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_1_DIE_05.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_1:DIE_06",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_1",
+          "die_id": "DIE_06",
+          "lot_directory": "LOT_1_Center",
+          "die_filename": "DIE_06_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_1_DIE_06.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_2:DIE_01",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_2",
+          "die_id": "DIE_01",
+          "lot_directory": "LOT_2_Donut",
+          "die_filename": "DIE_01_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_2_DIE_01.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_2:DIE_02",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_2",
+          "die_id": "DIE_02",
+          "lot_directory": "LOT_2_Donut",
+          "die_filename": "DIE_02_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_2_DIE_02.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_2:DIE_03",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_2",
+          "die_id": "DIE_03",
+          "lot_directory": "LOT_2_Donut",
+          "die_filename": "DIE_03_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_2_DIE_03.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_2:DIE_04",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_2",
+          "die_id": "DIE_04",
+          "lot_directory": "LOT_2_Donut",
+          "die_filename": "DIE_04_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_2_DIE_04.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_2:DIE_05",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_2",
+          "die_id": "DIE_05",
+          "lot_directory": "LOT_2_Donut",
+          "die_filename": "DIE_05_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_2_DIE_05.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_2:DIE_06",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_2",
+          "die_id": "DIE_06",
+          "lot_directory": "LOT_2_Donut",
+          "die_filename": "DIE_06_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_2_DIE_06.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_3:DIE_01",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_3",
+          "die_id": "DIE_01",
+          "lot_directory": "LOT_3_Edge-Loc",
+          "die_filename": "DIE_01_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_3_DIE_01.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_3:DIE_02",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_3",
+          "die_id": "DIE_02",
+          "lot_directory": "LOT_3_Edge-Loc",
+          "die_filename": "DIE_02_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_3_DIE_02.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_3:DIE_03",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_3",
+          "die_id": "DIE_03",
+          "lot_directory": "LOT_3_Edge-Loc",
+          "die_filename": "DIE_03_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_3_DIE_03.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_3:DIE_04",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_3",
+          "die_id": "DIE_04",
+          "lot_directory": "LOT_3_Edge-Loc",
+          "die_filename": "DIE_04_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_3_DIE_04.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_3:DIE_05",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_3",
+          "die_id": "DIE_05",
+          "lot_directory": "LOT_3_Edge-Loc",
+          "die_filename": "DIE_05_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_3_DIE_05.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_3:DIE_06",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_3",
+          "die_id": "DIE_06",
+          "lot_directory": "LOT_3_Edge-Loc",
+          "die_filename": "DIE_06_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_3_DIE_06.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_4:DIE_01",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_4",
+          "die_id": "DIE_01",
+          "lot_directory": "LOT_4_Edge-Ring",
+          "die_filename": "DIE_01_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_4_DIE_01.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_4:DIE_02",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_4",
+          "die_id": "DIE_02",
+          "lot_directory": "LOT_4_Edge-Ring",
+          "die_filename": "DIE_02_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_4_DIE_02.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_4:DIE_03",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_4",
+          "die_id": "DIE_03",
+          "lot_directory": "LOT_4_Edge-Ring",
+          "die_filename": "DIE_03_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_4_DIE_03.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_4:DIE_04",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_4",
+          "die_id": "DIE_04",
+          "lot_directory": "LOT_4_Edge-Ring",
+          "die_filename": "DIE_04_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_4_DIE_04.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_4:DIE_05",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_4",
+          "die_id": "DIE_05",
+          "lot_directory": "LOT_4_Edge-Ring",
+          "die_filename": "DIE_05_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_4_DIE_05.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_4:DIE_06",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_4",
+          "die_id": "DIE_06",
+          "lot_directory": "LOT_4_Edge-Ring",
+          "die_filename": "DIE_06_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_4_DIE_06.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_5:DIE_01",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_5",
+          "die_id": "DIE_01",
+          "lot_directory": "LOT_5_Local",
+          "die_filename": "DIE_01_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_5_DIE_01.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_5:DIE_02",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_5",
+          "die_id": "DIE_02",
+          "lot_directory": "LOT_5_Local",
+          "die_filename": "DIE_02_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_5_DIE_02.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_5:DIE_03",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_5",
+          "die_id": "DIE_03",
+          "lot_directory": "LOT_5_Local",
+          "die_filename": "DIE_03_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_5_DIE_03.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_5:DIE_04",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_5",
+          "die_id": "DIE_04",
+          "lot_directory": "LOT_5_Local",
+          "die_filename": "DIE_04_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_5_DIE_04.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_5:DIE_05",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_5",
+          "die_id": "DIE_05",
+          "lot_directory": "LOT_5_Local",
+          "die_filename": "DIE_05_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_5_DIE_05.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_5:DIE_06",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_5",
+          "die_id": "DIE_06",
+          "lot_directory": "LOT_5_Local",
+          "die_filename": "DIE_06_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_5_DIE_06.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_6:DIE_01",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_6",
+          "die_id": "DIE_01",
+          "lot_directory": "LOT_6_Near-Full",
+          "die_filename": "DIE_01_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_6_DIE_01.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_6:DIE_02",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_6",
+          "die_id": "DIE_02",
+          "lot_directory": "LOT_6_Near-Full",
+          "die_filename": "DIE_02_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_6_DIE_02.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_6:DIE_03",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_6",
+          "die_id": "DIE_03",
+          "lot_directory": "LOT_6_Near-Full",
+          "die_filename": "DIE_03_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_6_DIE_03.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_6:DIE_04",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_6",
+          "die_id": "DIE_04",
+          "lot_directory": "LOT_6_Near-Full",
+          "die_filename": "DIE_04_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_6_DIE_04.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_6:DIE_05",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_6",
+          "die_id": "DIE_05",
+          "lot_directory": "LOT_6_Near-Full",
+          "die_filename": "DIE_05_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_6_DIE_05.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_6:DIE_06",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_6",
+          "die_id": "DIE_06",
+          "lot_directory": "LOT_6_Near-Full",
+          "die_filename": "DIE_06_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_6_DIE_06.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_7:DIE_01",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_7",
+          "die_id": "DIE_01",
+          "lot_directory": "LOT_7_Normal",
+          "die_filename": "DIE_01_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_7_DIE_01.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_7:DIE_02",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_7",
+          "die_id": "DIE_02",
+          "lot_directory": "LOT_7_Normal",
+          "die_filename": "DIE_02_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_7_DIE_02.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_7:DIE_03",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_7",
+          "die_id": "DIE_03",
+          "lot_directory": "LOT_7_Normal",
+          "die_filename": "DIE_03_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_7_DIE_03.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_7:DIE_04",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_7",
+          "die_id": "DIE_04",
+          "lot_directory": "LOT_7_Normal",
+          "die_filename": "DIE_04_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_7_DIE_04.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_7:DIE_05",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_7",
+          "die_id": "DIE_05",
+          "lot_directory": "LOT_7_Normal",
+          "die_filename": "DIE_05_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_7_DIE_05.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_7:DIE_06",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_7",
+          "die_id": "DIE_06",
+          "lot_directory": "LOT_7_Normal",
+          "die_filename": "DIE_06_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_7_DIE_06.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_8:DIE_01",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_8",
+          "die_id": "DIE_01",
+          "lot_directory": "LOT_8_Random",
+          "die_filename": "DIE_01_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_8_DIE_01.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_8:DIE_02",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_8",
+          "die_id": "DIE_02",
+          "lot_directory": "LOT_8_Random",
+          "die_filename": "DIE_02_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_8_DIE_02.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_8:DIE_03",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_8",
+          "die_id": "DIE_03",
+          "lot_directory": "LOT_8_Random",
+          "die_filename": "DIE_03_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_8_DIE_03.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_8:DIE_04",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_8",
+          "die_id": "DIE_04",
+          "lot_directory": "LOT_8_Random",
+          "die_filename": "DIE_04_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_8_DIE_04.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_8:DIE_05",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_8",
+          "die_id": "DIE_05",
+          "lot_directory": "LOT_8_Random",
+          "die_filename": "DIE_05_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_8_DIE_05.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_8:DIE_06",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_8",
+          "die_id": "DIE_06",
+          "lot_directory": "LOT_8_Random",
+          "die_filename": "DIE_06_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_8_DIE_06.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_9:DIE_01",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_9",
+          "die_id": "DIE_01",
+          "lot_directory": "LOT_9_Scratch",
+          "die_filename": "DIE_01_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_9_DIE_01.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_9:DIE_02",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_9",
+          "die_id": "DIE_02",
+          "lot_directory": "LOT_9_Scratch",
+          "die_filename": "DIE_02_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_9_DIE_02.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_9:DIE_03",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_9",
+          "die_id": "DIE_03",
+          "lot_directory": "LOT_9_Scratch",
+          "die_filename": "DIE_03_GOOD"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_9_DIE_03.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_9:DIE_04",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_9",
+          "die_id": "DIE_04",
+          "lot_directory": "LOT_9_Scratch",
+          "die_filename": "DIE_04_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_9_DIE_04.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_9:DIE_05",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_9",
+          "die_id": "DIE_05",
+          "lot_directory": "LOT_9_Scratch",
+          "die_filename": "DIE_05_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_9_DIE_05.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_9:DIE_06",
+      "split": "lodo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_9",
+          "die_id": "DIE_06",
+          "lot_directory": "LOT_9_Scratch",
+          "die_filename": "DIE_06_FAIL"
+        }
+      ],
+      "n_history_dies": 53,
+      "n_training_rows": 10600,
+      "n_training_dies": 53,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": true,
+      "artifact": "models/phase3/lodo/lodo_LOT_9_DIE_06.joblib",
+      "trained_on_holdout": false
+    }
+  ],
+  "lolo_folds": [
+    {
+      "fold_id": "lolo:LOT_1_Center",
+      "split": "lolo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_1",
+          "die_id": "DIE_01",
+          "lot_directory": "LOT_1_Center",
+          "die_filename": "DIE_01_GOOD"
+        },
+        {
+          "lot_id": "LOT_1",
+          "die_id": "DIE_02",
+          "lot_directory": "LOT_1_Center",
+          "die_filename": "DIE_02_GOOD"
+        },
+        {
+          "lot_id": "LOT_1",
+          "die_id": "DIE_03",
+          "lot_directory": "LOT_1_Center",
+          "die_filename": "DIE_03_GOOD"
+        },
+        {
+          "lot_id": "LOT_1",
+          "die_id": "DIE_04",
+          "lot_directory": "LOT_1_Center",
+          "die_filename": "DIE_04_FAIL"
+        },
+        {
+          "lot_id": "LOT_1",
+          "die_id": "DIE_05",
+          "lot_directory": "LOT_1_Center",
+          "die_filename": "DIE_05_FAIL"
+        },
+        {
+          "lot_id": "LOT_1",
+          "die_id": "DIE_06",
+          "lot_directory": "LOT_1_Center",
+          "die_filename": "DIE_06_FAIL"
+        }
+      ],
+      "n_history_dies": 48,
+      "n_training_rows": 9600,
+      "n_training_dies": 48,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": false,
+      "artifact": "models/phase3/lolo/lolo_LOT_1_Center.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lolo:LOT_2_Donut",
+      "split": "lolo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_2",
+          "die_id": "DIE_01",
+          "lot_directory": "LOT_2_Donut",
+          "die_filename": "DIE_01_GOOD"
+        },
+        {
+          "lot_id": "LOT_2",
+          "die_id": "DIE_02",
+          "lot_directory": "LOT_2_Donut",
+          "die_filename": "DIE_02_GOOD"
+        },
+        {
+          "lot_id": "LOT_2",
+          "die_id": "DIE_03",
+          "lot_directory": "LOT_2_Donut",
+          "die_filename": "DIE_03_GOOD"
+        },
+        {
+          "lot_id": "LOT_2",
+          "die_id": "DIE_04",
+          "lot_directory": "LOT_2_Donut",
+          "die_filename": "DIE_04_FAIL"
+        },
+        {
+          "lot_id": "LOT_2",
+          "die_id": "DIE_05",
+          "lot_directory": "LOT_2_Donut",
+          "die_filename": "DIE_05_FAIL"
+        },
+        {
+          "lot_id": "LOT_2",
+          "die_id": "DIE_06",
+          "lot_directory": "LOT_2_Donut",
+          "die_filename": "DIE_06_FAIL"
+        }
+      ],
+      "n_history_dies": 48,
+      "n_training_rows": 9600,
+      "n_training_dies": 48,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": false,
+      "artifact": "models/phase3/lolo/lolo_LOT_2_Donut.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lolo:LOT_3_Edge-Loc",
+      "split": "lolo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_3",
+          "die_id": "DIE_01",
+          "lot_directory": "LOT_3_Edge-Loc",
+          "die_filename": "DIE_01_GOOD"
+        },
+        {
+          "lot_id": "LOT_3",
+          "die_id": "DIE_02",
+          "lot_directory": "LOT_3_Edge-Loc",
+          "die_filename": "DIE_02_GOOD"
+        },
+        {
+          "lot_id": "LOT_3",
+          "die_id": "DIE_03",
+          "lot_directory": "LOT_3_Edge-Loc",
+          "die_filename": "DIE_03_GOOD"
+        },
+        {
+          "lot_id": "LOT_3",
+          "die_id": "DIE_04",
+          "lot_directory": "LOT_3_Edge-Loc",
+          "die_filename": "DIE_04_FAIL"
+        },
+        {
+          "lot_id": "LOT_3",
+          "die_id": "DIE_05",
+          "lot_directory": "LOT_3_Edge-Loc",
+          "die_filename": "DIE_05_FAIL"
+        },
+        {
+          "lot_id": "LOT_3",
+          "die_id": "DIE_06",
+          "lot_directory": "LOT_3_Edge-Loc",
+          "die_filename": "DIE_06_FAIL"
+        }
+      ],
+      "n_history_dies": 48,
+      "n_training_rows": 9600,
+      "n_training_dies": 48,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": false,
+      "artifact": "models/phase3/lolo/lolo_LOT_3_Edge-Loc.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lolo:LOT_4_Edge-Ring",
+      "split": "lolo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_4",
+          "die_id": "DIE_01",
+          "lot_directory": "LOT_4_Edge-Ring",
+          "die_filename": "DIE_01_GOOD"
+        },
+        {
+          "lot_id": "LOT_4",
+          "die_id": "DIE_02",
+          "lot_directory": "LOT_4_Edge-Ring",
+          "die_filename": "DIE_02_GOOD"
+        },
+        {
+          "lot_id": "LOT_4",
+          "die_id": "DIE_03",
+          "lot_directory": "LOT_4_Edge-Ring",
+          "die_filename": "DIE_03_GOOD"
+        },
+        {
+          "lot_id": "LOT_4",
+          "die_id": "DIE_04",
+          "lot_directory": "LOT_4_Edge-Ring",
+          "die_filename": "DIE_04_FAIL"
+        },
+        {
+          "lot_id": "LOT_4",
+          "die_id": "DIE_05",
+          "lot_directory": "LOT_4_Edge-Ring",
+          "die_filename": "DIE_05_FAIL"
+        },
+        {
+          "lot_id": "LOT_4",
+          "die_id": "DIE_06",
+          "lot_directory": "LOT_4_Edge-Ring",
+          "die_filename": "DIE_06_FAIL"
+        }
+      ],
+      "n_history_dies": 48,
+      "n_training_rows": 9600,
+      "n_training_dies": 48,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": false,
+      "artifact": "models/phase3/lolo/lolo_LOT_4_Edge-Ring.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lolo:LOT_5_Local",
+      "split": "lolo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_5",
+          "die_id": "DIE_01",
+          "lot_directory": "LOT_5_Local",
+          "die_filename": "DIE_01_GOOD"
+        },
+        {
+          "lot_id": "LOT_5",
+          "die_id": "DIE_02",
+          "lot_directory": "LOT_5_Local",
+          "die_filename": "DIE_02_GOOD"
+        },
+        {
+          "lot_id": "LOT_5",
+          "die_id": "DIE_03",
+          "lot_directory": "LOT_5_Local",
+          "die_filename": "DIE_03_GOOD"
+        },
+        {
+          "lot_id": "LOT_5",
+          "die_id": "DIE_04",
+          "lot_directory": "LOT_5_Local",
+          "die_filename": "DIE_04_FAIL"
+        },
+        {
+          "lot_id": "LOT_5",
+          "die_id": "DIE_05",
+          "lot_directory": "LOT_5_Local",
+          "die_filename": "DIE_05_FAIL"
+        },
+        {
+          "lot_id": "LOT_5",
+          "die_id": "DIE_06",
+          "lot_directory": "LOT_5_Local",
+          "die_filename": "DIE_06_FAIL"
+        }
+      ],
+      "n_history_dies": 48,
+      "n_training_rows": 9600,
+      "n_training_dies": 48,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": false,
+      "artifact": "models/phase3/lolo/lolo_LOT_5_Local.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lolo:LOT_6_Near-Full",
+      "split": "lolo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_6",
+          "die_id": "DIE_01",
+          "lot_directory": "LOT_6_Near-Full",
+          "die_filename": "DIE_01_GOOD"
+        },
+        {
+          "lot_id": "LOT_6",
+          "die_id": "DIE_02",
+          "lot_directory": "LOT_6_Near-Full",
+          "die_filename": "DIE_02_GOOD"
+        },
+        {
+          "lot_id": "LOT_6",
+          "die_id": "DIE_03",
+          "lot_directory": "LOT_6_Near-Full",
+          "die_filename": "DIE_03_GOOD"
+        },
+        {
+          "lot_id": "LOT_6",
+          "die_id": "DIE_04",
+          "lot_directory": "LOT_6_Near-Full",
+          "die_filename": "DIE_04_FAIL"
+        },
+        {
+          "lot_id": "LOT_6",
+          "die_id": "DIE_05",
+          "lot_directory": "LOT_6_Near-Full",
+          "die_filename": "DIE_05_FAIL"
+        },
+        {
+          "lot_id": "LOT_6",
+          "die_id": "DIE_06",
+          "lot_directory": "LOT_6_Near-Full",
+          "die_filename": "DIE_06_FAIL"
+        }
+      ],
+      "n_history_dies": 48,
+      "n_training_rows": 9600,
+      "n_training_dies": 48,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": false,
+      "artifact": "models/phase3/lolo/lolo_LOT_6_Near-Full.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lolo:LOT_7_Normal",
+      "split": "lolo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_7",
+          "die_id": "DIE_01",
+          "lot_directory": "LOT_7_Normal",
+          "die_filename": "DIE_01_GOOD"
+        },
+        {
+          "lot_id": "LOT_7",
+          "die_id": "DIE_02",
+          "lot_directory": "LOT_7_Normal",
+          "die_filename": "DIE_02_GOOD"
+        },
+        {
+          "lot_id": "LOT_7",
+          "die_id": "DIE_03",
+          "lot_directory": "LOT_7_Normal",
+          "die_filename": "DIE_03_GOOD"
+        },
+        {
+          "lot_id": "LOT_7",
+          "die_id": "DIE_04",
+          "lot_directory": "LOT_7_Normal",
+          "die_filename": "DIE_04_FAIL"
+        },
+        {
+          "lot_id": "LOT_7",
+          "die_id": "DIE_05",
+          "lot_directory": "LOT_7_Normal",
+          "die_filename": "DIE_05_FAIL"
+        },
+        {
+          "lot_id": "LOT_7",
+          "die_id": "DIE_06",
+          "lot_directory": "LOT_7_Normal",
+          "die_filename": "DIE_06_FAIL"
+        }
+      ],
+      "n_history_dies": 48,
+      "n_training_rows": 9600,
+      "n_training_dies": 48,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": false,
+      "artifact": "models/phase3/lolo/lolo_LOT_7_Normal.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lolo:LOT_8_Random",
+      "split": "lolo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_8",
+          "die_id": "DIE_01",
+          "lot_directory": "LOT_8_Random",
+          "die_filename": "DIE_01_GOOD"
+        },
+        {
+          "lot_id": "LOT_8",
+          "die_id": "DIE_02",
+          "lot_directory": "LOT_8_Random",
+          "die_filename": "DIE_02_GOOD"
+        },
+        {
+          "lot_id": "LOT_8",
+          "die_id": "DIE_03",
+          "lot_directory": "LOT_8_Random",
+          "die_filename": "DIE_03_GOOD"
+        },
+        {
+          "lot_id": "LOT_8",
+          "die_id": "DIE_04",
+          "lot_directory": "LOT_8_Random",
+          "die_filename": "DIE_04_FAIL"
+        },
+        {
+          "lot_id": "LOT_8",
+          "die_id": "DIE_05",
+          "lot_directory": "LOT_8_Random",
+          "die_filename": "DIE_05_FAIL"
+        },
+        {
+          "lot_id": "LOT_8",
+          "die_id": "DIE_06",
+          "lot_directory": "LOT_8_Random",
+          "die_filename": "DIE_06_FAIL"
+        }
+      ],
+      "n_history_dies": 48,
+      "n_training_rows": 9600,
+      "n_training_dies": 48,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": false,
+      "artifact": "models/phase3/lolo/lolo_LOT_8_Random.joblib",
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lolo:LOT_9_Scratch",
+      "split": "lolo",
+      "held_out_dies": [
+        {
+          "lot_id": "LOT_9",
+          "die_id": "DIE_01",
+          "lot_directory": "LOT_9_Scratch",
+          "die_filename": "DIE_01_GOOD"
+        },
+        {
+          "lot_id": "LOT_9",
+          "die_id": "DIE_02",
+          "lot_directory": "LOT_9_Scratch",
+          "die_filename": "DIE_02_GOOD"
+        },
+        {
+          "lot_id": "LOT_9",
+          "die_id": "DIE_03",
+          "lot_directory": "LOT_9_Scratch",
+          "die_filename": "DIE_03_GOOD"
+        },
+        {
+          "lot_id": "LOT_9",
+          "die_id": "DIE_04",
+          "lot_directory": "LOT_9_Scratch",
+          "die_filename": "DIE_04_FAIL"
+        },
+        {
+          "lot_id": "LOT_9",
+          "die_id": "DIE_05",
+          "lot_directory": "LOT_9_Scratch",
+          "die_filename": "DIE_05_FAIL"
+        },
+        {
+          "lot_id": "LOT_9",
+          "die_id": "DIE_06",
+          "lot_directory": "LOT_9_Scratch",
+          "die_filename": "DIE_06_FAIL"
+        }
+      ],
+      "n_history_dies": 48,
+      "n_training_rows": 9600,
+      "n_training_dies": 48,
+      "training_history_excludes_held_out_dies": true,
+      "training_features_also_exclude_the_training_die": true,
+      "same_lot_features": false,
+      "artifact": "models/phase3/lolo/lolo_LOT_9_Scratch.joblib",
+      "trained_on_holdout": false
+    }
+  ],
+  "random_forest": {
+    "n_estimators": 100,
+    "max_depth": 8,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced_subsample",
+    "saved": false,
+    "reason": "Comparison only. Fold pipelines are not the persisted baseline unless selected and still not fit on the holdout."
+  }
+}

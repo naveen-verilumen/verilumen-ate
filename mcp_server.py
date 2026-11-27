@@ -86,7 +86,7 @@ from verilumen_secrets import get_shmoo_api_key
 # ─────────────────────────────────────────────────────────────────────────────
 
 SERVICE_REGISTRY: Dict[str, tuple[str, str]] = {
-    "shmoo": ("http://127.0.0.1:5000", "/api/index"),
+    "shmoo": ("http://127.0.0.1:5000", "/api/health"),
     "test_time": ("http://127.0.0.1:8787", "/api/health"),
     "dtl": ("http://127.0.0.1:8001", "/api/v1/health"),
     "retest": ("http://127.0.0.1:8002", "/health"),

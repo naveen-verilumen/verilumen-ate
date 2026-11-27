@@ -1,0 +1,239 @@
+{
+  "evaluation": "Phase 10 workflow validation",
+  "replaces_phase7_benchmark": false,
+  "hardware_execution": false,
+  "production_test_time_claim": false,
+  "passed": true,
+  "dies": {
+    "primary": {
+      "lot_id": "LOT_1",
+      "die_id": "DIE_04",
+      "catalog_index": 3
+    },
+    "secondary": {
+      "lot_id": "LOT_2",
+      "die_id": "DIE_01"
+    },
+    "synthetic_patterns": 4,
+    "frequency_example_history_dies": 53
+  },
+  "checks": {
+    "frequency_no_observations": {
+      "passed": true,
+      "policy": "frequency_adaptive",
+      "observations": 0,
+      "history_die_count": 53,
+      "agent_first_pattern_id": 81,
+      "frequency_order_first_pattern_id": 81,
+      "first_count": 15,
+      "first_rate": 0.2830188679245283,
+      "catalog_higher_pattern_id": 81,
+      "catalog_higher_count": 15,
+      "catalog_lower_pattern_id": 45,
+      "catalog_lower_count": 11,
+      "catalog_higher_rank": 1,
+      "catalog_lower_rank": 2,
+      "example_15_pattern_id": 1,
+      "example_10_pattern_id": 2,
+      "example_15_count": 15,
+      "example_10_count": 10,
+      "example_15_rank": 1,
+      "example_10_rank": 2,
+      "example_history_dies": 53
+    },
+    "ml_no_observations": {
+      "passed": true,
+      "policy": "ml_adaptive",
+      "observations": 0,
+      "first_pattern_id": 38,
+      "model_prior": 0.5735525488814316,
+      "historical_rate": 0.05660377358490566,
+      "frequency_monotonicity_imposed": false,
+      "inversion_higher_rate_pattern_id": 3,
+      "inversion_lower_rate_pattern_id": 1,
+      "omitted_policy": "ml_adaptive"
+    },
+    "pass_adaptation": {
+      "passed": true,
+      "policy": "frequency_adaptive",
+      "observed_pattern_id": 1,
+      "observation": "PASS",
+      "ranking_changed_beyond_removal": true,
+      "hidden_flip_changed_recommendation": false,
+      "remaining_order": [
+        3,
+        4,
+        2
+      ],
+      "static_removal_order": [
+        2,
+        3,
+        4
+      ]
+    },
+    "fail_adaptation": {
+      "passed": true,
+      "policy": "frequency_adaptive",
+      "observed_pattern_id": 1,
+      "observation": "FAIL",
+      "adaptive_evidence_incorporated": true,
+      "api_policy_after_fail": "frequency_adaptive",
+      "future_results_in_state": false
+    },
+    "multiple_observations": {
+      "passed": true,
+      "recommendations": [
+        1,
+        2,
+        3
+      ],
+      "observations": [
+        "FAIL",
+        "PASS",
+        "FAIL"
+      ],
+      "unique_recommendations": 3,
+      "duplicate_recommendations": 0
+    },
+    "reset": {
+      "passed": true,
+      "frequency_adaptive": {
+        "policy": "frequency_adaptive",
+        "initial_pattern_id": 81,
+        "restored_pattern_id": 81,
+        "executed_patterns": [],
+        "observations": 0
+      },
+      "ml_adaptive": {
+        "policy": "ml_adaptive",
+        "initial_pattern_id": 38,
+        "restored_pattern_id": 38,
+        "executed_patterns": [],
+        "observations": 0
+      }
+    },
+    "policy_isolation": {
+      "passed": true,
+      "ml_pattern_id": 38,
+      "frequency_pattern_id": 81,
+      "ml_executed_after_frequency_observation": 1,
+      "frequency_executed_after_ml_observation": 0
+    },
+    "session_isolation": {
+      "passed": true,
+      "policy": "frequency_adaptive",
+      "first_die": "DIE_04",
+      "second_lot": "LOT_2",
+      "second_die": "DIE_01",
+      "second_pattern_id": 81,
+      "first_executed_after_second_observation": 1,
+      "second_executed_before_its_own_observation": 0
+    },
+    "leakage": {
+      "passed": true,
+      "recommendation_before_flip": 38,
+      "recommendation_after_flip": 38,
+      "flipped_unobserved_pattern_id": 1,
+      "hidden_field_status": 400,
+      "forbidden_keys_in_response": [],
+      "evaluator_owns_structured_labels": true
+    },
+    "api": {
+      "passed": true,
+      "default_policy": "ml_adaptive",
+      "policies_reported": [
+        "ml_adaptive",
+        "frequency_adaptive",
+        "frequency_adaptive",
+        "frequency_adaptive",
+        "frequency_adaptive",
+        "frequency_adaptive"
+      ],
+      "invalid_policy_status": 400,
+      "invalid_policy_detail": "Policy must be ml_adaptive or frequency_adaptive."
+    },
+    "dashboard_contract": {
+      "passed": true,
+      "ml_prior_label": "Model Prior",
+      "frequency_prior_label": "Historical Frequency Prior",
+      "shared_labels": [
+        "Adaptive Score",
+        "Historical Structured-Failure Count",
+        "Historical Structured-Failure Rate"
+      ],
+      "ml_model_prior_display": "0.574",
+      "ml_rate_display": "3 / 53 dies (5.66%)",
+      "frequency_prior_display": "0.283",
+      "frequency_rate_display": "15 / 53 dies (28.30%)"
+    },
+    "agent_state": {
+      "passed": true,
+      "executed_patterns": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "remaining_patterns": 0,
+      "observed_results_match_executed": true,
+      "recommendation_chosen_from_remaining": true,
+      "duplicate_recommendations": 0
+    },
+    "determinism": {
+      "passed": true,
+      "synthetic_steps": 4,
+      "frequency_steps": 20,
+      "ml_steps": 20,
+      "sequences_identical": true
+    }
+  },
+  "metrics": {
+    "synthetic_complete": {
+      "label": "Phase 10 workflow validation",
+      "scenario": "synthetic_complete",
+      "policy": "frequency_adaptive",
+      "total_recommendations": 4,
+      "unique_recommendations": 4,
+      "duplicate_recommendations": 0,
+      "observed_patterns": 4,
+      "remaining_patterns": 0,
+      "structured_failures_discovered": 2,
+      "first_structured_failure_step": 1
+    },
+    "catalog_frequency_prefix": {
+      "label": "Phase 10 workflow validation",
+      "scenario": "catalog_prefix",
+      "policy": "frequency_adaptive",
+      "total_recommendations": 20,
+      "unique_recommendations": 20,
+      "duplicate_recommendations": 0,
+      "observed_patterns": 20,
+      "remaining_patterns": 180,
+      "structured_failures_discovered": 5,
+      "first_structured_failure_step": 9,
+      "cumulative_structured_failures_at_5": 0,
+      "cumulative_structured_failures_at_10": 1,
+      "cumulative_structured_failures_at_20": 5
+    },
+    "catalog_ml_prefix": {
+      "label": "Phase 10 workflow validation",
+      "scenario": "catalog_prefix",
+      "policy": "ml_adaptive",
+      "total_recommendations": 20,
+      "unique_recommendations": 20,
+      "duplicate_recommendations": 0,
+      "observed_patterns": 20,
+      "remaining_patterns": 180,
+      "structured_failures_discovered": 5,
+      "first_structured_failure_step": 6,
+      "cumulative_structured_failures_at_5": 0,
+      "cumulative_structured_failures_at_10": 4,
+      "cumulative_structured_failures_at_20": 5
+    }
+  },
+  "leakage_test_result": true,
+  "reset_correctness": true,
+  "session_isolation_result": true,
+  "policy_isolation_result": true,
+  "deterministic_replay": true
+}

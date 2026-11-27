@@ -1,0 +1,950 @@
+{
+  "model_version": "phase4-adaptive-v1",
+  "selected_method": {
+    "selected": "naive_bayes",
+    "patterns_to_50pct_naive_bayes": 56.703704,
+    "patterns_to_50pct_second_stage": 57.740741,
+    "reason": "Naive Bayes reaches 50% of structured failures in fewer patterns than the second-stage model on leave-one-die-out with the logistic prior."
+  },
+  "random_seed": 42,
+  "laplace_alpha": 1.0,
+  "bma_mismatch_probability": 0.1,
+  "second_stage_features": [
+    "logit_pre_execution_score",
+    "naive_bayes_llr",
+    "logit_history_bma",
+    "historical_vector_overlap",
+    "patterns_already_executed",
+    "current_die_observed_compare_failure_rate"
+  ],
+  "checkpoints": [
+    1,
+    5,
+    10,
+    20,
+    40
+  ],
+  "split_strategy": {
+    "primary": "leave_one_die_out",
+    "secondary": "leave_one_lot_out"
+  },
+  "no_held_out_die_in_relationship_tables": true,
+  "lodo_logistic_coefficients": [
+    {
+      "fold_id": "lodo:LOT_1:DIE_01",
+      "coefficients": [
+        -0.188957,
+        2.271755,
+        0.629239,
+        -0.302019,
+        -0.580198,
+        0.250793
+      ],
+      "intercept": -4.018296,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_1:DIE_02",
+      "coefficients": [
+        -0.188668,
+        2.27418,
+        0.629628,
+        -0.303822,
+        -0.577939,
+        0.25061
+      ],
+      "intercept": -4.021828,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_1:DIE_03",
+      "coefficients": [
+        -0.188271,
+        2.268192,
+        0.630252,
+        -0.303155,
+        -0.575712,
+        0.250058
+      ],
+      "intercept": -4.016471,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_1:DIE_04",
+      "coefficients": [
+        -0.188501,
+        2.080857,
+        0.693949,
+        -0.323213,
+        -0.510894,
+        0.244159
+      ],
+      "intercept": -4.025339,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_1:DIE_05",
+      "coefficients": [
+        -0.171938,
+        2.283812,
+        0.621855,
+        -0.29819,
+        -0.613,
+        0.243231
+      ],
+      "intercept": -4.099916,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_1:DIE_06",
+      "coefficients": [
+        -0.208255,
+        2.228045,
+        0.659452,
+        -0.303154,
+        -0.579386,
+        0.248475
+      ],
+      "intercept": -4.104692,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_2:DIE_01",
+      "coefficients": [
+        -0.188803,
+        2.274004,
+        0.629506,
+        -0.303966,
+        -0.580023,
+        0.251325
+      ],
+      "intercept": -4.021383,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_2:DIE_02",
+      "coefficients": [
+        -0.18879,
+        2.280222,
+        0.627796,
+        -0.302298,
+        -0.582361,
+        0.253498
+      ],
+      "intercept": -4.023465,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_2:DIE_03",
+      "coefficients": [
+        -0.189036,
+        2.272403,
+        0.629867,
+        -0.301879,
+        -0.580388,
+        0.250337
+      ],
+      "intercept": -4.019812,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_2:DIE_04",
+      "coefficients": [
+        -0.201459,
+        2.239364,
+        0.640637,
+        -0.321184,
+        -0.578537,
+        0.24399
+      ],
+      "intercept": -4.099646,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_2:DIE_05",
+      "coefficients": [
+        -0.204742,
+        2.266437,
+        0.637761,
+        -0.313968,
+        -0.594335,
+        0.251994
+      ],
+      "intercept": -4.117086,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_2:DIE_06",
+      "coefficients": [
+        -0.201098,
+        2.210615,
+        0.630527,
+        -0.354137,
+        -0.546573,
+        0.254128
+      ],
+      "intercept": -4.091249,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_3:DIE_01",
+      "coefficients": [
+        -0.188752,
+        2.274992,
+        0.629674,
+        -0.30277,
+        -0.580493,
+        0.251642
+      ],
+      "intercept": -4.022127,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_3:DIE_02",
+      "coefficients": [
+        -0.18863,
+        2.268476,
+        0.630258,
+        -0.301162,
+        -0.578304,
+        0.249943
+      ],
+      "intercept": -4.016635,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_3:DIE_03",
+      "coefficients": [
+        -0.189413,
+        2.284501,
+        0.628551,
+        -0.303285,
+        -0.585264,
+        0.253461
+      ],
+      "intercept": -4.027666,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_3:DIE_04",
+      "coefficients": [
+        -0.206664,
+        2.241788,
+        0.657308,
+        -0.327538,
+        -0.592553,
+        0.25779
+      ],
+      "intercept": -4.123055,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_3:DIE_05",
+      "coefficients": [
+        -0.208374,
+        2.246793,
+        0.667346,
+        -0.304326,
+        -0.588488,
+        0.248409
+      ],
+      "intercept": -4.121607,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_3:DIE_06",
+      "coefficients": [
+        -0.192675,
+        2.234583,
+        0.623914,
+        -0.319417,
+        -0.585551,
+        0.217588
+      ],
+      "intercept": -4.075625,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_4:DIE_01",
+      "coefficients": [
+        -0.188682,
+        2.274007,
+        0.62908,
+        -0.301182,
+        -0.579646,
+        0.25061
+      ],
+      "intercept": -4.019512,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_4:DIE_02",
+      "coefficients": [
+        -0.189044,
+        2.274854,
+        0.630378,
+        -0.305057,
+        -0.579082,
+        0.251457
+      ],
+      "intercept": -4.023864,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_4:DIE_03",
+      "coefficients": [
+        -0.18835,
+        2.274921,
+        0.62902,
+        -0.302967,
+        -0.579519,
+        0.251721
+      ],
+      "intercept": -4.021216,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_4:DIE_04",
+      "coefficients": [
+        -0.192287,
+        2.277366,
+        0.66553,
+        -0.312111,
+        -0.596264,
+        0.250267
+      ],
+      "intercept": -4.141281,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_4:DIE_05",
+      "coefficients": [
+        -0.205022,
+        2.215111,
+        0.643524,
+        -0.3118,
+        -0.574535,
+        0.250046
+      ],
+      "intercept": -4.086096,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_4:DIE_06",
+      "coefficients": [
+        -0.205076,
+        2.330033,
+        0.649173,
+        -0.298152,
+        -0.633604,
+        0.250209
+      ],
+      "intercept": -4.164747,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_5:DIE_01",
+      "coefficients": [
+        -0.189067,
+        2.27839,
+        0.629819,
+        -0.301042,
+        -0.582441,
+        0.251179
+      ],
+      "intercept": -4.023407,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_5:DIE_02",
+      "coefficients": [
+        -0.188665,
+        2.273199,
+        0.629946,
+        -0.303404,
+        -0.578003,
+        0.250288
+      ],
+      "intercept": -4.020527,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_5:DIE_03",
+      "coefficients": [
+        -0.18961,
+        2.285566,
+        0.629758,
+        -0.302834,
+        -0.58455,
+        0.253376
+      ],
+      "intercept": -4.029133,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_5:DIE_04",
+      "coefficients": [
+        -0.204227,
+        2.185719,
+        0.661813,
+        -0.322511,
+        -0.554847,
+        0.25109
+      ],
+      "intercept": -4.081448,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_5:DIE_05",
+      "coefficients": [
+        -0.197441,
+        2.233483,
+        0.626345,
+        -0.369883,
+        -0.559627,
+        0.269487
+      ],
+      "intercept": -4.108222,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_5:DIE_06",
+      "coefficients": [
+        -0.195642,
+        2.240675,
+        0.647153,
+        -0.325609,
+        -0.56857,
+        0.255986
+      ],
+      "intercept": -4.1127,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_6:DIE_01",
+      "coefficients": [
+        -0.189225,
+        2.280946,
+        0.629607,
+        -0.304707,
+        -0.582155,
+        0.25305
+      ],
+      "intercept": -4.025999,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_6:DIE_02",
+      "coefficients": [
+        -0.188709,
+        2.272077,
+        0.63003,
+        -0.304592,
+        -0.57714,
+        0.250473
+      ],
+      "intercept": -4.020329,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_6:DIE_03",
+      "coefficients": [
+        -0.188578,
+        2.277168,
+        0.62896,
+        -0.303498,
+        -0.5806,
+        0.25227
+      ],
+      "intercept": -4.02291,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_6:DIE_04",
+      "coefficients": [
+        -0.197197,
+        2.25144,
+        0.62598,
+        -0.298574,
+        -0.596057,
+        0.251794
+      ],
+      "intercept": -4.088886,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_6:DIE_05",
+      "coefficients": [
+        -0.202058,
+        2.239982,
+        0.640177,
+        -0.30515,
+        -0.586219,
+        0.251691
+      ],
+      "intercept": -4.097552,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_6:DIE_06",
+      "coefficients": [
+        -0.197083,
+        2.257267,
+        0.614771,
+        -0.308851,
+        -0.590981,
+        0.252883
+      ],
+      "intercept": -4.091845,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_7:DIE_01",
+      "coefficients": [
+        -0.18927,
+        2.278906,
+        0.630181,
+        -0.297072,
+        -0.584255,
+        0.2497
+      ],
+      "intercept": -4.02217,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_7:DIE_02",
+      "coefficients": [
+        -0.189593,
+        2.287375,
+        0.628967,
+        -0.301031,
+        -0.585748,
+        0.25229
+      ],
+      "intercept": -4.02832,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_7:DIE_03",
+      "coefficients": [
+        -0.189645,
+        2.281036,
+        0.629033,
+        -0.301486,
+        -0.585575,
+        0.252395
+      ],
+      "intercept": -4.025159,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_7:DIE_04",
+      "coefficients": [
+        -0.193884,
+        2.224461,
+        0.644007,
+        -0.331806,
+        -0.57198,
+        0.260612
+      ],
+      "intercept": -4.103294,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_7:DIE_05",
+      "coefficients": [
+        -0.20625,
+        2.171019,
+        0.659011,
+        -0.309642,
+        -0.549392,
+        0.248493
+      ],
+      "intercept": -4.064667,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_7:DIE_06",
+      "coefficients": [
+        -0.193757,
+        2.171369,
+        0.651872,
+        -0.315413,
+        -0.553139,
+        0.250711
+      ],
+      "intercept": -4.060916,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_8:DIE_01",
+      "coefficients": [
+        -0.189249,
+        2.274144,
+        0.629689,
+        -0.301745,
+        -0.582275,
+        0.250682
+      ],
+      "intercept": -4.021652,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_8:DIE_02",
+      "coefficients": [
+        -0.18887,
+        2.269835,
+        0.629574,
+        -0.302534,
+        -0.57924,
+        0.250191
+      ],
+      "intercept": -4.018664,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_8:DIE_03",
+      "coefficients": [
+        -0.188453,
+        2.265089,
+        0.63048,
+        -0.303212,
+        -0.574817,
+        0.249744
+      ],
+      "intercept": -4.015523,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_8:DIE_04",
+      "coefficients": [
+        -0.19452,
+        2.31083,
+        0.612814,
+        -0.335556,
+        -0.602516,
+        0.257982
+      ],
+      "intercept": -4.140661,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_8:DIE_05",
+      "coefficients": [
+        -0.204276,
+        2.261923,
+        0.639629,
+        -0.320343,
+        -0.59272,
+        0.254995
+      ],
+      "intercept": -4.121102,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_8:DIE_06",
+      "coefficients": [
+        -0.190596,
+        2.273847,
+        0.612677,
+        -0.341345,
+        -0.585809,
+        0.259691
+      ],
+      "intercept": -4.110593,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_9:DIE_01",
+      "coefficients": [
+        -0.189238,
+        2.278666,
+        0.629319,
+        -0.301133,
+        -0.584005,
+        0.251687
+      ],
+      "intercept": -4.022966,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_9:DIE_02",
+      "coefficients": [
+        -0.188658,
+        2.276787,
+        0.62886,
+        -0.300235,
+        -0.58115,
+        0.250653
+      ],
+      "intercept": -4.02055,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_9:DIE_03",
+      "coefficients": [
+        -0.18883,
+        2.2721,
+        0.630503,
+        -0.304109,
+        -0.577837,
+        0.25021
+      ],
+      "intercept": -4.020705,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_9:DIE_04",
+      "coefficients": [
+        -0.199858,
+        2.215926,
+        0.631556,
+        -0.334463,
+        -0.558205,
+        0.26055
+      ],
+      "intercept": -4.085181,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_9:DIE_05",
+      "coefficients": [
+        -0.181723,
+        2.258076,
+        0.639878,
+        -0.304777,
+        -0.606128,
+        0.253622
+      ],
+      "intercept": -4.104442,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lodo:LOT_9:DIE_06",
+      "coefficients": [
+        -0.197533,
+        2.347845,
+        0.613811,
+        -0.318534,
+        -0.617427,
+        0.251391
+      ],
+      "intercept": -4.160901,
+      "n_history_dies": 53,
+      "trained_on_holdout": false
+    }
+  ],
+  "lodo_coefficient_mean": [
+    {
+      "feature": "logit_pre_execution_score",
+      "mean_standardized_coefficient": -0.193392,
+      "std_across_folds": 0.007334
+    },
+    {
+      "feature": "naive_bayes_llr",
+      "mean_standardized_coefficient": 2.258194,
+      "std_across_folds": 0.040536
+    },
+    {
+      "feature": "logit_history_bma",
+      "mean_standardized_coefficient": 0.635379,
+      "std_across_folds": 0.014832
+    },
+    {
+      "feature": "historical_vector_overlap",
+      "mean_standardized_coefficient": -0.311034,
+      "std_across_folds": 0.014699
+    },
+    {
+      "feature": "patterns_already_executed",
+      "mean_standardized_coefficient": -0.580853,
+      "std_across_folds": 0.01795
+    },
+    {
+      "feature": "current_die_observed_compare_failure_rate",
+      "mean_standardized_coefficient": 0.251387,
+      "std_across_folds": 0.00621
+    }
+  ],
+  "lolo_logistic_coefficients": [
+    {
+      "fold_id": "lolo:LOT_1_Center",
+      "coefficients": [
+        -0.190874,
+        2.006531,
+        0.667458,
+        -0.292559,
+        -0.494897,
+        0.229898
+      ],
+      "intercept": -3.886191,
+      "n_history_dies": 48,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lolo:LOT_2_Donut",
+      "coefficients": [
+        -0.222669,
+        2.124278,
+        0.607335,
+        -0.36883,
+        -0.50342,
+        0.248133
+      ],
+      "intercept": -3.970692,
+      "n_history_dies": 48,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lolo:LOT_3_Edge-Loc",
+      "coefficients": [
+        -0.204278,
+        2.081798,
+        0.641903,
+        -0.317115,
+        -0.538785,
+        0.215112
+      ],
+      "intercept": -3.929665,
+      "n_history_dies": 48,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lolo:LOT_4_Edge-Ring",
+      "coefficients": [
+        -0.194728,
+        2.21179,
+        0.645765,
+        -0.269356,
+        -0.597439,
+        0.23746
+      ],
+      "intercept": -4.007632,
+      "n_history_dies": 48,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lolo:LOT_5_Local",
+      "coefficients": [
+        -0.215882,
+        2.075424,
+        0.633907,
+        -0.388976,
+        -0.475356,
+        0.275186
+      ],
+      "intercept": -3.965456,
+      "n_history_dies": 48,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lolo:LOT_6_Near-Full",
+      "coefficients": [
+        -0.206557,
+        2.154124,
+        0.571493,
+        -0.291387,
+        -0.555556,
+        0.254384
+      ],
+      "intercept": -3.930722,
+      "n_history_dies": 48,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lolo:LOT_7_Normal",
+      "coefficients": [
+        -0.188064,
+        1.970067,
+        0.638785,
+        -0.331555,
+        -0.460917,
+        0.258683
+      ],
+      "intercept": -3.867717,
+      "n_history_dies": 48,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lolo:LOT_8_Random",
+      "coefficients": [
+        -0.179407,
+        2.210088,
+        0.556371,
+        -0.356359,
+        -0.561487,
+        0.259235
+      ],
+      "intercept": -3.980269,
+      "n_history_dies": 48,
+      "trained_on_holdout": false
+    },
+    {
+      "fold_id": "lolo:LOT_9_Scratch",
+      "coefficients": [
+        -0.197827,
+        2.200674,
+        0.584254,
+        -0.327616,
+        -0.558301,
+        0.258812
+      ],
+      "intercept": -3.985488,
+      "n_history_dies": 48,
+      "trained_on_holdout": false
+    }
+  ]
+}

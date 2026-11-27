@@ -1,0 +1,160 @@
+{
+  "dataset": "synthetic",
+  "split": "leave_one_die_out",
+  "target": "structured_pattern_failure",
+  "production_policy_unchanged": "ml_adaptive",
+  "order_source": "reports/scoring_correction_predictions.csv",
+  "existing_metrics_source": "reports/scoring_correction_results.json",
+  "std_definition": "population standard deviation, divisor n",
+  "dies": 54,
+  "positive_dies": 27,
+  "dies_without_structured_failure": 27,
+  "methods": {
+    "sequential": {
+      "dies_evaluated": 27,
+      "mean": 3.0,
+      "median": 3.0,
+      "std": 1.440165,
+      "min": 1,
+      "max": 5
+    },
+    "random": {
+      "dies_evaluated": 27,
+      "mean": 3.481481,
+      "median": 2.0,
+      "std": 3.03523,
+      "min": 1,
+      "max": 12
+    },
+    "historical_frequency_static": {
+      "dies_evaluated": 27,
+      "mean": 4.703704,
+      "median": 1.0,
+      "std": 7.049112,
+      "min": 1,
+      "max": 25
+    },
+    "random_forest_static": {
+      "dies_evaluated": 27,
+      "mean": 5.518519,
+      "median": 5.0,
+      "std": 3.685511,
+      "min": 1,
+      "max": 16
+    },
+    "historical_frequency_naive_bayes": {
+      "dies_evaluated": 27,
+      "mean": 2.62963,
+      "median": 1.0,
+      "std": 3.187338,
+      "min": 1,
+      "max": 13
+    },
+    "random_forest_naive_bayes": {
+      "dies_evaluated": 27,
+      "mean": 4.0,
+      "median": 4.0,
+      "std": 2.211083,
+      "min": 1,
+      "max": 9
+    }
+  },
+  "existing_lodo_metrics": {
+    "sequential": {
+      "precision_at_5": 0.2,
+      "precision_at_10": 0.181481,
+      "precision_at_20": 0.17963,
+      "recall_at_5": 0.028571,
+      "recall_at_10": 0.051852,
+      "recall_at_20": 0.102646,
+      "mean_rank": 100.02328,
+      "mrr": 0.453086,
+      "patterns_to_25pct": 48.62963,
+      "patterns_to_50pct": 99.851852,
+      "patterns_to_75pct": 151.555556,
+      "patterns_to_90pct": 179.555556,
+      "patterns_to_100pct": 197.259259
+    },
+    "random": {
+      "precision_at_5": 0.237037,
+      "precision_at_10": 0.203704,
+      "precision_at_20": 0.205556,
+      "recall_at_5": 0.033862,
+      "recall_at_10": 0.058201,
+      "recall_at_20": 0.11746,
+      "mean_rank": 98.739683,
+      "mrr": 0.503867,
+      "patterns_to_25pct": 46.888889,
+      "patterns_to_50pct": 96.185185,
+      "patterns_to_75pct": 153.444444,
+      "patterns_to_90pct": 179.740741,
+      "patterns_to_100pct": 195.777778
+    },
+    "historical_frequency_static": {
+      "precision_at_5": 0.377778,
+      "precision_at_10": 0.240741,
+      "precision_at_20": 0.183333,
+      "recall_at_5": 0.053968,
+      "recall_at_10": 0.068783,
+      "recall_at_20": 0.104762,
+      "mean_rank": 105.156614,
+      "mrr": 0.658496,
+      "patterns_to_25pct": 53.111111,
+      "patterns_to_50pct": 114.37037,
+      "patterns_to_75pct": 152.592593,
+      "patterns_to_90pct": 173.037037,
+      "patterns_to_100pct": 193.666667
+    },
+    "random_forest_static": {
+      "precision_at_5": 0.162963,
+      "precision_at_10": 0.177778,
+      "precision_at_20": 0.183333,
+      "recall_at_5": 0.02328,
+      "recall_at_10": 0.050794,
+      "recall_at_20": 0.104762,
+      "mean_rank": 91.701587,
+      "mrr": 0.320921,
+      "patterns_to_25pct": 44.814815,
+      "patterns_to_50pct": 86.592593,
+      "patterns_to_75pct": 135.148148,
+      "patterns_to_90pct": 168.666667,
+      "patterns_to_100pct": 193.259259
+    },
+    "historical_frequency_naive_bayes": {
+      "precision_at_5": 0.37037,
+      "precision_at_10": 0.292593,
+      "precision_at_20": 0.316667,
+      "recall_at_5": 0.05291,
+      "recall_at_10": 0.083598,
+      "recall_at_20": 0.180952,
+      "mean_rank": 63.326984,
+      "mrr": 0.719001,
+      "patterns_to_25pct": 32.481481,
+      "patterns_to_50pct": 62.185185,
+      "patterns_to_75pct": 86.888889,
+      "patterns_to_90pct": 110.703704,
+      "patterns_to_100pct": 159.777778
+    },
+    "random_forest_naive_bayes": {
+      "precision_at_5": 0.274074,
+      "precision_at_10": 0.348148,
+      "precision_at_20": 0.362963,
+      "recall_at_5": 0.039153,
+      "recall_at_10": 0.099471,
+      "recall_at_20": 0.207407,
+      "mean_rank": 57.549206,
+      "mrr": 0.378718,
+      "patterns_to_25pct": 26.555556,
+      "patterns_to_50pct": 53.888889,
+      "patterns_to_75pct": 80.481481,
+      "patterns_to_90pct": 109.37037,
+      "patterns_to_100pct": 156.518519
+    }
+  },
+  "good_die_note": "27 dies have no structured failure. Each is reported as \"no structured failure found within 200 patterns\" and is excluded from the mean. 27 of those dies have GOOD in the filename. The filename was not an input to the metric.",
+  "interpretation": [
+    "Historical Frequency + NB reaches the first structured failure sooner (mean 2.63 versus 4.00 for RF + NB). The difference is smaller than the within-policy spread, so it is small relative to that spread.",
+    "Among the six policies, Historical Frequency + NB has the lowest mean.",
+    "Statistical significance was not calculated. This measurement does not change the production policy."
+  ]
+}

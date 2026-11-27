@@ -1,3 +1,4 @@
+import atexit
 import os
 import sys
 import subprocess
@@ -5,31 +6,140 @@ import time
 import webbrowser
 import signal
 import socket
+import shutil
 
-# Try to import psutil for cleaner process group killing
+# psutil is strongly recommended on Windows so npm/node child trees are killed
+# (shell=True / CREATE_NEW_PROCESS_GROUP orphans are otherwise common).
 try:
     import psutil
 except ImportError:
     psutil = None
+    print(
+        "[run_suite] WARNING: psutil not installed — child cleanup may leave "
+        "orphans on Windows. Install with: pip install psutil"
+    )
 
-processes = []
+processes = []  # list[subprocess.Popen]
+_cleaned = False
 
-def cleanup(sig=None, frame=None):
-    print("\nShutting down all dashboard suite services...")
-    for p in processes:
+
+SUITE_LOGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".suite_logs")
+os.makedirs(SUITE_LOGS, exist_ok=True)
+SERVICE_PORTS = [3000, 5000, 8000, 8001, 8002, 8003, 8004, 8005, 8765, 8787]
+
+
+def _npm_cmd() -> str:
+    """Resolve npm executable without requiring shell=True on Windows."""
+    for name in ("npm.cmd", "npm.exe", "npm"):
+        found = shutil.which(name)
+        if found:
+            return found
+    return "npm.cmd" if os.name == "nt" else "npm"
+
+
+def _popen(cmd, *, cwd=None, env=None, shell=False, name="proc"):
+    """Spawn a tracked child process with Windows-safe flags and file logging."""
+    log_path = os.path.join(SUITE_LOGS, f"{name}.log")
+    log_file = open(log_path, "a", encoding="utf-8", errors="replace")
+    kwargs = {
+        "cwd": cwd,
+        "env": env,
+        "shell": shell,
+        "stdout": log_file,
+        "stderr": log_file,
+    }
+    if os.name == "nt" and not shell:
+        kwargs["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP  # type: ignore[attr-defined]
+    proc = subprocess.Popen(cmd, **kwargs)
+    processes.append(proc)
+    return proc
+
+
+def _run_npm(args, *, cwd=None, env=None, name="npm"):
+    """Run npm safely across platforms, quoting Windows paths with spaces."""
+    npm = _npm_cmd()
+    if os.name == "nt":
+        quoted = f'"{npm}"' if " " in npm else npm
+        cmd_str = f"{quoted} " + " ".join(args)
+        return _popen(cmd_str, cwd=cwd, env=env, shell=True, name=name)
+    return _popen([npm] + args, cwd=cwd, env=env, name=name)
+
+
+def free_stale_ports(ports):
+    """Ensure no stale zombie processes hold our suite ports before startup."""
+    if psutil is None:
+        return
+    current_pid = os.getpid()
+    try:
+        conns = psutil.net_connections(kind="inet")
+    except Exception:
+        return
+    freed = set()
+    for conn in conns:
+        if conn.status == psutil.CONN_LISTEN and conn.laddr and conn.laddr.port in ports:
+            pid = conn.pid
+            if pid and pid != current_pid and pid not in freed:
+                freed.add(pid)
+                try:
+                    p = psutil.Process(pid)
+                    print(f"[run_suite] Freeing port {conn.laddr.port} from stale PID {pid} ({p.name()})…")
+                    _terminate_tree(pid)
+                except (psutil.NoSuchProcess, psutil.AccessDenied):
+                    pass
+    if freed:
+        time.sleep(1.0)
+
+
+def _terminate_tree(pid: int, grace_sec: float = 2.0) -> None:
+    """Terminate a process and all descendants; force-kill after grace period."""
+    if psutil is None:
         try:
-            if psutil:
-                # Kill process and all its children
-                parent = psutil.Process(p.pid)
-                for child in parent.children(recursive=True):
-                    child.terminate()
-                parent.terminate()
-            else:
-                p.terminate()
+            os.kill(pid, signal.SIGTERM)
         except Exception:
             pass
+        return
+    try:
+        parent = psutil.Process(pid)
+    except (psutil.NoSuchProcess, psutil.AccessDenied):
+        return
+    children = parent.children(recursive=True)
+    for child in children:
+        try:
+            child.terminate()
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            pass
+    try:
+        parent.terminate()
+    except (psutil.NoSuchProcess, psutil.AccessDenied):
+        pass
+    _, alive = psutil.wait_procs([parent, *children], timeout=grace_sec)
+    for leftover in alive:
+        try:
+            leftover.kill()
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            pass
+
+
+def cleanup(sig=None, frame=None):
+    global _cleaned
+    if _cleaned:
+        return
+    _cleaned = True
+    print("\nShutting down all dashboard suite services...")
+    for p in list(processes):
+        try:
+            if p.poll() is None:
+                _terminate_tree(p.pid)
+        except Exception:
+            try:
+                p.kill()
+            except Exception:
+                pass
+    processes.clear()
     print("Cleanup complete. Goodbye!")
-    sys.exit(0)
+    if sig is not None:
+        sys.exit(0)
+
 
 def wait_for_port(port, host="127.0.0.1", timeout=15):
     start_t = time.time()
@@ -41,16 +151,31 @@ def wait_for_port(port, host="127.0.0.1", timeout=15):
             time.sleep(0.5)
     return False
 
-# Register cleanup handler for Ctrl+C
+
+# Register cleanup for Ctrl+C, SIGTERM, and normal interpreter exit
 signal.signal(signal.SIGINT, cleanup)
 signal.signal(signal.SIGTERM, cleanup)
+atexit.register(cleanup)
 
 def main():
     root = os.path.dirname(os.path.abspath(__file__))
+    # Default ON: one Python process hosts hub + agent listeners on original ports.
+    # Set VERILUMEN_UNIFIED=0 for classic multi-process backends.
+    unified = os.environ.get("VERILUMEN_UNIFIED", "1").strip().lower() not in (
+        "0", "false", "no", "off",
+    )
+
     print("=" * 60)
     print("          VERILUMEN SEMICONDUCTOR DASHBOARD SUITE")
     print("=" * 60)
-    print("Starting all local microservices...")
+    print(
+        "Mode: UNIFIED single-process backends (VERILUMEN_UNIFIED=1)"
+        if unified
+        else "Mode: CLASSIC multi-process backends (VERILUMEN_UNIFIED=0)"
+    )
+
+    # Free any zombie processes holding our ports from interrupted previous runs
+    free_stale_ports(SERVICE_PORTS)
 
     shmoo_api_key = os.environ.get("SHMOO_API_KEY", "").strip()
     try:
@@ -62,275 +187,245 @@ def main():
     except Exception as exc:
         print(f"[secrets] Warning initializing Credential Manager token: {exc}")
 
-    service_env = {**os.environ, **({"SHMOO_API_KEY": shmoo_api_key} if shmoo_api_key else {})}
+    service_env = {
+        **os.environ,
+        **({"SHMOO_API_KEY": shmoo_api_key} if shmoo_api_key else {}),
+        "VERILUMEN_UNIFIED": "1" if unified else "0",
+    }
+    npm = _npm_cmd()
 
-    # 1. Start Shmoo ML Flask backend (Port 5000)
     shmoo_dir = os.path.join(root, "tools", "shmoo_ml")
-    print("\n[1/5] Starting Shmoo ML flask app on http://127.0.0.1:5000 ...")
-    try:
-        shmoo_process = subprocess.Popen(
-            [sys.executable, "run.py"],
-            cwd=shmoo_dir,
-            env=service_env,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
-        )
-        processes.append(shmoo_process)
-    except Exception as e:
-        print(f"Failed to start Shmoo ML: {e}")
-
-    # 2. Start Test Time Optimization Suite (Express Backend + Vite UI on Port 8787 / 5173)
-    test_time_dir = os.path.join(root, "tools", "test_time_opt")
-    print("[2/5] Starting Test Time Opt Suite (Node + React)...")
-    try:
-        if not os.path.exists(os.path.join(test_time_dir, "node_modules")):
-            print("Installing node_modules for test_time_opt...")
-            subprocess.run("npm install && npm install --prefix client", shell=True, cwd=test_time_dir)
-        
-        test_time_process = subprocess.Popen(
-            ["npm", "run", "dev"],
-            cwd=test_time_dir,
-            shell=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
-        )
-        processes.append(test_time_process)
-    except Exception as e:
-        print(f"Failed to start Test Time Opt: {e}")
-
-    # 3. Start ATE Frontend Next.js app (Port 3000)
+    dtl_dir = os.path.join(root, "tools", "dtl")
+    retest_dir = os.path.join(root, "tools", "retest_reduction")
+    still_dir = os.path.join(root, "still", "still", "dashboard")
+    yield_dir = os.path.join(root, "Yeild-Adivisor", "Yeild-Adivisor-main")
+    log_analyzer_dir = os.path.join(root, "log analyzer", "log analyzer", "adaptive_scan_agent")
+    ra_dir = os.path.join(root, "tools", "ra_advisor")
     ate_frontend_dir = os.path.join(root, "tools", "ate_frontend")
-    print("[3/5] Starting ATE Frontend Next.js app on http://127.0.0.1:3000 ...")
+    test_time_dir = os.path.join(root, "tools", "test_time_opt")
+
+    if unified:
+        # Fresh clones don't track dist/ (gitignored); build any missing agent SPA once.
+        spa_targets = [
+            (test_time_dir, os.path.join(test_time_dir, "client"), os.path.join(test_time_dir, "client", "dist", "index.html"), "test_time_opt"),
+            (os.path.join(dtl_dir, "frontend"), os.path.join(dtl_dir, "frontend"), os.path.join(dtl_dir, "frontend", "dist", "index.html"), "dtl"),
+            (os.path.join(retest_dir, "frontend"), os.path.join(retest_dir, "frontend"), os.path.join(retest_dir, "frontend", "dist", "index.html"), "retest"),
+            (os.path.join(yield_dir, "frontend"), os.path.join(yield_dir, "frontend"), os.path.join(yield_dir, "frontend", "dist", "index.html"), "yield"),
+            (os.path.join(log_analyzer_dir, "frontend"), os.path.join(log_analyzer_dir, "frontend"), os.path.join(log_analyzer_dir, "frontend", "dist", "index.html"), "log_analyzer"),
+        ]
+        for build_cwd, install_cwd, dist_index, label in spa_targets:
+            if os.path.isdir(build_cwd) and not os.path.isfile(dist_index):
+                print(f"[unified-ui] Building missing SPA dist for {label}...")
+                if not os.path.exists(os.path.join(install_cwd, "node_modules")):
+                    subprocess.run([npm, "install"], cwd=install_cwd, check=False)
+                if build_cwd != install_cwd and not os.path.exists(os.path.join(build_cwd, "node_modules")):
+                    subprocess.run([npm, "install"], cwd=build_cwd, check=False)
+                subprocess.run([npm, "run", "build"], cwd=build_cwd, check=False)
+
+        print("\n[unified] Starting unified_backend on http://127.0.0.1:8000")
+        print("          (companions: :5000 :8001 :8002 :8003 :8004 :8005 :8765 :8787)")
+        try:
+            _popen(
+                [
+                    sys.executable, "-m", "uvicorn", "unified_backend:app",
+                    "--host", "127.0.0.1", "--port", "8000",
+                ],
+                cwd=root,
+                env=service_env,
+                name="unified_backend",
+            )
+        except Exception as e:
+            print(f"Failed to start unified_backend: {e}")
+    else:
+        print("\n[1] Starting Shmoo ML flask app on http://127.0.0.1:5000 ...")
+        try:
+            _popen([sys.executable, "run.py"], cwd=shmoo_dir, env=service_env, name="shmoo")
+        except Exception as e:
+            print(f"Failed to start Shmoo ML: {e}")
+
+    # Test Time: in unified mode, supervised by unified_backend; in classic mode, start here
+    if not unified:
+        print("[2] Starting Test Time Opt (Express :8787)...")
+        try:
+            if not os.path.exists(os.path.join(test_time_dir, "node_modules")):
+                print("Installing node_modules for test_time_opt...")
+                subprocess.run([npm, "install"], cwd=test_time_dir, check=False)
+                subprocess.run([npm, "install", "--prefix", "client"], cwd=test_time_dir, check=False)
+            _run_npm(["run", "dev"], cwd=test_time_dir, name="test_time")
+        except Exception as e:
+            print(f"Failed to start Test Time Opt: {e}")
+
+    # ATE Next.js — the user-facing frontend process
+    print("[3] Starting ATE Frontend Next.js hub on http://127.0.0.1:3000 ...")
     try:
         if not os.path.exists(os.path.join(ate_frontend_dir, "node_modules")):
             print("Installing node_modules for ate_frontend...")
-            subprocess.run("npm install", shell=True, cwd=ate_frontend_dir)
-        
-        # Build environment file pointing to local backends
+            subprocess.run([npm, "install"], cwd=ate_frontend_dir, check=False)
+
         env_path = os.path.join(ate_frontend_dir, ".env.local")
         with open(env_path, "w") as f:
             f.write("NEXT_PUBLIC_API_BASE_URL=/api\n")
+            f.write("API_PROXY_TARGET=http://127.0.0.1:8000\n")
             f.write("NEXT_PUBLIC_WS_URL=ws://127.0.0.1:8000/ws/test-floor\n")
             f.write("NEXT_PUBLIC_KPI_M_BIST_SHMOO_URL=http://127.0.0.1:5000\n")
-            f.write("NEXT_PUBLIC_KPI_TEST_TIME_URL=http://127.0.0.1:5173\n")
-            f.write("NEXT_PUBLIC_KPI_RETEST_URL=http://127.0.0.1:5175\n")
-            f.write("NEXT_PUBLIC_KPI_DTL_URL=http://127.0.0.1:5174/three-month\n")
-            f.write("NEXT_PUBLIC_KPI_LOG_ANALYZER_URL=http://127.0.0.1:5177\n")
+            f.write("NEXT_PUBLIC_KPI_TEST_TIME_URL=http://127.0.0.1:8787\n")
+            f.write("NEXT_PUBLIC_KPI_RETEST_URL=http://127.0.0.1:8002\n")
+            f.write("NEXT_PUBLIC_KPI_DTL_URL=http://127.0.0.1:8001/three-month\n")
+            f.write("NEXT_PUBLIC_KPI_LOG_ANALYZER_URL=http://127.0.0.1:8004\n")
+            f.write("NEXT_PUBLIC_KPI_YIELD_URL=http://127.0.0.1:8003\n")
             f.write("NEXT_PUBLIC_OFFLINE=1\n")
 
-        print("  -> Starting ATE Intelligence Local Backend on http://127.0.0.1:8000 ...")
-        ate_backend_proc = subprocess.Popen(
-            [sys.executable, "ate_backend.py"],
-            cwd=ate_frontend_dir,
-            env=service_env,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
-        )
-        processes.append(ate_backend_proc)
-
-        ate_process = subprocess.Popen(
-            ["npm", "run", "dev"],
-            cwd=ate_frontend_dir,
-            shell=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
-        )
-        processes.append(ate_process)
+        if not unified:
+            print("  -> Starting ATE Intelligence Local Backend on http://127.0.0.1:8000 ...")
+            _popen([sys.executable, "ate_backend.py"], cwd=ate_frontend_dir, env=service_env, name="ate_backend")
+        _run_npm(["run", "dev"], cwd=ate_frontend_dir, name="frontend")
     except Exception as e:
         print(f"Failed to start ATE Frontend: {e}")
 
-    # 4. Start Dynamic Test Limit (DTL) FastAPI Backend (Port 8001)
-    dtl_dir = os.path.join(root, "tools", "dtl")
-    print("[4/5] Starting Dynamic Test Limits (DTL) Backend on http://127.0.0.1:8001 ...")
-    try:
-        # Add src/ folder of DTL to python path so it imports dtl_agent cleanly
-        dtl_env = {**os.environ, "PYTHONPATH": os.path.join(dtl_dir, "src")}
-        dtl_backend_process = subprocess.Popen(
-            [sys.executable, "-m", "uvicorn", "dtl_agent.api.app:create_app", "--factory", "--host", "127.0.0.1", "--port", "8001"],
-            cwd=dtl_dir,
-            env=dtl_env,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
-        )
-        processes.append(dtl_backend_process)
-    except Exception as e:
-        print(f"Failed to start DTL Backend: {e}")
-
-    # 5. Start DTL React Frontend (Port 5174)
-    dtl_frontend_dir = os.path.join(dtl_dir, "frontend")
-    print("[5/5] Starting DTL React UI on http://127.0.0.1:5174 ...")
-    try:
-        if not os.path.exists(os.path.join(dtl_frontend_dir, "node_modules")):
-            print("Installing node_modules for DTL frontend...")
-            subprocess.run("npm install", shell=True, cwd=dtl_frontend_dir)
-
-        dtl_frontend_process = subprocess.Popen(
-            ["npm", "run", "dev", "--", "--port", "5174"],
-            cwd=dtl_frontend_dir,
-            shell=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
-        )
-        processes.append(dtl_frontend_process)
-    except Exception as e:
-        print(f"Failed to start DTL Frontend: {e}")
-
-    # 6. Start Retest Benefit Prediction AI Backend (Port 8002)
-    retest_dir = os.path.join(root, "tools", "retest_reduction")
-    print("[6/6] Starting Retest AI Backend on http://127.0.0.1:8002 ...")
-    try:
-        retest_env = {**os.environ, "PYTHONPATH": os.path.join(retest_dir)}
-        retest_backend_proc = subprocess.Popen(
-            [sys.executable, "-m", "uvicorn", "retest_ai.api.main:app", "--host", "127.0.0.1", "--port", "8002"],
-            cwd=retest_dir,
-            env=retest_env,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
-        )
-        processes.append(retest_backend_proc)
-    except Exception as e:
-        print(f"Failed to start Retest AI Backend: {e}")
-
-    # 7. Start Retest AI React Frontend (Port 5175)
-    retest_frontend_dir = os.path.join(retest_dir, "frontend")
-    print("  -> Starting Retest AI React UI on http://127.0.0.1:5175 ...")
-    try:
-        if not os.path.exists(os.path.join(retest_frontend_dir, "node_modules")):
-            print("Installing node_modules for Retest AI frontend...")
-            subprocess.run("npm install", shell=True, cwd=retest_frontend_dir)
-
-        retest_frontend_proc = subprocess.Popen(
-            ["npm", "run", "dev", "--", "--port", "5175"],
-            cwd=retest_frontend_dir,
-            shell=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
-        )
-        processes.append(retest_frontend_proc)
-    except Exception as e:
-        print(f"Failed to start Retest AI Frontend: {e}")
-
-    # 8. Start STIL Test Setup & CUDA Optimization Dashboard (Port 8765)
-    still_dir = os.path.join(root, "still", "still", "dashboard")
-    print("\n[8/10] Starting STIL Test Setup Dashboard on http://127.0.0.1:8765 ...")
-    try:
-        still_proc = subprocess.Popen(
-            [sys.executable, "server.py"],
-            cwd=still_dir,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
-        )
-        processes.append(still_proc)
-    except Exception as e:
-        print(f"Failed to start STIL Test Setup Dashboard: {e}")
-
-    # 9. Start Yield Improvement Advisor Backend (Port 8003)
-    yield_dir = os.path.join(root, "Yeild-Adivisor", "Yeild-Adivisor-main")
-    print("[9/10] Starting Yield Improvement Advisor Backend on http://127.0.0.1:8003 ...")
-    try:
-        yield_env = {**os.environ, "PYTHONPATH": os.path.join(yield_dir, "src")}
-        yield_backend_proc = subprocess.Popen(
-            [sys.executable, "-m", "uvicorn", "yield_improvement.api.app:create_app", "--factory", "--host", "127.0.0.1", "--port", "8003"],
-            cwd=yield_dir,
-            env=yield_env,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
-        )
-        processes.append(yield_backend_proc)
-    except Exception as e:
-        print(f"Failed to start Yield Advisor Backend: {e}")
-
-    # 10. Start Yield Improvement Advisor React Frontend (Port 5176)
-    yield_fe_dir = os.path.join(yield_dir, "frontend")
-    print("[10/12] Starting Yield Advisor React UI on http://127.0.0.1:5176 ...")
-    try:
-        if not os.path.exists(os.path.join(yield_fe_dir, "node_modules")):
-            print("Installing node_modules for Yield Advisor frontend...")
-            subprocess.run("npm install", shell=True, cwd=yield_fe_dir)
-
-        yield_fe_proc = subprocess.Popen(
-            ["npm", "run", "dev", "--", "--port", "5176"],
-            cwd=yield_fe_dir,
-            shell=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
-        )
-        processes.append(yield_fe_proc)
-    except Exception as e:
-        print(f"Failed to start Yield Advisor Frontend: {e}")
-
-    # 11. Start Log Analyzer (Adaptive Scan Agent) Backend (Port 8004)
-    log_analyzer_dir = os.path.join(root, "log analyzer", "log analyzer", "adaptive_scan_agent")
-    if os.path.isdir(log_analyzer_dir):
-        print("[11/12] Starting Log Analyzer Backend on http://127.0.0.1:8004 ...")
+    if not unified:
+        print("[4] Starting Dynamic Test Limits (DTL) Backend on http://127.0.0.1:8001 ...")
         try:
-            log_env = {**os.environ, "PYTHONPATH": os.path.join(log_analyzer_dir, "src")}
-            log_backend_proc = subprocess.Popen(
-                [sys.executable, "-m", "uvicorn", "api.app:create_app", "--factory", "--host", "127.0.0.1", "--port", "8004"],
-                cwd=log_analyzer_dir,
-                env=log_env,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL
+            dtl_env = {**service_env, "PYTHONPATH": os.path.join(dtl_dir, "src")}
+            _popen(
+                [sys.executable, "-m", "uvicorn", "dtl_agent.api.app:create_app", "--factory",
+                 "--host", "127.0.0.1", "--port", "8001"],
+                cwd=dtl_dir,
+                env=dtl_env,
             )
-            processes.append(log_backend_proc)
         except Exception as e:
-            print(f"Failed to start Log Analyzer Backend: {e}")
+            print(f"Failed to start DTL Backend: {e}")
 
-        # 12. Start Log Analyzer React Frontend (Port 5177)
-        log_fe_dir = os.path.join(log_analyzer_dir, "frontend")
-        print("[12/12] Starting Log Analyzer React UI on http://127.0.0.1:5177 ...")
+        dtl_frontend_dir = os.path.join(dtl_dir, "frontend")
+        print("[5] Starting DTL React UI on http://127.0.0.1:5174 ...")
         try:
-            if not os.path.exists(os.path.join(log_fe_dir, "node_modules")):
-                print("Installing node_modules for Log Analyzer frontend...")
-                subprocess.run("npm install", shell=True, cwd=log_fe_dir)
-
-            log_fe_proc = subprocess.Popen(
-                ["npm", "run", "dev", "--", "--port", "5177", "--host", "127.0.0.1"],
-                cwd=log_fe_dir,
-                shell=True,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL
-            )
-            processes.append(log_fe_proc)
+            if not os.path.exists(os.path.join(dtl_frontend_dir, "node_modules")):
+                print("Installing node_modules for DTL frontend...")
+                subprocess.run([npm, "install"], cwd=dtl_frontend_dir, check=False)
+            _popen([npm, "run", "dev", "--", "--port", "5174"], cwd=dtl_frontend_dir)
         except Exception as e:
-            print(f"Failed to start Log Analyzer Frontend: {e}")
+            print(f"Failed to start DTL Frontend: {e}")
 
-    # 13. Start RA Advisor (BISR / BIRA Repair Agent) on Port 8005
-    ra_dir = os.path.join(root, "tools", "ra_advisor")
-    if os.path.isdir(ra_dir):
-        print("\nStarting RA Advisor (Memory Built-in Self-Repair) on http://127.0.0.1:8005 ...")
+        print("[6] Starting Retest AI Backend on http://127.0.0.1:8002 ...")
         try:
-            ra_env = {**os.environ, "PYTHONPATH": ra_dir}
-            ra_proc = subprocess.Popen(
-                [sys.executable, "-m", "uvicorn", "api.main:app", "--host", "127.0.0.1", "--port", "8005"],
-                cwd=ra_dir,
-                env=ra_env,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL
+            retest_env = {**service_env, "PYTHONPATH": retest_dir}
+            _popen(
+                [sys.executable, "-m", "uvicorn", "retest_ai.api.main:app",
+                 "--host", "127.0.0.1", "--port", "8002"],
+                cwd=retest_dir,
+                env=retest_env,
             )
-            processes.append(ra_proc)
         except Exception as e:
-            print(f"Failed to start RA Advisor: {e}")
+            print(f"Failed to start Retest AI Backend: {e}")
 
-    # Wait for servers to wake up
+        retest_frontend_dir = os.path.join(retest_dir, "frontend")
+        print("[7] Starting Retest AI React UI on http://127.0.0.1:5175 ...")
+        try:
+            if not os.path.exists(os.path.join(retest_frontend_dir, "node_modules")):
+                print("Installing node_modules for Retest AI frontend...")
+                subprocess.run([npm, "install"], cwd=retest_frontend_dir, check=False)
+            _popen([npm, "run", "dev", "--", "--port", "5175"], cwd=retest_frontend_dir)
+        except Exception as e:
+            print(f"Failed to start Retest AI Frontend: {e}")
+
+        print("[8] Starting STIL Test Setup Dashboard on http://127.0.0.1:8765 ...")
+        try:
+            _popen([sys.executable, "server.py"], cwd=still_dir)
+        except Exception as e:
+            print(f"Failed to start STIL Test Setup Dashboard: {e}")
+
+        print("[9] Starting Yield Improvement Advisor Backend on http://127.0.0.1:8003 ...")
+        try:
+            yield_env = {**service_env, "PYTHONPATH": os.path.join(yield_dir, "src")}
+            _popen(
+                [sys.executable, "-m", "uvicorn", "yield_improvement.api.app:create_app", "--factory",
+                 "--host", "127.0.0.1", "--port", "8003"],
+                cwd=yield_dir,
+                env=yield_env,
+            )
+        except Exception as e:
+            print(f"Failed to start Yield Advisor Backend: {e}")
+
+        yield_fe_dir = os.path.join(yield_dir, "frontend")
+        print("[10] Starting Yield Advisor React UI on http://127.0.0.1:5176 ...")
+        try:
+            if not os.path.exists(os.path.join(yield_fe_dir, "node_modules")):
+                print("Installing node_modules for Yield Advisor frontend...")
+                subprocess.run([npm, "install"], cwd=yield_fe_dir, check=False)
+            _popen([npm, "run", "dev", "--", "--port", "5176"], cwd=yield_fe_dir)
+        except Exception as e:
+            print(f"Failed to start Yield Advisor Frontend: {e}")
+
+        if os.path.isdir(log_analyzer_dir):
+            print("[11] Starting Log Analyzer Backend on http://127.0.0.1:8004 ...")
+            try:
+                log_env = {**service_env, "PYTHONPATH": os.path.join(log_analyzer_dir, "src")}
+                _popen(
+                    [sys.executable, "-m", "uvicorn", "api.app:create_app", "--factory",
+                     "--host", "127.0.0.1", "--port", "8004"],
+                    cwd=log_analyzer_dir,
+                    env=log_env,
+                )
+            except Exception as e:
+                print(f"Failed to start Log Analyzer Backend: {e}")
+
+            log_fe_dir = os.path.join(log_analyzer_dir, "frontend")
+            print("[12] Starting Log Analyzer React UI on http://127.0.0.1:5177 ...")
+            try:
+                if not os.path.exists(os.path.join(log_fe_dir, "node_modules")):
+                    print("Installing node_modules for Log Analyzer frontend...")
+                    subprocess.run([npm, "install"], cwd=log_fe_dir, check=False)
+                _popen(
+                    [npm, "run", "dev", "--", "--port", "5177", "--host", "127.0.0.1"],
+                    cwd=log_fe_dir,
+                )
+            except Exception as e:
+                print(f"Failed to start Log Analyzer Frontend: {e}")
+
+        if os.path.isdir(ra_dir):
+            print("\nStarting RA Advisor on http://127.0.0.1:8005 ...")
+            try:
+                ra_env = {**service_env, "PYTHONPATH": ra_dir}
+                _popen(
+                    [sys.executable, "-m", "uvicorn", "api.main:app",
+                     "--host", "127.0.0.1", "--port", "8005"],
+                    cwd=ra_dir,
+                    env=ra_env,
+                )
+            except Exception as e:
+                print(f"Failed to start RA Advisor: {e}")
+    else:
+        print("[unified-ui] Skipping Vite :5173–5177 — agent SPAs served from FastAPI/Express dist")
+
     print("\nWarming up servers and checking ports...")
-    wait_for_port(8000, timeout=10)
-    wait_for_port(3000, timeout=12)
-    wait_for_port(5174, timeout=15)
-    wait_for_port(5175, timeout=15)
-    wait_for_port(8765, timeout=15)
-    wait_for_port(8003, timeout=15)
-    wait_for_port(5176, timeout=15)
-    wait_for_port(8004, timeout=15)
-    wait_for_port(5177, timeout=15)
-    wait_for_port(8005, timeout=30)
+    wait_for_port(8000, timeout=30 if unified else 15)
+    wait_for_port(3000, timeout=30)
+    if unified:
+        wait_for_port(8001, timeout=20)
+        wait_for_port(8002, timeout=20)
+        wait_for_port(8765, timeout=20)
+        wait_for_port(8003, timeout=20)
+        wait_for_port(8004, timeout=20)
+        wait_for_port(8005, timeout=30)
+        wait_for_port(8787, timeout=20)
+        wait_for_port(5000, timeout=15)
+    else:
+        wait_for_port(5174, timeout=15)
+        wait_for_port(5175, timeout=15)
+        wait_for_port(8765, timeout=20)
+        wait_for_port(8003, timeout=20)
+        wait_for_port(5176, timeout=15)
+        wait_for_port(8004, timeout=20)
+        wait_for_port(5177, timeout=15)
+        wait_for_port(8005, timeout=30)
 
     print("\nOpening the central dashboard (agents open in-app from KPI cards):")
     print("  -> http://127.0.0.1:3000")
+    if unified:
+        print("  -> Unified status: http://127.0.0.1:8000/api/unified/status")
     webbrowser.open("http://127.0.0.1:3000")
 
     print("\nSuite is running. Press Ctrl+C to stop all services.")
-    
+
     while True:
         try:
             time.sleep(1)

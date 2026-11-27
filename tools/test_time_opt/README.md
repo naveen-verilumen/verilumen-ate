@@ -21,7 +21,15 @@ npm run dev
 2. Click **Run live simulation**  
 3. See full-suite vs LSTM vector memory results  
 
-No extra controls — LSTM auto-selects which patterns and how many.
+Pattern selection uses **diversity ranking** (farthest-point) on LSTM embeddings.
+Without trained weights the LSTM is a **random projection** (warning printed) — still
+usable, but not a trained neural compressor. Train optionally:
+
+```powershell
+python train_lstm_compressor.py --stil path\to\file.stil --out weights\lstm_compressor.pt
+```
+
+Weights are gitignored (`*.pt`). Set `LSTM_WEIGHTS_PATH` to override the default path.
 
 ## CLI (optional)
 

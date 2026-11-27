@@ -1,0 +1,5 @@
+pattern_id,rf_probability,rf_rank,pattern_id,historical_structured_failure_count,historical_structured_failure_rate,historical_structured_lot_count,historical_mean_fail_records_on_structured_hits,hist_vector_1,hist_vector_2,hist_vector_3,hist_vector_4,hist_vector_5,hist_vector_6,hist_vector_7,hist_vector_8,hist_vector_9,hist_vector_10,hist_vector_11,hist_vector_12,hist_vector_13,hist_vector_14,hist_vector_15,hist_vector_16,hist_vector_17,hist_vector_18,hist_vector_19,hist_vector_20,hist_vector_21,hist_vector_22,hist_vector_23,same_lot_historical_structured_failure_count,same_lot_historical_structured_failure_rate
+38,0.573552548881,1,38,3,0.0566037735849,3,69.6666666667,1,1,1,1,1,1,1,1,1,0,1,0,0,1,1,1,1,1,1,1,1,1,1,0,0
+45,0.550531820742,2,45,11,0.207547169811,8,78.1818181818,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.2
+110,0.54931530544,3,110,4,0.0754716981132,4,72.75,1,1,0,1,1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0
+100,0.266114273542,160,100,5,0.0943396226415,5,65.4,1,1,1,1,1,1,1,1,1,1,0,1,1,0,1,1,0,1,1,0,1,1,1,1,0.2

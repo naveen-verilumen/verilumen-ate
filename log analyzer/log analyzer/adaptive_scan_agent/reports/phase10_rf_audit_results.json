@@ -1,0 +1,3956 @@
+{
+  "label": "RF Explainability Audit \u2014 temporary analysis model",
+  "naive_bayes_applied": false,
+  "live_model_replaced": false,
+  "replaces_phase7_benchmark": false,
+  "lot_id": "LOT_1",
+  "die_id": "DIE_04",
+  "holdout_index": 3,
+  "history_die_count": 53,
+  "holdout_in_history": false,
+  "training_rows": 10600,
+  "feature_names": [
+    "pattern_id",
+    "historical_structured_failure_count",
+    "historical_structured_failure_rate",
+    "historical_structured_lot_count",
+    "historical_mean_fail_records_on_structured_hits",
+    "hist_vector_1",
+    "hist_vector_2",
+    "hist_vector_3",
+    "hist_vector_4",
+    "hist_vector_5",
+    "hist_vector_6",
+    "hist_vector_7",
+    "hist_vector_8",
+    "hist_vector_9",
+    "hist_vector_10",
+    "hist_vector_11",
+    "hist_vector_12",
+    "hist_vector_13",
+    "hist_vector_14",
+    "hist_vector_15",
+    "hist_vector_16",
+    "hist_vector_17",
+    "hist_vector_18",
+    "hist_vector_19",
+    "hist_vector_20",
+    "hist_vector_21",
+    "hist_vector_22",
+    "hist_vector_23",
+    "same_lot_historical_structured_failure_count",
+    "same_lot_historical_structured_failure_rate"
+  ],
+  "current_die_features": [],
+  "sklearn_version": "1.8.0",
+  "model": {
+    "n_estimators": 100,
+    "max_depth": 8,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced_subsample",
+    "random_state": 42,
+    "n_jobs": -1,
+    "imputer": "median",
+    "target": "structured_pattern_failure"
+  },
+  "focus": [
+    {
+      "pattern_id": 38,
+      "rf_probability": 0.5735525488814315,
+      "rf_rank": 1,
+      "features": {
+        "pattern_id": 38.0,
+        "historical_structured_failure_count": 3.0,
+        "historical_structured_failure_rate": 0.05660377358490566,
+        "historical_structured_lot_count": 3.0,
+        "historical_mean_fail_records_on_structured_hits": 69.66666666666667,
+        "hist_vector_1": 1.0,
+        "hist_vector_2": 1.0,
+        "hist_vector_3": 1.0,
+        "hist_vector_4": 1.0,
+        "hist_vector_5": 1.0,
+        "hist_vector_6": 1.0,
+        "hist_vector_7": 1.0,
+        "hist_vector_8": 1.0,
+        "hist_vector_9": 1.0,
+        "hist_vector_10": 0.0,
+        "hist_vector_11": 1.0,
+        "hist_vector_12": 0.0,
+        "hist_vector_13": 0.0,
+        "hist_vector_14": 1.0,
+        "hist_vector_15": 1.0,
+        "hist_vector_16": 1.0,
+        "hist_vector_17": 1.0,
+        "hist_vector_18": 1.0,
+        "hist_vector_19": 1.0,
+        "hist_vector_20": 1.0,
+        "hist_vector_21": 1.0,
+        "hist_vector_22": 1.0,
+        "hist_vector_23": 1.0,
+        "same_lot_historical_structured_failure_count": 0.0,
+        "same_lot_historical_structured_failure_rate": 0.0
+      }
+    },
+    {
+      "pattern_id": 45,
+      "rf_probability": 0.5505318207419861,
+      "rf_rank": 2,
+      "features": {
+        "pattern_id": 45.0,
+        "historical_structured_failure_count": 11.0,
+        "historical_structured_failure_rate": 0.20754716981132076,
+        "historical_structured_lot_count": 8.0,
+        "historical_mean_fail_records_on_structured_hits": 78.18181818181819,
+        "hist_vector_1": 1.0,
+        "hist_vector_2": 1.0,
+        "hist_vector_3": 1.0,
+        "hist_vector_4": 1.0,
+        "hist_vector_5": 1.0,
+        "hist_vector_6": 1.0,
+        "hist_vector_7": 1.0,
+        "hist_vector_8": 1.0,
+        "hist_vector_9": 1.0,
+        "hist_vector_10": 1.0,
+        "hist_vector_11": 1.0,
+        "hist_vector_12": 1.0,
+        "hist_vector_13": 1.0,
+        "hist_vector_14": 1.0,
+        "hist_vector_15": 1.0,
+        "hist_vector_16": 1.0,
+        "hist_vector_17": 1.0,
+        "hist_vector_18": 1.0,
+        "hist_vector_19": 1.0,
+        "hist_vector_20": 1.0,
+        "hist_vector_21": 1.0,
+        "hist_vector_22": 1.0,
+        "hist_vector_23": 1.0,
+        "same_lot_historical_structured_failure_count": 1.0,
+        "same_lot_historical_structured_failure_rate": 0.2
+      }
+    },
+    {
+      "pattern_id": 110,
+      "rf_probability": 0.5493153054396308,
+      "rf_rank": 3,
+      "features": {
+        "pattern_id": 110.0,
+        "historical_structured_failure_count": 4.0,
+        "historical_structured_failure_rate": 0.07547169811320754,
+        "historical_structured_lot_count": 4.0,
+        "historical_mean_fail_records_on_structured_hits": 72.75,
+        "hist_vector_1": 1.0,
+        "hist_vector_2": 1.0,
+        "hist_vector_3": 0.0,
+        "hist_vector_4": 1.0,
+        "hist_vector_5": 1.0,
+        "hist_vector_6": 1.0,
+        "hist_vector_7": 1.0,
+        "hist_vector_8": 1.0,
+        "hist_vector_9": 0.0,
+        "hist_vector_10": 0.0,
+        "hist_vector_11": 1.0,
+        "hist_vector_12": 1.0,
+        "hist_vector_13": 1.0,
+        "hist_vector_14": 1.0,
+        "hist_vector_15": 1.0,
+        "hist_vector_16": 1.0,
+        "hist_vector_17": 1.0,
+        "hist_vector_18": 1.0,
+        "hist_vector_19": 1.0,
+        "hist_vector_20": 1.0,
+        "hist_vector_21": 1.0,
+        "hist_vector_22": 1.0,
+        "hist_vector_23": 1.0,
+        "same_lot_historical_structured_failure_count": 0.0,
+        "same_lot_historical_structured_failure_rate": 0.0
+      }
+    },
+    {
+      "pattern_id": 100,
+      "rf_probability": 0.26611427354184836,
+      "rf_rank": 160,
+      "features": {
+        "pattern_id": 100.0,
+        "historical_structured_failure_count": 5.0,
+        "historical_structured_failure_rate": 0.09433962264150944,
+        "historical_structured_lot_count": 5.0,
+        "historical_mean_fail_records_on_structured_hits": 65.4,
+        "hist_vector_1": 1.0,
+        "hist_vector_2": 1.0,
+        "hist_vector_3": 1.0,
+        "hist_vector_4": 1.0,
+        "hist_vector_5": 1.0,
+        "hist_vector_6": 1.0,
+        "hist_vector_7": 1.0,
+        "hist_vector_8": 1.0,
+        "hist_vector_9": 1.0,
+        "hist_vector_10": 1.0,
+        "hist_vector_11": 0.0,
+        "hist_vector_12": 1.0,
+        "hist_vector_13": 1.0,
+        "hist_vector_14": 0.0,
+        "hist_vector_15": 1.0,
+        "hist_vector_16": 1.0,
+        "hist_vector_17": 0.0,
+        "hist_vector_18": 1.0,
+        "hist_vector_19": 1.0,
+        "hist_vector_20": 0.0,
+        "hist_vector_21": 1.0,
+        "hist_vector_22": 1.0,
+        "hist_vector_23": 1.0,
+        "same_lot_historical_structured_failure_count": 1.0,
+        "same_lot_historical_structured_failure_rate": 0.2
+      }
+    }
+  ],
+  "feature_importance": {
+    "wording": "Importance is how often a feature is used for tree splitting. It is not a causal effect.",
+    "rows": [
+      {
+        "feature": "historical_mean_fail_records_on_structured_hits",
+        "group": "severity",
+        "importance": 0.14017316998728654,
+        "rank": 1,
+        "cumulative_importance": 0.14017316998728654
+      },
+      {
+        "feature": "historical_structured_failure_count",
+        "group": "frequency",
+        "importance": 0.11817256175220645,
+        "rank": 2,
+        "cumulative_importance": 0.258345731739493
+      },
+      {
+        "feature": "pattern_id",
+        "group": "pattern_identity",
+        "importance": 0.10857185191154832,
+        "rank": 3,
+        "cumulative_importance": 0.3669175836510413
+      },
+      {
+        "feature": "historical_structured_failure_rate",
+        "group": "frequency",
+        "importance": 0.10321126485522188,
+        "rank": 4,
+        "cumulative_importance": 0.4701288485062632
+      },
+      {
+        "feature": "historical_structured_lot_count",
+        "group": "lot",
+        "importance": 0.08469908603329433,
+        "rank": 5,
+        "cumulative_importance": 0.5548279345395575
+      },
+      {
+        "feature": "same_lot_historical_structured_failure_rate",
+        "group": "lot",
+        "importance": 0.05731685633281927,
+        "rank": 6,
+        "cumulative_importance": 0.6121447908723767
+      },
+      {
+        "feature": "same_lot_historical_structured_failure_count",
+        "group": "lot",
+        "importance": 0.04469753839887668,
+        "rank": 7,
+        "cumulative_importance": 0.6568423292712534
+      },
+      {
+        "feature": "hist_vector_14",
+        "group": "vector",
+        "importance": 0.020696711877851017,
+        "rank": 8,
+        "cumulative_importance": 0.6775390411491045
+      },
+      {
+        "feature": "hist_vector_13",
+        "group": "vector",
+        "importance": 0.01947236398706536,
+        "rank": 9,
+        "cumulative_importance": 0.6970114051361698
+      },
+      {
+        "feature": "hist_vector_23",
+        "group": "vector",
+        "importance": 0.019031765466714527,
+        "rank": 10,
+        "cumulative_importance": 0.7160431706028842
+      },
+      {
+        "feature": "hist_vector_2",
+        "group": "vector",
+        "importance": 0.018722491286184896,
+        "rank": 11,
+        "cumulative_importance": 0.7347656618890691
+      },
+      {
+        "feature": "hist_vector_15",
+        "group": "vector",
+        "importance": 0.017392656124555348,
+        "rank": 12,
+        "cumulative_importance": 0.7521583180136244
+      },
+      {
+        "feature": "hist_vector_3",
+        "group": "vector",
+        "importance": 0.017248445508293162,
+        "rank": 13,
+        "cumulative_importance": 0.7694067635219176
+      },
+      {
+        "feature": "hist_vector_11",
+        "group": "vector",
+        "importance": 0.01715683903805097,
+        "rank": 14,
+        "cumulative_importance": 0.7865636025599686
+      },
+      {
+        "feature": "hist_vector_9",
+        "group": "vector",
+        "importance": 0.016604480665414725,
+        "rank": 15,
+        "cumulative_importance": 0.8031680832253834
+      },
+      {
+        "feature": "hist_vector_18",
+        "group": "vector",
+        "importance": 0.015934226726858684,
+        "rank": 16,
+        "cumulative_importance": 0.8191023099522421
+      },
+      {
+        "feature": "hist_vector_7",
+        "group": "vector",
+        "importance": 0.015927104821863138,
+        "rank": 17,
+        "cumulative_importance": 0.8350294147741052
+      },
+      {
+        "feature": "hist_vector_10",
+        "group": "vector",
+        "importance": 0.015332242892841191,
+        "rank": 18,
+        "cumulative_importance": 0.8503616576669464
+      },
+      {
+        "feature": "hist_vector_19",
+        "group": "vector",
+        "importance": 0.015077135371703701,
+        "rank": 19,
+        "cumulative_importance": 0.8654387930386501
+      },
+      {
+        "feature": "hist_vector_8",
+        "group": "vector",
+        "importance": 0.014720869878478758,
+        "rank": 20,
+        "cumulative_importance": 0.8801596629171289
+      },
+      {
+        "feature": "hist_vector_4",
+        "group": "vector",
+        "importance": 0.013801667721242611,
+        "rank": 21,
+        "cumulative_importance": 0.8939613306383715
+      },
+      {
+        "feature": "hist_vector_22",
+        "group": "vector",
+        "importance": 0.012746793683506105,
+        "rank": 22,
+        "cumulative_importance": 0.9067081243218775
+      },
+      {
+        "feature": "hist_vector_12",
+        "group": "vector",
+        "importance": 0.012504628052954398,
+        "rank": 23,
+        "cumulative_importance": 0.9192127523748319
+      },
+      {
+        "feature": "hist_vector_1",
+        "group": "vector",
+        "importance": 0.012260933834645158,
+        "rank": 24,
+        "cumulative_importance": 0.931473686209477
+      },
+      {
+        "feature": "hist_vector_16",
+        "group": "vector",
+        "importance": 0.012223919376343694,
+        "rank": 25,
+        "cumulative_importance": 0.9436976055858207
+      },
+      {
+        "feature": "hist_vector_21",
+        "group": "vector",
+        "importance": 0.012116223804008959,
+        "rank": 26,
+        "cumulative_importance": 0.9558138293898297
+      },
+      {
+        "feature": "hist_vector_6",
+        "group": "vector",
+        "importance": 0.011877382821093704,
+        "rank": 27,
+        "cumulative_importance": 0.9676912122109235
+      },
+      {
+        "feature": "hist_vector_5",
+        "group": "vector",
+        "importance": 0.011598186548646881,
+        "rank": 28,
+        "cumulative_importance": 0.9792893987595703
+      },
+      {
+        "feature": "hist_vector_17",
+        "group": "vector",
+        "importance": 0.011239321981200121,
+        "rank": 29,
+        "cumulative_importance": 0.9905287207407705
+      },
+      {
+        "feature": "hist_vector_20",
+        "group": "vector",
+        "importance": 0.009471279259229295,
+        "rank": 30,
+        "cumulative_importance": 0.9999999999999998
+      }
+    ],
+    "groups": {
+      "frequency": {
+        "importance": 0.22138382660742834,
+        "features": [
+          "historical_structured_failure_count",
+          "historical_structured_failure_rate"
+        ]
+      },
+      "severity": {
+        "importance": 0.14017316998728654,
+        "features": [
+          "historical_mean_fail_records_on_structured_hits"
+        ]
+      },
+      "pattern_identity": {
+        "importance": 0.10857185191154832,
+        "features": [
+          "pattern_id"
+        ]
+      },
+      "lot": {
+        "importance": 0.18671348076499028,
+        "features": [
+          "historical_structured_lot_count",
+          "same_lot_historical_structured_failure_rate",
+          "same_lot_historical_structured_failure_count"
+        ]
+      },
+      "vector": {
+        "importance": 0.3431576707287464,
+        "features": [
+          "hist_vector_14",
+          "hist_vector_13",
+          "hist_vector_23",
+          "hist_vector_2",
+          "hist_vector_15",
+          "hist_vector_3",
+          "hist_vector_11",
+          "hist_vector_9",
+          "hist_vector_18",
+          "hist_vector_7",
+          "hist_vector_10",
+          "hist_vector_19",
+          "hist_vector_8",
+          "hist_vector_4",
+          "hist_vector_22",
+          "hist_vector_12",
+          "hist_vector_1",
+          "hist_vector_16",
+          "hist_vector_21",
+          "hist_vector_6",
+          "hist_vector_5",
+          "hist_vector_17",
+          "hist_vector_20"
+        ]
+      }
+    },
+    "vector_total": 0.3431576707287464,
+    "count_plus_rate": 0.22138382660742834,
+    "strongest_feature": "historical_mean_fail_records_on_structured_hits",
+    "strongest_importance": 0.14017316998728654,
+    "by_feature": {
+      "historical_mean_fail_records_on_structured_hits": {
+        "feature": "historical_mean_fail_records_on_structured_hits",
+        "group": "severity",
+        "importance": 0.14017316998728654,
+        "rank": 1,
+        "cumulative_importance": 0.14017316998728654
+      },
+      "historical_structured_failure_count": {
+        "feature": "historical_structured_failure_count",
+        "group": "frequency",
+        "importance": 0.11817256175220645,
+        "rank": 2,
+        "cumulative_importance": 0.258345731739493
+      },
+      "pattern_id": {
+        "feature": "pattern_id",
+        "group": "pattern_identity",
+        "importance": 0.10857185191154832,
+        "rank": 3,
+        "cumulative_importance": 0.3669175836510413
+      },
+      "historical_structured_failure_rate": {
+        "feature": "historical_structured_failure_rate",
+        "group": "frequency",
+        "importance": 0.10321126485522188,
+        "rank": 4,
+        "cumulative_importance": 0.4701288485062632
+      },
+      "historical_structured_lot_count": {
+        "feature": "historical_structured_lot_count",
+        "group": "lot",
+        "importance": 0.08469908603329433,
+        "rank": 5,
+        "cumulative_importance": 0.5548279345395575
+      },
+      "same_lot_historical_structured_failure_rate": {
+        "feature": "same_lot_historical_structured_failure_rate",
+        "group": "lot",
+        "importance": 0.05731685633281927,
+        "rank": 6,
+        "cumulative_importance": 0.6121447908723767
+      },
+      "same_lot_historical_structured_failure_count": {
+        "feature": "same_lot_historical_structured_failure_count",
+        "group": "lot",
+        "importance": 0.04469753839887668,
+        "rank": 7,
+        "cumulative_importance": 0.6568423292712534
+      },
+      "hist_vector_14": {
+        "feature": "hist_vector_14",
+        "group": "vector",
+        "importance": 0.020696711877851017,
+        "rank": 8,
+        "cumulative_importance": 0.6775390411491045
+      },
+      "hist_vector_13": {
+        "feature": "hist_vector_13",
+        "group": "vector",
+        "importance": 0.01947236398706536,
+        "rank": 9,
+        "cumulative_importance": 0.6970114051361698
+      },
+      "hist_vector_23": {
+        "feature": "hist_vector_23",
+        "group": "vector",
+        "importance": 0.019031765466714527,
+        "rank": 10,
+        "cumulative_importance": 0.7160431706028842
+      },
+      "hist_vector_2": {
+        "feature": "hist_vector_2",
+        "group": "vector",
+        "importance": 0.018722491286184896,
+        "rank": 11,
+        "cumulative_importance": 0.7347656618890691
+      },
+      "hist_vector_15": {
+        "feature": "hist_vector_15",
+        "group": "vector",
+        "importance": 0.017392656124555348,
+        "rank": 12,
+        "cumulative_importance": 0.7521583180136244
+      },
+      "hist_vector_3": {
+        "feature": "hist_vector_3",
+        "group": "vector",
+        "importance": 0.017248445508293162,
+        "rank": 13,
+        "cumulative_importance": 0.7694067635219176
+      },
+      "hist_vector_11": {
+        "feature": "hist_vector_11",
+        "group": "vector",
+        "importance": 0.01715683903805097,
+        "rank": 14,
+        "cumulative_importance": 0.7865636025599686
+      },
+      "hist_vector_9": {
+        "feature": "hist_vector_9",
+        "group": "vector",
+        "importance": 0.016604480665414725,
+        "rank": 15,
+        "cumulative_importance": 0.8031680832253834
+      },
+      "hist_vector_18": {
+        "feature": "hist_vector_18",
+        "group": "vector",
+        "importance": 0.015934226726858684,
+        "rank": 16,
+        "cumulative_importance": 0.8191023099522421
+      },
+      "hist_vector_7": {
+        "feature": "hist_vector_7",
+        "group": "vector",
+        "importance": 0.015927104821863138,
+        "rank": 17,
+        "cumulative_importance": 0.8350294147741052
+      },
+      "hist_vector_10": {
+        "feature": "hist_vector_10",
+        "group": "vector",
+        "importance": 0.015332242892841191,
+        "rank": 18,
+        "cumulative_importance": 0.8503616576669464
+      },
+      "hist_vector_19": {
+        "feature": "hist_vector_19",
+        "group": "vector",
+        "importance": 0.015077135371703701,
+        "rank": 19,
+        "cumulative_importance": 0.8654387930386501
+      },
+      "hist_vector_8": {
+        "feature": "hist_vector_8",
+        "group": "vector",
+        "importance": 0.014720869878478758,
+        "rank": 20,
+        "cumulative_importance": 0.8801596629171289
+      },
+      "hist_vector_4": {
+        "feature": "hist_vector_4",
+        "group": "vector",
+        "importance": 0.013801667721242611,
+        "rank": 21,
+        "cumulative_importance": 0.8939613306383715
+      },
+      "hist_vector_22": {
+        "feature": "hist_vector_22",
+        "group": "vector",
+        "importance": 0.012746793683506105,
+        "rank": 22,
+        "cumulative_importance": 0.9067081243218775
+      },
+      "hist_vector_12": {
+        "feature": "hist_vector_12",
+        "group": "vector",
+        "importance": 0.012504628052954398,
+        "rank": 23,
+        "cumulative_importance": 0.9192127523748319
+      },
+      "hist_vector_1": {
+        "feature": "hist_vector_1",
+        "group": "vector",
+        "importance": 0.012260933834645158,
+        "rank": 24,
+        "cumulative_importance": 0.931473686209477
+      },
+      "hist_vector_16": {
+        "feature": "hist_vector_16",
+        "group": "vector",
+        "importance": 0.012223919376343694,
+        "rank": 25,
+        "cumulative_importance": 0.9436976055858207
+      },
+      "hist_vector_21": {
+        "feature": "hist_vector_21",
+        "group": "vector",
+        "importance": 0.012116223804008959,
+        "rank": 26,
+        "cumulative_importance": 0.9558138293898297
+      },
+      "hist_vector_6": {
+        "feature": "hist_vector_6",
+        "group": "vector",
+        "importance": 0.011877382821093704,
+        "rank": 27,
+        "cumulative_importance": 0.9676912122109235
+      },
+      "hist_vector_5": {
+        "feature": "hist_vector_5",
+        "group": "vector",
+        "importance": 0.011598186548646881,
+        "rank": 28,
+        "cumulative_importance": 0.9792893987595703
+      },
+      "hist_vector_17": {
+        "feature": "hist_vector_17",
+        "group": "vector",
+        "importance": 0.011239321981200121,
+        "rank": 29,
+        "cumulative_importance": 0.9905287207407705
+      },
+      "hist_vector_20": {
+        "feature": "hist_vector_20",
+        "group": "vector",
+        "importance": 0.009471279259229295,
+        "rank": 30,
+        "cumulative_importance": 0.9999999999999998
+      }
+    }
+  },
+  "trees": [
+    {
+      "pattern_id": 38,
+      "rf_probability": 0.5735525488814315,
+      "mean_tree_probability": 0.5735525488814313,
+      "min_tree_probability": 0.0,
+      "max_tree_probability": 0.9215052704859815,
+      "positive_tree_count": 77,
+      "negative_tree_count": 23,
+      "tree_count": 100,
+      "mean_minus_forest": -2.220446049250313e-16,
+      "histogram": [
+        {
+          "low": 0.0,
+          "high": 0.1,
+          "count": 4
+        },
+        {
+          "low": 0.1,
+          "high": 0.2,
+          "count": 1
+        },
+        {
+          "low": 0.2,
+          "high": 0.30000000000000004,
+          "count": 4
+        },
+        {
+          "low": 0.30000000000000004,
+          "high": 0.4,
+          "count": 5
+        },
+        {
+          "low": 0.4,
+          "high": 0.5,
+          "count": 9
+        },
+        {
+          "low": 0.5,
+          "high": 0.6000000000000001,
+          "count": 30
+        },
+        {
+          "low": 0.6000000000000001,
+          "high": 0.7000000000000001,
+          "count": 22
+        },
+        {
+          "low": 0.7000000000000001,
+          "high": 0.8,
+          "count": 15
+        },
+        {
+          "low": 0.8,
+          "high": 0.9,
+          "count": 8
+        },
+        {
+          "low": 0.9,
+          "high": 1.0,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "pattern_id": 45,
+      "rf_probability": 0.5505318207419861,
+      "mean_tree_probability": 0.5505318207419861,
+      "min_tree_probability": 0.0,
+      "max_tree_probability": 0.9349879200527121,
+      "positive_tree_count": 70,
+      "negative_tree_count": 30,
+      "tree_count": 100,
+      "mean_minus_forest": 0.0,
+      "histogram": [
+        {
+          "low": 0.0,
+          "high": 0.1,
+          "count": 20
+        },
+        {
+          "low": 0.1,
+          "high": 0.2,
+          "count": 1
+        },
+        {
+          "low": 0.2,
+          "high": 0.30000000000000004,
+          "count": 1
+        },
+        {
+          "low": 0.30000000000000004,
+          "high": 0.4,
+          "count": 4
+        },
+        {
+          "low": 0.4,
+          "high": 0.5,
+          "count": 4
+        },
+        {
+          "low": 0.5,
+          "high": 0.6000000000000001,
+          "count": 11
+        },
+        {
+          "low": 0.6000000000000001,
+          "high": 0.7000000000000001,
+          "count": 16
+        },
+        {
+          "low": 0.7000000000000001,
+          "high": 0.8,
+          "count": 20
+        },
+        {
+          "low": 0.8,
+          "high": 0.9,
+          "count": 19
+        },
+        {
+          "low": 0.9,
+          "high": 1.0,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "pattern_id": 110,
+      "rf_probability": 0.5493153054396308,
+      "mean_tree_probability": 0.5493153054396307,
+      "min_tree_probability": 0.0,
+      "max_tree_probability": 0.8671111111111114,
+      "positive_tree_count": 73,
+      "negative_tree_count": 27,
+      "tree_count": 100,
+      "mean_minus_forest": -1.1102230246251565e-16,
+      "histogram": [
+        {
+          "low": 0.0,
+          "high": 0.1,
+          "count": 3
+        },
+        {
+          "low": 0.1,
+          "high": 0.2,
+          "count": 0
+        },
+        {
+          "low": 0.2,
+          "high": 0.30000000000000004,
+          "count": 1
+        },
+        {
+          "low": 0.30000000000000004,
+          "high": 0.4,
+          "count": 7
+        },
+        {
+          "low": 0.4,
+          "high": 0.5,
+          "count": 16
+        },
+        {
+          "low": 0.5,
+          "high": 0.6000000000000001,
+          "count": 41
+        },
+        {
+          "low": 0.6000000000000001,
+          "high": 0.7000000000000001,
+          "count": 20
+        },
+        {
+          "low": 0.7000000000000001,
+          "high": 0.8,
+          "count": 9
+        },
+        {
+          "low": 0.8,
+          "high": 0.9,
+          "count": 3
+        },
+        {
+          "low": 0.9,
+          "high": 1.0,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "pattern_id": 100,
+      "rf_probability": 0.26611427354184836,
+      "mean_tree_probability": 0.2661142735418483,
+      "min_tree_probability": 0.0,
+      "max_tree_probability": 0.6674868430045792,
+      "positive_tree_count": 7,
+      "negative_tree_count": 93,
+      "tree_count": 100,
+      "mean_minus_forest": -5.551115123125783e-17,
+      "histogram": [
+        {
+          "low": 0.0,
+          "high": 0.1,
+          "count": 16
+        },
+        {
+          "low": 0.1,
+          "high": 0.2,
+          "count": 14
+        },
+        {
+          "low": 0.2,
+          "high": 0.30000000000000004,
+          "count": 28
+        },
+        {
+          "low": 0.30000000000000004,
+          "high": 0.4,
+          "count": 28
+        },
+        {
+          "low": 0.4,
+          "high": 0.5,
+          "count": 7
+        },
+        {
+          "low": 0.5,
+          "high": 0.6000000000000001,
+          "count": 5
+        },
+        {
+          "low": 0.6000000000000001,
+          "high": 0.7000000000000001,
+          "count": 2
+        },
+        {
+          "low": 0.7000000000000001,
+          "high": 0.8,
+          "count": 0
+        },
+        {
+          "low": 0.8,
+          "high": 0.9,
+          "count": 0
+        },
+        {
+          "low": 0.9,
+          "high": 1.0,
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "decision_paths": {
+    "wording": "A feature that appears often was used along the decision path. That is not a statement that the feature caused the prediction.",
+    "patterns": {
+      "38": [
+        {
+          "feature": "historical_mean_fail_records_on_structured_hits",
+          "group": "severity",
+          "sample_value": 69.66666666666667,
+          "trees_using_feature": 77,
+          "threshold_min": 41.5,
+          "threshold_median": 69.91666793823242,
+          "threshold_max": 91.33333206176758,
+          "splits_with_value_above_threshold": 37
+        },
+        {
+          "feature": "historical_structured_failure_rate",
+          "group": "frequency",
+          "sample_value": 0.05660377358490566,
+          "trees_using_feature": 72,
+          "threshold_min": 0.048076923936605453,
+          "threshold_median": 0.06730769388377666,
+          "threshold_max": 0.18269231170415878,
+          "splits_with_value_above_threshold": 22
+        },
+        {
+          "feature": "historical_structured_failure_count",
+          "group": "frequency",
+          "sample_value": 3.0,
+          "trees_using_feature": 69,
+          "threshold_min": 0.5,
+          "threshold_median": 3.5,
+          "threshold_max": 9.5,
+          "splits_with_value_above_threshold": 18
+        },
+        {
+          "feature": "historical_structured_lot_count",
+          "group": "lot",
+          "sample_value": 3.0,
+          "trees_using_feature": 66,
+          "threshold_min": 1.5,
+          "threshold_median": 3.5,
+          "threshold_max": 6.5,
+          "splits_with_value_above_threshold": 29
+        },
+        {
+          "feature": "pattern_id",
+          "group": "pattern_identity",
+          "sample_value": 38.0,
+          "trees_using_feature": 56,
+          "threshold_min": 3.5,
+          "threshold_median": 104.5,
+          "threshold_max": 199.5,
+          "splits_with_value_above_threshold": 14
+        },
+        {
+          "feature": "same_lot_historical_structured_failure_count",
+          "group": "lot",
+          "sample_value": 0.0,
+          "trees_using_feature": 48,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 1.5,
+          "splits_with_value_above_threshold": 0
+        },
+        {
+          "feature": "same_lot_historical_structured_failure_rate",
+          "group": "lot",
+          "sample_value": 0.0,
+          "trees_using_feature": 47,
+          "threshold_min": 0.10000000149011612,
+          "threshold_median": 0.10000000149011612,
+          "threshold_max": 0.22500000149011612,
+          "splits_with_value_above_threshold": 0
+        },
+        {
+          "feature": "hist_vector_14",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 25,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 25
+        },
+        {
+          "feature": "hist_vector_13",
+          "group": "vector",
+          "sample_value": 0.0,
+          "trees_using_feature": 24,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 0
+        },
+        {
+          "feature": "hist_vector_9",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 22,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 22
+        },
+        {
+          "feature": "hist_vector_3",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 21,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 21
+        },
+        {
+          "feature": "hist_vector_7",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 21,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 21
+        },
+        {
+          "feature": "hist_vector_10",
+          "group": "vector",
+          "sample_value": 0.0,
+          "trees_using_feature": 19,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 0
+        },
+        {
+          "feature": "hist_vector_16",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 18,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 18
+        },
+        {
+          "feature": "hist_vector_18",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 17,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 17
+        },
+        {
+          "feature": "hist_vector_19",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 17,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 17
+        },
+        {
+          "feature": "hist_vector_11",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 16,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 16
+        },
+        {
+          "feature": "hist_vector_23",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 16,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 16
+        },
+        {
+          "feature": "hist_vector_15",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 15,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 15
+        },
+        {
+          "feature": "hist_vector_1",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 14,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 14
+        },
+        {
+          "feature": "hist_vector_17",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 14,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 14
+        },
+        {
+          "feature": "hist_vector_8",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 14,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 14
+        },
+        {
+          "feature": "hist_vector_12",
+          "group": "vector",
+          "sample_value": 0.0,
+          "trees_using_feature": 13,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 0
+        },
+        {
+          "feature": "hist_vector_4",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 12,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 12
+        },
+        {
+          "feature": "hist_vector_5",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 11,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 11
+        },
+        {
+          "feature": "hist_vector_2",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 10,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 10
+        },
+        {
+          "feature": "hist_vector_21",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 10,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 10
+        },
+        {
+          "feature": "hist_vector_22",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 10,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 10
+        },
+        {
+          "feature": "hist_vector_20",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 9,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 9
+        },
+        {
+          "feature": "hist_vector_6",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 7,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 7
+        }
+      ],
+      "45": [
+        {
+          "feature": "historical_structured_failure_count",
+          "group": "frequency",
+          "sample_value": 11.0,
+          "trees_using_feature": 101,
+          "threshold_min": 3.5,
+          "threshold_median": 9.5,
+          "threshold_max": 14.5,
+          "splits_with_value_above_threshold": 69
+        },
+        {
+          "feature": "historical_structured_failure_rate",
+          "group": "frequency",
+          "sample_value": 0.20754716981132076,
+          "trees_using_feature": 86,
+          "threshold_min": 0.06730769388377666,
+          "threshold_median": 0.18269231170415878,
+          "threshold_max": 0.2788461595773697,
+          "splits_with_value_above_threshold": 61
+        },
+        {
+          "feature": "historical_mean_fail_records_on_structured_hits",
+          "group": "severity",
+          "sample_value": 78.18181818181819,
+          "trees_using_feature": 67,
+          "threshold_min": 47.16666603088379,
+          "threshold_median": 75.2023811340332,
+          "threshold_max": 91.1875,
+          "splits_with_value_above_threshold": 56
+        },
+        {
+          "feature": "historical_structured_lot_count",
+          "group": "lot",
+          "sample_value": 8.0,
+          "trees_using_feature": 67,
+          "threshold_min": 1.5,
+          "threshold_median": 6.0,
+          "threshold_max": 8.5,
+          "splits_with_value_above_threshold": 48
+        },
+        {
+          "feature": "same_lot_historical_structured_failure_rate",
+          "group": "lot",
+          "sample_value": 0.2,
+          "trees_using_feature": 64,
+          "threshold_min": 0.10000000149011612,
+          "threshold_median": 0.10000000149011612,
+          "threshold_max": 0.5000000149011612,
+          "splits_with_value_above_threshold": 37
+        },
+        {
+          "feature": "same_lot_historical_structured_failure_count",
+          "group": "lot",
+          "sample_value": 1.0,
+          "trees_using_feature": 60,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 2.5,
+          "splits_with_value_above_threshold": 33
+        },
+        {
+          "feature": "pattern_id",
+          "group": "pattern_identity",
+          "sample_value": 45.0,
+          "trees_using_feature": 50,
+          "threshold_min": 3.5,
+          "threshold_median": 82.25,
+          "threshold_max": 199.5,
+          "splits_with_value_above_threshold": 9
+        },
+        {
+          "feature": "hist_vector_10",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 12,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 12
+        },
+        {
+          "feature": "hist_vector_9",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 9,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 9
+        },
+        {
+          "feature": "hist_vector_12",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 8,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 8
+        },
+        {
+          "feature": "hist_vector_13",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 8,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 8
+        },
+        {
+          "feature": "hist_vector_23",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 8,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 8
+        },
+        {
+          "feature": "hist_vector_19",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 7,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 7
+        },
+        {
+          "feature": "hist_vector_20",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 7,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 7
+        },
+        {
+          "feature": "hist_vector_1",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 6,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 6
+        },
+        {
+          "feature": "hist_vector_21",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 6,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 6
+        },
+        {
+          "feature": "hist_vector_6",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 6,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 6
+        },
+        {
+          "feature": "hist_vector_11",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 5,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 5
+        },
+        {
+          "feature": "hist_vector_18",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 5,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 5
+        },
+        {
+          "feature": "hist_vector_2",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 5,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 5
+        },
+        {
+          "feature": "hist_vector_3",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 5,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 5
+        },
+        {
+          "feature": "hist_vector_4",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 5,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 5
+        },
+        {
+          "feature": "hist_vector_16",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 4,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 4
+        },
+        {
+          "feature": "hist_vector_17",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 4,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 4
+        },
+        {
+          "feature": "hist_vector_22",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 4,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 4
+        },
+        {
+          "feature": "hist_vector_7",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 4,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 4
+        },
+        {
+          "feature": "hist_vector_14",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 3,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 3
+        },
+        {
+          "feature": "hist_vector_15",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 3,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 3
+        },
+        {
+          "feature": "hist_vector_5",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 1,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 1
+        },
+        {
+          "feature": "hist_vector_8",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 1,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 1
+        }
+      ],
+      "110": [
+        {
+          "feature": "historical_mean_fail_records_on_structured_hits",
+          "group": "severity",
+          "sample_value": 72.75,
+          "trees_using_feature": 87,
+          "threshold_min": 46.0,
+          "threshold_median": 70.0999984741211,
+          "threshold_max": 91.25,
+          "splits_with_value_above_threshold": 62
+        },
+        {
+          "feature": "historical_structured_failure_count",
+          "group": "frequency",
+          "sample_value": 4.0,
+          "trees_using_feature": 74,
+          "threshold_min": 0.5,
+          "threshold_median": 4.5,
+          "threshold_max": 10.5,
+          "splits_with_value_above_threshold": 33
+        },
+        {
+          "feature": "historical_structured_failure_rate",
+          "group": "frequency",
+          "sample_value": 0.07547169811320754,
+          "trees_using_feature": 71,
+          "threshold_min": 0.048076923936605453,
+          "threshold_median": 0.08653846383094788,
+          "threshold_max": 0.18269231170415878,
+          "splits_with_value_above_threshold": 35
+        },
+        {
+          "feature": "historical_structured_lot_count",
+          "group": "lot",
+          "sample_value": 4.0,
+          "trees_using_feature": 69,
+          "threshold_min": 1.5,
+          "threshold_median": 3.5,
+          "threshold_max": 6.5,
+          "splits_with_value_above_threshold": 41
+        },
+        {
+          "feature": "pattern_id",
+          "group": "pattern_identity",
+          "sample_value": 110.0,
+          "trees_using_feature": 55,
+          "threshold_min": 3.5,
+          "threshold_median": 96.5,
+          "threshold_max": 199.5,
+          "splits_with_value_above_threshold": 29
+        },
+        {
+          "feature": "same_lot_historical_structured_failure_rate",
+          "group": "lot",
+          "sample_value": 0.0,
+          "trees_using_feature": 46,
+          "threshold_min": 0.10000000149011612,
+          "threshold_median": 0.10000000149011612,
+          "threshold_max": 0.22500000149011612,
+          "splits_with_value_above_threshold": 0
+        },
+        {
+          "feature": "same_lot_historical_structured_failure_count",
+          "group": "lot",
+          "sample_value": 0.0,
+          "trees_using_feature": 43,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 1.5,
+          "splits_with_value_above_threshold": 0
+        },
+        {
+          "feature": "hist_vector_14",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 28,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 28
+        },
+        {
+          "feature": "hist_vector_8",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 21,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 21
+        },
+        {
+          "feature": "hist_vector_9",
+          "group": "vector",
+          "sample_value": 0.0,
+          "trees_using_feature": 21,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 0
+        },
+        {
+          "feature": "hist_vector_13",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 20,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 20
+        },
+        {
+          "feature": "hist_vector_19",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 20,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 20
+        },
+        {
+          "feature": "hist_vector_18",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 19,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 19
+        },
+        {
+          "feature": "hist_vector_23",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 18,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 18
+        },
+        {
+          "feature": "hist_vector_7",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 18,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 18
+        },
+        {
+          "feature": "hist_vector_11",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 17,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 17
+        },
+        {
+          "feature": "hist_vector_1",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 16,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 16
+        },
+        {
+          "feature": "hist_vector_15",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 15,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 15
+        },
+        {
+          "feature": "hist_vector_10",
+          "group": "vector",
+          "sample_value": 0.0,
+          "trees_using_feature": 14,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 0
+        },
+        {
+          "feature": "hist_vector_20",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 14,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 14
+        },
+        {
+          "feature": "hist_vector_3",
+          "group": "vector",
+          "sample_value": 0.0,
+          "trees_using_feature": 14,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 0
+        },
+        {
+          "feature": "hist_vector_21",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 13,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 13
+        },
+        {
+          "feature": "hist_vector_4",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 13,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 13
+        },
+        {
+          "feature": "hist_vector_5",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 13,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 13
+        },
+        {
+          "feature": "hist_vector_22",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 12,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 12
+        },
+        {
+          "feature": "hist_vector_16",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 11,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 11
+        },
+        {
+          "feature": "hist_vector_6",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 9,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 9
+        },
+        {
+          "feature": "hist_vector_2",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 8,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 8
+        },
+        {
+          "feature": "hist_vector_17",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 7,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 7
+        },
+        {
+          "feature": "hist_vector_12",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 3,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 3
+        }
+      ],
+      "100": [
+        {
+          "feature": "historical_mean_fail_records_on_structured_hits",
+          "group": "severity",
+          "sample_value": 65.4,
+          "trees_using_feature": 87,
+          "threshold_min": 47.16666603088379,
+          "threshold_median": 68.57500076293945,
+          "threshold_max": 96.125,
+          "splits_with_value_above_threshold": 42
+        },
+        {
+          "feature": "historical_structured_failure_count",
+          "group": "frequency",
+          "sample_value": 5.0,
+          "trees_using_feature": 84,
+          "threshold_min": 0.5,
+          "threshold_median": 7.5,
+          "threshold_max": 9.5,
+          "splits_with_value_above_threshold": 29
+        },
+        {
+          "feature": "pattern_id",
+          "group": "pattern_identity",
+          "sample_value": 100.0,
+          "trees_using_feature": 74,
+          "threshold_min": 3.5,
+          "threshold_median": 122.0,
+          "threshold_max": 199.5,
+          "splits_with_value_above_threshold": 31
+        },
+        {
+          "feature": "same_lot_historical_structured_failure_rate",
+          "group": "lot",
+          "sample_value": 0.2,
+          "trees_using_feature": 74,
+          "threshold_min": 0.10000000149011612,
+          "threshold_median": 0.10000000149011612,
+          "threshold_max": 0.32500000298023224,
+          "splits_with_value_above_threshold": 41
+        },
+        {
+          "feature": "historical_structured_failure_rate",
+          "group": "frequency",
+          "sample_value": 0.09433962264150944,
+          "trees_using_feature": 70,
+          "threshold_min": 0.028846154920756817,
+          "threshold_median": 0.14423077553510666,
+          "threshold_max": 0.18269231170415878,
+          "splits_with_value_above_threshold": 17
+        },
+        {
+          "feature": "historical_structured_lot_count",
+          "group": "lot",
+          "sample_value": 5.0,
+          "trees_using_feature": 65,
+          "threshold_min": 1.5,
+          "threshold_median": 4.5,
+          "threshold_max": 8.5,
+          "splits_with_value_above_threshold": 44
+        },
+        {
+          "feature": "same_lot_historical_structured_failure_count",
+          "group": "lot",
+          "sample_value": 1.0,
+          "trees_using_feature": 57,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 1.5,
+          "splits_with_value_above_threshold": 46
+        },
+        {
+          "feature": "hist_vector_10",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 21,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 21
+        },
+        {
+          "feature": "hist_vector_11",
+          "group": "vector",
+          "sample_value": 0.0,
+          "trees_using_feature": 19,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 0
+        },
+        {
+          "feature": "hist_vector_23",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 19,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 19
+        },
+        {
+          "feature": "hist_vector_18",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 17,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 17
+        },
+        {
+          "feature": "hist_vector_1",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 14,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 14
+        },
+        {
+          "feature": "hist_vector_15",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 14,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 14
+        },
+        {
+          "feature": "hist_vector_6",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 14,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 14
+        },
+        {
+          "feature": "hist_vector_9",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 14,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 14
+        },
+        {
+          "feature": "hist_vector_14",
+          "group": "vector",
+          "sample_value": 0.0,
+          "trees_using_feature": 13,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 0
+        },
+        {
+          "feature": "hist_vector_2",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 12,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 12
+        },
+        {
+          "feature": "hist_vector_21",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 12,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 12
+        },
+        {
+          "feature": "hist_vector_3",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 12,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 12
+        },
+        {
+          "feature": "hist_vector_8",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 12,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 12
+        },
+        {
+          "feature": "hist_vector_17",
+          "group": "vector",
+          "sample_value": 0.0,
+          "trees_using_feature": 11,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 0
+        },
+        {
+          "feature": "hist_vector_19",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 11,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 11
+        },
+        {
+          "feature": "hist_vector_12",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 9,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 9
+        },
+        {
+          "feature": "hist_vector_13",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 9,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 9
+        },
+        {
+          "feature": "hist_vector_16",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 9,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 9
+        },
+        {
+          "feature": "hist_vector_7",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 9,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 9
+        },
+        {
+          "feature": "hist_vector_5",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 8,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 8
+        },
+        {
+          "feature": "hist_vector_20",
+          "group": "vector",
+          "sample_value": 0.0,
+          "trees_using_feature": 7,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 0
+        },
+        {
+          "feature": "hist_vector_22",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 6,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 6
+        },
+        {
+          "feature": "hist_vector_4",
+          "group": "vector",
+          "sample_value": 1.0,
+          "trees_using_feature": 6,
+          "threshold_min": 0.5,
+          "threshold_median": 0.5,
+          "threshold_max": 0.5,
+          "splits_with_value_above_threshold": 6
+        }
+      ]
+    },
+    "p38_versus_p100": [
+      {
+        "feature": "same_lot_historical_structured_failure_rate",
+        "p38_trees": 47,
+        "p100_trees": 74,
+        "difference_p38_minus_p100": -27
+      },
+      {
+        "feature": "pattern_id",
+        "p38_trees": 56,
+        "p100_trees": 74,
+        "difference_p38_minus_p100": -18
+      },
+      {
+        "feature": "hist_vector_13",
+        "p38_trees": 24,
+        "p100_trees": 9,
+        "difference_p38_minus_p100": 15
+      },
+      {
+        "feature": "historical_structured_failure_count",
+        "p38_trees": 69,
+        "p100_trees": 84,
+        "difference_p38_minus_p100": -15
+      },
+      {
+        "feature": "hist_vector_14",
+        "p38_trees": 25,
+        "p100_trees": 13,
+        "difference_p38_minus_p100": 12
+      },
+      {
+        "feature": "hist_vector_7",
+        "p38_trees": 21,
+        "p100_trees": 9,
+        "difference_p38_minus_p100": 12
+      },
+      {
+        "feature": "historical_mean_fail_records_on_structured_hits",
+        "p38_trees": 77,
+        "p100_trees": 87,
+        "difference_p38_minus_p100": -10
+      },
+      {
+        "feature": "hist_vector_16",
+        "p38_trees": 18,
+        "p100_trees": 9,
+        "difference_p38_minus_p100": 9
+      },
+      {
+        "feature": "hist_vector_3",
+        "p38_trees": 21,
+        "p100_trees": 12,
+        "difference_p38_minus_p100": 9
+      },
+      {
+        "feature": "same_lot_historical_structured_failure_count",
+        "p38_trees": 48,
+        "p100_trees": 57,
+        "difference_p38_minus_p100": -9
+      },
+      {
+        "feature": "hist_vector_9",
+        "p38_trees": 22,
+        "p100_trees": 14,
+        "difference_p38_minus_p100": 8
+      },
+      {
+        "feature": "hist_vector_6",
+        "p38_trees": 7,
+        "p100_trees": 14,
+        "difference_p38_minus_p100": -7
+      }
+    ]
+  },
+  "shap": {
+    "available": true,
+    "wording": "SHAP values describe the model output under SHAP's assumptions. They are not physical causes.",
+    "patterns": [
+      {
+        "pattern_id": 38,
+        "contributions": [
+          {
+            "feature": "historical_structured_failure_rate",
+            "feature_value": 0.05660377358490566,
+            "shap_contribution": 0.037155480080334743,
+            "absolute_contribution": 0.037155480080334743,
+            "rank": 1
+          },
+          {
+            "feature": "historical_structured_failure_count",
+            "feature_value": 3.0,
+            "shap_contribution": 0.035154998038457036,
+            "absolute_contribution": 0.035154998038457036,
+            "rank": 2
+          },
+          {
+            "feature": "historical_structured_lot_count",
+            "feature_value": 3.0,
+            "shap_contribution": 0.029970337483108074,
+            "absolute_contribution": 0.029970337483108074,
+            "rank": 3
+          },
+          {
+            "feature": "same_lot_historical_structured_failure_count",
+            "feature_value": 0.0,
+            "shap_contribution": 0.023365175670734734,
+            "absolute_contribution": 0.023365175670734734,
+            "rank": 4
+          },
+          {
+            "feature": "same_lot_historical_structured_failure_rate",
+            "feature_value": 0.0,
+            "shap_contribution": 0.020882850207776176,
+            "absolute_contribution": 0.020882850207776176,
+            "rank": 5
+          },
+          {
+            "feature": "historical_mean_fail_records_on_structured_hits",
+            "feature_value": 69.66666666666667,
+            "shap_contribution": -0.020581380930848173,
+            "absolute_contribution": 0.020581380930848173,
+            "rank": 6
+          },
+          {
+            "feature": "hist_vector_13",
+            "feature_value": 0.0,
+            "shap_contribution": 0.01970153817201417,
+            "absolute_contribution": 0.01970153817201417,
+            "rank": 7
+          },
+          {
+            "feature": "hist_vector_10",
+            "feature_value": 0.0,
+            "shap_contribution": -0.010608111566134839,
+            "absolute_contribution": 0.010608111566134839,
+            "rank": 8
+          },
+          {
+            "feature": "pattern_id",
+            "feature_value": 38.0,
+            "shap_contribution": -0.009619945884068918,
+            "absolute_contribution": 0.009619945884068918,
+            "rank": 9
+          },
+          {
+            "feature": "hist_vector_18",
+            "feature_value": 1.0,
+            "shap_contribution": -0.006910226719264045,
+            "absolute_contribution": 0.006910226719264045,
+            "rank": 10
+          },
+          {
+            "feature": "hist_vector_16",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0065190380244266365,
+            "absolute_contribution": 0.0065190380244266365,
+            "rank": 11
+          },
+          {
+            "feature": "hist_vector_9",
+            "feature_value": 1.0,
+            "shap_contribution": -0.006339406591655536,
+            "absolute_contribution": 0.006339406591655536,
+            "rank": 12
+          },
+          {
+            "feature": "hist_vector_22",
+            "feature_value": 1.0,
+            "shap_contribution": -0.005687323510950996,
+            "absolute_contribution": 0.005687323510950996,
+            "rank": 13
+          },
+          {
+            "feature": "hist_vector_12",
+            "feature_value": 0.0,
+            "shap_contribution": -0.005208704934214312,
+            "absolute_contribution": 0.005208704934214312,
+            "rank": 14
+          },
+          {
+            "feature": "hist_vector_23",
+            "feature_value": 1.0,
+            "shap_contribution": -0.004271045990707396,
+            "absolute_contribution": 0.004271045990707396,
+            "rank": 15
+          },
+          {
+            "feature": "hist_vector_21",
+            "feature_value": 1.0,
+            "shap_contribution": -0.004171708203391864,
+            "absolute_contribution": 0.004171708203391864,
+            "rank": 16
+          },
+          {
+            "feature": "hist_vector_4",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0038670773069946146,
+            "absolute_contribution": 0.0038670773069946146,
+            "rank": 17
+          },
+          {
+            "feature": "hist_vector_19",
+            "feature_value": 1.0,
+            "shap_contribution": -0.003660193637246025,
+            "absolute_contribution": 0.003660193637246025,
+            "rank": 18
+          },
+          {
+            "feature": "hist_vector_3",
+            "feature_value": 1.0,
+            "shap_contribution": -0.003366693857081904,
+            "absolute_contribution": 0.003366693857081904,
+            "rank": 19
+          },
+          {
+            "feature": "hist_vector_14",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0033269943080870214,
+            "absolute_contribution": 0.0033269943080870214,
+            "rank": 20
+          },
+          {
+            "feature": "hist_vector_15",
+            "feature_value": 1.0,
+            "shap_contribution": 0.002167912127142803,
+            "absolute_contribution": 0.002167912127142803,
+            "rank": 21
+          },
+          {
+            "feature": "hist_vector_11",
+            "feature_value": 1.0,
+            "shap_contribution": 0.001432617163279368,
+            "absolute_contribution": 0.001432617163279368,
+            "rank": 22
+          },
+          {
+            "feature": "hist_vector_6",
+            "feature_value": 1.0,
+            "shap_contribution": -0.00116247257464635,
+            "absolute_contribution": 0.00116247257464635,
+            "rank": 23
+          },
+          {
+            "feature": "hist_vector_2",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0008538337983634944,
+            "absolute_contribution": 0.0008538337983634944,
+            "rank": 24
+          },
+          {
+            "feature": "hist_vector_20",
+            "feature_value": 1.0,
+            "shap_contribution": 0.0007486678335496054,
+            "absolute_contribution": 0.0007486678335496054,
+            "rank": 25
+          },
+          {
+            "feature": "hist_vector_5",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0007029234830517029,
+            "absolute_contribution": 0.0007029234830517029,
+            "rank": 26
+          },
+          {
+            "feature": "hist_vector_7",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0004321144561749804,
+            "absolute_contribution": 0.0004321144561749804,
+            "rank": 27
+          },
+          {
+            "feature": "hist_vector_8",
+            "feature_value": 1.0,
+            "shap_contribution": 0.00022256968149865773,
+            "absolute_contribution": 0.00022256968149865773,
+            "rank": 28
+          },
+          {
+            "feature": "hist_vector_17",
+            "feature_value": 1.0,
+            "shap_contribution": 0.00013416619093226367,
+            "absolute_contribution": 0.00013416619093226367,
+            "rank": 29
+          },
+          {
+            "feature": "hist_vector_1",
+            "feature_value": 1.0,
+            "shap_contribution": -9.456799009348737e-05,
+            "absolute_contribution": 9.456799009348737e-05,
+            "rank": 30
+          }
+        ]
+      },
+      {
+        "pattern_id": 45,
+        "contributions": [
+          {
+            "feature": "historical_structured_failure_rate",
+            "feature_value": 0.20754716981132076,
+            "shap_contribution": 0.03709454018037127,
+            "absolute_contribution": 0.03709454018037127,
+            "rank": 1
+          },
+          {
+            "feature": "historical_structured_failure_count",
+            "feature_value": 11.0,
+            "shap_contribution": 0.03443182676552108,
+            "absolute_contribution": 0.03443182676552108,
+            "rank": 2
+          },
+          {
+            "feature": "same_lot_historical_structured_failure_rate",
+            "feature_value": 0.2,
+            "shap_contribution": -0.01898637272961321,
+            "absolute_contribution": 0.01898637272961321,
+            "rank": 3
+          },
+          {
+            "feature": "same_lot_historical_structured_failure_count",
+            "feature_value": 1.0,
+            "shap_contribution": -0.01832343153435233,
+            "absolute_contribution": 0.01832343153435233,
+            "rank": 4
+          },
+          {
+            "feature": "historical_structured_lot_count",
+            "feature_value": 8.0,
+            "shap_contribution": -0.014439582353399897,
+            "absolute_contribution": 0.014439582353399897,
+            "rank": 5
+          },
+          {
+            "feature": "historical_mean_fail_records_on_structured_hits",
+            "feature_value": 78.18181818181819,
+            "shap_contribution": 0.01428741291787179,
+            "absolute_contribution": 0.01428741291787179,
+            "rank": 6
+          },
+          {
+            "feature": "hist_vector_1",
+            "feature_value": 1.0,
+            "shap_contribution": 0.0040056464146573005,
+            "absolute_contribution": 0.0040056464146573005,
+            "rank": 7
+          },
+          {
+            "feature": "pattern_id",
+            "feature_value": 45.0,
+            "shap_contribution": -0.003310904226841656,
+            "absolute_contribution": 0.003310904226841656,
+            "rank": 8
+          },
+          {
+            "feature": "hist_vector_19",
+            "feature_value": 1.0,
+            "shap_contribution": 0.002311169481684125,
+            "absolute_contribution": 0.002311169481684125,
+            "rank": 9
+          },
+          {
+            "feature": "hist_vector_3",
+            "feature_value": 1.0,
+            "shap_contribution": 0.0021745657285773116,
+            "absolute_contribution": 0.0021745657285773116,
+            "rank": 10
+          },
+          {
+            "feature": "hist_vector_9",
+            "feature_value": 1.0,
+            "shap_contribution": 0.0021484844900575215,
+            "absolute_contribution": 0.0021484844900575215,
+            "rank": 11
+          },
+          {
+            "feature": "hist_vector_17",
+            "feature_value": 1.0,
+            "shap_contribution": 0.00164813939421847,
+            "absolute_contribution": 0.00164813939421847,
+            "rank": 12
+          },
+          {
+            "feature": "hist_vector_12",
+            "feature_value": 1.0,
+            "shap_contribution": 0.001437083250113898,
+            "absolute_contribution": 0.001437083250113898,
+            "rank": 13
+          },
+          {
+            "feature": "hist_vector_21",
+            "feature_value": 1.0,
+            "shap_contribution": 0.0012318809440308044,
+            "absolute_contribution": 0.0012318809440308044,
+            "rank": 14
+          },
+          {
+            "feature": "hist_vector_4",
+            "feature_value": 1.0,
+            "shap_contribution": 0.0011581886579828922,
+            "absolute_contribution": 0.0011581886579828922,
+            "rank": 15
+          },
+          {
+            "feature": "hist_vector_2",
+            "feature_value": 1.0,
+            "shap_contribution": 0.0009609650712384796,
+            "absolute_contribution": 0.0009609650712384796,
+            "rank": 16
+          },
+          {
+            "feature": "hist_vector_15",
+            "feature_value": 1.0,
+            "shap_contribution": 0.0009073772612932834,
+            "absolute_contribution": 0.0009073772612932834,
+            "rank": 17
+          },
+          {
+            "feature": "hist_vector_10",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0008959531322202532,
+            "absolute_contribution": 0.0008959531322202532,
+            "rank": 18
+          },
+          {
+            "feature": "hist_vector_7",
+            "feature_value": 1.0,
+            "shap_contribution": 0.0007690435153251375,
+            "absolute_contribution": 0.0007690435153251375,
+            "rank": 19
+          },
+          {
+            "feature": "hist_vector_20",
+            "feature_value": 1.0,
+            "shap_contribution": 0.0007339027901519391,
+            "absolute_contribution": 0.0007339027901519391,
+            "rank": 20
+          },
+          {
+            "feature": "hist_vector_14",
+            "feature_value": 1.0,
+            "shap_contribution": 0.0006987220914423544,
+            "absolute_contribution": 0.0006987220914423544,
+            "rank": 21
+          },
+          {
+            "feature": "hist_vector_23",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0006046406219029039,
+            "absolute_contribution": 0.0006046406219029039,
+            "rank": 22
+          },
+          {
+            "feature": "hist_vector_6",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0005915835297712308,
+            "absolute_contribution": 0.0005915835297712308,
+            "rank": 23
+          },
+          {
+            "feature": "hist_vector_5",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0005799042636312765,
+            "absolute_contribution": 0.0005799042636312765,
+            "rank": 24
+          },
+          {
+            "feature": "hist_vector_8",
+            "feature_value": 1.0,
+            "shap_contribution": 0.0005063012419486139,
+            "absolute_contribution": 0.0005063012419486139,
+            "rank": 25
+          },
+          {
+            "feature": "hist_vector_11",
+            "feature_value": 1.0,
+            "shap_contribution": 0.000484821127246666,
+            "absolute_contribution": 0.000484821127246666,
+            "rank": 26
+          },
+          {
+            "feature": "hist_vector_13",
+            "feature_value": 1.0,
+            "shap_contribution": 0.0004377973014084202,
+            "absolute_contribution": 0.0004377973014084202,
+            "rank": 27
+          },
+          {
+            "feature": "hist_vector_16",
+            "feature_value": 1.0,
+            "shap_contribution": 0.00036867412559182973,
+            "absolute_contribution": 0.00036867412559182973,
+            "rank": 28
+          },
+          {
+            "feature": "hist_vector_22",
+            "feature_value": 1.0,
+            "shap_contribution": 0.00023500756655384943,
+            "absolute_contribution": 0.00023500756655384943,
+            "rank": 29
+          },
+          {
+            "feature": "hist_vector_18",
+            "feature_value": 1.0,
+            "shap_contribution": 0.0002326428164264416,
+            "absolute_contribution": 0.0002326428164264416,
+            "rank": 30
+          }
+        ]
+      },
+      {
+        "pattern_id": 110,
+        "contributions": [
+          {
+            "feature": "same_lot_historical_structured_failure_count",
+            "feature_value": 0.0,
+            "shap_contribution": 0.022796137035849286,
+            "absolute_contribution": 0.022796137035849286,
+            "rank": 1
+          },
+          {
+            "feature": "same_lot_historical_structured_failure_rate",
+            "feature_value": 0.0,
+            "shap_contribution": 0.02277123245357515,
+            "absolute_contribution": 0.02277123245357515,
+            "rank": 2
+          },
+          {
+            "feature": "historical_mean_fail_records_on_structured_hits",
+            "feature_value": 72.75,
+            "shap_contribution": 0.01774114874702039,
+            "absolute_contribution": 0.01774114874702039,
+            "rank": 3
+          },
+          {
+            "feature": "hist_vector_10",
+            "feature_value": 0.0,
+            "shap_contribution": 0.017691339491648358,
+            "absolute_contribution": 0.017691339491648358,
+            "rank": 4
+          },
+          {
+            "feature": "hist_vector_9",
+            "feature_value": 0.0,
+            "shap_contribution": 0.01366360765272219,
+            "absolute_contribution": 0.01366360765272219,
+            "rank": 5
+          },
+          {
+            "feature": "hist_vector_3",
+            "feature_value": 0.0,
+            "shap_contribution": -0.011998878677886737,
+            "absolute_contribution": 0.011998878677886737,
+            "rank": 6
+          },
+          {
+            "feature": "hist_vector_23",
+            "feature_value": 1.0,
+            "shap_contribution": -0.008423381935943181,
+            "absolute_contribution": 0.008423381935943181,
+            "rank": 7
+          },
+          {
+            "feature": "pattern_id",
+            "feature_value": 110.0,
+            "shap_contribution": -0.006356314819115041,
+            "absolute_contribution": 0.006356314819115041,
+            "rank": 8
+          },
+          {
+            "feature": "hist_vector_13",
+            "feature_value": 1.0,
+            "shap_contribution": -0.005774371234897335,
+            "absolute_contribution": 0.005774371234897335,
+            "rank": 9
+          },
+          {
+            "feature": "hist_vector_14",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0057118959705896545,
+            "absolute_contribution": 0.0057118959705896545,
+            "rank": 10
+          },
+          {
+            "feature": "hist_vector_18",
+            "feature_value": 1.0,
+            "shap_contribution": -0.005488121317046494,
+            "absolute_contribution": 0.005488121317046494,
+            "rank": 11
+          },
+          {
+            "feature": "hist_vector_19",
+            "feature_value": 1.0,
+            "shap_contribution": 0.005118930017903632,
+            "absolute_contribution": 0.005118930017903632,
+            "rank": 12
+          },
+          {
+            "feature": "hist_vector_1",
+            "feature_value": 1.0,
+            "shap_contribution": 0.004334089171921934,
+            "absolute_contribution": 0.004334089171921934,
+            "rank": 13
+          },
+          {
+            "feature": "historical_structured_lot_count",
+            "feature_value": 4.0,
+            "shap_contribution": 0.0037687288077906133,
+            "absolute_contribution": 0.0037687288077906133,
+            "rank": 14
+          },
+          {
+            "feature": "hist_vector_16",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0035193297665396155,
+            "absolute_contribution": 0.0035193297665396155,
+            "rank": 15
+          },
+          {
+            "feature": "historical_structured_failure_rate",
+            "feature_value": 0.07547169811320754,
+            "shap_contribution": -0.0034852896375130063,
+            "absolute_contribution": 0.0034852896375130063,
+            "rank": 16
+          },
+          {
+            "feature": "hist_vector_22",
+            "feature_value": 1.0,
+            "shap_contribution": -0.00204400857432372,
+            "absolute_contribution": 0.00204400857432372,
+            "rank": 17
+          },
+          {
+            "feature": "hist_vector_8",
+            "feature_value": 1.0,
+            "shap_contribution": -0.001691520271200156,
+            "absolute_contribution": 0.001691520271200156,
+            "rank": 18
+          },
+          {
+            "feature": "hist_vector_21",
+            "feature_value": 1.0,
+            "shap_contribution": -0.001584134615678176,
+            "absolute_contribution": 0.001584134615678176,
+            "rank": 19
+          },
+          {
+            "feature": "hist_vector_20",
+            "feature_value": 1.0,
+            "shap_contribution": 0.0012211046762013657,
+            "absolute_contribution": 0.0012211046762013657,
+            "rank": 20
+          },
+          {
+            "feature": "hist_vector_4",
+            "feature_value": 1.0,
+            "shap_contribution": -0.001125859308182478,
+            "absolute_contribution": 0.001125859308182478,
+            "rank": 21
+          },
+          {
+            "feature": "hist_vector_2",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0009645874820069239,
+            "absolute_contribution": 0.0009645874820069239,
+            "rank": 22
+          },
+          {
+            "feature": "hist_vector_17",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0005859302760738003,
+            "absolute_contribution": 0.0005859302760738003,
+            "rank": 23
+          },
+          {
+            "feature": "hist_vector_5",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0005092495329518104,
+            "absolute_contribution": 0.0005092495329518104,
+            "rank": 24
+          },
+          {
+            "feature": "historical_structured_failure_count",
+            "feature_value": 4.0,
+            "shap_contribution": -0.0003392155922492486,
+            "absolute_contribution": 0.0003392155922492486,
+            "rank": 25
+          },
+          {
+            "feature": "hist_vector_15",
+            "feature_value": 1.0,
+            "shap_contribution": -0.00023689644954053856,
+            "absolute_contribution": 0.00023689644954053856,
+            "rank": 26
+          },
+          {
+            "feature": "hist_vector_6",
+            "feature_value": 1.0,
+            "shap_contribution": -0.00016787013251350427,
+            "absolute_contribution": 0.00016787013251350427,
+            "rank": 27
+          },
+          {
+            "feature": "hist_vector_12",
+            "feature_value": 1.0,
+            "shap_contribution": 9.895343712062233e-05,
+            "absolute_contribution": 9.895343712062233e-05,
+            "rank": 28
+          },
+          {
+            "feature": "hist_vector_11",
+            "feature_value": 1.0,
+            "shap_contribution": 8.58156209989511e-05,
+            "absolute_contribution": 8.58156209989511e-05,
+            "rank": 29
+          },
+          {
+            "feature": "hist_vector_7",
+            "feature_value": 1.0,
+            "shap_contribution": 3.1073921123508515e-05,
+            "absolute_contribution": 3.1073921123508515e-05,
+            "rank": 30
+          }
+        ]
+      },
+      {
+        "pattern_id": 100,
+        "contributions": [
+          {
+            "feature": "same_lot_historical_structured_failure_count",
+            "feature_value": 1.0,
+            "shap_contribution": -0.04123071619365919,
+            "absolute_contribution": 0.04123071619365919,
+            "rank": 1
+          },
+          {
+            "feature": "historical_structured_failure_count",
+            "feature_value": 5.0,
+            "shap_contribution": -0.033274456507877956,
+            "absolute_contribution": 0.033274456507877956,
+            "rank": 2
+          },
+          {
+            "feature": "same_lot_historical_structured_failure_rate",
+            "feature_value": 0.2,
+            "shap_contribution": -0.03263907083594973,
+            "absolute_contribution": 0.03263907083594973,
+            "rank": 3
+          },
+          {
+            "feature": "historical_mean_fail_records_on_structured_hits",
+            "feature_value": 65.4,
+            "shap_contribution": -0.03261332806883902,
+            "absolute_contribution": 0.03261332806883902,
+            "rank": 4
+          },
+          {
+            "feature": "historical_structured_failure_rate",
+            "feature_value": 0.09433962264150944,
+            "shap_contribution": -0.027672377074617924,
+            "absolute_contribution": 0.027672377074617924,
+            "rank": 5
+          },
+          {
+            "feature": "historical_structured_lot_count",
+            "feature_value": 5.0,
+            "shap_contribution": -0.025717508291328288,
+            "absolute_contribution": 0.025717508291328288,
+            "rank": 6
+          },
+          {
+            "feature": "hist_vector_14",
+            "feature_value": 0.0,
+            "shap_contribution": -0.016198369664161823,
+            "absolute_contribution": 0.016198369664161823,
+            "rank": 7
+          },
+          {
+            "feature": "pattern_id",
+            "feature_value": 100.0,
+            "shap_contribution": -0.01455502657965216,
+            "absolute_contribution": 0.01455502657965216,
+            "rank": 8
+          },
+          {
+            "feature": "hist_vector_11",
+            "feature_value": 0.0,
+            "shap_contribution": 0.012557288648847805,
+            "absolute_contribution": 0.012557288648847805,
+            "rank": 9
+          },
+          {
+            "feature": "hist_vector_23",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0050818311051966806,
+            "absolute_contribution": 0.0050818311051966806,
+            "rank": 10
+          },
+          {
+            "feature": "hist_vector_15",
+            "feature_value": 1.0,
+            "shap_contribution": 0.003859656278908537,
+            "absolute_contribution": 0.003859656278908537,
+            "rank": 11
+          },
+          {
+            "feature": "hist_vector_13",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0037177582382670396,
+            "absolute_contribution": 0.0037177582382670396,
+            "rank": 12
+          },
+          {
+            "feature": "hist_vector_18",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0035886005235960584,
+            "absolute_contribution": 0.0035886005235960584,
+            "rank": 13
+          },
+          {
+            "feature": "hist_vector_20",
+            "feature_value": 0.0,
+            "shap_contribution": -0.0030936799709165444,
+            "absolute_contribution": 0.0030936799709165444,
+            "rank": 14
+          },
+          {
+            "feature": "hist_vector_19",
+            "feature_value": 1.0,
+            "shap_contribution": 0.002588196032533665,
+            "absolute_contribution": 0.002588196032533665,
+            "rank": 15
+          },
+          {
+            "feature": "hist_vector_9",
+            "feature_value": 1.0,
+            "shap_contribution": -0.002384641444696269,
+            "absolute_contribution": 0.002384641444696269,
+            "rank": 16
+          },
+          {
+            "feature": "hist_vector_17",
+            "feature_value": 0.0,
+            "shap_contribution": -0.002362020325165159,
+            "absolute_contribution": 0.002362020325165159,
+            "rank": 17
+          },
+          {
+            "feature": "hist_vector_10",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0023045328152903307,
+            "absolute_contribution": 0.0023045328152903307,
+            "rank": 18
+          },
+          {
+            "feature": "hist_vector_8",
+            "feature_value": 1.0,
+            "shap_contribution": -0.002229864591526195,
+            "absolute_contribution": 0.002229864591526195,
+            "rank": 19
+          },
+          {
+            "feature": "hist_vector_3",
+            "feature_value": 1.0,
+            "shap_contribution": -0.002205107172284567,
+            "absolute_contribution": 0.002205107172284567,
+            "rank": 20
+          },
+          {
+            "feature": "hist_vector_21",
+            "feature_value": 1.0,
+            "shap_contribution": -0.001956479923588394,
+            "absolute_contribution": 0.001956479923588394,
+            "rank": 21
+          },
+          {
+            "feature": "hist_vector_1",
+            "feature_value": 1.0,
+            "shap_contribution": 0.0017480380831746101,
+            "absolute_contribution": 0.0017480380831746101,
+            "rank": 22
+          },
+          {
+            "feature": "hist_vector_6",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0013243664164485208,
+            "absolute_contribution": 0.0013243664164485208,
+            "rank": 23
+          },
+          {
+            "feature": "hist_vector_16",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0010823262943458292,
+            "absolute_contribution": 0.0010823262943458292,
+            "rank": 24
+          },
+          {
+            "feature": "hist_vector_12",
+            "feature_value": 1.0,
+            "shap_contribution": 0.0008974640739428868,
+            "absolute_contribution": 0.0008974640739428868,
+            "rank": 25
+          },
+          {
+            "feature": "hist_vector_2",
+            "feature_value": 1.0,
+            "shap_contribution": 0.0008037024985275975,
+            "absolute_contribution": 0.0008037024985275975,
+            "rank": 26
+          },
+          {
+            "feature": "hist_vector_4",
+            "feature_value": 1.0,
+            "shap_contribution": -0.0006740427415854067,
+            "absolute_contribution": 0.0006740427415854067,
+            "rank": 27
+          },
+          {
+            "feature": "hist_vector_7",
+            "feature_value": 1.0,
+            "shap_contribution": -0.00045771038915501296,
+            "absolute_contribution": 0.00045771038915501296,
+            "rank": 28
+          },
+          {
+            "feature": "hist_vector_22",
+            "feature_value": 1.0,
+            "shap_contribution": 1.3884865508393826e-05,
+            "absolute_contribution": 1.3884865508393826e-05,
+            "rank": 29
+          },
+          {
+            "feature": "hist_vector_5",
+            "feature_value": 1.0,
+            "shap_contribution": 9.85822854735596e-06,
+            "absolute_contribution": 9.85822854735596e-06,
+            "rank": 30
+          }
+        ]
+      }
+    ]
+  },
+  "inversions": {
+    "count": 7645,
+    "strict_frequency_pairs": 16642,
+    "ordered_pairs": 39800,
+    "percent_of_strict_frequency_pairs": 45.9379882225694,
+    "percent_of_ordered_pairs": 19.20854271356784,
+    "previously_observed_count": 7645,
+    "matches_previously_observed_count": true,
+    "strongest_examples": [
+      {
+        "higher_frequency_pattern_id": 122,
+        "higher_frequency_count": 7.0,
+        "higher_frequency_rate": 0.1320754716981132,
+        "higher_frequency_probability": 0.1661207854370058,
+        "higher_frequency_rank": 197,
+        "lower_frequency_pattern_id": 38,
+        "lower_frequency_count": 3.0,
+        "lower_frequency_rate": 0.05660377358490566,
+        "lower_frequency_probability": 0.5735525488814315,
+        "lower_frequency_rank": 1,
+        "probability_gap": 0.40743176344442567
+      },
+      {
+        "higher_frequency_pattern_id": 81,
+        "higher_frequency_count": 15.0,
+        "higher_frequency_rate": 0.2830188679245283,
+        "higher_frequency_probability": 0.18815492874852796,
+        "higher_frequency_rank": 196,
+        "lower_frequency_pattern_id": 38,
+        "lower_frequency_count": 3.0,
+        "lower_frequency_rate": 0.05660377358490566,
+        "lower_frequency_probability": 0.5735525488814315,
+        "lower_frequency_rank": 1,
+        "probability_gap": 0.3853976201329035
+      },
+      {
+        "higher_frequency_pattern_id": 122,
+        "higher_frequency_count": 7.0,
+        "higher_frequency_rate": 0.1320754716981132,
+        "higher_frequency_probability": 0.1661207854370058,
+        "higher_frequency_rank": 197,
+        "lower_frequency_pattern_id": 110,
+        "lower_frequency_count": 4.0,
+        "lower_frequency_rate": 0.07547169811320754,
+        "lower_frequency_probability": 0.5493153054396308,
+        "lower_frequency_rank": 3,
+        "probability_gap": 0.383194520002625
+      },
+      {
+        "higher_frequency_pattern_id": 122,
+        "higher_frequency_count": 7.0,
+        "higher_frequency_rate": 0.1320754716981132,
+        "higher_frequency_probability": 0.1661207854370058,
+        "higher_frequency_rank": 197,
+        "lower_frequency_pattern_id": 101,
+        "lower_frequency_count": 3.0,
+        "lower_frequency_rate": 0.05660377358490566,
+        "lower_frequency_probability": 0.543864275230886,
+        "lower_frequency_rank": 4,
+        "probability_gap": 0.37774348979388017
+      },
+      {
+        "higher_frequency_pattern_id": 122,
+        "higher_frequency_count": 7.0,
+        "higher_frequency_rate": 0.1320754716981132,
+        "higher_frequency_probability": 0.1661207854370058,
+        "higher_frequency_rank": 197,
+        "lower_frequency_pattern_id": 79,
+        "lower_frequency_count": 4.0,
+        "lower_frequency_rate": 0.07547169811320754,
+        "lower_frequency_probability": 0.5409876845143213,
+        "lower_frequency_rank": 5,
+        "probability_gap": 0.3748668990773155
+      },
+      {
+        "higher_frequency_pattern_id": 81,
+        "higher_frequency_count": 15.0,
+        "higher_frequency_rate": 0.2830188679245283,
+        "higher_frequency_probability": 0.18815492874852796,
+        "higher_frequency_rank": 196,
+        "lower_frequency_pattern_id": 45,
+        "lower_frequency_count": 11.0,
+        "lower_frequency_rate": 0.20754716981132076,
+        "lower_frequency_probability": 0.5505318207419861,
+        "lower_frequency_rank": 2,
+        "probability_gap": 0.3623768919934582
+      },
+      {
+        "higher_frequency_pattern_id": 77,
+        "higher_frequency_count": 4.0,
+        "higher_frequency_rate": 0.07547169811320754,
+        "higher_frequency_probability": 0.21138420040758615,
+        "higher_frequency_rank": 191,
+        "lower_frequency_pattern_id": 38,
+        "lower_frequency_count": 3.0,
+        "lower_frequency_rate": 0.05660377358490566,
+        "lower_frequency_probability": 0.5735525488814315,
+        "lower_frequency_rank": 1,
+        "probability_gap": 0.3621683484738453
+      },
+      {
+        "higher_frequency_pattern_id": 122,
+        "higher_frequency_count": 7.0,
+        "higher_frequency_rate": 0.1320754716981132,
+        "higher_frequency_probability": 0.1661207854370058,
+        "higher_frequency_rank": 197,
+        "lower_frequency_pattern_id": 57,
+        "lower_frequency_count": 4.0,
+        "lower_frequency_rate": 0.07547169811320754,
+        "lower_frequency_probability": 0.5280619200996627,
+        "lower_frequency_rank": 6,
+        "probability_gap": 0.36194113466265687
+      },
+      {
+        "higher_frequency_pattern_id": 122,
+        "higher_frequency_count": 7.0,
+        "higher_frequency_rate": 0.1320754716981132,
+        "higher_frequency_probability": 0.1661207854370058,
+        "higher_frequency_rank": 197,
+        "lower_frequency_pattern_id": 72,
+        "lower_frequency_count": 4.0,
+        "lower_frequency_rate": 0.07547169811320754,
+        "lower_frequency_probability": 0.5275559748778071,
+        "lower_frequency_rank": 7,
+        "probability_gap": 0.36143518944080133
+      },
+      {
+        "higher_frequency_pattern_id": 81,
+        "higher_frequency_count": 15.0,
+        "higher_frequency_rate": 0.2830188679245283,
+        "higher_frequency_probability": 0.18815492874852796,
+        "higher_frequency_rank": 196,
+        "lower_frequency_pattern_id": 110,
+        "lower_frequency_count": 4.0,
+        "lower_frequency_rate": 0.07547169811320754,
+        "lower_frequency_probability": 0.5493153054396308,
+        "lower_frequency_rank": 3,
+        "probability_gap": 0.36116037669110285
+      }
+    ]
+  },
+  "ablations": [
+    {
+      "variant": "full",
+      "description": "All 30 features.",
+      "label": "RF Explainability Audit \u2014 temporary analysis model",
+      "replaces_live_model": false,
+      "feature_count": 30,
+      "features": [
+        "pattern_id",
+        "historical_structured_failure_count",
+        "historical_structured_failure_rate",
+        "historical_structured_lot_count",
+        "historical_mean_fail_records_on_structured_hits",
+        "hist_vector_1",
+        "hist_vector_2",
+        "hist_vector_3",
+        "hist_vector_4",
+        "hist_vector_5",
+        "hist_vector_6",
+        "hist_vector_7",
+        "hist_vector_8",
+        "hist_vector_9",
+        "hist_vector_10",
+        "hist_vector_11",
+        "hist_vector_12",
+        "hist_vector_13",
+        "hist_vector_14",
+        "hist_vector_15",
+        "hist_vector_16",
+        "hist_vector_17",
+        "hist_vector_18",
+        "hist_vector_19",
+        "hist_vector_20",
+        "hist_vector_21",
+        "hist_vector_22",
+        "hist_vector_23",
+        "same_lot_historical_structured_failure_count",
+        "same_lot_historical_structured_failure_rate"
+      ],
+      "metrics": {
+        "roc_auc": 0.4419047619047619,
+        "pr_auc": 0.1574380997859631,
+        "brier": 0.1998657193815035,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "precision_at_20": 0.05,
+        "mean_rank": 110.08571428571429,
+        "mrr": 0.25,
+        "patterns_to_50pct": 123,
+        "positives": 35
+      },
+      "mean_absolute_rank_change_from_full": 0.0,
+      "patterns_whose_rank_changed": 0,
+      "rank_spearman_with_full": 1.0,
+      "focus": [
+        {
+          "pattern_id": 38,
+          "rf_probability": 0.5735525488814315,
+          "rf_rank": 1,
+          "rank_change_from_full": 0
+        },
+        {
+          "pattern_id": 45,
+          "rf_probability": 0.5505318207419861,
+          "rf_rank": 2,
+          "rank_change_from_full": 0
+        },
+        {
+          "pattern_id": 110,
+          "rf_probability": 0.5493153054396308,
+          "rf_rank": 3,
+          "rank_change_from_full": 0
+        },
+        {
+          "pattern_id": 100,
+          "rf_probability": 0.26611427354184836,
+          "rf_rank": 160,
+          "rank_change_from_full": 0
+        }
+      ]
+    },
+    {
+      "variant": "remove_pattern_id",
+      "description": "pattern_id removed.",
+      "label": "RF Explainability Audit \u2014 temporary analysis model",
+      "replaces_live_model": false,
+      "feature_count": 29,
+      "features": [
+        "historical_structured_failure_count",
+        "historical_structured_failure_rate",
+        "historical_structured_lot_count",
+        "historical_mean_fail_records_on_structured_hits",
+        "hist_vector_1",
+        "hist_vector_2",
+        "hist_vector_3",
+        "hist_vector_4",
+        "hist_vector_5",
+        "hist_vector_6",
+        "hist_vector_7",
+        "hist_vector_8",
+        "hist_vector_9",
+        "hist_vector_10",
+        "hist_vector_11",
+        "hist_vector_12",
+        "hist_vector_13",
+        "hist_vector_14",
+        "hist_vector_15",
+        "hist_vector_16",
+        "hist_vector_17",
+        "hist_vector_18",
+        "hist_vector_19",
+        "hist_vector_20",
+        "hist_vector_21",
+        "hist_vector_22",
+        "hist_vector_23",
+        "same_lot_historical_structured_failure_count",
+        "same_lot_historical_structured_failure_rate"
+      ],
+      "metrics": {
+        "roc_auc": 0.4344588744588745,
+        "pr_auc": 0.151167527852179,
+        "brier": 0.20404477496031778,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.1,
+        "precision_at_20": 0.1,
+        "mean_rank": 111.34285714285714,
+        "mrr": 0.14285714285714285,
+        "patterns_to_50pct": 120,
+        "positives": 35
+      },
+      "mean_absolute_rank_change_from_full": 13.49,
+      "patterns_whose_rank_changed": 198,
+      "rank_spearman_with_full": 0.9554113852846321,
+      "focus": [
+        {
+          "pattern_id": 38,
+          "rf_probability": 0.5459989676871398,
+          "rf_rank": 2,
+          "rank_change_from_full": 1
+        },
+        {
+          "pattern_id": 45,
+          "rf_probability": 0.5049503707727057,
+          "rf_rank": 22,
+          "rank_change_from_full": 20
+        },
+        {
+          "pattern_id": 110,
+          "rf_probability": 0.5323180857604989,
+          "rf_rank": 8,
+          "rank_change_from_full": 5
+        },
+        {
+          "pattern_id": 100,
+          "rf_probability": 0.2618275831189414,
+          "rf_rank": 172,
+          "rank_change_from_full": 12
+        }
+      ]
+    },
+    {
+      "variant": "remove_vector",
+      "description": "23 vector features removed.",
+      "label": "RF Explainability Audit \u2014 temporary analysis model",
+      "replaces_live_model": false,
+      "feature_count": 7,
+      "features": [
+        "pattern_id",
+        "historical_structured_failure_count",
+        "historical_structured_failure_rate",
+        "historical_structured_lot_count",
+        "historical_mean_fail_records_on_structured_hits",
+        "same_lot_historical_structured_failure_count",
+        "same_lot_historical_structured_failure_rate"
+      ],
+      "metrics": {
+        "roc_auc": 0.5040692640692641,
+        "pr_auc": 0.22745403030520228,
+        "brier": 0.19634457166823938,
+        "precision_at_5": 0.4,
+        "precision_at_10": 0.3,
+        "precision_at_20": 0.2,
+        "mean_rank": 99.82857142857142,
+        "mrr": 1.0,
+        "patterns_to_50pct": 108,
+        "positives": 35
+      },
+      "mean_absolute_rank_change_from_full": 32.69,
+      "patterns_whose_rank_changed": 199,
+      "rank_spearman_with_full": 0.7281737043426085,
+      "focus": [
+        {
+          "pattern_id": 38,
+          "rf_probability": 0.6525551280633853,
+          "rf_rank": 3,
+          "rank_change_from_full": 2
+        },
+        {
+          "pattern_id": 45,
+          "rf_probability": 0.4053149224100252,
+          "rf_rank": 74,
+          "rank_change_from_full": 72
+        },
+        {
+          "pattern_id": 110,
+          "rf_probability": 0.5973217576561245,
+          "rf_rank": 9,
+          "rank_change_from_full": 6
+        },
+        {
+          "pattern_id": 100,
+          "rf_probability": 0.2284052316531551,
+          "rf_rank": 176,
+          "rank_change_from_full": 16
+        }
+      ]
+    },
+    {
+      "variant": "remove_severity",
+      "description": "Severity feature removed.",
+      "label": "RF Explainability Audit \u2014 temporary analysis model",
+      "replaces_live_model": false,
+      "feature_count": 29,
+      "features": [
+        "pattern_id",
+        "historical_structured_failure_count",
+        "historical_structured_failure_rate",
+        "historical_structured_lot_count",
+        "hist_vector_1",
+        "hist_vector_2",
+        "hist_vector_3",
+        "hist_vector_4",
+        "hist_vector_5",
+        "hist_vector_6",
+        "hist_vector_7",
+        "hist_vector_8",
+        "hist_vector_9",
+        "hist_vector_10",
+        "hist_vector_11",
+        "hist_vector_12",
+        "hist_vector_13",
+        "hist_vector_14",
+        "hist_vector_15",
+        "hist_vector_16",
+        "hist_vector_17",
+        "hist_vector_18",
+        "hist_vector_19",
+        "hist_vector_20",
+        "hist_vector_21",
+        "hist_vector_22",
+        "hist_vector_23",
+        "same_lot_historical_structured_failure_count",
+        "same_lot_historical_structured_failure_rate"
+      ],
+      "metrics": {
+        "roc_auc": 0.4531601731601731,
+        "pr_auc": 0.19645680660107767,
+        "brier": 0.20158618682925172,
+        "precision_at_5": 0.4,
+        "precision_at_10": 0.2,
+        "precision_at_20": 0.1,
+        "mean_rank": 108.22857142857143,
+        "mrr": 1.0,
+        "patterns_to_50pct": 116,
+        "positives": 35
+      },
+      "mean_absolute_rank_change_from_full": 14.63,
+      "patterns_whose_rank_changed": 192,
+      "rank_spearman_with_full": 0.9408790219755494,
+      "focus": [
+        {
+          "pattern_id": 38,
+          "rf_probability": 0.5330889585558616,
+          "rf_rank": 7,
+          "rank_change_from_full": 6
+        },
+        {
+          "pattern_id": 45,
+          "rf_probability": 0.5321654847327807,
+          "rf_rank": 8,
+          "rank_change_from_full": 6
+        },
+        {
+          "pattern_id": 110,
+          "rf_probability": 0.5453002295000258,
+          "rf_rank": 4,
+          "rank_change_from_full": 1
+        },
+        {
+          "pattern_id": 100,
+          "rf_probability": 0.26577041390221023,
+          "rf_rank": 169,
+          "rank_change_from_full": 9
+        }
+      ]
+    },
+    {
+      "variant": "remove_frequency",
+      "description": "Historical count and rate removed.",
+      "label": "RF Explainability Audit \u2014 temporary analysis model",
+      "replaces_live_model": false,
+      "feature_count": 28,
+      "features": [
+        "pattern_id",
+        "historical_structured_lot_count",
+        "historical_mean_fail_records_on_structured_hits",
+        "hist_vector_1",
+        "hist_vector_2",
+        "hist_vector_3",
+        "hist_vector_4",
+        "hist_vector_5",
+        "hist_vector_6",
+        "hist_vector_7",
+        "hist_vector_8",
+        "hist_vector_9",
+        "hist_vector_10",
+        "hist_vector_11",
+        "hist_vector_12",
+        "hist_vector_13",
+        "hist_vector_14",
+        "hist_vector_15",
+        "hist_vector_16",
+        "hist_vector_17",
+        "hist_vector_18",
+        "hist_vector_19",
+        "hist_vector_20",
+        "hist_vector_21",
+        "hist_vector_22",
+        "hist_vector_23",
+        "same_lot_historical_structured_failure_count",
+        "same_lot_historical_structured_failure_rate"
+      ],
+      "metrics": {
+        "roc_auc": 0.4514285714285714,
+        "pr_auc": 0.1712498818502158,
+        "brier": 0.20714102040186574,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.2,
+        "precision_at_20": 0.1,
+        "mean_rank": 108.51428571428572,
+        "mrr": 0.5,
+        "patterns_to_50pct": 111,
+        "positives": 35
+      },
+      "mean_absolute_rank_change_from_full": 22.61,
+      "patterns_whose_rank_changed": 198,
+      "rank_spearman_with_full": 0.8690932273306833,
+      "focus": [
+        {
+          "pattern_id": 38,
+          "rf_probability": 0.47569470969626976,
+          "rf_rank": 54,
+          "rank_change_from_full": 53
+        },
+        {
+          "pattern_id": 45,
+          "rf_probability": 0.4561257723556265,
+          "rf_rank": 74,
+          "rank_change_from_full": 72
+        },
+        {
+          "pattern_id": 110,
+          "rf_probability": 0.5417047173137276,
+          "rf_rank": 7,
+          "rank_change_from_full": 4
+        },
+        {
+          "pattern_id": 100,
+          "rf_probability": 0.2356682061880317,
+          "rf_rank": 182,
+          "rank_change_from_full": 22
+        }
+      ]
+    },
+    {
+      "variant": "frequency_severity",
+      "description": "Frequency and severity only.",
+      "label": "RF Explainability Audit \u2014 temporary analysis model",
+      "replaces_live_model": false,
+      "feature_count": 3,
+      "features": [
+        "historical_structured_failure_count",
+        "historical_structured_failure_rate",
+        "historical_mean_fail_records_on_structured_hits"
+      ],
+      "metrics": {
+        "roc_auc": 0.41255411255411256,
+        "pr_auc": 0.15450852140595528,
+        "brier": 0.2039365521670193,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "precision_at_20": 0.05,
+        "mean_rank": 114.97142857142858,
+        "mrr": 0.5,
+        "patterns_to_50pct": 118,
+        "positives": 35
+      },
+      "mean_absolute_rank_change_from_full": 48.39,
+      "patterns_whose_rank_changed": 200,
+      "rank_spearman_with_full": 0.4060601515037876,
+      "focus": [
+        {
+          "pattern_id": 38,
+          "rf_probability": 0.6058401667309392,
+          "rf_rank": 4,
+          "rank_change_from_full": 3
+        },
+        {
+          "pattern_id": 45,
+          "rf_probability": 0.16627209997605397,
+          "rf_rank": 186,
+          "rank_change_from_full": 184
+        },
+        {
+          "pattern_id": 110,
+          "rf_probability": 0.5401709022796357,
+          "rf_rank": 18,
+          "rank_change_from_full": 15
+        },
+        {
+          "pattern_id": 100,
+          "rf_probability": 0.29981703831674555,
+          "rf_rank": 124,
+          "rank_change_from_full": -36
+        }
+      ]
+    },
+    {
+      "variant": "frequency_only",
+      "description": "Historical count and rate only.",
+      "label": "RF Explainability Audit \u2014 temporary analysis model",
+      "replaces_live_model": false,
+      "feature_count": 2,
+      "features": [
+        "historical_structured_failure_count",
+        "historical_structured_failure_rate"
+      ],
+      "metrics": {
+        "roc_auc": 0.5256277056277057,
+        "pr_auc": 0.1851961660418901,
+        "brier": 0.2399244480308009,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.2,
+        "precision_at_20": 0.15,
+        "mean_rank": 95.91428571428571,
+        "mrr": 0.1111111111111111,
+        "patterns_to_50pct": 86,
+        "positives": 35
+      },
+      "mean_absolute_rank_change_from_full": 49.59,
+      "patterns_whose_rank_changed": 197,
+      "rank_spearman_with_full": 0.38754518862971576,
+      "focus": [
+        {
+          "pattern_id": 38,
+          "rf_probability": 0.6546509713954859,
+          "rf_rank": 4,
+          "rank_change_from_full": 3
+        },
+        {
+          "pattern_id": 45,
+          "rf_probability": 0.0,
+          "rf_rank": 197,
+          "rank_change_from_full": 195
+        },
+        {
+          "pattern_id": 110,
+          "rf_probability": 0.5190840526955216,
+          "rf_rank": 62,
+          "rank_change_from_full": 59
+        },
+        {
+          "pattern_id": 100,
+          "rf_probability": 0.4242452403048454,
+          "rf_rank": 132,
+          "rank_change_from_full": -28
+        }
+      ]
+    },
+    {
+      "variant": "frequency_vector",
+      "description": "Frequency plus 23 vector features.",
+      "label": "RF Explainability Audit \u2014 temporary analysis model",
+      "replaces_live_model": false,
+      "feature_count": 25,
+      "features": [
+        "historical_structured_failure_count",
+        "historical_structured_failure_rate",
+        "hist_vector_1",
+        "hist_vector_2",
+        "hist_vector_3",
+        "hist_vector_4",
+        "hist_vector_5",
+        "hist_vector_6",
+        "hist_vector_7",
+        "hist_vector_8",
+        "hist_vector_9",
+        "hist_vector_10",
+        "hist_vector_11",
+        "hist_vector_12",
+        "hist_vector_13",
+        "hist_vector_14",
+        "hist_vector_15",
+        "hist_vector_16",
+        "hist_vector_17",
+        "hist_vector_18",
+        "hist_vector_19",
+        "hist_vector_20",
+        "hist_vector_21",
+        "hist_vector_22",
+        "hist_vector_23"
+      ],
+      "metrics": {
+        "roc_auc": 0.36025974025974017,
+        "pr_auc": 0.1371034581474591,
+        "brier": 0.2036326250201614,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "precision_at_20": 0.05,
+        "mean_rank": 123.54285714285714,
+        "mrr": 0.2,
+        "patterns_to_50pct": 139,
+        "positives": 35
+      },
+      "mean_absolute_rank_change_from_full": 37.9,
+      "patterns_whose_rank_changed": 194,
+      "rank_spearman_with_full": 0.6332018300457511,
+      "focus": [
+        {
+          "pattern_id": 38,
+          "rf_probability": 0.45849486569907194,
+          "rf_rank": 27,
+          "rank_change_from_full": 26
+        },
+        {
+          "pattern_id": 45,
+          "rf_probability": 0.4768172074498157,
+          "rf_rank": 13,
+          "rank_change_from_full": 11
+        },
+        {
+          "pattern_id": 110,
+          "rf_probability": 0.5381862408865082,
+          "rf_rank": 1,
+          "rank_change_from_full": -2
+        },
+        {
+          "pattern_id": 100,
+          "rf_probability": 0.3539311780513548,
+          "rf_rank": 140,
+          "rank_change_from_full": -20
+        }
+      ]
+    }
+  ],
+  "static_stage": "RF probability determines initial priority.",
+  "adaptive_stage": "PASS/FAIL observations are applied later by the existing Naive Bayes log-likelihood update. That update is not part of this audit.",
+  "answers": {
+    "strongest_splitting_feature": "historical_mean_fail_records_on_structured_hits",
+    "group_importance": {
+      "frequency": 0.22138382660742834,
+      "severity": 0.14017316998728654,
+      "pattern_identity": 0.10857185191154832,
+      "lot": 0.18671348076499028,
+      "vector": 0.3431576707287464
+    },
+    "p38_versus_p100_largest_standardized_differences": [
+      {
+        "feature": "hist_vector_11",
+        "p38": 1.0,
+        "p100": 0.0,
+        "difference_p38_minus_p100": 1.0,
+        "standardized_difference": 2.3094010767585034
+      },
+      {
+        "feature": "hist_vector_12",
+        "p38": 0.0,
+        "p100": 1.0,
+        "difference_p38_minus_p100": -1.0,
+        "standardized_difference": -2.3094010767585034
+      },
+      {
+        "feature": "hist_vector_13",
+        "p38": 0.0,
+        "p100": 1.0,
+        "difference_p38_minus_p100": -1.0,
+        "standardized_difference": -2.3094010767585034
+      },
+      {
+        "feature": "hist_vector_14",
+        "p38": 1.0,
+        "p100": 0.0,
+        "difference_p38_minus_p100": 1.0,
+        "standardized_difference": 2.3094010767585034
+      },
+      {
+        "feature": "hist_vector_17",
+        "p38": 1.0,
+        "p100": 0.0,
+        "difference_p38_minus_p100": 1.0,
+        "standardized_difference": 2.3094010767585034
+      },
+      {
+        "feature": "hist_vector_20",
+        "p38": 1.0,
+        "p100": 0.0,
+        "difference_p38_minus_p100": 1.0,
+        "standardized_difference": 2.3094010767585034
+      },
+      {
+        "feature": "hist_vector_10",
+        "p38": 0.0,
+        "p100": 1.0,
+        "difference_p38_minus_p100": -1.0,
+        "standardized_difference": -2.0
+      },
+      {
+        "feature": "same_lot_historical_structured_failure_count",
+        "p38": 0.0,
+        "p100": 1.0,
+        "difference_p38_minus_p100": -1.0,
+        "standardized_difference": -2.0
+      }
+    ],
+    "ablation_rank_changes": {
+      "full": {
+        "mean_absolute_rank_change": 0.0,
+        "patterns_whose_rank_changed": 0,
+        "p38_rank": 1,
+        "p100_rank": 160,
+        "patterns_to_50pct": 123,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "roc_auc": 0.4419047619047619
+      },
+      "remove_pattern_id": {
+        "mean_absolute_rank_change": 13.49,
+        "patterns_whose_rank_changed": 198,
+        "p38_rank": 2,
+        "p100_rank": 172,
+        "patterns_to_50pct": 120,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.1,
+        "roc_auc": 0.4344588744588745
+      },
+      "remove_vector": {
+        "mean_absolute_rank_change": 32.69,
+        "patterns_whose_rank_changed": 199,
+        "p38_rank": 3,
+        "p100_rank": 176,
+        "patterns_to_50pct": 108,
+        "precision_at_5": 0.4,
+        "precision_at_10": 0.3,
+        "roc_auc": 0.5040692640692641
+      },
+      "remove_severity": {
+        "mean_absolute_rank_change": 14.63,
+        "patterns_whose_rank_changed": 192,
+        "p38_rank": 7,
+        "p100_rank": 169,
+        "patterns_to_50pct": 116,
+        "precision_at_5": 0.4,
+        "precision_at_10": 0.2,
+        "roc_auc": 0.4531601731601731
+      },
+      "remove_frequency": {
+        "mean_absolute_rank_change": 22.61,
+        "patterns_whose_rank_changed": 198,
+        "p38_rank": 54,
+        "p100_rank": 182,
+        "patterns_to_50pct": 111,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.2,
+        "roc_auc": 0.4514285714285714
+      },
+      "frequency_severity": {
+        "mean_absolute_rank_change": 48.39,
+        "patterns_whose_rank_changed": 200,
+        "p38_rank": 4,
+        "p100_rank": 124,
+        "patterns_to_50pct": 118,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "roc_auc": 0.41255411255411256
+      },
+      "frequency_only": {
+        "mean_absolute_rank_change": 49.59,
+        "patterns_whose_rank_changed": 197,
+        "p38_rank": 4,
+        "p100_rank": 132,
+        "patterns_to_50pct": 86,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.2,
+        "roc_auc": 0.5256277056277057
+      },
+      "frequency_vector": {
+        "mean_absolute_rank_change": 37.9,
+        "patterns_whose_rank_changed": 194,
+        "p38_rank": 27,
+        "p100_rank": 140,
+        "patterns_to_50pct": 139,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "roc_auc": 0.36025974025974017
+      }
+    },
+    "p38_count": 3.0,
+    "p100_count": 5.0,
+    "p38_probability": 0.5735525488814315,
+    "p100_probability": 0.26611427354184836,
+    "material_rank_change_threshold": 5.0,
+    "hybrid_policy_implemented": false
+  },
+  "protected_files_unchanged": true
+}

@@ -98,13 +98,15 @@ def port_service_name(port: int) -> str | None:
 
 
 def uvicorn_args(import_path: str, port: int, src: str, factory: bool = False) -> list[str]:
-    """Launch uvicorn with `src` injected into sys.path.
+    """Launch uvicorn with `src` and shared `packages/` injected into sys.path.
 
     The embedded Python ships a ._pth file, which makes it ignore PYTHONPATH, so the
-    import root has to be added in-process rather than through the environment.
+    import roots have to be added in-process rather than through the environment.
     """
+    packages_dir = os.path.join(root(), "packages")
     bootstrap = (
         "import sys, uvicorn; "
+        f"sys.path.insert(0, {packages_dir!r}); "
         f"sys.path.insert(0, {src!r}); "
         f"uvicorn.run({import_path!r}, factory={factory!r}, host='127.0.0.1', port={port})"
     )
@@ -409,7 +411,12 @@ def start_packaged(repo: str) -> None:
     popen(
         [node(), "server.js"],
         cwd=standalone,
-        env={"PORT": "3000", "HOSTNAME": "127.0.0.1", "VERILUMEN_OFFLINE": "1"},
+        env={
+            "PORT": "3000",
+            "HOSTNAME": "127.0.0.1",
+            "VERILUMEN_OFFLINE": "1",
+            "API_PROXY_TARGET": "http://127.0.0.1:8000",
+        },
     )
 
     print("[5] DTL API :8001")

@@ -1,0 +1,81 @@
+{
+  "prediction_unit": "die x pattern",
+  "target_name": "structured_pattern_failure",
+  "positive_class": "pattern_id is listed in ground_truth.json failed_patterns for that die",
+  "negative_class": "pattern_id is not in that list. GOOD dies have no list, so every pattern on a GOOD die is negative.",
+  "rows": 10800,
+  "positives": 945,
+  "negatives": 9855,
+  "positive_rate": 0.0875,
+  "good_dies": 27,
+  "fail_dies": 27,
+  "positives_per_fail_die": [
+    35
+  ],
+  "positives_per_good_die": [
+    0
+  ],
+  "filename_quality_mismatches": [],
+  "fail_record_ranges": {
+    "good_background": {
+      "rows": 5400,
+      "min": 1,
+      "max": 12,
+      "median_upper": 5,
+      "zeros": 0
+    },
+    "fail_structured": {
+      "rows": 945,
+      "min": 13,
+      "max": 134,
+      "median_upper": 64,
+      "zeros": 0
+    },
+    "fail_unlisted": {
+      "rows": 4455,
+      "min": 0,
+      "max": 0,
+      "median_upper": 0,
+      "zeros": 4455
+    }
+  },
+  "failing_vector_ranges": {
+    "good_background": {
+      "rows": 5400,
+      "min": 1,
+      "max": 9,
+      "median_upper": 5,
+      "zeros": 0
+    },
+    "fail_structured": {
+      "rows": 945,
+      "min": 2,
+      "max": 17,
+      "median_upper": 7,
+      "zeros": 0
+    },
+    "fail_unlisted": {
+      "rows": 4455,
+      "min": 0,
+      "max": 0,
+      "median_upper": 0,
+      "zeros": 4455
+    }
+  },
+  "separation": {
+    "good_background_fail_records_max": 12,
+    "fail_unlisted_fail_records_max": 0,
+    "structured_fail_records_min": 13,
+    "gap_holds": true,
+    "rows_where_sidecar_label_differs_from_fail_records_gap": 0,
+    "equivalent_log_rule_on_this_dataset": "fail_records >= structured_min"
+  },
+  "any_fail_rollup_is_the_target": false,
+  "filename_class_is_the_target": false,
+  "ground_truth_used_for_label": true,
+  "ground_truth_used_as_feature": false,
+  "good_dies_in_training": "included_as_negatives",
+  "fail_dies_in_training": "included",
+  "primary_split": "leave_one_die_out",
+  "secondary_split": "leave_one_lot_out"
+}

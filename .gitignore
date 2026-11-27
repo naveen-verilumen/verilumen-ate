@@ -32,6 +32,21 @@ env/
 # Secrets and environment
 .env
 .env.local
+.env.*.local
+mcp_config.json
+.cursor/
+.verilumen/
+!.env.example
+!mcp_config.example.json
+
+# Local SQLite database (never commit — each machine seeds its own)
+verilumen_ate.db
+verilumen_ate.db-*
+*.db-wal
+*.db-shm
+
+# Test-time LSTM trained weights (train locally)
+tools/test_time_opt/weights/
 
 # ML Models and oversized binaries
 *.pkl
@@ -47,3 +62,10 @@ env/
 .DS_Store
 Thumbs.db
 *.log
+.suite_logs/
+.logs/
+
+# Local STIL scratch scripts & working docs (not needed in monorepo)
+still/still/scratch/
+still/still/*.docx
+still/still/*.pdf

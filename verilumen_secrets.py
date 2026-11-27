@@ -60,7 +60,7 @@ def rotate_shmoo_api_key() -> str:
 
 def sync_mcp_config_files(root_dir: Path, token: str, python_exe: str | None = None) -> list[Path]:
     """
-    Write or update `mcp_config.json` and `.cursor/mcp.json` under `root_dir`
+    Write or update `mcp_config.json` and `.verilumen/mcp.json` under `root_dir`
     so the `verilumen-ate` MCP adapter receives `SHMOO_API_KEY` in its `env` block.
     """
     root_dir = Path(root_dir).resolve()
@@ -70,7 +70,7 @@ def sync_mcp_config_files(root_dir: Path, token: str, python_exe: str | None = N
     updated: list[Path] = []
     targets: Iterable[Path] = (
         root_dir / "mcp_config.json",
-        root_dir / ".cursor" / "mcp.json",
+        root_dir / ".verilumen" / "mcp.json",
     )
     for cfg_path in targets:
         cfg_path.parent.mkdir(parents=True, exist_ok=True)

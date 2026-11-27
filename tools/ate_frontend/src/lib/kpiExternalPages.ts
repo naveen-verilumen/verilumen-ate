@@ -77,24 +77,27 @@ export function shmooCapabilityUrl(view: string): string {
   return `${base}?view=${encodeURIComponent(view)}`;
 }
 
-/** Combined Test Time Optimization parent (Test Time + Vector Memory). */
+/** Combined Test Time Optimization — Express serves built client on :8787. */
 export const TEST_TIME_OPT_URL =
-  loopbackOnly(process.env.NEXT_PUBLIC_KPI_TEST_TIME_URL, "http://127.0.0.1:5173") ??
-  "http://127.0.0.1:5173";
+  loopbackOnly(process.env.NEXT_PUBLIC_KPI_TEST_TIME_URL, "http://127.0.0.1:8787") ??
+  "http://127.0.0.1:8787";
 
+/** DTL SPA served from FastAPI :8001 (unified frontend — no Vite :5174). */
 export const DTL_AGENT_URL =
   loopbackOnly(
     process.env.NEXT_PUBLIC_KPI_DTL_URL,
-    "http://127.0.0.1:5174/three-month",
-  ) ?? "http://127.0.0.1:5174/three-month";
+    "http://127.0.0.1:8001/three-month",
+  ) ?? "http://127.0.0.1:8001/three-month";
 
+/** Retest SPA served from FastAPI :8002. */
 export const RETEST_URL =
-  loopbackOnly(process.env.NEXT_PUBLIC_KPI_RETEST_URL, "http://127.0.0.1:5175") ??
-  "http://127.0.0.1:5175";
+  loopbackOnly(process.env.NEXT_PUBLIC_KPI_RETEST_URL, "http://127.0.0.1:8002") ??
+  "http://127.0.0.1:8002";
 
+/** Log Analyzer SPA served from FastAPI :8004. */
 export const LOG_ANALYZER_URL =
-  loopbackOnly(process.env.NEXT_PUBLIC_KPI_LOG_ANALYZER_URL, "http://127.0.0.1:5177") ??
-  "http://127.0.0.1:5177";
+  loopbackOnly(process.env.NEXT_PUBLIC_KPI_LOG_ANALYZER_URL, "http://127.0.0.1:8004") ??
+  "http://127.0.0.1:8004";
 
 export const TEST_TIME_CAPABILITIES = [
   {
@@ -124,10 +127,13 @@ export type TestTimeCapabilityMetric = {
 export const KPI_EXTERNAL_URLS: Record<string, string | undefined> = {
   false_failure_reduction: loopbackOnly(process.env.NEXT_PUBLIC_KPI_FALSE_FAILURE_URL),
   test_time_reduction: TEST_TIME_OPT_URL,
-  yield_improvement: loopbackOnly(process.env.NEXT_PUBLIC_KPI_YIELD_URL),
+  yield_improvement: loopbackOnly(
+    process.env.NEXT_PUBLIC_KPI_YIELD_URL,
+    "http://127.0.0.1:8003",
+  ),
   retest_reduction: loopbackOnly(
     process.env.NEXT_PUBLIC_KPI_RETEST_URL,
-    "http://127.0.0.1:5175",
+    "http://127.0.0.1:8002",
   ),
   escape_prevention: loopbackOnly(process.env.NEXT_PUBLIC_KPI_ESCAPE_URL),
   vector_memory_optimization: loopbackOnly(

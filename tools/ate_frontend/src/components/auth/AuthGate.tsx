@@ -13,25 +13,19 @@ const LOCAL_SESSION = {
 
 /**
  * Desktop / offline build: no password, no cloud auth.
- * Hydrate a local session and render the dashboard immediately.
+ * Always ensure a local session — zustand persist can rehydrate `null` *after*
+ * an early setSession and leave the splash screen stuck forever.
  */
 export function AuthGate({ children }: { children: React.ReactNode }) {
   const setSession = useAuthStore((s) => s.setSession);
-  const token = useAuthStore((s) => s.accessToken);
-  const [hydrated, setHydrated] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const unsub = useAuthStore.persist.onFinishHydration(() => setHydrated(true));
-    setHydrated(useAuthStore.persist.hasHydrated());
-    return unsub;
-  }, []);
-
-  useEffect(() => {
-    if (!hydrated) return;
     setSession(LOCAL_SESSION);
-  }, [hydrated, setSession]);
+    setMounted(true);
+  }, [setSession]);
 
-  if (!hydrated || !token) {
+  if (!mounted) {
     return (
       <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6">
         <div className="vl-enter mb-6">

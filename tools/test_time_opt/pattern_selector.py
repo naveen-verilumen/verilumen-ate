@@ -1,21 +1,59 @@
 """
-LSTM decides WHICH patterns to run and HOW MANY.
+Pattern selection for vector-memory reduction.
 
-1) Embed each pattern with an LSTM (optional Dropout).
-2) Rank patterns by diversity (farthest-point in embedding space).
+Pipeline:
+1) Embed each pattern with PatternLSTMCompressor.
+   - If weights/lstm_compressor.pt (or LSTM_WEIGHTS_PATH) exists, load trained weights.
+   - Otherwise uses randomly initialized weights as a *random projection* — still
+     usable with diversity ranking, but NOT a trained neural compressor.
+2) Rank patterns by diversity (farthest-point in embedding space) — this is the
+   real selector.
 3) Auto-choose count where extra patterns add little new diversity
    (and optionally stop earlier if a vector-RAM budget is set).
+
+Train weights with:  python train_lstm_compressor.py --stil <file.stil>
 """
 
 from __future__ import annotations
 
+import os
+import warnings
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import numpy as np
 import torch
 
 from lstm_compressor import PatternLSTMCompressor
 from stil_stream import iter_pattern_scans
+
+_DEFAULT_WEIGHTS = Path(__file__).resolve().parent / "weights" / "lstm_compressor.pt"
+
+
+def _maybe_load_weights(model: PatternLSTMCompressor, device: str) -> bool:
+    """Load trained checkpoint if present. Returns True when trained weights loaded."""
+    path = Path(os.environ.get("LSTM_WEIGHTS_PATH", str(_DEFAULT_WEIGHTS)))
+    if not path.is_file():
+        warnings.warn(
+            "LSTM compressor weights not found — using random-initialized projection. "
+            "Diversity ranking still works. Train with train_lstm_compressor.py "
+            f"(expected path: {path}).",
+            UserWarning,
+            stacklevel=2,
+        )
+        return False
+    try:
+        # weights_only=True when supported (PyTorch >= 2.0 safer load)
+        try:
+            payload = torch.load(path, map_location=device, weights_only=True)
+        except TypeError:
+            payload = torch.load(path, map_location=device)
+        state = payload.get("state_dict", payload) if isinstance(payload, dict) else payload
+        model.load_state_dict(state, strict=False)
+        return bool(isinstance(payload, dict) and payload.get("trained", True))
+    except Exception as exc:
+        warnings.warn(f"Failed to load LSTM weights from {path}: {exc}", UserWarning, stacklevel=2)
+        return False
 
 
 @dataclass
@@ -42,6 +80,7 @@ def embed_patterns(
     model: PatternLSTMCompressor | None = None
     ids: list[int] = []
     emb_list: list[np.ndarray] = []
+    _weights_loaded = False
 
     for ps in iter_pattern_scans(stil_path, max_patterns=max_patterns):
         arr = ps.data
@@ -53,7 +92,8 @@ def embed_patterns(
                 num_layers=2,
                 dropout=dropout,
             ).to(device)
-            if dropout > 0:
+            _weights_loaded = _maybe_load_weights(model, device)
+            if dropout > 0 and not _weights_loaded:
                 model.train()
             else:
                 model.eval()

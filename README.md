@@ -1,25 +1,20 @@
-# VERILUMEN ATE Intelligence
+# Verilumen — ATE Intelligence
 
-Unified Semiconductor ATE & ML Analytics Suite.
+Internal monorepo for the Verilumen Semiconductor ATE Intelligence platform.
 
-## Install on a Windows laptop
+## Architecture
 
-Do **not** clone this repo to run the app. Download the installer from **[Releases](https://github.com/Vsgoexe/ate-app/releases)**:
-
-1. Download `Verilumen-ATE-Intelligence-Setup-1.0.3.exe`
-2. Double-click it. If Windows SmartScreen appears, choose **More info → Run anyway**
-3. Finish the wizard and open **VERILUMEN ATE Intelligence** from the Desktop or Start Menu
-4. The dashboard opens locally — no login, no cloud API
-
-Full steps: [INSTALL.md](INSTALL.md)
-
-## Structure
-- `tools/shmoo_ml`: M-BIST Shmoo ML Optimization
-- `tools/test_time_opt`: ATE Test Time & Vector Memory Optimization
-- `tools/ate_frontend`: ATE Dashboard & Analytics
-- `dashboard/`: Unified local launcher & UI
-
-## Branching
-- `main`: Stable production releases
-- `dev`: Integration branch
-- `feature/<tool_name>`: Individual feature development
+- **Hub & Orchestration**: `unified_backend.py`, `run_suite.py`, `mcp_server.py`, `mcp_router.py`
+- **Dashboard Frontend**: `tools/ate_frontend/` (Next.js + `ate_backend.py`)
+- **Database Layer**: `packages/verilumen_db/` (SQLAlchemy async core: SQLite WAL / PostgreSQL)
+- **SPA Hosting**: `packages/verilumen_spa/`
+- **Domain Agents**:
+  - `tools/shmoo_ml/` — M-BIST Shmoo ML Optimization (`:5000`)
+  - `tools/dtl/` — Dynamic Test Limits (`:8001`)
+  - `tools/retest_reduction/` — Retest Reduction AI (`:8002`)
+  - `Yeild-Adivisor/` — Yield Improvement Advisor (`:8003`)
+  - `log analyzer/log analyzer/adaptive_scan_agent/` — Adaptive Scan Log Analyzer (`:8004`)
+  - `tools/ra_advisor/` — RA Advisor (`:8005`)
+  - `still/still/` — STIL Test Setup Optimizer (`:8765`)
+  - `tools/test_time_opt/` — Test Time & Vector Memory Optimization (`:8787`)
+- **Desktop Packaging**: `desktop/` (Electron + NSIS release pipeline)

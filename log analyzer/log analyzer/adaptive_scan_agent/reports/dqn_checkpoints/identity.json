@@ -1,0 +1,309 @@
+{
+  "protocol_version": 1,
+  "protocol": "leave_one_die_out",
+  "algorithm": "deep_q_network",
+  "pattern_count": 200,
+  "n_dies": 54,
+  "max_folds": null,
+  "die_order": [
+    {
+      "fold": 0,
+      "die_key": "DIE_01",
+      "lot_directory": "LOT_1_Center"
+    },
+    {
+      "fold": 1,
+      "die_key": "DIE_02",
+      "lot_directory": "LOT_1_Center"
+    },
+    {
+      "fold": 2,
+      "die_key": "DIE_03",
+      "lot_directory": "LOT_1_Center"
+    },
+    {
+      "fold": 3,
+      "die_key": "DIE_04",
+      "lot_directory": "LOT_1_Center"
+    },
+    {
+      "fold": 4,
+      "die_key": "DIE_05",
+      "lot_directory": "LOT_1_Center"
+    },
+    {
+      "fold": 5,
+      "die_key": "DIE_06",
+      "lot_directory": "LOT_1_Center"
+    },
+    {
+      "fold": 6,
+      "die_key": "DIE_01",
+      "lot_directory": "LOT_2_Donut"
+    },
+    {
+      "fold": 7,
+      "die_key": "DIE_02",
+      "lot_directory": "LOT_2_Donut"
+    },
+    {
+      "fold": 8,
+      "die_key": "DIE_03",
+      "lot_directory": "LOT_2_Donut"
+    },
+    {
+      "fold": 9,
+      "die_key": "DIE_04",
+      "lot_directory": "LOT_2_Donut"
+    },
+    {
+      "fold": 10,
+      "die_key": "DIE_05",
+      "lot_directory": "LOT_2_Donut"
+    },
+    {
+      "fold": 11,
+      "die_key": "DIE_06",
+      "lot_directory": "LOT_2_Donut"
+    },
+    {
+      "fold": 12,
+      "die_key": "DIE_01",
+      "lot_directory": "LOT_3_Edge-Loc"
+    },
+    {
+      "fold": 13,
+      "die_key": "DIE_02",
+      "lot_directory": "LOT_3_Edge-Loc"
+    },
+    {
+      "fold": 14,
+      "die_key": "DIE_03",
+      "lot_directory": "LOT_3_Edge-Loc"
+    },
+    {
+      "fold": 15,
+      "die_key": "DIE_04",
+      "lot_directory": "LOT_3_Edge-Loc"
+    },
+    {
+      "fold": 16,
+      "die_key": "DIE_05",
+      "lot_directory": "LOT_3_Edge-Loc"
+    },
+    {
+      "fold": 17,
+      "die_key": "DIE_06",
+      "lot_directory": "LOT_3_Edge-Loc"
+    },
+    {
+      "fold": 18,
+      "die_key": "DIE_01",
+      "lot_directory": "LOT_4_Edge-Ring"
+    },
+    {
+      "fold": 19,
+      "die_key": "DIE_02",
+      "lot_directory": "LOT_4_Edge-Ring"
+    },
+    {
+      "fold": 20,
+      "die_key": "DIE_03",
+      "lot_directory": "LOT_4_Edge-Ring"
+    },
+    {
+      "fold": 21,
+      "die_key": "DIE_04",
+      "lot_directory": "LOT_4_Edge-Ring"
+    },
+    {
+      "fold": 22,
+      "die_key": "DIE_05",
+      "lot_directory": "LOT_4_Edge-Ring"
+    },
+    {
+      "fold": 23,
+      "die_key": "DIE_06",
+      "lot_directory": "LOT_4_Edge-Ring"
+    },
+    {
+      "fold": 24,
+      "die_key": "DIE_01",
+      "lot_directory": "LOT_5_Local"
+    },
+    {
+      "fold": 25,
+      "die_key": "DIE_02",
+      "lot_directory": "LOT_5_Local"
+    },
+    {
+      "fold": 26,
+      "die_key": "DIE_03",
+      "lot_directory": "LOT_5_Local"
+    },
+    {
+      "fold": 27,
+      "die_key": "DIE_04",
+      "lot_directory": "LOT_5_Local"
+    },
+    {
+      "fold": 28,
+      "die_key": "DIE_05",
+      "lot_directory": "LOT_5_Local"
+    },
+    {
+      "fold": 29,
+      "die_key": "DIE_06",
+      "lot_directory": "LOT_5_Local"
+    },
+    {
+      "fold": 30,
+      "die_key": "DIE_01",
+      "lot_directory": "LOT_6_Near-Full"
+    },
+    {
+      "fold": 31,
+      "die_key": "DIE_02",
+      "lot_directory": "LOT_6_Near-Full"
+    },
+    {
+      "fold": 32,
+      "die_key": "DIE_03",
+      "lot_directory": "LOT_6_Near-Full"
+    },
+    {
+      "fold": 33,
+      "die_key": "DIE_04",
+      "lot_directory": "LOT_6_Near-Full"
+    },
+    {
+      "fold": 34,
+      "die_key": "DIE_05",
+      "lot_directory": "LOT_6_Near-Full"
+    },
+    {
+      "fold": 35,
+      "die_key": "DIE_06",
+      "lot_directory": "LOT_6_Near-Full"
+    },
+    {
+      "fold": 36,
+      "die_key": "DIE_01",
+      "lot_directory": "LOT_7_Normal"
+    },
+    {
+      "fold": 37,
+      "die_key": "DIE_02",
+      "lot_directory": "LOT_7_Normal"
+    },
+    {
+      "fold": 38,
+      "die_key": "DIE_03",
+      "lot_directory": "LOT_7_Normal"
+    },
+    {
+      "fold": 39,
+      "die_key": "DIE_04",
+      "lot_directory": "LOT_7_Normal"
+    },
+    {
+      "fold": 40,
+      "die_key": "DIE_05",
+      "lot_directory": "LOT_7_Normal"
+    },
+    {
+      "fold": 41,
+      "die_key": "DIE_06",
+      "lot_directory": "LOT_7_Normal"
+    },
+    {
+      "fold": 42,
+      "die_key": "DIE_01",
+      "lot_directory": "LOT_8_Random"
+    },
+    {
+      "fold": 43,
+      "die_key": "DIE_02",
+      "lot_directory": "LOT_8_Random"
+    },
+    {
+      "fold": 44,
+      "die_key": "DIE_03",
+      "lot_directory": "LOT_8_Random"
+    },
+    {
+      "fold": 45,
+      "die_key": "DIE_04",
+      "lot_directory": "LOT_8_Random"
+    },
+    {
+      "fold": 46,
+      "die_key": "DIE_05",
+      "lot_directory": "LOT_8_Random"
+    },
+    {
+      "fold": 47,
+      "die_key": "DIE_06",
+      "lot_directory": "LOT_8_Random"
+    },
+    {
+      "fold": 48,
+      "die_key": "DIE_01",
+      "lot_directory": "LOT_9_Scratch"
+    },
+    {
+      "fold": 49,
+      "die_key": "DIE_02",
+      "lot_directory": "LOT_9_Scratch"
+    },
+    {
+      "fold": 50,
+      "die_key": "DIE_03",
+      "lot_directory": "LOT_9_Scratch"
+    },
+    {
+      "fold": 51,
+      "die_key": "DIE_04",
+      "lot_directory": "LOT_9_Scratch"
+    },
+    {
+      "fold": 52,
+      "die_key": "DIE_05",
+      "lot_directory": "LOT_9_Scratch"
+    },
+    {
+      "fold": 53,
+      "die_key": "DIE_06",
+      "lot_directory": "LOT_9_Scratch"
+    }
+  ],
+  "config": {
+    "seed": 42,
+    "gamma": 0.99,
+    "learning_rate": 0.001,
+    "batch_size": 32,
+    "replay_capacity": 4096,
+    "hidden": 32,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay_steps": 2000,
+    "target_update_interval": 50,
+    "gradient_clip": 5.0,
+    "episodes_per_die": 1
+  },
+  "step_cost": 0.01,
+  "hit_weight": 1.0,
+  "reward": "hit_weight * structured_label - step_cost",
+  "state_features": [
+    "executed",
+    "compare_fail",
+    "observed",
+    "rf_score_z",
+    "historical_rate_z",
+    "same_lot_rate_z",
+    "pattern_id_unit",
+    "step_fraction",
+    "compare_fail_fraction"
+  ],
+  "seed_policy": "DQNConfig.seed initializes the network and the training generator. Greedy evaluation forces epsilon 0. Bit-for-bit replay across library versions is not claimed."
+}

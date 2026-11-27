@@ -1,0 +1,135 @@
+{
+  "model_version": "dqn-dashboard-1",
+  "algorithm": "existing numpy DQN",
+  "state_features": [
+    "executed",
+    "compare_fail",
+    "observed",
+    "rf_score_z",
+    "historical_rate_z",
+    "same_lot_rate_z",
+    "pattern_id_unit",
+    "step_fraction",
+    "compare_fail_fraction"
+  ],
+  "seed": 42,
+  "gamma": 0.99,
+  "hidden": 32,
+  "episodes_per_die": 1,
+  "reward": {
+    "hit_weight": 1.0,
+    "step_cost": 0.01
+  },
+  "pattern_count": 200,
+  "catalog_dies": 54,
+  "train_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    16,
+    18,
+    19,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28,
+    30,
+    31,
+    32,
+    33,
+    34,
+    36,
+    37,
+    38,
+    39,
+    40,
+    42,
+    43,
+    44,
+    45,
+    46,
+    48,
+    49,
+    50,
+    51,
+    52
+  ],
+  "holdout_indices": [
+    5,
+    11,
+    17,
+    23,
+    29,
+    35,
+    41,
+    47,
+    53
+  ],
+  "holdout_rule": "every catalog die_key DIE_06 is held out before training",
+  "holdout_dies": [
+    {
+      "index": 5,
+      "lot_key": "LOT_1",
+      "die_key": "DIE_06"
+    },
+    {
+      "index": 11,
+      "lot_key": "LOT_2",
+      "die_key": "DIE_06"
+    },
+    {
+      "index": 17,
+      "lot_key": "LOT_3",
+      "die_key": "DIE_06"
+    },
+    {
+      "index": 23,
+      "lot_key": "LOT_4",
+      "die_key": "DIE_06"
+    },
+    {
+      "index": 29,
+      "lot_key": "LOT_5",
+      "die_key": "DIE_06"
+    },
+    {
+      "index": 35,
+      "lot_key": "LOT_6",
+      "die_key": "DIE_06"
+    },
+    {
+      "index": 41,
+      "lot_key": "LOT_7",
+      "die_key": "DIE_06"
+    },
+    {
+      "index": 47,
+      "lot_key": "LOT_8",
+      "die_key": "DIE_06"
+    },
+    {
+      "index": 53,
+      "lot_key": "LOT_9",
+      "die_key": "DIE_06"
+    }
+  ],
+  "source_note": "New dashboard policy. The 54-fold LODO weights were not saved and were not reconstructed.",
+  "norm_fit": "pre-execution observations of training dies only",
+  "live_policy": "random_forest",
+  "replace_live_policy": false
+}

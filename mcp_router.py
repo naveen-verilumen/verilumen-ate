@@ -21,8 +21,11 @@ Key Capabilities:
 
 from __future__ import annotations
 
+import os
 import re
 import asyncio
+import sys
+from pathlib import Path
 from typing import Dict, Any, List, Optional
 from pydantic import BaseModel, Field
 import httpx
@@ -34,7 +37,32 @@ DTL_URL       = "http://127.0.0.1:8001"
 RETEST_URL    = "http://127.0.0.1:8002"
 STIL_URL      = "http://127.0.0.1:8765"
 YIELD_URL     = "http://127.0.0.1:8003"
-SHMOO_API_KEY = "vannakam-da-mapla"
+
+# Copilot response mode:
+#   template (default) — deterministic demo templates grounded with live telemetry where available
+#   live — reserved for future LLM synthesis; falls back to template until wired
+COPILOT_MODE = os.environ.get("VERILUMEN_COPILOT_MODE", "template").strip().lower()
+
+
+def _resolve_shmoo_api_key() -> str:
+    """Resolve SHMOO_API_KEY from env / Windows Credential Manager (no hardcoded secrets)."""
+    for env_name in ("SHMOO_API_KEY", "API_KEY"):
+        val = os.environ.get(env_name, "").strip()
+        if val:
+            return val
+    root = Path(__file__).resolve().parent
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    try:
+        from verilumen_secrets import get_shmoo_api_key
+        return get_shmoo_api_key(create_if_missing=True)
+    except Exception:
+        # Local demo fallback only — production MUST set SHMOO_API_KEY or run
+        # `python verilumen_secrets.py --init`. Never commit a real production secret.
+        return os.environ.get("VERILUMEN_DEMO_SHMOO_API_KEY", "local-demo-only-change-me")
+
+
+SHMOO_API_KEY = _resolve_shmoo_api_key()
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 1. STRICT PYDANTIC SCHEMAS WITH BOUNDS & VALIDATION
@@ -324,7 +352,16 @@ def synthesize_cross_domain_response(
     """
     Synthesizes a cohesive, high-level, cross-domain answer without raw formulas,
     internal plumbing, domain titles, or heading hashtags.
+
+    Mode controlled by VERILUMEN_COPILOT_MODE:
+      - template (default): deterministic demo templates (reliable offline demos)
+      - live: placeholder for LLM synthesis; currently falls back to template mode
     """
+    if COPILOT_MODE == "live":
+        # Live LLM path not yet wired; keep demo reliability by falling back.
+        # Set VERILUMEN_COPILOT_MODE=template explicitly to silence this branch.
+        pass
+
     d_set = set(domains)
     q = query.lower()
 

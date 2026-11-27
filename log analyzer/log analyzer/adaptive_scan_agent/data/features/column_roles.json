@@ -1,0 +1,68 @@
+{
+  "identifiers": [
+    "lot_id",
+    "lot_directory",
+    "die_id",
+    "die_filename",
+    "die_label",
+    "pattern_id"
+  ],
+  "target": [
+    "structured_pattern_failure"
+  ],
+  "observations_not_features": [
+    "pattern_failed",
+    "fail_records",
+    "pass_records",
+    "failure_rate",
+    "failing_vector_count",
+    "failing_vector_ids",
+    "first_failure_cycle",
+    "last_failure_cycle",
+    "HL_mismatch_count",
+    "LH_mismatch_count"
+  ],
+  "lodo_out_of_fold_features": [
+    "pattern_id",
+    "historical_structured_failure_count",
+    "historical_structured_failure_rate",
+    "historical_structured_lot_count",
+    "historical_mean_fail_records_on_structured_hits",
+    "historical_vector_ids_seen_on_structured_hits",
+    "same_lot_historical_structured_failure_count",
+    "same_lot_historical_structured_failure_rate"
+  ],
+  "model_matrix_encoding": [
+    "pattern_id",
+    "historical_structured_failure_count",
+    "historical_structured_failure_rate",
+    "historical_structured_lot_count",
+    "historical_mean_fail_records_on_structured_hits",
+    "hist_vector_1",
+    "hist_vector_2",
+    "hist_vector_3",
+    "hist_vector_4",
+    "hist_vector_5",
+    "hist_vector_6",
+    "hist_vector_7",
+    "hist_vector_8",
+    "hist_vector_9",
+    "hist_vector_10",
+    "hist_vector_11",
+    "hist_vector_12",
+    "hist_vector_13",
+    "hist_vector_14",
+    "hist_vector_15",
+    "hist_vector_16",
+    "hist_vector_17",
+    "hist_vector_18",
+    "hist_vector_19",
+    "hist_vector_20",
+    "hist_vector_21",
+    "hist_vector_22",
+    "hist_vector_23",
+    "same_lot_historical_structured_failure_count",
+    "same_lot_historical_structured_failure_rate"
+  ],
+  "not_for_training_by_reading_this_file": "Historical columns are the features of that die when it is held out. Refitting on every row of this file would let one die's outcome enter another die's features."
+}

@@ -103,4 +103,26 @@ def create_app(settings: ServiceSettings | None = None) -> FastAPI:
     app.include_router(recommendations.router, prefix=prefix)
     app.include_router(analysis.router, prefix=prefix)
 
+    # Unified frontend: serve Vite build from this process (no :5174 Vite server).
+    try:
+        import sys as _sys
+        from pathlib import Path as _Path
+
+        _here = _Path(__file__).resolve()
+        for _p in _here.parents:
+            _pkg = _p / "packages"
+            if (_pkg / "verilumen_spa").is_dir():
+                if str(_pkg) not in _sys.path:
+                    _sys.path.insert(0, str(_pkg))
+                break
+        from verilumen_spa import mount_spa
+
+        dist = _here.parents[3] / "frontend" / "dist"
+        if mount_spa(app, dist, api_prefixes=(prefix, "/api", "/docs", "/openapi.json", "/redoc", "/health")):
+            print(f"[dtl] SPA mounted from {dist}")
+        else:
+            print(f"[dtl] SPA dist missing at {dist} — run: npm run build (tools/dtl/frontend)")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[dtl] SPA mount skipped: {exc}")
+
     return app

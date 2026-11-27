@@ -1,6 +1,5 @@
 import numpy as np
 import pandas as pd
-import shap
 from typing import Dict, Any, List, Optional
 from ..data.preprocessing import get_feature_names_after_preprocessing, prepare_xy
 from ..config.settings import ALL_MODEL_FEATURES, CATEGORICAL_FEATURES, NUMERICAL_FEATURES
@@ -38,7 +37,9 @@ class ModelExplainer:
             self.X_bg_trans = X_bg_clean.values
 
         # Initialize tree or linear explainer
+        self.explainer = None
         try:
+            import shap
             clf_name = type(self.classifier).__name__ if self.classifier is not None else ""
             if "XGB" in clf_name or "GradientBoosting" in clf_name:
                 self.explainer = shap.TreeExplainer(self.classifier)
@@ -47,10 +48,9 @@ class ModelExplainer:
             else:
                 sample_bg = self.X_bg_trans[:20] if len(self.X_bg_trans) > 20 else self.X_bg_trans
                 self.explainer = shap.KernelExplainer(self.classifier.predict_proba, sample_bg)
-        except Exception:
-            # Fallback KernelExplainer
-            sample_bg = self.X_bg_trans[:20] if len(self.X_bg_trans) > 20 else self.X_bg_trans
-            self.explainer = shap.KernelExplainer(self.classifier.predict_proba, sample_bg)
+        except Exception as exc:
+            print(f"[retest] Warning: SHAP explainer initialization deferred: {exc}")
+            self.explainer = None
 
     def explain_instance(self, instance_df: pd.DataFrame) -> Dict[str, Any]:
         """

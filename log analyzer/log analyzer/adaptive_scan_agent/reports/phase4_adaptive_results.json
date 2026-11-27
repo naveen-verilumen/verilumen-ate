@@ -1,0 +1,641 @@
+{
+  "model_version": "phase4-adaptive-v1",
+  "dataset": "synthetic logs_by_sv, 54 dies, structured_pattern_failure",
+  "random_seed": 42,
+  "selected_method": {
+    "selected": "naive_bayes",
+    "patterns_to_50pct_naive_bayes": 56.703704,
+    "patterns_to_50pct_second_stage": 57.740741,
+    "reason": "Naive Bayes reaches 50% of structured failures in fewer patterns than the second-stage model on leave-one-die-out with the logistic prior."
+  },
+  "relationship": {
+    "naive_bayes": "Laplace-smoothed conditional probability of the revealed compare PASS/FAIL given the historical structured label",
+    "laplace_alpha": 1.0,
+    "bayesian_model_average_mismatch_probability": 0.1,
+    "second_stage_features": [
+      "logit_pre_execution_score",
+      "naive_bayes_llr",
+      "logit_history_bma",
+      "historical_vector_overlap",
+      "patterns_already_executed",
+      "current_die_observed_compare_failure_rate"
+    ],
+    "second_stage_training": "Inside each fold, each history die is scored from the other history dies. Reveals follow RandomState(42 + die index). Checkpoints are 1, 5, 10, 20, and 40 executed patterns.",
+    "pre_execution_score": "Training uses the historical structured rate. Evaluation substitutes the static ML probability of the held-out die."
+  },
+  "baselines": {
+    "sequential": {
+      "dies": 54,
+      "dies_with_structured_failures": 27,
+      "dies_without_structured_failures": 27,
+      "macro_precision_at_5_all_dies": 0.1,
+      "macro_recall_at_5_dies_with_positives": 0.028571,
+      "macro_precision_at_5_dies_with_positives": 0.2,
+      "macro_precision_at_10_all_dies": 0.090741,
+      "macro_recall_at_10_dies_with_positives": 0.051852,
+      "macro_precision_at_10_dies_with_positives": 0.181481,
+      "macro_precision_at_20_all_dies": 0.089815,
+      "macro_recall_at_20_dies_with_positives": 0.102646,
+      "macro_precision_at_20_dies_with_positives": 0.17963,
+      "mean_rank_of_positives": 100.02328,
+      "mrr_first_positive": 0.453086,
+      "mean_reciprocal_rank_of_positives": 0.03054,
+      "patterns_to_25pct": 48.62963,
+      "patterns_to_50pct": 99.851852,
+      "patterns_to_75pct": 151.555556,
+      "patterns_to_90pct": 179.555556,
+      "patterns_to_100pct": 197.259259,
+      "cumulative_fraction_at": {
+        "5": 0.028571,
+        "10": 0.051852,
+        "20": 0.102646,
+        "35": 0.174603,
+        "50": 0.250794,
+        "100": 0.504762,
+        "200": 1.0
+      }
+    },
+    "random": {
+      "dies": 54,
+      "dies_with_structured_failures": 27,
+      "dies_without_structured_failures": 27,
+      "macro_precision_at_5_all_dies": 0.118519,
+      "macro_recall_at_5_dies_with_positives": 0.033862,
+      "macro_precision_at_5_dies_with_positives": 0.237037,
+      "macro_precision_at_10_all_dies": 0.101852,
+      "macro_recall_at_10_dies_with_positives": 0.058201,
+      "macro_precision_at_10_dies_with_positives": 0.203704,
+      "macro_precision_at_20_all_dies": 0.102778,
+      "macro_recall_at_20_dies_with_positives": 0.11746,
+      "macro_precision_at_20_dies_with_positives": 0.205556,
+      "mean_rank_of_positives": 98.739683,
+      "mrr_first_positive": 0.503867,
+      "mean_reciprocal_rank_of_positives": 0.0349,
+      "patterns_to_25pct": 46.888889,
+      "patterns_to_50pct": 96.185185,
+      "patterns_to_75pct": 153.444444,
+      "patterns_to_90pct": 179.740741,
+      "patterns_to_100pct": 195.777778,
+      "cumulative_fraction_at": {
+        "5": 0.033862,
+        "10": 0.058201,
+        "20": 0.11746,
+        "35": 0.197884,
+        "50": 0.277249,
+        "100": 0.506878,
+        "200": 1.0
+      }
+    }
+  },
+  "lodo": {
+    "logistic_regression": {
+      "metrics": {
+        "naive_bayes": {
+          "dies": 54,
+          "dies_with_structured_failures": 27,
+          "dies_without_structured_failures": 27,
+          "macro_precision_at_5_all_dies": 0.12963,
+          "macro_recall_at_5_dies_with_positives": 0.037037,
+          "macro_precision_at_5_dies_with_positives": 0.259259,
+          "macro_precision_at_10_all_dies": 0.151852,
+          "macro_recall_at_10_dies_with_positives": 0.086772,
+          "macro_precision_at_10_dies_with_positives": 0.303704,
+          "macro_precision_at_20_all_dies": 0.169444,
+          "macro_recall_at_20_dies_with_positives": 0.193651,
+          "macro_precision_at_20_dies_with_positives": 0.338889,
+          "mean_rank_of_positives": 59.22963,
+          "mrr_first_positive": 0.381878,
+          "mean_reciprocal_rank_of_positives": 0.041989,
+          "patterns_to_25pct": 29.0,
+          "patterns_to_50pct": 56.703704,
+          "patterns_to_75pct": 81.962963,
+          "patterns_to_90pct": 110.037037,
+          "patterns_to_100pct": 153.703704,
+          "cumulative_fraction_at": {
+            "5": 0.037037,
+            "10": 0.086772,
+            "20": 0.193651,
+            "35": 0.346032,
+            "50": 0.48254,
+            "100": 0.855026,
+            "200": 1.0
+          }
+        },
+        "second_stage": {
+          "dies": 54,
+          "dies_with_structured_failures": 27,
+          "dies_without_structured_failures": 27,
+          "macro_precision_at_5_all_dies": 0.133333,
+          "macro_recall_at_5_dies_with_positives": 0.038095,
+          "macro_precision_at_5_dies_with_positives": 0.266667,
+          "macro_precision_at_10_all_dies": 0.155556,
+          "macro_recall_at_10_dies_with_positives": 0.088889,
+          "macro_precision_at_10_dies_with_positives": 0.311111,
+          "macro_precision_at_20_all_dies": 0.159259,
+          "macro_recall_at_20_dies_with_positives": 0.182011,
+          "macro_precision_at_20_dies_with_positives": 0.318519,
+          "mean_rank_of_positives": 60.421164,
+          "mrr_first_positive": 0.393056,
+          "mean_reciprocal_rank_of_positives": 0.042434,
+          "patterns_to_25pct": 31.296296,
+          "patterns_to_50pct": 57.740741,
+          "patterns_to_75pct": 83.222222,
+          "patterns_to_90pct": 110.740741,
+          "patterns_to_100pct": 154.740741,
+          "cumulative_fraction_at": {
+            "5": 0.038095,
+            "10": 0.088889,
+            "20": 0.182011,
+            "35": 0.307937,
+            "50": 0.431746,
+            "100": 0.878307,
+            "200": 1.0
+          }
+        },
+        "static": {
+          "dies": 54,
+          "dies_with_structured_failures": 27,
+          "dies_without_structured_failures": 27,
+          "macro_precision_at_5_all_dies": 0.059259,
+          "macro_recall_at_5_dies_with_positives": 0.016931,
+          "macro_precision_at_5_dies_with_positives": 0.118519,
+          "macro_precision_at_10_all_dies": 0.062963,
+          "macro_recall_at_10_dies_with_positives": 0.035979,
+          "macro_precision_at_10_dies_with_positives": 0.125926,
+          "macro_precision_at_20_all_dies": 0.073148,
+          "macro_recall_at_20_dies_with_positives": 0.083598,
+          "macro_precision_at_20_dies_with_positives": 0.146296,
+          "mean_rank_of_positives": 100.863492,
+          "mrr_first_positive": 0.295498,
+          "mean_reciprocal_rank_of_positives": 0.024792,
+          "patterns_to_25pct": 58.333333,
+          "patterns_to_50pct": 102.888889,
+          "patterns_to_75pct": 143.481481,
+          "patterns_to_90pct": 170.555556,
+          "patterns_to_100pct": 190.777778,
+          "cumulative_fraction_at": {
+            "5": 0.016931,
+            "10": 0.035979,
+            "20": 0.083598,
+            "35": 0.14709,
+            "50": 0.206349,
+            "100": 0.50582,
+            "200": 1.0
+          }
+        }
+      },
+      "adaptation": {
+        "naive_bayes": {
+          "dies": 54,
+          "ranking_change_rate": 0.945468,
+          "average_patterns_whose_rank_changed": 68.872045,
+          "average_absolute_rank_change": 4.553979,
+          "average_absolute_probability_change": 0.017683,
+          "fraction_of_observations_that_changed_the_next_recommendation": 0.972548,
+          "fraction_of_dies_whose_execution_order_differs_from_static": 1.0
+        },
+        "second_stage": {
+          "dies": 54,
+          "ranking_change_rate": 0.948725,
+          "average_patterns_whose_rank_changed": 68.965103,
+          "average_absolute_rank_change": 6.561764,
+          "average_absolute_probability_change": 0.008561,
+          "fraction_of_observations_that_changed_the_next_recommendation": 0.975433,
+          "fraction_of_dies_whose_execution_order_differs_from_static": 1.0
+        }
+      }
+    },
+    "random_forest": {
+      "metrics": {
+        "naive_bayes": {
+          "dies": 54,
+          "dies_with_structured_failures": 27,
+          "dies_without_structured_failures": 27,
+          "macro_precision_at_5_all_dies": 0.137037,
+          "macro_recall_at_5_dies_with_positives": 0.039153,
+          "macro_precision_at_5_dies_with_positives": 0.274074,
+          "macro_precision_at_10_all_dies": 0.174074,
+          "macro_recall_at_10_dies_with_positives": 0.099471,
+          "macro_precision_at_10_dies_with_positives": 0.348148,
+          "macro_precision_at_20_all_dies": 0.181481,
+          "macro_recall_at_20_dies_with_positives": 0.207407,
+          "macro_precision_at_20_dies_with_positives": 0.362963,
+          "mean_rank_of_positives": 57.549206,
+          "mrr_first_positive": 0.378718,
+          "mean_reciprocal_rank_of_positives": 0.044342,
+          "patterns_to_25pct": 26.555556,
+          "patterns_to_50pct": 53.888889,
+          "patterns_to_75pct": 80.481481,
+          "patterns_to_90pct": 109.37037,
+          "patterns_to_100pct": 156.518519,
+          "cumulative_fraction_at": {
+            "5": 0.039153,
+            "10": 0.099471,
+            "20": 0.207407,
+            "35": 0.361905,
+            "50": 0.515344,
+            "100": 0.867725,
+            "200": 1.0
+          }
+        },
+        "second_stage": {
+          "dies": 54,
+          "dies_with_structured_failures": 27,
+          "dies_without_structured_failures": 27,
+          "macro_precision_at_5_all_dies": 0.122222,
+          "macro_recall_at_5_dies_with_positives": 0.034921,
+          "macro_precision_at_5_dies_with_positives": 0.244444,
+          "macro_precision_at_10_all_dies": 0.12963,
+          "macro_recall_at_10_dies_with_positives": 0.074074,
+          "macro_precision_at_10_dies_with_positives": 0.259259,
+          "macro_precision_at_20_all_dies": 0.143519,
+          "macro_recall_at_20_dies_with_positives": 0.164021,
+          "macro_precision_at_20_dies_with_positives": 0.287037,
+          "mean_rank_of_positives": 63.284656,
+          "mrr_first_positive": 0.382672,
+          "mean_reciprocal_rank_of_positives": 0.039273,
+          "patterns_to_25pct": 31.814815,
+          "patterns_to_50pct": 60.888889,
+          "patterns_to_75pct": 88.259259,
+          "patterns_to_90pct": 115.481481,
+          "patterns_to_100pct": 156.592593,
+          "cumulative_fraction_at": {
+            "5": 0.034921,
+            "10": 0.074074,
+            "20": 0.164021,
+            "35": 0.304762,
+            "50": 0.422222,
+            "100": 0.839153,
+            "200": 1.0
+          }
+        },
+        "static": {
+          "dies": 54,
+          "dies_with_structured_failures": 27,
+          "dies_without_structured_failures": 27,
+          "macro_precision_at_5_all_dies": 0.081481,
+          "macro_recall_at_5_dies_with_positives": 0.02328,
+          "macro_precision_at_5_dies_with_positives": 0.162963,
+          "macro_precision_at_10_all_dies": 0.088889,
+          "macro_recall_at_10_dies_with_positives": 0.050794,
+          "macro_precision_at_10_dies_with_positives": 0.177778,
+          "macro_precision_at_20_all_dies": 0.091667,
+          "macro_recall_at_20_dies_with_positives": 0.104762,
+          "macro_precision_at_20_dies_with_positives": 0.183333,
+          "mean_rank_of_positives": 91.701587,
+          "mrr_first_positive": 0.320921,
+          "mean_reciprocal_rank_of_positives": 0.028666,
+          "patterns_to_25pct": 44.814815,
+          "patterns_to_50pct": 86.592593,
+          "patterns_to_75pct": 135.148148,
+          "patterns_to_90pct": 168.666667,
+          "patterns_to_100pct": 193.259259,
+          "cumulative_fraction_at": {
+            "5": 0.02328,
+            "10": 0.050794,
+            "20": 0.104762,
+            "35": 0.189418,
+            "50": 0.284656,
+            "100": 0.567196,
+            "200": 1.0
+          }
+        }
+      },
+      "adaptation": {
+        "naive_bayes": {
+          "dies": 54,
+          "ranking_change_rate": 0.946771,
+          "average_patterns_whose_rank_changed": 66.279825,
+          "average_absolute_rank_change": 4.198128,
+          "average_absolute_probability_change": 0.02074,
+          "fraction_of_observations_that_changed_the_next_recommendation": 0.964731,
+          "fraction_of_dies_whose_execution_order_differs_from_static": 1.0
+        },
+        "second_stage": {
+          "dies": 54,
+          "ranking_change_rate": 0.955146,
+          "average_patterns_whose_rank_changed": 69.0496,
+          "average_absolute_rank_change": 6.542284,
+          "average_absolute_probability_change": 0.007744,
+          "fraction_of_observations_that_changed_the_next_recommendation": 0.97171,
+          "fraction_of_dies_whose_execution_order_differs_from_static": 1.0
+        }
+      }
+    }
+  },
+  "lolo": {
+    "logistic_regression": {
+      "metrics": {
+        "naive_bayes": {
+          "dies": 54,
+          "dies_with_structured_failures": 27,
+          "dies_without_structured_failures": 27,
+          "macro_precision_at_5_all_dies": 0.122222,
+          "macro_recall_at_5_dies_with_positives": 0.034921,
+          "macro_precision_at_5_dies_with_positives": 0.244444,
+          "macro_precision_at_10_all_dies": 0.151852,
+          "macro_recall_at_10_dies_with_positives": 0.086772,
+          "macro_precision_at_10_dies_with_positives": 0.303704,
+          "macro_precision_at_20_all_dies": 0.166667,
+          "macro_recall_at_20_dies_with_positives": 0.190476,
+          "macro_precision_at_20_dies_with_positives": 0.333333,
+          "mean_rank_of_positives": 58.82963,
+          "mrr_first_positive": 0.404135,
+          "mean_reciprocal_rank_of_positives": 0.043279,
+          "patterns_to_25pct": 28.333333,
+          "patterns_to_50pct": 54.518519,
+          "patterns_to_75pct": 80.925926,
+          "patterns_to_90pct": 108.666667,
+          "patterns_to_100pct": 156.259259,
+          "cumulative_fraction_at": {
+            "5": 0.034921,
+            "10": 0.086772,
+            "20": 0.190476,
+            "35": 0.350265,
+            "50": 0.485714,
+            "100": 0.855026,
+            "200": 1.0
+          }
+        },
+        "second_stage": {
+          "dies": 54,
+          "dies_with_structured_failures": 27,
+          "dies_without_structured_failures": 27,
+          "macro_precision_at_5_all_dies": 0.192593,
+          "macro_recall_at_5_dies_with_positives": 0.055026,
+          "macro_precision_at_5_dies_with_positives": 0.385185,
+          "macro_precision_at_10_all_dies": 0.175926,
+          "macro_recall_at_10_dies_with_positives": 0.100529,
+          "macro_precision_at_10_dies_with_positives": 0.351852,
+          "macro_precision_at_20_all_dies": 0.189815,
+          "macro_recall_at_20_dies_with_positives": 0.216931,
+          "macro_precision_at_20_dies_with_positives": 0.37963,
+          "mean_rank_of_positives": 58.189418,
+          "mrr_first_positive": 0.506806,
+          "mean_reciprocal_rank_of_positives": 0.050332,
+          "patterns_to_25pct": 26.925926,
+          "patterns_to_50pct": 52.444444,
+          "patterns_to_75pct": 82.518519,
+          "patterns_to_90pct": 109.259259,
+          "patterns_to_100pct": 159.740741,
+          "cumulative_fraction_at": {
+            "5": 0.055026,
+            "10": 0.100529,
+            "20": 0.216931,
+            "35": 0.360847,
+            "50": 0.48254,
+            "100": 0.865608,
+            "200": 1.0
+          }
+        },
+        "static": {
+          "dies": 54,
+          "dies_with_structured_failures": 27,
+          "dies_without_structured_failures": 27,
+          "macro_precision_at_5_all_dies": 0.077778,
+          "macro_recall_at_5_dies_with_positives": 0.022222,
+          "macro_precision_at_5_dies_with_positives": 0.155556,
+          "macro_precision_at_10_all_dies": 0.088889,
+          "macro_recall_at_10_dies_with_positives": 0.050794,
+          "macro_precision_at_10_dies_with_positives": 0.177778,
+          "macro_precision_at_20_all_dies": 0.075,
+          "macro_recall_at_20_dies_with_positives": 0.085714,
+          "macro_precision_at_20_dies_with_positives": 0.15,
+          "mean_rank_of_positives": 104.969312,
+          "mrr_first_positive": 0.335283,
+          "mean_reciprocal_rank_of_positives": 0.027283,
+          "patterns_to_25pct": 54.333333,
+          "patterns_to_50pct": 105.666667,
+          "patterns_to_75pct": 156.481481,
+          "patterns_to_90pct": 182.518519,
+          "patterns_to_100pct": 196.481481,
+          "cumulative_fraction_at": {
+            "5": 0.022222,
+            "10": 0.050794,
+            "20": 0.085714,
+            "35": 0.165079,
+            "50": 0.228571,
+            "100": 0.468783,
+            "200": 1.0
+          }
+        }
+      },
+      "adaptation": {
+        "naive_bayes": {
+          "dies": 54,
+          "ranking_change_rate": 0.950028,
+          "average_patterns_whose_rank_changed": 70.125442,
+          "average_absolute_rank_change": 4.785959,
+          "average_absolute_probability_change": 0.01763,
+          "fraction_of_observations_that_changed_the_next_recommendation": 0.967802,
+          "fraction_of_dies_whose_execution_order_differs_from_static": 1.0
+        },
+        "second_stage": {
+          "dies": 54,
+          "ranking_change_rate": 0.946585,
+          "average_patterns_whose_rank_changed": 69.956728,
+          "average_absolute_rank_change": 6.544199,
+          "average_absolute_probability_change": 0.008286,
+          "fraction_of_observations_that_changed_the_next_recommendation": 0.970221,
+          "fraction_of_dies_whose_execution_order_differs_from_static": 1.0
+        }
+      }
+    },
+    "random_forest": {
+      "metrics": {
+        "naive_bayes": {
+          "dies": 54,
+          "dies_with_structured_failures": 27,
+          "dies_without_structured_failures": 27,
+          "macro_precision_at_5_all_dies": 0.174074,
+          "macro_recall_at_5_dies_with_positives": 0.049735,
+          "macro_precision_at_5_dies_with_positives": 0.348148,
+          "macro_precision_at_10_all_dies": 0.177778,
+          "macro_recall_at_10_dies_with_positives": 0.101587,
+          "macro_precision_at_10_dies_with_positives": 0.355556,
+          "macro_precision_at_20_all_dies": 0.175,
+          "macro_recall_at_20_dies_with_positives": 0.2,
+          "macro_precision_at_20_dies_with_positives": 0.35,
+          "mean_rank_of_positives": 59.030688,
+          "mrr_first_positive": 0.469077,
+          "mean_reciprocal_rank_of_positives": 0.048511,
+          "patterns_to_25pct": 27.666667,
+          "patterns_to_50pct": 55.518519,
+          "patterns_to_75pct": 83.444444,
+          "patterns_to_90pct": 112.074074,
+          "patterns_to_100pct": 157.925926,
+          "cumulative_fraction_at": {
+            "5": 0.049735,
+            "10": 0.101587,
+            "20": 0.2,
+            "35": 0.35873,
+            "50": 0.492063,
+            "100": 0.863492,
+            "200": 1.0
+          }
+        },
+        "second_stage": {
+          "dies": 54,
+          "dies_with_structured_failures": 27,
+          "dies_without_structured_failures": 27,
+          "macro_precision_at_5_all_dies": 0.188889,
+          "macro_recall_at_5_dies_with_positives": 0.053968,
+          "macro_precision_at_5_dies_with_positives": 0.377778,
+          "macro_precision_at_10_all_dies": 0.185185,
+          "macro_recall_at_10_dies_with_positives": 0.10582,
+          "macro_precision_at_10_dies_with_positives": 0.37037,
+          "macro_precision_at_20_all_dies": 0.167593,
+          "macro_recall_at_20_dies_with_positives": 0.191534,
+          "macro_precision_at_20_dies_with_positives": 0.335185,
+          "mean_rank_of_positives": 59.875132,
+          "mrr_first_positive": 0.475838,
+          "mean_reciprocal_rank_of_positives": 0.04786,
+          "patterns_to_25pct": 28.814815,
+          "patterns_to_50pct": 54.925926,
+          "patterns_to_75pct": 85.37037,
+          "patterns_to_90pct": 112.185185,
+          "patterns_to_100pct": 152.703704,
+          "cumulative_fraction_at": {
+            "5": 0.053968,
+            "10": 0.10582,
+            "20": 0.191534,
+            "35": 0.333333,
+            "50": 0.468783,
+            "100": 0.86455,
+            "200": 1.0
+          }
+        },
+        "static": {
+          "dies": 54,
+          "dies_with_structured_failures": 27,
+          "dies_without_structured_failures": 27,
+          "macro_precision_at_5_all_dies": 0.111111,
+          "macro_recall_at_5_dies_with_positives": 0.031746,
+          "macro_precision_at_5_dies_with_positives": 0.222222,
+          "macro_precision_at_10_all_dies": 0.098148,
+          "macro_recall_at_10_dies_with_positives": 0.056085,
+          "macro_precision_at_10_dies_with_positives": 0.196296,
+          "macro_precision_at_20_all_dies": 0.093519,
+          "macro_recall_at_20_dies_with_positives": 0.106878,
+          "macro_precision_at_20_dies_with_positives": 0.187037,
+          "mean_rank_of_positives": 101.172487,
+          "mrr_first_positive": 0.450696,
+          "mean_reciprocal_rank_of_positives": 0.032528,
+          "patterns_to_25pct": 49.259259,
+          "patterns_to_50pct": 105.222222,
+          "patterns_to_75pct": 150.074074,
+          "patterns_to_90pct": 177.407407,
+          "patterns_to_100pct": 196.777778,
+          "cumulative_fraction_at": {
+            "5": 0.031746,
+            "10": 0.056085,
+            "20": 0.106878,
+            "35": 0.171429,
+            "50": 0.250794,
+            "100": 0.486772,
+            "200": 1.0
+          }
+        }
+      },
+      "adaptation": {
+        "naive_bayes": {
+          "dies": 54,
+          "ranking_change_rate": 0.949097,
+          "average_patterns_whose_rank_changed": 67.618742,
+          "average_absolute_rank_change": 4.383629,
+          "average_absolute_probability_change": 0.01954,
+          "fraction_of_observations_that_changed_the_next_recommendation": 0.968546,
+          "fraction_of_dies_whose_execution_order_differs_from_static": 1.0
+        },
+        "second_stage": {
+          "dies": 54,
+          "ranking_change_rate": 0.952354,
+          "average_patterns_whose_rank_changed": 69.820026,
+          "average_absolute_rank_change": 6.28585,
+          "average_absolute_probability_change": 0.007521,
+          "fraction_of_observations_that_changed_the_next_recommendation": 0.97534,
+          "fraction_of_dies_whose_execution_order_differs_from_static": 1.0
+        }
+      }
+    }
+  },
+  "lodo_second_stage_coefficients": [
+    {
+      "feature": "logit_pre_execution_score",
+      "mean_standardized_coefficient": -0.193392,
+      "std_across_folds": 0.007334
+    },
+    {
+      "feature": "naive_bayes_llr",
+      "mean_standardized_coefficient": 2.258194,
+      "std_across_folds": 0.040536
+    },
+    {
+      "feature": "logit_history_bma",
+      "mean_standardized_coefficient": 0.635379,
+      "std_across_folds": 0.014832
+    },
+    {
+      "feature": "historical_vector_overlap",
+      "mean_standardized_coefficient": -0.311034,
+      "std_across_folds": 0.014699
+    },
+    {
+      "feature": "patterns_already_executed",
+      "mean_standardized_coefficient": -0.580853,
+      "std_across_folds": 0.01795
+    },
+    {
+      "feature": "current_die_observed_compare_failure_rate",
+      "mean_standardized_coefficient": 0.251387,
+      "std_across_folds": 0.00621
+    }
+  ],
+  "example": {
+    "lot_id": "LOT_1",
+    "die_id": "DIE_04",
+    "step": 1,
+    "ranking_before": [
+      141,
+      18,
+      11,
+      146,
+      142
+    ],
+    "observed_pattern_id": 141,
+    "observed_result": "PASS",
+    "ranking_after": [
+      142,
+      11,
+      140,
+      144,
+      187
+    ],
+    "removed_only_order": [
+      18,
+      11,
+      146,
+      142,
+      176
+    ],
+    "state_after": {
+      "number_executed": 1,
+      "number_observed_failures": 0,
+      "number_observed_passes": 1
+    },
+    "static_model": "logistic_regression",
+    "adaptive_method": "naive_bayes",
+    "split": "lodo"
+  },
+  "sanity_checks": {
+    "history_excludes_held_out_die": true,
+    "reveal_has_no_structured_label": true,
+    "first_recommendation_matches_static_prior": true,
+    "every_simulation_executes_200_patterns": true,
+    "observed_results_cover_only_executed_patterns": true,
+    "rank_deltas_ignore_removal_of_the_executed_pattern": true,
+    "second_stage_fit_excludes_the_holdout": true,
+    "lolo_history_excludes_the_held_out_lot": true
+  },
+  "static_model_guard": "InitialStaticModel.predict_with_current_die_state remains unimplemented. AdaptiveRecommendationEngine is the phase 4 scorer."
+}

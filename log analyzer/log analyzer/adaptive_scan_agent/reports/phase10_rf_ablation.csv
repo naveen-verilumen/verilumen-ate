@@ -1,0 +1,9 @@
+variant,feature_count,roc_auc,pr_auc,brier,precision_at_5,precision_at_10,precision_at_20,mean_rank,mrr,patterns_to_50pct,mean_absolute_rank_change_from_full,patterns_whose_rank_changed,p38_rank,p45_rank,p110_rank,p100_rank,label,replaces_live_model
+full,30,0.4419047619047619,0.1574380997859631,0.1998657193815035,0.2,0.1,0.05,110.08571428571429,0.25,123,0.0,0,1,2,3,160,RF Explainability Audit — temporary analysis model,False
+remove_pattern_id,29,0.4344588744588745,0.151167527852179,0.20404477496031778,0.0,0.1,0.1,111.34285714285714,0.14285714285714285,120,13.49,198,2,22,8,172,RF Explainability Audit — temporary analysis model,False
+remove_vector,7,0.5040692640692641,0.22745403030520228,0.19634457166823938,0.4,0.3,0.2,99.82857142857142,1.0,108,32.69,199,3,74,9,176,RF Explainability Audit — temporary analysis model,False
+remove_severity,29,0.4531601731601731,0.19645680660107767,0.20158618682925172,0.4,0.2,0.1,108.22857142857143,1.0,116,14.63,192,7,8,4,169,RF Explainability Audit — temporary analysis model,False
+remove_frequency,28,0.4514285714285714,0.1712498818502158,0.20714102040186574,0.2,0.2,0.1,108.51428571428572,0.5,111,22.61,198,54,74,7,182,RF Explainability Audit — temporary analysis model,False
+frequency_severity,3,0.41255411255411256,0.15450852140595528,0.2039365521670193,0.2,0.1,0.05,114.97142857142858,0.5,118,48.39,200,4,186,18,124,RF Explainability Audit — temporary analysis model,False
+frequency_only,2,0.5256277056277057,0.1851961660418901,0.2399244480308009,0.0,0.2,0.15,95.91428571428571,0.1111111111111111,86,49.59,197,4,197,62,132,RF Explainability Audit — temporary analysis model,False
+frequency_vector,25,0.36025974025974017,0.1371034581474591,0.2036326250201614,0.2,0.1,0.05,123.54285714285714,0.2,139,37.9,194,27,13,1,140,RF Explainability Audit — temporary analysis model,False
