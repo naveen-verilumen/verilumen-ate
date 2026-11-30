@@ -1,5 +1,6 @@
 # Large raw test lots and zip archives
 *.zip
+!demo_datasets/dtl/*.zip
 **/new logs 1k/LOT_*/
 **/reports/ranking_changes.csv
 **/reports/*.pdf

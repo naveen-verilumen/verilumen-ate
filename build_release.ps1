@@ -45,6 +45,9 @@ Push-Location $DesktopDir
 try {
     Write-Host "Running Electron + NSIS packaging pipeline..." -ForegroundColor Cyan
     & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $DesktopDir "scripts\build-windows.ps1")
+    if ($LASTEXITCODE -ne 0) {
+        throw "build-windows.ps1 failed with exit code $LASTEXITCODE"
+    }
 } finally {
     Pop-Location
 }

@@ -74,11 +74,6 @@ def bake_dtl(demo_root: Path, dtl_project: Path) -> None:
     from dtl_agent.api.upload_analysis import create_upload_analysis_session
 
     demo_dtl = demo_root / "dtl"
-    files = {
-        "january": ("dtl_input_2026_01.zip", (demo_dtl / "dtl_input_2026_01.zip").read_bytes()),
-        "february": ("dtl_input_2026_02.zip", (demo_dtl / "dtl_input_2026_02.zip").read_bytes()),
-        "march": ("dtl_input_2026_03.zip", (demo_dtl / "dtl_input_2026_03.zip").read_bytes()),
-    }
     if not all((demo_dtl / name).is_file() for name in (
         "dtl_input_2026_01.zip",
         "dtl_input_2026_02.zip",
@@ -86,6 +81,12 @@ def bake_dtl(demo_root: Path, dtl_project: Path) -> None:
     )):
         print(f"SKIP dtl cache: missing zips under {demo_dtl}")
         return
+
+    files = {
+        "january": ("dtl_input_2026_01.zip", (demo_dtl / "dtl_input_2026_01.zip").read_bytes()),
+        "february": ("dtl_input_2026_02.zip", (demo_dtl / "dtl_input_2026_02.zip").read_bytes()),
+        "march": ("dtl_input_2026_03.zip", (demo_dtl / "dtl_input_2026_03.zip").read_bytes()),
+    }
 
     sess, provenance = create_upload_analysis_session(files=files, source_root=dtl_project)
     cache_root = demo_root / "dtl" / "cache"

@@ -129,11 +129,11 @@ class MLService:
         if not FORCE_RETRAIN and self._try_load_artifacts(fingerprint, df_combined):
             print(
                 f"[retest] Loaded cached model artifacts "
-                f"(version={self.model_version}, fingerprint={fingerprint[:12]}…)"
+                f"(version={self.model_version}, fingerprint={fingerprint[:12]}...)"
             )
             return
 
-        print("[retest] Training models (cache miss or RETEST_FORCE_RETRAIN=1)…")
+        print("[retest] Training models (cache miss or RETEST_FORCE_RETRAIN=1)...")
         self.comparison_results = train_and_compare_models(df_m0, df_m6)
         self.model_name = self.comparison_results["best_model_name"]
         self.selection_reason = self.comparison_results.get("selection_reason", "")
@@ -154,7 +154,7 @@ class MLService:
                     },
                     f,
                 )
-            print(f"[retest] Cached artifacts → {ARTIFACT_FILE}")
+            print(f"[retest] Cached artifacts -> {ARTIFACT_FILE}")
         except Exception as e:
             print(f"Warning: Could not cache artifacts: {e}")
 
