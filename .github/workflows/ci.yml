@@ -22,7 +22,7 @@ jobs:
       - name: Install core DB/API smoke dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install sqlalchemy aiosqlite fastapi pydantic
+          pip install "sqlalchemy[asyncio]" greenlet aiosqlite fastapi pydantic
 
       - name: Run SDLC pre-push hygiene, frontend version lock & compile checks
         run: python scripts/pre_push_check.py
