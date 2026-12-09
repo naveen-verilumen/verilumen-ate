@@ -1,0 +1,344 @@
+/* ============================================================================
+   Verilumen ATE Intelligence — Deep Silicon Design System (Canonical Tokens)
+   Mirrors tools/ate_frontend/src/app/globals.css across every sub-agent UI.
+   ============================================================================ */
+
+:root,
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+  --bg: #05080e;
+  --panel: #0c121b;
+  --panel-2: #08101a;
+  --panel-elevated: #101826;
+  --line: #1a2433;
+  --line-bright: #2c3a50;
+  --text: #eef3f8;
+  --muted: #8b9bb0;
+  --muted-2: #5a6a82;
+  --green: #6ee7a8;
+  --green-dim: rgba(110, 231, 168, 0.12);
+  --amber: #f2b155;
+  --amber-dim: rgba(242, 177, 85, 0.12);
+  --red: #f0667a;
+  --red-dim: rgba(240, 102, 122, 0.12);
+  --cyan: #6bc1f2;
+  --cyan-dim: rgba(107, 193, 242, 0.12);
+  --violet: #c4b5fd;
+  --violet-dim: rgba(167, 139, 250, 0.12);
+  --violet-muted: #b8a4e8;
+  --navy: #3b6ea8;
+  --radius: 6px;
+  --radius-card: 8px;
+  --text-bright: #f2f7fc;
+  --text-soft: #9eb6d0;
+  --text-dim: #8fa6c0;
+  --popup-panel: #0a1220;
+  --tile-bg: rgba(107, 193, 242, 0.07);
+  --tile-border: rgba(107, 193, 242, 0.2);
+  --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 40px rgba(0, 0, 0, 0.35);
+  --background: var(--bg);
+  --foreground: var(--text);
+
+  --vl-font-sans: "IBM Plex Sans", "Segoe UI", ui-sans-serif, sans-serif;
+  --vl-font-display: "Space Grotesk", "IBM Plex Sans", ui-sans-serif, sans-serif;
+  --vl-font-mono: "JetBrains Mono", "Consolas", ui-monospace, monospace;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 12% -10%, rgba(59, 110, 168, 0.18), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 88% 0%, rgba(107, 193, 242, 0.08), transparent 50%),
+    radial-gradient(ellipse 50% 35% at 70% 100%, rgba(110, 231, 168, 0.04), transparent 45%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.015), transparent 28%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 47px,
+      rgba(255, 255, 255, 0.012) 48px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 47px,
+      rgba(255, 255, 255, 0.012) 48px
+    );
+  background-attachment: fixed;
+  font-family: var(--vl-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--vl-font-display);
+}
+
+.font-mono,
+.tabular-nums,
+code,
+pre {
+  font-family: var(--vl-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Surfaces & Cards (matches DashboardShell & OptimizationKpiCard) */
+.vl-surface {
+  border: 1px solid rgba(26, 36, 51, 0.95);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 42%),
+    linear-gradient(145deg, rgba(107, 193, 242, 0.025), transparent 48%),
+    var(--panel);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.035) inset,
+    var(--shadow-soft);
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.vl-surface-deep {
+  border: 1px solid rgba(26, 36, 51, 0.95);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(145deg, rgba(107, 193, 242, 0.055), transparent 42%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 50%),
+    var(--panel-2);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.035) inset,
+    var(--shadow-soft);
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.vl-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(26, 36, 51, 0.95);
+  border-radius: var(--radius-card);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 38%),
+    linear-gradient(145deg, rgba(107, 193, 242, 0.04), transparent 50%),
+    var(--panel);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    var(--shadow-soft);
+  transition:
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vl-card:hover {
+  border-color: rgba(107, 193, 242, 0.45);
+}
+
+.vl-header {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1.15rem;
+}
+
+.vl-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(107, 193, 242, 0.45),
+    rgba(110, 231, 168, 0.25),
+    transparent
+  );
+}
+
+/* Typography Hierarchy */
+.vl-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.vl-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.vl-metric-eyebrow {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.vl-metric-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-bright);
+}
+
+.vl-metric-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.vl-metric-value {
+  font-family: var(--vl-font-mono);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.vl-kpi-value {
+  font-family: var(--vl-font-display);
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Controls, Buttons, Chips & Badges */
+.vl-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid rgba(107, 193, 242, 0.5);
+  border-radius: var(--radius);
+  background: var(--cyan);
+  padding: 0.5rem 1rem;
+  font-family: var(--vl-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: #041018;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+
+.vl-btn-primary:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(107, 193, 242, 0.25);
+}
+
+.vl-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.vl-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid var(--line-bright);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.45rem 0.9rem;
+  font-family: var(--vl-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.vl-btn-secondary:hover:not(:disabled) {
+  border-color: rgba(107, 193, 242, 0.45);
+  background: rgba(107, 193, 242, 0.08);
+}
+
+.vl-btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.vl-field {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(8, 16, 26, 0.85);
+  color: var(--text);
+  outline: none;
+  font-family: var(--vl-font-sans);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.vl-field:hover {
+  border-color: var(--line-bright);
+}
+
+.vl-field:focus {
+  border-color: rgba(107, 193, 242, 0.65);
+  box-shadow: 0 0 0 3px rgba(107, 193, 242, 0.12);
+}
+
+.vl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(107, 193, 242, 0.22);
+  border-radius: var(--radius);
+  background: rgba(107, 193, 242, 0.08);
+  padding: 5px 10px;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.vl-stat {
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(107, 193, 242, 0.14);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent);
+}
+
+.vl-live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--green);
+  box-shadow: 0 0 0 0 rgba(110, 231, 168, 0.45);
+}
+
+.vl-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+/* Scrollbar & Selection */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-bright);
+  border-radius: 4px;
+}
+::selection {
+  background: rgba(107, 193, 242, 0.28);
+  color: var(--text);
+}

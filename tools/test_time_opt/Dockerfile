@@ -24,7 +24,7 @@ ENV PATH="/opt/venv/bin:$PATH"
 COPY requirements.txt .
 RUN pip install --upgrade pip \
     && pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu \
-    && pip install --no-cache-dir numpy psutil \
+    && pip install --no-cache-dir -r requirements.txt \
     && rm -rf /root/.cache/pip
 
 COPY package.json package-lock.json ./
@@ -43,5 +43,6 @@ RUN npm run build --prefix client \
 
 ENV NODE_ENV=production
 
-EXPOSE 10000
-CMD ["npm", "start"]
+EXPOSE 8008
+ENV PORT=8008
+CMD ["python", "server/app.py"]

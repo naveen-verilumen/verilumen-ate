@@ -1,0 +1,41 @@
+#!/usr/bin/env sh
+# Enforces Conventional Commits on local commits:
+#   feat(dtl): add wafer bin outlier filter
+#   fix(stil): bind dashboard server to 127.0.0.1 by default
+#   docs(onboarding): document standard Vite 6.4.6 + React 19.2.8 stack
+MSG_FILE="$1"
+
+python - "$MSG_FILE" <<'EOF'
+import re
+import sys
+from pathlib import Path
+
+msg = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
+first_line = next(
+    (line.strip() for line in msg.splitlines() if line.strip() and not line.strip().startswith("#")),
+    "",
+)
+
+# Skip Git-generated merge/revert/fixup commits
+if first_line.startswith(("Merge ", "Revert ", "fixup! ", "squash! ")):
+    sys.exit(0)
+
+PATTERN = re.compile(
+    r"^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)"
+    r"(\([a-z0-9][a-z0-9._/-]*\))?!?: .{3,}$"
+)
+
+if not PATTERN.match(first_line):
+    sys.stderr.write(
+        "\n[commit-msg] Invalid commit message format:\n"
+        f"  Got: {first_line!r}\n\n"
+        "Expected Conventional Commits format:\n"
+        "  <type>(<scope>): <short imperative summary>\n\n"
+        "Valid types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert\n"
+        "Examples:\n"
+        "  feat(yield): add wafer map dark palette\n"
+        "  fix(security): restrict FastAPI CORS origins to local suite\n"
+        "  docs(sdlc): add onboarding handbook\n\n"
+    )
+    sys.exit(1)
+EOF

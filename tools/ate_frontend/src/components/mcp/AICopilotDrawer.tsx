@@ -38,6 +38,7 @@ const SUGGESTED_PROMPTS = [
   { label: "DTL Guardbands", query: "Recommend dynamic test limits for the current wafer lot" },
   { label: "STIL Timing & Clocks", query: "Optimize STIL timing setup and minimize clock skew with CUDA GBC" },
   { label: "Yield Recovery & Pareto", query: "Audit First Pass Yield and failure bin Pareto distribution" },
+  { label: "RA Repair Strategy", query: "Explain RA Advisor repair strategy for the current fail bitmap" },
   { label: "Log Analyzer Patterns", query: "Audit scan pattern failure probabilities and adaptive log analyzer rankings" },
 ];
 

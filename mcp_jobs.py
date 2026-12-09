@@ -111,7 +111,7 @@ class JobManager:
         target: str = "",
         *,
         ctx: Any = None,
-        stil_url: str = "http://127.0.0.1:8765",
+        stil_url: str = "http://127.0.0.1:8007",
         http_client: Any = None,
     ) -> JobStatusEnvelope:
         # Validate target eagerly before queuing

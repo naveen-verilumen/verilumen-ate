@@ -10,7 +10,7 @@ pip install -r requirements.txt
 python server.py
 ```
 
-Open http://127.0.0.1:8765
+Open http://127.0.0.1:8007
 
 ## Online
 

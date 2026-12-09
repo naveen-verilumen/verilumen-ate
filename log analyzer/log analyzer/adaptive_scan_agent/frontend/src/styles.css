@@ -1,17 +1,20 @@
+@import "@verilumen/ui/fonts.css";
+@import "@verilumen/ui/theme.css";
+
 :root {
   color-scheme: dark;
-  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
-  background: #101418;
-  color: #e7edf2;
-  --card: #1b232c;
-  --line: #2d3946;
-  --muted: #93a1ad;
-  --accent: #79c0ff;
-  --adaptive: #3dd6c6;
-  --pass: #3dd68c;
-  --fail: #f07178;
-  --changed: #e8b15a;
-  --current: #22d3ee;
+  font-family: var(--vl-font-sans);
+  background: #05080e;
+  color: #eef3f8;
+  --card: #0c121b;
+  --line: #1a2433;
+  --muted: #8b9bb0;
+  --accent: #6bc1f2;
+  --adaptive: #6ee7a8;
+  --pass: #6ee7a8;
+  --fail: #f0667a;
+  --changed: #f2b155;
+  --current: #6bc1f2;
 }
 
 * {
@@ -81,19 +84,25 @@ p {
 }
 
 h1 {
+  font-family: var(--vl-font-display);
   font-size: 1.45rem;
-  letter-spacing: 0.04em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-bright);
 }
 
 h2 {
+  font-family: var(--vl-font-display);
   font-size: 0.95rem;
-  font-weight: 650;
+  font-weight: 600;
+  color: var(--text-bright);
 }
 
 h3 {
-  font-size: 0.78rem;
-  color: var(--muted);
-  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   margin-bottom: 0.45rem;
 }
@@ -169,10 +178,19 @@ h3 {
 }
 
 .card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 0.8rem 0.9rem;
+  border: 1px solid rgba(26, 36, 51, 0.95);
+  border-radius: var(--radius-card);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent 40%),
+    linear-gradient(145deg, rgba(107, 193, 242, 0.03), transparent 50%),
+    var(--panel);
+  box-shadow: var(--shadow-soft);
+  padding: 0.9rem 1rem;
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.card:hover {
+  border-color: rgba(107, 193, 242, 0.4);
 }
 
 .mode-switch {
@@ -216,12 +234,13 @@ h3 {
 }
 
 select {
-  background: #12181e;
-  color: var(--text, #e7edf2);
+  background: rgba(8, 16, 26, 0.85);
+  color: var(--text);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius);
   padding: 0.45rem 0.55rem;
   min-width: 9rem;
+  font-family: var(--vl-font-mono);
 }
 
 .control-actions {
@@ -230,11 +249,11 @@ select {
 }
 
 .recommendation {
-  border-color: #3c5d78;
+  border-color: rgba(107, 193, 242, 0.38);
 }
 
 .pattern {
-  font-family: Consolas, "Cascadia Mono", monospace;
+  font-family: var(--vl-font-mono);
   font-size: 4.4rem;
   line-height: 0.95;
   letter-spacing: 0.02em;

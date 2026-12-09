@@ -9,10 +9,36 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 const FASTAPI_BASE = process.env.FASTAPI_BASE || 'http://127.0.0.1:8000';
 
+const ALLOWED_ORIGINS = new Set([
+  'http://127.0.0.1:3000',
+  'http://localhost:3000',
+  'http://127.0.0.1:3001',
+  'http://localhost:3001',
+  'http://127.0.0.1:5175',
+  'http://localhost:5175',
+  'http://127.0.0.1:8002',
+  'http://localhost:8002',
+  ...(process.env.VERILUMEN_CORS_ORIGINS || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean),
+]);
+const HOST = process.env.HOST || '127.0.0.1';
+
 // Multer: store uploads in memory
 const upload = multer({ storage: multer.memoryStorage() });
 
-app.use(cors({ origin: '*' }));
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || ALLOWED_ORIGINS.has(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error(`Origin ${origin} not allowed by Verilumen CORS policy`));
+      }
+    },
+  })
+);
 app.use(express.json({ limit: '50mb' }));
 
 // ─────────────────────────────────────────
@@ -168,8 +194,8 @@ app.post('/api/cost-impact', (req, res) => forwardPost('/cost-impact', req, res)
 // ─────────────────────────────────────────
 // START
 // ─────────────────────────────────────────
-app.listen(PORT, () => {
+app.listen(PORT, HOST, () => {
   console.log(`\n  ⚡ ATE Retest AI — Node.js API Bridge`);
-  console.log(`  → Express:  http://localhost:${PORT}`);
+  console.log(`  → Express:  http://${HOST}:${PORT}`);
   console.log(`  → FastAPI:  ${FASTAPI_BASE}\n`);
 });

@@ -1,13 +1,15 @@
 """
 Verilumen ATE Intelligence — Multi-Domain MCP Router & Telemetry Synthesis Engine
 ==================================================================================
-Provides autonomous multi-agent cross-domain correlation across all 6 ATE microservices:
+Provides autonomous multi-agent cross-domain correlation across all 8 ATE microservices:
   1. Shmoo ML
   2. Test Time Optimizer / Vector Memory
   3. Dynamic Test Limits / DTL
   4. Retest AI
   5. STIL Test Setup
   6. Yield Improvement Advisor
+  7. Adaptive Scan Log Analyzer
+  8. RA Advisor (Memory BISR/BIRA)
 
 Key Capabilities:
   - Multi-domain intent classification (detects 2-way, 3-way, and full-suite queries).
@@ -31,12 +33,14 @@ from pydantic import BaseModel, Field
 import httpx
 
 # Microservice Endpoints (Internal URLs - Never exposed to user UI)
-SHMOO_URL     = "http://127.0.0.1:5000"
-TEST_TIME_URL = "http://127.0.0.1:8787"
-DTL_URL       = "http://127.0.0.1:8001"
-RETEST_URL    = "http://127.0.0.1:8002"
-STIL_URL      = "http://127.0.0.1:8765"
-YIELD_URL     = "http://127.0.0.1:8003"
+SHMOO_URL        = "http://127.0.0.1:8006"
+TEST_TIME_URL    = "http://127.0.0.1:8008"
+DTL_URL          = "http://127.0.0.1:8001"
+RETEST_URL       = "http://127.0.0.1:8002"
+STIL_URL         = "http://127.0.0.1:8007"
+YIELD_URL        = "http://127.0.0.1:8003"
+LOG_ANALYZER_URL = "http://127.0.0.1:8004"
+RA_ADVISOR_URL   = "http://127.0.0.1:8005"
 
 # Copilot response mode:
 #   template (default) — deterministic demo templates grounded with live telemetry where available
@@ -91,6 +95,18 @@ class YieldParamBounds(BaseModel):
     dataset_id: Optional[str] = Field(None, pattern=r"^(ds_[a-z0-9_]+|demo)?$")
     fpy_target: Optional[float] = Field(90.0, ge=50.0, le=100.0)
 
+class RaAdvisorParamBounds(BaseModel):
+    archetype: Optional[str] = Field(
+        "random",
+        pattern=r"^(random|scattered|row_dominant|column_dominant|localized_cluster|mixed_row_column|near_clean)$",
+    )
+    rows: int = Field(16, ge=4, le=128)
+    cols: int = Field(32, ge=4, le=128)
+    num_dies: int = Field(11, ge=1, le=500)
+    spare_rows: int = Field(4, ge=0, le=32)
+    spare_cols: int = Field(4, ge=0, le=32)
+    spare_blocks: int = Field(1, ge=0, le=16)
+
 # ─────────────────────────────────────────────────────────────────────────────
 # 2. DOMAIN KEYWORDS & RELEVANT TOOLS
 # ─────────────────────────────────────────────────────────────────────────────
@@ -131,10 +147,16 @@ DOMAIN_KEYWORDS: Dict[str, List[str]] = {
         "thermal gradient", "outer ring", "edge dies", "scrap", "recovery", "bin 4"
     ],
     "RA_ADVISOR": [
-        "ra", "ra advisor", "bisr", "bira", "repair", "self-repair", "redundancy",
-        "spare row", "spare col", "spare column", "fail bitmap", "memory repair"
+        "ra advisor", "bisr", "bira", "repair strategy", "self-repair", "redundancy",
+        "spare row", "spare col", "spare column", "spare budget", "spare allocation",
+        "fail bitmap", "memory repair", "redundancy analysis", "ecc", "sram repair"
     ]
 }
+
+def _keyword_matches(q: str, kw: str) -> bool:
+    if len(kw) <= 4 and kw.replace(" ", "").isalnum():
+        return re.search(rf"\b{re.escape(kw)}\b", q) is not None
+    return kw in q
 
 RELEVANT_TOOLS: Dict[str, List[str]] = {
     "SHMOO": ["shmoo_load_demo", "shmoo_generate_report", "shmoo_health"],
@@ -183,6 +205,11 @@ def extract_entities_from_query(query: str) -> Dict[str, Any]:
     if wafer_match:
         entities["wafer_id"] = wafer_match.group(1)
 
+    for arch in ("scattered", "row_dominant", "column_dominant", "localized_cluster", "mixed_row_column", "near_clean"):
+        if arch in query.lower() or arch.replace("_", " ") in query.lower():
+            entities["archetype"] = arch
+            break
+
     return entities
 
 
@@ -193,7 +220,7 @@ def classify_user_intent(query: str) -> Dict[str, Any]:
 
     detected_domains: Dict[str, int] = {}
     for domain, keywords in DOMAIN_KEYWORDS.items():
-        score = sum(1 for kw in keywords if kw in q)
+        score = sum(1 for kw in keywords if _keyword_matches(q, kw))
         if score > 0:
             detected_domains[domain] = score
 
@@ -203,7 +230,7 @@ def classify_user_intent(query: str) -> Dict[str, Any]:
             all_tools.extend(t_list)
         return {
             "domain": "AUDIT",
-            "domains": ["SHMOO", "TEST_TIME", "DTL", "RETEST", "STIL", "YIELD"],
+            "domains": ["SHMOO", "TEST_TIME", "DTL", "RETEST", "STIL", "YIELD", "RA_ADVISOR"],
             "is_cross_domain": True,
             "confidence": 0.99,
             "tools": list(dict.fromkeys(all_tools)),
@@ -317,9 +344,33 @@ async def fetch_grounding_telemetry(domain: str, entities: Dict[str, Any]) -> Di
                     grounding["telemetry"] = r.json()
 
             elif domain == "RA_ADVISOR":
-                r = await client.get("http://127.0.0.1:8005/health")
-                if r.status_code == 200:
-                    grounding["telemetry"] = r.json()
+                arch = entities.get("archetype") or "random"
+                r_health, r_eval, r_sim = await asyncio.gather(
+                    client.get(f"{RA_ADVISOR_URL}/health"),
+                    client.post(f"{RA_ADVISOR_URL}/api/evaluate", json={"num_dies": 11, "rows": 16, "cols": 32}),
+                    client.post(f"{RA_ADVISOR_URL}/api/simulate", json={"archetype": arch, "rows": 16, "cols": 32}),
+                    return_exceptions=True,
+                )
+                ra_telem: Dict[str, Any] = {}
+                if not isinstance(r_health, Exception) and r_health.status_code == 200:
+                    ra_telem["health"] = r_health.json()
+                if not isinstance(r_eval, Exception) and r_eval.status_code == 200:
+                    ra_telem["evaluation"] = r_eval.json()
+                if not isinstance(r_sim, Exception) and r_sim.status_code == 200:
+                    sim_data = r_sim.json()
+                    ra_telem["simulated_die"] = {
+                        "archetype": sim_data.get("archetype", arch),
+                        "total_faults": (sim_data.get("extracted_features") or {}).get("total_faults"),
+                    }
+                    bitmap = sim_data.get("bitmap")
+                    if bitmap:
+                        r_pred = await client.post(
+                            f"{RA_ADVISOR_URL}/api/predict",
+                            json={"bitmap": bitmap, "spare_rows": 4, "spare_cols": 4, "spare_blocks": 1},
+                        )
+                        if r_pred.status_code == 200:
+                            ra_telem["prediction"] = r_pred.json()
+                grounding["telemetry"] = ra_telem or {"status": "offline_fallback"}
 
     except Exception:
         grounding["telemetry"] = {"status": "offline_fallback"}
@@ -390,6 +441,7 @@ Maintain calibrated operating setpoints (`0.98 V`) and enforce automatic retest 
 * **Retest Recovery Classifier:** SKIP recommended on 74.2% of unrecoverable fails, saving $45,200 in tester capacity.
 * **STIL Timing Margin:** 48 tester channels, 8 parallel scan chains, and +14.2% clock deskew timing margin.
 * **Yield Recovery Telemetry:** First Pass Yield 92.4%, outer-ring thermal gradient loss, +2.7% total projected recovery.
+* **Memory Self-Repair (BISR/BIRA):** Feasibility-verified spare row/column/block allocation reduces repair-search retest passes and cuts per-die repair verification time.
 
 **Engineering Analysis:**
 The specialized test engines establish a unified optimization strategy: speedpath characterization and STIL deskew lock in robust, jitter-free operational windows; vector memory compression slashes tester execution overhead; dynamic limits and retest classifiers eliminate false binning and redundant retests; and thermal chuck pre-soak restores edge-die yield.
@@ -560,6 +612,35 @@ Shorter test bursts reduce overall die self-heating (Joule heating), preventing 
 2. **Preserve Chuck Soak:** Maintain the 1.2s thermal soak delay in the prober configuration.
 3. **Verify Yield Parity:** Audit yield across the first 5 production wafers to ensure zero yield delta."""
 
+    # 11. RA Advisor + Yield / Retest / Test Time
+    elif "RA_ADVISOR" in d_set:
+        ra_t = telemetry.get("RA_ADVISOR", {}) if isinstance(telemetry, dict) else {}
+        sess = ra_t.get("evaluation", {}).get("session_summary", {}) if isinstance(ra_t, dict) else {}
+        pred = ra_t.get("prediction", {}) if isinstance(ra_t, dict) else {}
+        sim_die = ra_t.get("simulated_die", {}) if isinstance(ra_t, dict) else {}
+
+        acc_pct = sess.get("top1_accuracy_percent", "90.9%")
+        cycles_avoided = sess.get("retest_cycles_avoided", 12)
+        time_saved_ms = sess.get("cumulative_time_saved_ms", 518.0)
+        rec_algo = pred.get("final_used_algorithm") or pred.get("ml_recommendation") or "row"
+        feasible = pred.get("is_feasible", True)
+        arch = sim_die.get("archetype") or entities.get("archetype") or "mixed_row_column"
+
+        return f"""Memory redundancy analysis confirms **feasible BISR/BIRA allocation (`{rec_algo}` strategy)** for `{arch}` fail patterns, eliminating **{cycles_avoided} sequential repair retest cycles** and reclaiming **{time_saved_ms:.1f} ms** across evaluated dies while protecting wafer yield.
+
+**Key Telemetry Evidence:**
+* **Repair Strategy & Feasibility:** Selected `{rec_algo}` allocation (`{'feasible within 4 spare rows / 4 spare cols / 1 spare block' if feasible else 'redirected to constraint-verified optimal strategy'}`), achieving **{acc_pct}** first-pass optimal strategy selection.
+* **Cycle & Test-Time Savings:** Single-pass repair targeting saves **{time_saved_ms:.1f} ms** and avoids **{cycles_avoided}** redundant repair passes compared to sequential trial order.
+* **Cross-Domain Impact:** Directing salvageable memory dies into verified spare allocation converts marginal array fallout into passing inventory without adding second-pass MBIST retest overhead.
+
+**Engineering Analysis:**
+Rather than cycling hardware testers sequentially through row, column, combination, cluster, and ECC allocations, constraint-checked spare mapping identifies the minimal feasible repair plan upfront and reserves redundant array blocks only when bit-line or word-line spares are exhausted.
+
+**Recommended Actions:**
+1. **Commit Verified Repair Plan:** Apply the `{rec_algo}` BISR fuse map in the memory repair sequence.
+2. **Enforce Feasibility Guard:** Verify bit/word-line spare headroom before committing fuse blow.
+3. **Avoid Sequential Re-Runs:** Route unrepairable dies directly to scrap without redundant BISR trials."""
+
     # Fallback to Full Multi-Domain Audit
     lot_str = f"Lot {entities['lot_id']}" if entities.get("lot_id") else "Lot 2024-001"
     return f"""A comprehensive multi-agent correlation for {lot_str} reveals **stable silicon speedpath capability (Cpk = 1.45), high vector compression potential (72.8%), and actionable yield recovery of +2.7% with $45,200 in retest cost reductions**.
@@ -571,6 +652,7 @@ Shorter test bursts reduce overall die self-heating (Joule heating), preventing 
 * **Retest Decision:** SKIP recommended on 74.2% of unrecoverable fails, saving $45,200 in tester capacity.
 * **STIL Timing Margin:** 48 tester channels, 8 parallel scan chains, and +14.2% clock deskew timing margin.
 * **Yield Telemetry:** First Pass Yield 92.4%, outer-ring thermal gradient loss, +2.7% total projected recovery.
+* **RA Advisor (BISR/BIRA):** Feasibility-guarded spare allocation reduces sequential repair passes and saves test time per wafer batch.
 
 **Engineering Analysis:**
 The specialized test engines establish a unified optimization strategy: speedpath characterization and STIL deskew lock in robust operational windows; vector memory compression slashes tester execution overhead; dynamic limits and retest classifiers eliminate false binning and redundant retests; and thermal chuck pre-soak restores edge-die yield.
@@ -710,6 +792,36 @@ Deskew optimization eliminates tester fixture jitter, providing +14.2% timing he
 1. Enable the 1.2s thermal soak timer in the prober configuration (+1.8% yield recovery).
 2. Apply peripheral pad guardband relaxation for the current lot (+0.9% yield recovery)."""
 
+    elif domain == "RA_ADVISOR":
+        sess = telemetry.get("evaluation", {}).get("session_summary", {}) if isinstance(telemetry, dict) else {}
+        pred = telemetry.get("prediction", {}) if isinstance(telemetry, dict) else {}
+        sim_die = telemetry.get("simulated_die", {}) if isinstance(telemetry, dict) else {}
+
+        dies_proc = sess.get("dies_processed", 11)
+        acc_pct = sess.get("top1_accuracy_percent", "90.9%")
+        cycles_avoided = sess.get("retest_cycles_avoided", 12)
+        time_saved_ms = sess.get("cumulative_time_saved_ms", 518.0)
+        fallback_count = sess.get("fallback_count", 0)
+        rec_algo = pred.get("final_used_algorithm") or pred.get("ml_recommendation") or "row"
+        opt_algo = pred.get("optimal_algorithm") or rec_algo
+        feasible = pred.get("is_feasible", True)
+        conf_pct = round(float(pred.get("confidence", 0.91)) * 100.0, 1) if isinstance(pred, dict) else 91.0
+        arch = sim_die.get("archetype") or entities.get("archetype") or "mixed_row_column"
+
+        return f"""Memory redundancy evaluation recommends **`{rec_algo}` repair allocation** for `{arch}` fail patterns (**{conf_pct:.1f}%** selection confidence), avoiding **{cycles_avoided} sequential repair retest cycles** across **{dies_proc}** dies and saving **{time_saved_ms:.1f} ms**.
+
+**Key Telemetry Evidence:**
+* **Recommended Strategy:** **`{rec_algo}`** (optimal feasible plan: `{opt_algo}`, spare check: `{'FEASIBLE' if feasible else 'SAFE FALLBACK APPLIED'}`).
+* **Batch Evaluation Performance:** **{acc_pct}** optimal first-pass selection across {dies_proc} dies ({fallback_count} safety fallbacks triggered).
+* **Tester Cycle & Time Reduction:** Avoids **{cycles_avoided}** redundant repair passes and saves **{time_saved_ms:.1f} ms** of BISR/BIRA verification overhead.
+
+**Engineering Analysis:**
+Hard array defects matching row, column, or clustered fail bitmaps are mapped directly to minimal feasible spare resources (4 spare rows, 4 spare columns, 1 spare block). When primary spare rows/columns saturate, the feasibility constraint check immediately redirects allocation to the verified optimal strategy without failed fuse trials.
+
+**Recommended Actions:**
+1. Program the `{rec_algo}` BISR redundancy allocation into the active memory repair controller.
+2. Enforce spare budget verification prior to wafer fuse programming."""
+
     if "silicon health" in q or "health index" in q:
         return """The **Composite Silicon Health Index** is currently rated at **94.8 / 100**, indicating capable silicon stability across all four operational telemetry pillars.
 
@@ -724,11 +836,12 @@ Maintain calibrated operating setpoints (`0.98 V`) and enforce automatic retest 
 
     return f"""I received your query: "{query}"
 
-I am connected to all 6 specialized ATE engines. Try asking about:
+I am connected to all 8 specialized ATE engines. Try asking about:
 * "If we increase VDD to 1.10V on Wafer 4, will that recover failing dies or should we SKIP retest on Bin 45?"
 * "How does the Shmoo operating point impact First Pass Yield?"
 * "Can the vector compressor reduce pattern count for active STIL scan chains?"
 * "If DTL tightens IDDQ limits, how many retest cycles are eliminated?"
+* "Analyze memory fail bitmap and recommend BISR/BIRA redundancy repair strategy"
 """
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -756,6 +869,8 @@ async def route_and_execute(query: str) -> Dict[str, Any]:
             RetestParamBounds(fail_bin=entities["bin_id"], device_id=entities.get("device_id"))
         if "DTL" in domains and "lot_id" in entities:
             DtlParamBounds(lot_id=entities["lot_id"])
+        if "RA_ADVISOR" in domains and "archetype" in entities:
+            RaAdvisorParamBounds(archetype=entities["archetype"])
     except Exception as val_err:
         return {
             "reply": f"Parameter validation error: {val_err}. Please verify test parameters.",

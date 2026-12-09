@@ -27,15 +27,13 @@ function isDemoMode() {
 
 function readStoredTheme() {
   try {
+    if (new URLSearchParams(window.location.search).get("embed") === "1") {
+      return "dark";
+    }
     const t = localStorage.getItem(THEME_KEY);
     if (t === "light" || t === "dark") return t;
   } catch {
     /* ignore */
-  }
-  if (typeof window !== "undefined" && window.matchMedia) {
-    return window.matchMedia("(prefers-color-scheme: light)").matches
-      ? "light"
-      : "dark";
   }
   return "dark";
 }
@@ -862,14 +860,14 @@ export default function App() {
             rss: "#2b7fd4",
           }
         : {
-            grid: "#2a3340",
-            tick: "#8b98a8",
-            tooltipBg: "#161b22",
-            tooltipBorder: "#2a3340",
-            tooltipText: "#e8edf4",
-            full: "#5b8fd4",
-            lstm: "#3ecf8e",
-            rss: "#4ea1f3",
+            grid: "#1a2433",
+            tick: "#8b9bb0",
+            tooltipBg: "#0c121b",
+            tooltipBorder: "#2c3a50",
+            tooltipText: "#eef3f8",
+            full: "#6bc1f2",
+            lstm: "#6ee7a8",
+            rss: "#3b6ea8",
           },
     [theme]
   );

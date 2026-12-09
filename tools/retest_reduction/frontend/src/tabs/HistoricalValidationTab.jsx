@@ -136,11 +136,11 @@ export const HistoricalValidationTab = ({ histValidation }) => {
             data={radarTraces}
             layout={{
               polar: {
-                radialaxis: { visible: true, range: [0, 1], gridcolor: '#1e293b' },
+                radialaxis: { visible: true, range: [0, 1], gridcolor: '#1a2433' },
                 bgcolor: 'rgba(0,0,0,0)',
               },
               paper_bgcolor: 'rgba(0,0,0,0)',
-              font: { family: 'Inter', color: '#f1f5f9' },
+              font: { family: 'IBM Plex Sans, Segoe UI, sans-serif', color: '#eef3f8' },
               margin: { l: 40, r: 40, t: 20, b: 30 },
               height: 320,
             }}
@@ -173,9 +173,9 @@ export const HistoricalValidationTab = ({ histValidation }) => {
               layout={{
                 paper_bgcolor: 'rgba(0,0,0,0)',
                 plot_bgcolor: 'rgba(0,0,0,0)',
-                font: { family: 'Inter', color: '#f1f5f9' },
-                xaxis: { gridcolor: '#1e293b', title: 'Probability Bucket' },
-                yaxis: { gridcolor: '#1e293b', title: 'Rate (%)' },
+                font: { family: 'IBM Plex Sans, Segoe UI, sans-serif', color: '#eef3f8' },
+                xaxis: { gridcolor: '#1a2433', title: 'Probability Bucket' },
+                yaxis: { gridcolor: '#1a2433', title: 'Rate (%)' },
                 margin: { l: 40, r: 20, t: 20, b: 30 },
                 height: 320,
               }}
@@ -189,7 +189,7 @@ export const HistoricalValidationTab = ({ histValidation }) => {
       </div>
 
       {/* Bottom Info Bar */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', background: '#0f172a', border: '1px solid #1e293b', borderRadius: '12px', padding: '14px 20px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', background: '#0c121b', border: '1px solid #1a2433', borderRadius: '12px', padding: '14px 20px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <div style={{ fontSize: '18px', color: '#a855f7' }}>1</div>
           <div>

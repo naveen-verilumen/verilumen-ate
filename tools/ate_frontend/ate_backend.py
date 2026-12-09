@@ -68,7 +68,16 @@ async def lifespan(app: FastAPI):
     # Idempotently seed baseline demo data if empty.
     # Set VERILUMEN_RESEED=1 to wipe+reseed seedable demo rows on startup (dev only).
     # Ephemeral mock: DATABASE_URL=sqlite+aiosqlite:///:memory:
+    app_env = (os.environ.get("VERILUMEN_ENV") or os.environ.get("APP_ENV") or "development").strip().lower()
     reseed = os.environ.get("VERILUMEN_RESEED", "").strip() in ("1", "true", "TRUE", "yes")
+    allow_prod_reseed = os.environ.get("VERILUMEN_ALLOW_PROD_RESEED", "").strip() == "1"
+    if reseed and app_env in ("production", "prod", "staging") and not allow_prod_reseed:
+        raise RuntimeError(
+            "Refusing destructive VERILUMEN_RESEED=1 in production/staging environment. "
+            "Unset VERILUMEN_RESEED or explicitly set VERILUMEN_ALLOW_PROD_RESEED=1 only for a disposable staging DB."
+        )
+    if app_env in ("production", "prod") and not os.environ.get("VERILUMEN_AUTH_TOKEN", "").strip():
+        print("[security] WARNING: VERILUMEN_AUTH_TOKEN is empty while VERILUMEN_ENV=production!", flush=True)
     async with AsyncSessionLocal() as session:
         if reseed:
             from sqlalchemy import delete
@@ -108,12 +117,49 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="ATE Intelligence Local Backend", version="2.0.0", lifespan=lifespan)
 
-# CORS configuration
+# CORS configuration (explicit local dashboard + Vite + Electron origins; extend via VERILUMEN_CORS_ORIGINS)
+_DEFAULT_CORS_ORIGINS = [
+    "http://127.0.0.1:3000",
+    "http://localhost:3000",
+    "http://127.0.0.1:5173",
+    "http://localhost:5173",
+    "http://127.0.0.1:5174",
+    "http://localhost:5174",
+    "http://127.0.0.1:5175",
+    "http://localhost:5175",
+    "http://127.0.0.1:5176",
+    "http://localhost:5176",
+    "http://127.0.0.1:5177",
+    "http://localhost:5177",
+    "http://127.0.0.1:8000",
+    "http://localhost:8000",
+    "http://127.0.0.1:8001",
+    "http://localhost:8001",
+    "http://127.0.0.1:8002",
+    "http://localhost:8002",
+    "http://127.0.0.1:8003",
+    "http://localhost:8003",
+    "http://127.0.0.1:8004",
+    "http://localhost:8004",
+    "http://127.0.0.1:8005",
+    "http://localhost:8005",
+    "http://127.0.0.1:8006",
+    "http://localhost:8006",
+    "http://127.0.0.1:8007",
+    "http://localhost:8007",
+    "http://127.0.0.1:8008",
+    "http://localhost:8008",
+    "app://.",
+]
+_EXTRA_CORS_ORIGINS = [
+    o.strip() for o in os.environ.get("VERILUMEN_CORS_ORIGINS", "").split(",") if o.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=_DEFAULT_CORS_ORIGINS + _EXTRA_CORS_ORIGINS,
     allow_credentials=False,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
 
@@ -633,11 +679,11 @@ async def test_floor_ws(websocket: WebSocket):
 # ─────────────────────────────────────────────────────────────────────────────
 import httpx
 
-SHMOO_URL = "http://127.0.0.1:5000"
-TEST_TIME_URL = "http://127.0.0.1:8787"
+SHMOO_URL = "http://127.0.0.1:8006"
+TEST_TIME_URL = "http://127.0.0.1:8008"
 DTL_URL = "http://127.0.0.1:8001"
 RETEST_URL = "http://127.0.0.1:8002"
-STIL_URL = "http://127.0.0.1:8765"
+STIL_URL = "http://127.0.0.1:8007"
 YIELD_URL = "http://127.0.0.1:8003"
 LOG_ANALYZER_URL = "http://127.0.0.1:8004"
 RA_ADVISOR_URL = "http://127.0.0.1:8005"
@@ -662,21 +708,21 @@ MCP_REGISTERED_TOOLS = [
     {
         "name": "suite_health",
         "agent": "Orchestrator",
-        "description": "Cached health probe across all 7 ATE microservices (supports refresh=true bypass)",
+        "description": "Cached health probe across all 8 ATE microservices (supports refresh=true bypass)",
         "args": ["refresh"],
         "readOnlyHint": True,
     },
     {
         "name": "list_context",
         "agent": "Orchestrator",
-        "description": "Discover available lots, wafers, dies, STIL files, Yield datasets, and scan catalogs",
+        "description": "Discover available lots, wafers, dies, STIL files, Yield datasets, RA archetypes, and scan catalogs",
         "args": ["agent", "lot_id"],
         "readOnlyHint": True,
     },
     {
         "name": "run_analysis",
         "agent": "Multi-Agent",
-        "description": "Run bounded analysis on any ATE agent (shmoo, test_time, dtl, retest, stil, yield_advisor, log_analyzer)",
+        "description": "Run bounded analysis on any ATE agent (shmoo, test_time, dtl, retest, stil, yield_advisor, log_analyzer, ra_advisor)",
         "args": ["agent", "params"],
         "readOnlyHint": False,
     },
@@ -690,7 +736,7 @@ MCP_REGISTERED_TOOLS = [
     {
         "name": "full_wafer_analysis",
         "agent": "Orchestrator",
-        "description": "Parallel multi-agent wafer triangulation across all 7 engines updating wafer resources",
+        "description": "Parallel multi-agent wafer triangulation across all 8 engines updating wafer resources",
         "args": ["wafer_id", "lot_id", "cost_per_hour"],
         "readOnlyHint": False,
     },
@@ -727,7 +773,7 @@ MCP_REGISTERED_TOOLS = [
 
 @app.get("/api/mcp/status")
 async def get_mcp_status(refresh: bool = False):
-    """Live (TTL-cached) status of all 7 microservices and 9 consolidated MCP tools."""
+    """Live (TTL-cached) status of all 8 microservices and 9 consolidated MCP tools."""
     now = _time.monotonic()
     if (
         not refresh
@@ -773,9 +819,9 @@ async def get_mcp_status(refresh: bool = False):
         "log_analyzer": {"name": "Log Analyzer", "port": 8004, "online": log_ok},
         "ra_advisor": {"name": "RA Advisor (BISR/BIRA)", "port": 8005, "online": ra_ok},
         "retest": {"name": "Retest Reduction AI", "port": 8002, "online": retest_ok},
-        "shmoo": {"name": "Shmoo ML", "port": 5000, "online": shmoo_ok},
-        "stil": {"name": "STIL Test Setup", "port": 8765, "online": stil_ok},
-        "test_time": {"name": "Vector Memory Opt", "port": 8787, "online": tt_ok},
+        "shmoo": {"name": "Shmoo ML", "port": 8006, "online": shmoo_ok},
+        "stil": {"name": "STIL Test Setup", "port": 8007, "online": stil_ok},
+        "test_time": {"name": "Vector Memory Opt", "port": 8008, "online": tt_ok},
         "yield_advisor": {"name": "Yield Improvement Advisor", "port": 8003, "online": yield_ok},
     }
     _MCP_STATUS_CACHE["ts"] = now

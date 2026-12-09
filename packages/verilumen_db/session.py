@@ -28,9 +28,26 @@ DEFAULT_DATABASE_URL = f"sqlite+aiosqlite:///{DEFAULT_SQLITE_PATH}"
 
 DATABASE_URL = os.environ.get("DATABASE_URL", DEFAULT_DATABASE_URL).strip()
 IS_SQLITE = DATABASE_URL.startswith("sqlite")
+APP_ENV = (os.environ.get("VERILUMEN_ENV") or os.environ.get("APP_ENV") or "development").strip().lower()
+
+
+def mask_database_url(url: str = DATABASE_URL) -> str:
+    """Redact credentials when formatting DATABASE_URL for diagnostics or logs."""
+    if "://" not in url or "@" not in url:
+        return url
+    scheme, rest = url.split("://", 1)
+    creds, host_part = rest.rsplit("@", 1)
+    user = creds.split(":", 1)[0] if ":" in creds else creds
+    return f"{scheme}://{user}:***@{host_part}"
+
 
 engine_kwargs = {"echo": False, "future": True}
 if not IS_SQLITE:
+    if APP_ENV in ("production", "prod") and "ssl" not in DATABASE_URL.lower():
+        raise RuntimeError(
+            "Production PostgreSQL DATABASE_URL must enforce TLS (e.g. ?ssl=require or ?sslmode=require). "
+            f"Got: {mask_database_url(DATABASE_URL)}"
+        )
     # Cloud PostgreSQL pooling (Neon / Supabase / AWS RDS with PgBouncer)
     engine_kwargs.update(
         {

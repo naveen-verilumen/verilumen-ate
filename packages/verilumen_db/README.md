@@ -20,7 +20,8 @@ pip install sqlalchemy aiosqlite
 $env:PYTHONPATH = "packages"
 python -m verilumen_db init     # create tables
 python -m verilumen_db seed     # seed if empty
-python -m verilumen_db reseed   # wipe seedable demo rows + reseed (DEV ONLY)
+python -m verilumen_db reseed   # wipe seedable demo rows + reseed (DEV ONLY - blocked in production)
+python -m verilumen_db backup   # safe online SQLite WAL backup into backups/
 ```
 
 Or just start the ATE backend — it calls `init_db()` + `seed_database_if_empty()` on lifespan:
@@ -47,8 +48,11 @@ Inspect locally with [DB Browser for SQLite](https://sqlitebrowser.org/) → ope
 
 Matches `database_architecture_and_workflows_19-11.md`: sites, testers, lots, wafers, dies, KPI definitions/measurements, DTL, retest decisions, shmoo sessions, STIL runs, yield runs, test-floor events, equipment, ML models, file artifacts.
 
-## Production notes
+## Production & Security Controls
 
-- Set `DATABASE_URL` to Postgres; do **not** rely on SQLite WAL across multi-host.
-- Never commit `verilumen_ate.db` with customer silicon data.
-- Secrets stay in env / Windows Credential Manager (`verilumen_secrets.py`), not in the DB.
+- **PostgreSQL + TLS required in production:** Set `VERILUMEN_ENV=production` and `DATABASE_URL=postgresql+asyncpg://app_rw:***@db.internal:5432/verilumen_ate?ssl=require`. When `VERILUMEN_ENV=production`, `session.py` rejects Postgres URLs missing `ssl`/`sslmode`. Do **not** rely on SQLite WAL across multi-host servers.
+- **Least-privilege DB roles:** Use separate Postgres roles — `verilumen_migrator` (DDL only during release migrations), `verilumen_app` (`SELECT/INSERT/UPDATE/DELETE` on application tables, no DDL), and `verilumen_ro` (analytics/BI read-only).
+- **Destructive reseed protection:** Both `ate_backend.py` (`VERILUMEN_RESEED=1`) and `verilumen_db.cli reseed` refuse to wipe demo tables when `VERILUMEN_ENV` is `production` or `staging`.
+- **Safe backups:** Use `python -m verilumen_db backup` for WAL-safe SQLite snapshots (do not copy `.db` raw while WAL is active without checkpoint/backup) and automated encrypted `pg_dump` / cloud snapshots in production; keep `backups/` outside Git (`*.db` is gitignored).
+- **Never commit data or credentials:** `.env`, `*.db`, `*.db-wal`, `*.db-shm` are blocked by `.gitignore` and `scripts/pre_push_check.py`. Secrets stay in env vars or Windows Credential Manager (`verilumen_secrets.py`), not in the DB.
+- **Credential masking:** Always format connection strings in logs via `mask_database_url()`.

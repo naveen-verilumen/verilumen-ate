@@ -21,8 +21,15 @@ export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('overview');
   const [apiStatus, setApiStatus] = useState<'online' | 'offline' | 'loading'>('loading');
 
-  // Theme state
+  // Theme state (default dark; always dark when embedded inside Verilumen suite)
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try {
+      if (new URLSearchParams(window.location.search).get('embed') === '1') {
+        return 'dark';
+      }
+    } catch {
+      // ignore
+    }
     const saved = localStorage.getItem('ra_advisor_theme');
     return (saved === 'light' || saved === 'dark') ? saved : 'dark';
   });
@@ -206,7 +213,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 dark:bg-[#0B0D12] text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
+    <div className="min-h-screen bg-slate-100 dark:bg-[#05080e] text-slate-900 dark:text-[#eef3f8] flex flex-col font-sans transition-colors duration-200">
       <Header
         theme={theme}
         onToggleTheme={toggleTheme}

@@ -4,13 +4,14 @@ Verilumen ATE — Unified backend (hub + supervised companions)
 One entrypoint starts:
 
   :8000  ATE hub (ate_backend) + MCP / Copilot   ← this process
-  :5000  Shmoo ML Flask                          ← child process
   :8001  DTL FastAPI + SPA                       ← child process
   :8002  Retest FastAPI + SPA                    ← child process
   :8003  Yield FastAPI + SPA                     ← child process
   :8004  Log Analyzer FastAPI + SPA              ← child process
-  :8005  RA Advisor FastAPI                      ← child process
-  :8765  STIL setup HTTP                         ← child process
+  :8005  RA Advisor FastAPI + SPA                ← child process
+  :8006  Shmoo ML FastAPI                        ← child process
+  :8007  STIL setup FastAPI                      ← child process
+  :8008  Test Time Opt FastAPI + SPA             ← child process
 
 Companions are **subprocesses** (not in-process threads). Loading every ML stack
 into one Python address space exhausted Windows pagefile on this machine and
@@ -154,10 +155,10 @@ def _start_all_companions() -> None:
     specs = [
         (
             "shmoo",
-            5000,
+            8006,
             [py, "run.py"],
             ROOT / "tools" / "shmoo_ml",
-            {**base_env, "PYTHONPATH": str(ROOT / "tools" / "shmoo_ml" / "src")},
+            {**base_env, "PORT": "8006", "PYTHONPATH": str(ROOT / "tools" / "shmoo_ml" / "src")},
         ),
         (
             "dtl",
@@ -223,21 +224,29 @@ def _start_all_companions() -> None:
         ),
         (
             "stil",
-            8765,
+            8007,
             [py, "server.py"],
             ROOT / "still" / "still" / "dashboard",
-            base_env,
+            {**base_env, "PORT": "8007"},
         ),
     ]
 
-    tto_server = ROOT / "tools" / "test_time_opt" / "server" / "index.js"
+    tto_server = ROOT / "tools" / "test_time_opt" / "server" / "app.py"
     if tto_server.is_file():
         specs.append((
             "test_time",
-            8787,
-            [node_exe, "server/index.js"],
+            8008,
+            [
+                py, "-m", "uvicorn", "server.app:app",
+                "--host", "127.0.0.1", "--port", "8008",
+            ],
             ROOT / "tools" / "test_time_opt",
-            {**base_env, "PORT": "8787", "PYTHON": py},
+            {
+                **base_env,
+                "PORT": "8008",
+                "PYTHON": py,
+                "PYTHONPATH": str(ROOT / "tools" / "test_time_opt") + os.pathsep + str(ROOT / "packages"),
+            },
         ))
 
     _specs_registry = specs

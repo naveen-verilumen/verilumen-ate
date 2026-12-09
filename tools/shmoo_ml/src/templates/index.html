@@ -5,63 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SHMOO ML — Semiconductor Characterization & Optimization Engine</title>
   
-  <!-- Professional Engineering Typography: Inter + JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Local Offline Verilumen Typography (Space Grotesk + IBM Plex Sans + JetBrains Mono) -->
+  <link rel="stylesheet" href="/vl-ui/fonts.css">
+  <link rel="stylesheet" href="/vl-ui/theme.css">
 
   <style>
     /* ==========================================================================
-       Professional Engineering Design System (Dark Terminal Theme)
+       Verilumen Deep Silicon Design System (Synchronized with ATE Dashboard)
        ========================================================================== */
     :root {
       /* Base Canvas & Panels */
-      --bg-base: #0b0d12;
-      --bg-panel: #121622;
-      --bg-surface: #181e2c;
-      --bg-subtle: #1f2738;
-      
-      /* Hairline Borders */
-      --border-base: #232d3f;
-      --border-subtle: #1c2433;
-      --border-highlight: #334155;
+      --bg-base: #05080e;
+      --bg-panel: #0c121b;
+      --bg-surface: #08101a;
+      --bg-subtle: #101826;
 
-      /* Restrained Primary Accent (Industrial Cobalt) */
-      --accent-primary: #2563eb;
-      --accent-primary-hover: #1d4ed8;
-      --accent-primary-subtle: rgba(37, 99, 235, 0.12);
+      /* Hairline Borders */
+      --border-base: #1a2433;
+      --border-subtle: #141d2b;
+      --border-highlight: #2c3a50;
+
+      /* Restrained Primary Accent (Verilumen Cyan) */
+      --accent-primary: #6bc1f2;
+      --accent-primary-hover: #8dd1f7;
+      --accent-primary-subtle: rgba(107, 193, 242, 0.12);
 
       /* Semantic Meaning Colors */
-      --semantic-pass: #10b981;
-      --semantic-pass-bg: rgba(16, 185, 129, 0.12);
-      --semantic-pass-border: rgba(16, 185, 129, 0.3);
+      --semantic-pass: #6ee7a8;
+      --semantic-pass-bg: rgba(110, 231, 168, 0.12);
+      --semantic-pass-border: rgba(110, 231, 168, 0.3);
 
-      --semantic-warn: #f59e0b;
-      --semantic-warn-bg: rgba(245, 158, 11, 0.12);
-      --semantic-warn-border: rgba(245, 158, 11, 0.3);
+      --semantic-warn: #f2b155;
+      --semantic-warn-bg: rgba(242, 177, 85, 0.12);
+      --semantic-warn-border: rgba(242, 177, 85, 0.3);
 
-      --semantic-fail: #ef4444;
-      --semantic-fail-bg: rgba(239, 68, 68, 0.12);
-      --semantic-fail-border: rgba(239, 68, 68, 0.3);
+      --semantic-fail: #f0667a;
+      --semantic-fail-bg: rgba(240, 102, 122, 0.12);
+      --semantic-fail-border: rgba(240, 102, 122, 0.3);
 
-      --semantic-purple: #8b5cf6;
-      --semantic-purple-bg: rgba(139, 92, 246, 0.12);
-      --semantic-purple-border: rgba(139, 92, 246, 0.3);
+      --semantic-purple: #c4b5fd;
+      --semantic-purple-bg: rgba(167, 139, 250, 0.12);
+      --semantic-purple-border: rgba(167, 139, 250, 0.3);
 
       /* Typography Colors */
-      --text-main: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --text-eyebrow: #475569;
+      --text-main: #eef3f8;
+      --text-secondary: #8b9bb0;
+      --text-muted: #5a6a82;
+      --text-eyebrow: #9eb6d0;
 
       /* Typography Families */
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'SF Mono', Consolas, monospace;
+      --font-sans: var(--vl-font-sans, 'IBM Plex Sans', 'Segoe UI', sans-serif);
+      --font-mono: var(--vl-font-mono, 'JetBrains Mono', Consolas, monospace);
+      --font-display: var(--vl-font-display, 'Space Grotesk', 'IBM Plex Sans', sans-serif);
 
-      /* Graph Specific Variables (Light background for high legibility) */
-      --bg-graph: #f8fafc;
-      --grid-graph: #e2e8f0;
-      --text-graph: #475569;
+      /* Graph Specific Variables */
+      --bg-graph: #08101a;
+      --grid-graph: #1a2433;
+      --text-graph: #eef3f8;
     }
 
     /* Light Theme Overrides */
@@ -171,10 +171,11 @@
     }
 
     .brand-title {
+      font-family: var(--font-display);
       font-size: 1.35rem;
       font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text-main);
+      letter-spacing: -0.02em;
+      color: #f2f7fc;
     }
 
     .system-status-pill {
@@ -247,10 +248,14 @@
        Engineering Panels (Clean 1px Hairline Borders, No Glow)
        ========================================================================== */
     .panel {
-      background: var(--bg-panel);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 42%),
+        linear-gradient(145deg, rgba(107, 193, 242, 0.025), transparent 48%),
+        var(--bg-panel);
       border: 1px solid var(--border-base);
       border-radius: 8px;
       padding: 1.25rem;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.035) inset, 0 12px 40px rgba(0, 0, 0, 0.35);
     }
 
     .panel-header {
@@ -575,18 +580,18 @@
       position: absolute;
       display: none;
       pointer-events: none;
-      background: #111827;
+      background: var(--bg-panel);
       border: 1px solid var(--border-highlight);
-      border-radius: 5px;
+      border-radius: 6px;
       padding: 0.55rem 0.8rem;
       color: var(--text-main);
       font-size: 0.8rem;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: var(--font-sans);
       line-height: 1.45;
       z-index: 100;
       transform: translate(12px, 12px);
       white-space: nowrap;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
     }
 
 
@@ -1489,8 +1494,9 @@
       }
     }
 
-    // Load initial theme from storage or default to dark
-    const storedTheme = localStorage.getItem('theme') || 'dark';
+    // Load initial theme from storage or default to dark (always dark when embedded)
+    const isEmbedded = new URLSearchParams(window.location.search).get('embed') === '1';
+    const storedTheme = isEmbedded ? 'dark' : (localStorage.getItem('theme') || 'dark');
     if (storedTheme === 'light') {
       document.body.classList.add('light-theme');
       updateThemeIcon(true);
@@ -1742,9 +1748,9 @@
       const plotH = H - pad.top - pad.bottom;
 
       const isLightTheme = document.body.classList.contains('light-theme');
-      const bgGraph = isLightTheme ? '#ffffff' : '#0f172a';
-      const gridGraph = isLightTheme ? '#e2e8f0' : '#334155';
-      const textGraph = isLightTheme ? '#0f172a' : '#f8fafc';
+      const bgGraph = isLightTheme ? '#ffffff' : '#08101a';
+      const gridGraph = isLightTheme ? '#e2e8f0' : '#1a2433';
+      const textGraph = isLightTheme ? '#0f172a' : '#eef3f8';
 
       ctx.fillStyle = bgGraph;
       ctx.fillRect(0, 0, W, H);
@@ -1796,9 +1802,9 @@
       }
       ctx.setLineDash([]);
 
-      // Axis labels with clean Inter typography
+      // Axis labels with clean IBM Plex Sans typography
       ctx.fillStyle = textGraph;
-      ctx.font = '700 13px "Inter", -apple-system, sans-serif';
+      ctx.font = '700 13px "IBM Plex Sans", "Segoe UI", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'bottom';
       ctx.fillText('Supply Voltage (VDD_V)', pad.left + plotW / 2, H - 4);

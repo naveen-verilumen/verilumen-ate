@@ -23,9 +23,9 @@ export const SessionBenchmark: React.FC<SessionBenchmarkProps> = ({
   const history = benchmarkData?.die_history || [];
 
   return (
-    <div className="bg-white dark:bg-[#12162A] border border-slate-200 dark:border-[#233044] rounded-lg p-5 flex flex-col space-y-5 shadow-sm dark:shadow-none transition-colors">
+    <div className="bg-white dark:bg-[#0c121b] border border-slate-200 dark:border-[#1a2433] rounded-lg p-5 flex flex-col space-y-5 shadow-sm dark:shadow-none transition-colors">
       {/* Header & Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-200 dark:border-[#233044]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-200 dark:border-[#1a2433]">
         <div className="flex items-center space-x-2">
           <BarChart2 className="w-4 h-4 text-sky-600 dark:text-sky-400" />
           <h3 className="text-sm font-semibold text-slate-900 dark:text-white tracking-tight">
@@ -42,7 +42,7 @@ export const SessionBenchmark: React.FC<SessionBenchmarkProps> = ({
               max={100}
               value={numDies}
               onChange={(e) => setNumDies(Math.max(5, Math.min(100, Number(e.target.value))))}
-              className="w-16 bg-slate-100 dark:bg-[#0B0D12] border border-slate-300 dark:border-[#233044] rounded px-2 py-1 text-center font-bold text-sky-600 dark:text-sky-400 focus:outline-none focus:border-sky-500"
+              className="w-16 bg-slate-100 dark:bg-[#08101a] border border-slate-300 dark:border-[#1a2433] rounded px-2 py-1 text-center font-bold text-sky-600 dark:text-sky-400 focus:outline-none focus:border-sky-500"
             />
             <span>dies</span>
           </div>
@@ -71,7 +71,7 @@ export const SessionBenchmark: React.FC<SessionBenchmarkProps> = ({
         <div className="space-y-5">
           {/* Top Session Summary Stat Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 font-mono">
-            <div className="bg-slate-50 dark:bg-[#0B0D12] border border-slate-200 dark:border-[#233044] rounded-md p-3">
+            <div className="bg-slate-50 dark:bg-[#08101a] border border-slate-200 dark:border-[#1a2433] rounded-md p-3">
               <span className="text-[10px] text-slate-500 uppercase tracking-wider">TOP-1 ACCURACY</span>
               <div className="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">
                 {summary.top1_accuracy_percent}
@@ -79,7 +79,7 @@ export const SessionBenchmark: React.FC<SessionBenchmarkProps> = ({
               <p className="text-[10px] text-slate-500 mt-0.5">Matched Optimal Label</p>
             </div>
 
-            <div className="bg-slate-50 dark:bg-[#0B0D12] border border-slate-200 dark:border-[#233044] rounded-md p-3">
+            <div className="bg-slate-50 dark:bg-[#08101a] border border-slate-200 dark:border-[#1a2433] rounded-md p-3">
               <span className="text-[10px] text-slate-500 uppercase tracking-wider">RETEST CYCLES SAVED</span>
               <div className="text-xl font-bold text-amber-600 dark:text-amber-400 mt-1 tabular-nums">
                 {summary.retest_cycles_avoided} <span className="text-xs text-slate-500 dark:text-slate-400 font-normal">passes</span>
@@ -87,7 +87,7 @@ export const SessionBenchmark: React.FC<SessionBenchmarkProps> = ({
               <p className="text-[10px] text-slate-500 mt-0.5">Saved Across Session</p>
             </div>
 
-            <div className="bg-slate-50 dark:bg-[#0B0D12] border border-slate-200 dark:border-[#233044] rounded-md p-3">
+            <div className="bg-slate-50 dark:bg-[#08101a] border border-slate-200 dark:border-[#1a2433] rounded-md p-3">
               <span className="text-[10px] text-slate-500 uppercase tracking-wider">CUMULATIVE TIME SAVED</span>
               <div className="text-xl font-bold text-cyan-600 dark:text-cyan-400 mt-1 tabular-nums">
                 {summary.cumulative_time_saved_ms.toFixed(1)} <span className="text-xs text-slate-500 dark:text-slate-400 font-normal">ms</span>
@@ -95,7 +95,7 @@ export const SessionBenchmark: React.FC<SessionBenchmarkProps> = ({
               <p className="text-[10px] text-slate-500 mt-0.5">Total Time Delta</p>
             </div>
 
-            <div className="bg-slate-50 dark:bg-[#0B0D12] border border-slate-200 dark:border-[#233044] rounded-md p-3">
+            <div className="bg-slate-50 dark:bg-[#08101a] border border-slate-200 dark:border-[#1a2433] rounded-md p-3">
               <span className="text-[10px] text-slate-500 uppercase tracking-wider">FEASIBILITY MISS RATE</span>
               <div className="text-xl font-bold text-sky-600 dark:text-sky-400 mt-1 tabular-nums">
                 {(summary.feasibility_miss_rate * 100).toFixed(1)}%
@@ -105,7 +105,7 @@ export const SessionBenchmark: React.FC<SessionBenchmarkProps> = ({
           </div>
 
           {/* Algorithm Distribution Breakdown */}
-          <div className="bg-slate-50 dark:bg-[#0B0D12] border border-slate-200 dark:border-[#233044] rounded-md p-4 space-y-3">
+          <div className="bg-slate-50 dark:bg-[#08101a] border border-slate-200 dark:border-[#1a2433] rounded-md p-4 space-y-3">
             <span className="text-[10px] font-semibold tracking-wider text-slate-500 dark:text-slate-400 uppercase">
               RECOMMENDED REPAIR ALGORITHM DISTRIBUTION ACROSS SESSION
             </span>
@@ -119,7 +119,7 @@ export const SessionBenchmark: React.FC<SessionBenchmarkProps> = ({
                       <span className="uppercase font-semibold text-sky-600 dark:text-sky-400">{algo}</span>
                       <span className="tabular-nums text-slate-500 dark:text-slate-400">{count} dies ({pct}%)</span>
                     </div>
-                    <div className="h-1.5 w-full bg-slate-200 dark:bg-[#181E34] rounded-full overflow-hidden">
+                    <div className="h-1.5 w-full bg-slate-200 dark:bg-[#101826] rounded-full overflow-hidden">
                       <div className="h-full bg-sky-500 rounded-full" style={{ width: `${pct}%` }} />
                     </div>
                   </div>
@@ -129,7 +129,7 @@ export const SessionBenchmark: React.FC<SessionBenchmarkProps> = ({
           </div>
 
           {/* Die History Table */}
-          <div className="bg-slate-50 dark:bg-[#0B0D12] border border-slate-200 dark:border-[#233044] rounded-md p-4 space-y-3">
+          <div className="bg-slate-50 dark:bg-[#08101a] border border-slate-200 dark:border-[#1a2433] rounded-md p-4 space-y-3">
             <div className="flex items-center space-x-2">
               <Table className="w-4 h-4 text-sky-600 dark:text-sky-400" />
               <span className="text-[10px] font-semibold tracking-wider text-slate-500 dark:text-slate-400 uppercase">
@@ -140,7 +140,7 @@ export const SessionBenchmark: React.FC<SessionBenchmarkProps> = ({
             <div className="overflow-x-auto">
               <table className="w-full text-left font-mono text-xs">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-[#233044] text-slate-500 dark:text-slate-400 text-[11px]">
+                  <tr className="border-b border-slate-200 dark:border-[#1a2433] text-slate-500 dark:text-slate-400 text-[11px]">
                     <th className="py-2 px-3">DIE #</th>
                     <th className="py-2 px-3">DEFECT ARCHETYPE</th>
                     <th className="py-2 px-3">AI PICK</th>
@@ -150,9 +150,9 @@ export const SessionBenchmark: React.FC<SessionBenchmarkProps> = ({
                     <th className="py-2 px-3 text-right">TIME SAVED</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-[#1C2539]">
+                <tbody className="divide-y divide-slate-200 dark:divide-[#1a2433]">
                   {history.map((item) => (
-                    <tr key={item.die_index} className="hover:bg-slate-100 dark:hover:bg-[#12162A]/60">
+                    <tr key={item.die_index} className="hover:bg-slate-100 dark:hover:bg-[#0c121b]/60">
                       <td className="py-2 px-3 text-slate-500 dark:text-slate-400 font-bold">#{item.die_index}</td>
                       <td className="py-2 px-3 text-slate-800 dark:text-slate-300 capitalize">{item.archetype.replace('_', ' ')}</td>
                       <td className="py-2 px-3 text-sky-600 dark:text-sky-400 font-semibold uppercase">{item.ai_pick}</td>

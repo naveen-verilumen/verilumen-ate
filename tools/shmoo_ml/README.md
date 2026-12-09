@@ -73,7 +73,7 @@ python run.py
 ```
 
 Open your browser and navigate to:
-[http://localhost:5000](http://localhost:5000)
+[http://localhost:8006](http://localhost:8006)
 
 ---
 
@@ -98,8 +98,8 @@ Build and run the container locally or on any cloud server (AWS, GCP, Azure, Dig
 # Build the Docker image
 docker build -t shmoo-ml-system .
 
-# Run the container on port 5000
-docker run -p 5000:5000 shmoo-ml-system
+# Run the container on port 8006
+docker run -p 8006:8006 shmoo-ml-system
 ```
 
 ---

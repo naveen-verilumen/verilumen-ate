@@ -14,60 +14,35 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check repo hygiene (no secrets, DBs, gitlinks, or >50MB blobs)
-        shell: bash
-        run: |
-          set -euo pipefail
-          # 1. Fail on raw 160000 gitlinks without .gitmodules
-          if git ls-files --stage | grep -q '^160000 '; then
-            if [ ! -f .gitmodules ]; then
-              echo "ERROR: Found 160000 gitlink entries without .gitmodules!"
-              git ls-files --stage | grep '^160000 '
-              exit 1
-            fi
-          fi
-
-          # 2. Fail on tracked secrets or local SQLite DBs
-          bad=$(git ls-files | grep -E '(^|/)\.env$|(^|/)\.env\.local$|(^|/)mcp_config\.json$|\.db$|\.db-wal$|\.db-shm$' || true)
-          if [ -n "$bad" ]; then
-            echo "ERROR: Forbidden secret or database file tracked in Git:"
-            echo "$bad"
-            exit 1
-          fi
-
-          # 3. Warn/fail on files > 50 MB (except pre-existing tracked launcher if any)
-          while IFS= read -r -d '' f; do
-            size=$(wc -c < "$f")
-            if [ "$size" -gt 52428800 ] && [ "$f" != "Launch_Verilumen_Suite.exe" ]; then
-              echo "ERROR: Tracked file exceeds 50 MB ($size bytes): $f"
-              exit 1
-            fi
-          done < <(git ls-files -z)
-
-      - name: Check version.json consistency
-        shell: bash
-        run: |
-          python3 - <<'EOF'
-          import json
-          from pathlib import Path
-          dp = json.loads(Path("desktop/package.json").read_text(encoding="utf-8-sig"))["version"]
-          rv = json.loads(Path("version.json").read_text(encoding="utf-8-sig"))["version"]
-          fv = json.loads(Path("tools/ate_frontend/src/version.json").read_text(encoding="utf-8-sig"))["version"]
-          print(f"desktop={dp}, root={rv}, frontend={fv}")
-          assert dp == rv == fv, f"Version mismatch: desktop={dp}, root={rv}, frontend={fv}"
-          EOF
-
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Python syntax & core package check
-        shell: bash
+      - name: Install core DB/API smoke dependencies
         run: |
-          python -m py_compile run_suite.py unified_backend.py verilumen_secrets.py mcp_server.py mcp_router.py mcp_schemas.py mcp_prompts.py mcp_jobs.py tools/ate_frontend/ate_backend.py packages/verilumen_db/*.py packages/verilumen_spa/*.py scripts/smoke_unified_mcp.py scripts/pre_push_check.py
+          python -m pip install --upgrade pip
+          pip install sqlalchemy aiosqlite fastapi pydantic
 
-  frontend-check:
+      - name: Run SDLC pre-push hygiene, frontend version lock & compile checks
+        run: python scripts/pre_push_check.py
+
+      - name: Verify DB security guards (production TLS & reseed protection)
+        run: |
+          python - <<'EOF'
+          import os
+          os.environ["VERILUMEN_ENV"] = "production"
+          os.environ["DATABASE_URL"] = "postgresql+asyncpg://user:secret_pw@db.internal:5432/verilumen"
+          try:
+              import packages.verilumen_db.session  # noqa: F401
+              raise AssertionError("Expected TLS RuntimeError in production")
+          except RuntimeError as exc:
+              assert "secret_pw" not in str(exc), f"Password leaked in exception: {exc}"
+              assert "***" in str(exc)
+              print("OK: Production Postgres TLS & password masking verified.")
+          EOF
+
+  ate-frontend:
     name: ATE Frontend (TypeScript + Build)
     runs-on: ubuntu-latest
     defaults:
@@ -80,7 +55,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '20.18.3'
           cache: 'npm'
           cache-dependency-path: tools/ate_frontend/package-lock.json
 
@@ -96,12 +71,40 @@ jobs:
           NEXT_PUBLIC_API_BASE_URL: '/api'
         run: npm run build
 
-  log-analyzer-frontend-check:
-    name: Log Analyzer UI Build Check
+  vite-agent-frontends:
+    name: Agent SPA Build — ${{ matrix.name }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: dtl
+            dir: tools/dtl/frontend
+            has_tsc: true
+            has_test: true
+          - name: ra_advisor
+            dir: tools/ra_advisor/frontend
+            has_tsc: true
+            has_test: false
+          - name: retest_reduction
+            dir: tools/retest_reduction/frontend
+            has_tsc: false
+            has_test: false
+          - name: yield
+            dir: Yeild-Adivisor/Yeild-Adivisor-main/frontend
+            has_tsc: true
+            has_test: true
+          - name: test_time_opt
+            dir: tools/test_time_opt/client
+            has_tsc: false
+            has_test: false
+          - name: log_analyzer
+            dir: log analyzer/log analyzer/adaptive_scan_agent/frontend
+            has_tsc: true
+            has_test: false
     defaults:
       run:
-        working-directory: log analyzer/log analyzer/adaptive_scan_agent/frontend
+        working-directory: ${{ matrix.dir }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -109,9 +112,37 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '20.18.3'
+          cache: 'npm'
+          cache-dependency-path: ${{ matrix.dir }}/package-lock.json
 
-      - name: Install & Build Log Analyzer UI
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        if: matrix.has_tsc
+        run: npx tsc --noEmit
+
+      - name: Unit tests (Vitest)
+        if: matrix.has_test
+        run: npx vitest run
+
+      - name: Vite production build
+        run: npm run build
+
+  express-servers-check:
+    name: Express API Syntax Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.18.3'
+
+      - name: Verify Express server syntax
         run: |
-          npm ci
-          npm run build
+          node --check tools/test_time_opt/server/index.js
+          node --check tools/retest_reduction/server/index.js

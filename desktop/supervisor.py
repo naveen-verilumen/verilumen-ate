@@ -7,6 +7,7 @@ Unpackaged (dev) behaves like run_suite.py: npm/python from PATH.
 """
 from __future__ import annotations
 
+import ctypes
 import os
 import signal
 import socket
@@ -18,6 +19,9 @@ import urllib.error
 import urllib.request
 
 processes: list[subprocess.Popen] = []
+# Track critical services that should auto-restart if they exit unexpectedly in packaged mode:
+# (label, proc_idx, args, cwd, env, shell, restart_times)
+_supervised_critical: list[dict] = []
 
 CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 
@@ -59,13 +63,26 @@ def static_proxy() -> str:
     return os.path.join(here, "static_proxy.js")
 
 
-def popen(args: list[str], cwd: str, env: dict | None = None, shell: bool = False) -> subprocess.Popen:
+def popen(
+    args: list[str],
+    cwd: str,
+    env: dict | None = None,
+    shell: bool = False,
+    *,
+    label: str | None = None,
+    critical: bool = False,
+) -> subprocess.Popen:
     merged = {**os.environ, **(env or {})}
     merged.setdefault("PYTHON", py())
     merged.setdefault("PYTHONIOENCODING", "utf-8")
+    merged.setdefault("OMP_NUM_THREADS", "1")
+    merged.setdefault("MKL_NUM_THREADS", "1")
+    merged.setdefault("OPENBLAS_NUM_THREADS", "1")
+    merged.setdefault("NUMEXPR_NUM_THREADS", "1")
+    merged.setdefault("TORCH_NUM_THREADS", "1")
     log_dir = os.environ.get("TEMP") or os.environ.get("TMP") or cwd
-    label = "".join(ch if ch.isalnum() else "-" for ch in os.path.basename(cwd))[:32]
-    log_path = os.path.join(log_dir, f"verilumen-{label}-{len(processes)}.log")
+    safe_label = "".join(ch if ch.isalnum() else "-" for ch in (label or os.path.basename(cwd)))[:32]
+    log_path = os.path.join(log_dir, f"verilumen-{safe_label}-{len(processes)}.log")
     logf = open(log_path, "a", encoding="utf-8")
     logf.write(f"\n--- {time.strftime('%Y-%m-%d %H:%M:%S')} cwd={cwd} args={args}\n")
     logf.flush()
@@ -78,8 +95,24 @@ def popen(args: list[str], cwd: str, env: dict | None = None, shell: bool = Fals
     }
     if sys.platform == "win32":
         kwargs["creationflags"] = CREATE_NO_WINDOW
-    proc = subprocess.Popen(args, **kwargs)
+    try:
+        proc = subprocess.Popen(args, **kwargs)
+    finally:
+        logf.close()
+    idx = len(processes)
     processes.append(proc)
+    if critical:
+        _supervised_critical.append(
+            {
+                "label": safe_label,
+                "idx": idx,
+                "args": args,
+                "cwd": cwd,
+                "env": env,
+                "shell": shell,
+                "restarts": [],
+            }
+        )
     return proc
 
 
@@ -153,13 +186,30 @@ def parent_alive(pid: int) -> bool:
             return True
         except OSError:
             return False
-    result = subprocess.run(
-        ["tasklist", "/FI", f"PID eq {pid}", "/NH"],
-        capture_output=True,
-        text=True,
-        creationflags=CREATE_NO_WINDOW,
-    )
-    return str(pid) in result.stdout
+    # Use Win32 OpenProcess + WaitForSingleObject instead of spawning tasklist every 2s.
+    try:
+        synchronize = 0x00100000
+        wait_timeout = 0x00000102
+        error_access_denied = 5
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        handle = kernel32.OpenProcess(synchronize, False, int(pid))
+        if handle:
+            try:
+                rc = kernel32.WaitForSingleObject(handle, 0)
+                return rc == wait_timeout
+            finally:
+                kernel32.CloseHandle(handle)
+        if ctypes.get_last_error() == error_access_denied:
+            return True
+        return False
+    except Exception:
+        result = subprocess.run(
+            ["tasklist", "/FI", f"PID eq {pid}", "/NH"],
+            capture_output=True,
+            text=True,
+            creationflags=CREATE_NO_WINDOW,
+        )
+        return str(pid) in result.stdout
 
 
 def demo_datasets_dir(repo: str) -> str | None:
@@ -231,17 +281,17 @@ def start_dev(repo: str) -> None:
 
     demo = demo_datasets_dir(repo)
 
-    print("[1] SHMOO ML :5000")
+    print("[1] SHMOO ML :8006")
     popen([py(), "run.py"], cwd=shmoo, env=demo_env())
 
-    print("[2] Test Time Opt (npm run dev)")
+    print("[2] Test Time Opt :8008 (Vite :5173)")
     popen([npm(), "run", "dev"], cwd=tto, shell=(sys.platform == "win32"), env=demo_env())
 
     env_path = os.path.join(ate, ".env.local")
     with open(env_path, "w", encoding="utf-8") as f:
         f.write("NEXT_PUBLIC_API_BASE_URL=/api\n")
         f.write("NEXT_PUBLIC_WS_URL=ws://127.0.0.1:8000/ws/test-floor\n")
-        f.write("NEXT_PUBLIC_KPI_M_BIST_SHMOO_URL=http://127.0.0.1:5000\n")
+        f.write("NEXT_PUBLIC_KPI_M_BIST_SHMOO_URL=http://127.0.0.1:8006\n")
         f.write("NEXT_PUBLIC_KPI_TEST_TIME_URL=http://127.0.0.1:5173\n")
         f.write("NEXT_PUBLIC_KPI_RETEST_URL=http://127.0.0.1:5175\n")
         f.write("NEXT_PUBLIC_KPI_DTL_URL=http://127.0.0.1:5174/three-month\n")
@@ -293,7 +343,7 @@ def start_dev(repo: str) -> None:
 
     still_dir = os.path.join(repo, "still", "still", "dashboard")
     if os.path.isdir(still_dir):
-        print("[9] STIL Test Setup :8765")
+        print("[9] STIL Test Setup :8007")
         bootstrap = (
             "import sys, os; "
             f"sys.path.insert(0, {still_dir!r}); "
@@ -301,7 +351,7 @@ def start_dev(repo: str) -> None:
             "import server; "
             "server.main()"
         )
-        popen([py(), "-c", bootstrap], cwd=still_dir)
+        popen([py(), "-c", bootstrap], cwd=still_dir, env=demo_env({"PORT": "8007"}))
 
     yield_dir = os.path.join(repo, "Yeild-Adivisor", "Yeild-Adivisor-main")
     if os.path.isdir(yield_dir):
@@ -369,32 +419,14 @@ def start_packaged(repo: str) -> None:
     ate = os.path.join(repo, "tools", "ate_frontend")
     dtl = os.path.join(repo, "tools", "dtl")
     retest = os.path.join(repo, "tools", "retest_reduction")
-    proxy = static_proxy()
 
     demo = demo_datasets_dir(repo)
     if demo:
         print(f"Demo datasets: {demo}")
 
-    print("[1] SHMOO ML :5000")
-    popen([py(), "run.py"], cwd=shmoo, env=demo_env())
-
-    print("[2] Test Time Express :8787")
-    popen([node(), "server/index.js"], cwd=tto, env=demo_env({"PORT": "8787", "PYTHON": py()}))
-
-    tto_dist = os.path.join(tto, "client", "dist")
-    print("[2b] Test Time UI :5173")
-    popen(
-        [node(), proxy],
-        cwd=tto_dist,
-        env={
-            "STATIC_ROOT": tto_dist,
-            "PORT": "5173",
-            "API_TARGET": "http://127.0.0.1:8787",
-            "SPA_FALLBACK": "1",
-        },
-    )
-
-    print("[3] ATE backend :8000")
+    # Start core hub + UI first so Electron gets :8000 and :3000 cleanly without competing
+    # with 8 simultaneous ML imports for virtual memory commit on Windows.
+    print("[1] ATE backend :8000")
     occupant = port_service_name(8000)
     if occupant and occupant != "ate_backend":
         print(
@@ -402,12 +434,15 @@ def start_packaged(repo: str) -> None:
             "The dashboard summary API will 404 until that process is stopped. "
             "Retest AI belongs on port 8002, not 8000."
         )
-    popen([py(), "ate_backend.py"], cwd=ate, env=demo_env())
+    popen([py(), "ate_backend.py"], cwd=ate, env=demo_env(), label="ate-backend", critical=True)
 
     standalone = find_next_standalone(ate)
     if not standalone:
         raise SystemExit(f"Next.js standalone server.js not found under {ate}")
-    print("[4] Next.js dashboard :3000")
+    print("[2] Next.js dashboard :3000")
+    node_opts = os.environ.get("NODE_OPTIONS", "").strip()
+    if "--max-old-space-size" not in node_opts:
+        node_opts = f"{node_opts} --max-old-space-size=512".strip()
     popen(
         [node(), "server.js"],
         cwd=standalone,
@@ -416,52 +451,40 @@ def start_packaged(repo: str) -> None:
             "HOSTNAME": "127.0.0.1",
             "VERILUMEN_OFFLINE": "1",
             "API_PROXY_TARGET": "http://127.0.0.1:8000",
+            "NODE_OPTIONS": node_opts,
         },
+        label="standalone",
+        critical=True,
     )
+    time.sleep(0.25)
 
-    print("[5] DTL API :8001")
+    print("[3] SHMOO ML :8006")
+    popen([py(), "run.py"], cwd=shmoo, env=demo_env({"PORT": "8006"}))
+    time.sleep(0.15)
+
+    print("[4] Test Time FastAPI :8008")
+    popen([py(), os.path.join("server", "app.py")], cwd=tto, env=demo_env({"PORT": "8008", "PYTHON": py()}))
+    time.sleep(0.15)
+
+    print("[5] DTL API & UI :8001")
     popen(
         uvicorn_args("dtl_agent.api.app:create_app", 8001, os.path.join(dtl, "src"), factory=True),
         cwd=dtl,
         env=demo_env({"DTL_PROJECT_ROOT": dtl}),
     )
+    time.sleep(0.15)
 
-    dtl_dist = os.path.join(dtl, "frontend", "dist")
-    print("[6] DTL UI :5174")
-    popen(
-        [node(), proxy],
-        cwd=dtl_dist,
-        env={
-            "STATIC_ROOT": dtl_dist,
-            "PORT": "5174",
-            "API_TARGET": "http://127.0.0.1:8001",
-            "SPA_FALLBACK": "1",
-        },
-    )
-
-    print("[7] Retest API :8002")
+    print("[6] Retest API & UI :8002")
     popen(
         uvicorn_args("retest_ai.api.main:app", 8002, retest),
         cwd=retest,
         env=demo_env(),
     )
-
-    retest_dist = os.path.join(retest, "frontend", "dist")
-    print("[8] Retest UI :5175")
-    popen(
-        [node(), proxy],
-        cwd=retest_dist,
-        env={
-            "STATIC_ROOT": retest_dist,
-            "PORT": "5175",
-            "API_TARGET": "http://127.0.0.1:8002",
-            "SPA_FALLBACK": "1",
-        },
-    )
+    time.sleep(0.15)
 
     still_dir = os.path.join(repo, "still", "still", "dashboard")
     if os.path.isdir(still_dir):
-        print("[9] STIL Test Setup :8765")
+        print("[7] STIL Test Setup :8007")
         bootstrap = (
             "import sys, os; "
             f"sys.path.insert(0, {still_dir!r}); "
@@ -469,57 +492,32 @@ def start_packaged(repo: str) -> None:
             "import server; "
             "server.main()"
         )
-        popen([py(), "-c", bootstrap], cwd=still_dir)
+        popen([py(), "-c", bootstrap], cwd=still_dir, env=demo_env({"PORT": "8007"}))
+        time.sleep(0.15)
 
     yield_dir = os.path.join(repo, "Yeild-Adivisor", "Yeild-Adivisor-main")
     if os.path.isdir(yield_dir):
-        print("[10] Yield Advisor API :8003")
+        print("[8] Yield Advisor API & UI :8003")
         popen(
             uvicorn_args("yield_improvement.api.app:create_app", 8003, os.path.join(yield_dir, "src"), factory=True),
             cwd=yield_dir,
             env=demo_env(),
         )
-
-        yield_dist = os.path.join(yield_dir, "frontend", "dist")
-        if os.path.isdir(yield_dist):
-            print("[10b] Yield Advisor UI :5176")
-            popen(
-                [node(), proxy],
-                cwd=yield_dist,
-                env={
-                    "STATIC_ROOT": yield_dist,
-                    "PORT": "5176",
-                    "API_TARGET": "http://127.0.0.1:8003",
-                    "SPA_FALLBACK": "1",
-                },
-            )
+        time.sleep(0.15)
 
     log_analyzer_dir = os.path.join(repo, "log analyzer", "log analyzer", "adaptive_scan_agent")
     if os.path.isdir(log_analyzer_dir):
-        print("[11] Log Analyzer API :8004")
+        print("[9] Log Analyzer API & UI :8004")
         popen(
             uvicorn_args("api.app:create_app", 8004, os.path.join(log_analyzer_dir, "src"), factory=True),
             cwd=log_analyzer_dir,
             env=demo_env(),
         )
-
-        log_dist = os.path.join(log_analyzer_dir, "frontend", "dist")
-        if os.path.isdir(log_dist):
-            print("[11b] Log Analyzer UI :5177")
-            popen(
-                [node(), proxy],
-                cwd=log_dist,
-                env={
-                    "STATIC_ROOT": log_dist,
-                    "PORT": "5177",
-                    "API_TARGET": "http://127.0.0.1:8004",
-                    "SPA_FALLBACK": "1",
-                },
-            )
+        time.sleep(0.15)
 
     ra_dir = os.path.join(repo, "tools", "ra_advisor")
     if os.path.isdir(ra_dir):
-        print("[12] RA Advisor API & UI :8005")
+        print("[10] RA Advisor API & UI :8005")
         popen(
             uvicorn_args("api.main:app", 8005, ra_dir),
             cwd=ra_dir,
@@ -564,6 +562,28 @@ def main() -> None:
         if parent_pid and not parent_alive(parent_pid):
             print(f"Parent process {parent_pid} exited; stopping services.")
             cleanup()
+        now = time.monotonic()
+        for entry in _supervised_critical:
+            proc = processes[entry["idx"]]
+            rc = proc.poll()
+            if rc is None:
+                continue
+            recent = [t for t in entry["restarts"] if now - t < 60.0]
+            entry["restarts"] = recent
+            if len(recent) >= 5:
+                continue
+            print(f"Critical service '{entry['label']}' exited (code={rc}); restarting...", flush=True)
+            entry["restarts"].append(now)
+            replacement = popen(
+                entry["args"],
+                cwd=entry["cwd"],
+                env=entry["env"],
+                shell=entry["shell"],
+                label=entry["label"],
+                critical=False,
+            )
+            processes.append(replacement) if replacement not in processes else None
+            entry["idx"] = len(processes) - 1
 
 
 if __name__ == "__main__":

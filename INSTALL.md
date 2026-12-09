@@ -12,21 +12,21 @@
 
 Friends: download the installer from GitHub Releases (do not clone this repo):
 
-**https://github.com/Vsgoexe/ate-app/releases**
+**https://github.com/naveen-verilumen/verilumen-ate/releases**
 
-File name: `Verilumen-ATE-Intelligence-Setup-1.0.3.exe`
+File name: `Verilumen-ATE-Setup-1.1.4.exe`
 
 Developers building locally will also find it at:
 
 ```
-desktop\dist\Verilumen-ATE-Intelligence-Setup-1.0.3.exe
+desktop\dist\Verilumen-ATE-Setup-1.1.4.exe
 ```
 
 ---
 
 ## Step 2 — Run the installer
 
-1. Double-click `Verilumen-ATE-Intelligence-Setup-1.0.3.exe`
+1. Double-click `Verilumen-ATE-Setup-1.1.4.exe`
 2. If Windows SmartScreen appears (“Windows protected your PC”), click **More info** → **Run anyway** (app is not code-signed)
 3. Choose install location (default suggestion: `C:\VERILUMEN`)
 4. Finish the wizard and launch **VERILUMEN ATE Intelligence**
@@ -61,12 +61,18 @@ There is no login. The app opens the local dashboard automatically. Nothing is s
 
 From the dashboard, click any agent card. Demo data loads automatically.
 
-| Agent     | What it does           |
-|-----------|------------------------|
-| SHMOO     | ML shmoo analysis      |
-| Test Time | Test time optimization |
-| Retest    | Retest reduction       |
-| DTL       | Defect trend analysis  |
+| Agent      | Port  | What it does                         |
+|------------|-------|--------------------------------------|
+| Hub / Core | 8000  | Telemetry, DB core, Copilot / MCP    |
+| Dashboard  | 3000  | Central Next.js ATE Intelligence UI  |
+| DTL        | 8001  | Dynamic test limit optimization      |
+| Retest AI  | 8002  | Retest reduction                     |
+| Yield      | 8003  | Yield improvement advisor            |
+| Log Agent  | 8004  | Adaptive scan log analyzer           |
+| RA Advisor | 8005  | Memory BIRA/BISR redundancy advisor  |
+| SHMOO ML   | 8006  | ML shmoo characterization            |
+| STIL Setup | 8007  | STIL IEEE 1450 setup optimizer       |
+| Test Time  | 8008  | Vector memory & test time optimizer  |
 
 ---
 
@@ -75,14 +81,13 @@ From the dashboard, click any agent card. Demo data loads automatically.
 From the project root:
 
 ```powershell
-cd desktop
-powershell -ExecutionPolicy Bypass -File scripts\build-windows.ps1
+.\build_release.ps1
 ```
 
 Output installer:
 
 ```
-desktop\dist\Verilumen-ATE-Intelligence-Setup-1.0.3.exe
+desktop\dist\Verilumen-ATE-Setup-1.1.4.exe
 ```
 
 ---

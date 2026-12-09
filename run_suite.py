@@ -25,7 +25,7 @@ _cleaned = False
 
 SUITE_LOGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".suite_logs")
 os.makedirs(SUITE_LOGS, exist_ok=True)
-SERVICE_PORTS = [3000, 5000, 8000, 8001, 8002, 8003, 8004, 8005, 8765, 8787]
+SERVICE_PORTS = [3000, 8000, 8001, 8002, 8003, 8004, 8005, 8006, 8007, 8008]
 
 
 def _npm_cmd() -> str:
@@ -212,6 +212,7 @@ def main():
             (os.path.join(retest_dir, "frontend"), os.path.join(retest_dir, "frontend"), os.path.join(retest_dir, "frontend", "dist", "index.html"), "retest"),
             (os.path.join(yield_dir, "frontend"), os.path.join(yield_dir, "frontend"), os.path.join(yield_dir, "frontend", "dist", "index.html"), "yield"),
             (os.path.join(log_analyzer_dir, "frontend"), os.path.join(log_analyzer_dir, "frontend"), os.path.join(log_analyzer_dir, "frontend", "dist", "index.html"), "log_analyzer"),
+            (os.path.join(ra_dir, "frontend"), os.path.join(ra_dir, "frontend"), os.path.join(ra_dir, "frontend", "dist", "index.html"), "ra_advisor"),
         ]
         for build_cwd, install_cwd, dist_index, label in spa_targets:
             if os.path.isdir(build_cwd) and not os.path.isfile(dist_index):
@@ -223,7 +224,7 @@ def main():
                 subprocess.run([npm, "run", "build"], cwd=build_cwd, check=False)
 
         print("\n[unified] Starting unified_backend on http://127.0.0.1:8000")
-        print("          (companions: :5000 :8001 :8002 :8003 :8004 :8005 :8765 :8787)")
+        print("          (companions: :8001 :8002 :8003 :8004 :8005 :8006 :8007 :8008)")
         try:
             _popen(
                 [
@@ -237,7 +238,7 @@ def main():
         except Exception as e:
             print(f"Failed to start unified_backend: {e}")
     else:
-        print("\n[1] Starting Shmoo ML flask app on http://127.0.0.1:5000 ...")
+        print("\n[1] Starting Shmoo ML FastAPI app on http://127.0.0.1:8006 ...")
         try:
             _popen([sys.executable, "run.py"], cwd=shmoo_dir, env=service_env, name="shmoo")
         except Exception as e:
@@ -245,7 +246,7 @@ def main():
 
     # Test Time: in unified mode, supervised by unified_backend; in classic mode, start here
     if not unified:
-        print("[2] Starting Test Time Opt (Express :8787)...")
+        print("[2] Starting Test Time Opt (FastAPI :8008 + Vite :5173)...")
         try:
             if not os.path.exists(os.path.join(test_time_dir, "node_modules")):
                 print("Installing node_modules for test_time_opt...")
@@ -267,8 +268,8 @@ def main():
             f.write("NEXT_PUBLIC_API_BASE_URL=/api\n")
             f.write("API_PROXY_TARGET=http://127.0.0.1:8000\n")
             f.write("NEXT_PUBLIC_WS_URL=ws://127.0.0.1:8000/ws/test-floor\n")
-            f.write("NEXT_PUBLIC_KPI_M_BIST_SHMOO_URL=http://127.0.0.1:5000\n")
-            f.write("NEXT_PUBLIC_KPI_TEST_TIME_URL=http://127.0.0.1:8787\n")
+            f.write("NEXT_PUBLIC_KPI_M_BIST_SHMOO_URL=http://127.0.0.1:8006\n")
+            f.write("NEXT_PUBLIC_KPI_TEST_TIME_URL=http://127.0.0.1:8008\n")
             f.write("NEXT_PUBLIC_KPI_RETEST_URL=http://127.0.0.1:8002\n")
             f.write("NEXT_PUBLIC_KPI_DTL_URL=http://127.0.0.1:8001/three-month\n")
             f.write("NEXT_PUBLIC_KPI_LOG_ANALYZER_URL=http://127.0.0.1:8004\n")
@@ -327,7 +328,7 @@ def main():
         except Exception as e:
             print(f"Failed to start Retest AI Frontend: {e}")
 
-        print("[8] Starting STIL Test Setup Dashboard on http://127.0.0.1:8765 ...")
+        print("[8] Starting STIL Test Setup Dashboard (FastAPI) on http://127.0.0.1:8007 ...")
         try:
             _popen([sys.executable, "server.py"], cwd=still_dir)
         except Exception as e:
@@ -394,7 +395,7 @@ def main():
             except Exception as e:
                 print(f"Failed to start RA Advisor: {e}")
     else:
-        print("[unified-ui] Skipping Vite :5173–5177 — agent SPAs served from FastAPI/Express dist")
+        print("[unified-ui] Skipping Vite :5173–5177 — agent SPAs served from FastAPI dist")
 
     print("\nWarming up servers and checking ports...")
     wait_for_port(8000, timeout=30 if unified else 15)
@@ -402,21 +403,23 @@ def main():
     if unified:
         wait_for_port(8001, timeout=20)
         wait_for_port(8002, timeout=20)
-        wait_for_port(8765, timeout=20)
+        wait_for_port(8007, timeout=20)
         wait_for_port(8003, timeout=20)
         wait_for_port(8004, timeout=20)
         wait_for_port(8005, timeout=30)
-        wait_for_port(8787, timeout=20)
-        wait_for_port(5000, timeout=15)
+        wait_for_port(8008, timeout=20)
+        wait_for_port(8006, timeout=15)
     else:
         wait_for_port(5174, timeout=15)
         wait_for_port(5175, timeout=15)
-        wait_for_port(8765, timeout=20)
+        wait_for_port(8007, timeout=20)
         wait_for_port(8003, timeout=20)
         wait_for_port(5176, timeout=15)
         wait_for_port(8004, timeout=20)
         wait_for_port(5177, timeout=15)
         wait_for_port(8005, timeout=30)
+        wait_for_port(8008, timeout=20)
+        wait_for_port(8006, timeout=15)
 
     print("\nOpening the central dashboard (agents open in-app from KPI cards):")
     print("  -> http://127.0.0.1:3000")

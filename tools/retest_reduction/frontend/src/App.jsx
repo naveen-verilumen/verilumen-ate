@@ -20,8 +20,15 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState('overview');
   const [costPerHour, setCostPerHour] = useState(350.0);
   
-  // Theme state
+  // Theme state (default dark; always dark when embedded inside Verilumen suite)
   const [theme, setTheme] = useState(() => {
+    try {
+      if (new URLSearchParams(window.location.search).get('embed') === '1') {
+        return 'dark';
+      }
+    } catch {
+      // ignore
+    }
     return localStorage.getItem('retest_ai_theme') || 'dark';
   });
 
@@ -93,7 +100,7 @@ export default function App() {
   }, [costPerHour]);
 
   return (
-    <div style={{ display: 'flex', width: '100vw', height: '100vh', overflow: 'hidden', backgroundColor: 'var(--bg-main)' }}>
+    <div style={{ display: 'flex', width: '100vw', height: '100vh', overflow: 'hidden', backgroundColor: 'transparent' }}>
       <Sidebar currentPage={currentPage} setCurrentPage={setCurrentPage} />
 
       <main style={{ flex: 1, height: '100vh', overflowY: 'auto', padding: '1.5rem 2rem 2rem 2rem' }}>

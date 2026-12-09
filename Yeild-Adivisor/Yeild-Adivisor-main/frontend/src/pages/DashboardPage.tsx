@@ -22,24 +22,24 @@ export function DashboardPage() {
 
   let body;
   if (loading) {
-    body = <p className="text-slate-600">Loading analysis…</p>;
+    body = <p className="font-mono text-sm text-[var(--muted)]">Loading analysis…</p>;
   } else if (error) {
     body = (
-      <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+      <div className="vl-surface rounded-lg border-[var(--red)]/40 bg-[var(--red-dim)] px-4 py-3 text-sm text-[var(--red)]">
         <p>API unavailable. {error}</p>
-        <button type="button" className="mt-2 rounded border border-red-300 px-2 py-1" onClick={retry}>
+        <button type="button" className="vl-btn-secondary mt-2 px-2.5 py-1 text-xs" onClick={retry}>
           Retry
         </button>
       </div>
     );
   } else if (datasets.length === 0) {
-    body = <p className="text-slate-600">No datasets are available.</p>;
+    body = <p className="text-sm text-[var(--muted)]">No datasets are available.</p>;
   } else if (!payload) {
-    body = <p className="text-slate-600">Analysis results are not available yet.</p>;
+    body = <p className="text-sm text-[var(--muted)]">Analysis results are not available yet.</p>;
   } else if (payload.report.fpy_summary.fpy === null) {
     body = (
       <div className="space-y-4">
-        <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <p className="rounded-lg border border-[var(--amber)]/40 bg-[var(--amber-dim)] px-4 py-3 text-sm text-[var(--amber)]">
           Insufficient data for a reliable first-pass yield analysis.
         </p>
         <DashboardView

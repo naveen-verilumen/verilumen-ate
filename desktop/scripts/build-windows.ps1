@@ -93,6 +93,7 @@ Npm-Install (Join-Path $RepoRoot "tools\dtl\frontend")
 Npm-Install (Join-Path $RepoRoot "tools\retest_reduction\frontend")
 Npm-Install (Join-Path $RepoRoot "Yeild-Adivisor\Yeild-Adivisor-main\frontend")
 Npm-Install (Join-Path $RepoRoot "log analyzer\log analyzer\adaptive_scan_agent\frontend")
+Npm-Install (Join-Path $RepoRoot "tools\ra_advisor\frontend")
 Npm-Install $DesktopRoot
 
 Write-Host "==> Build Next.js dashboard (offline + standalone)"
@@ -105,8 +106,8 @@ try {
   $env:NEXT_PUBLIC_API_BASE_URL = "/api"
   $env:API_PROXY_TARGET = "http://127.0.0.1:8000"
   $env:NEXT_PUBLIC_WS_URL = "ws://127.0.0.1:8000/ws/test-floor"
-  $env:NEXT_PUBLIC_KPI_M_BIST_SHMOO_URL = "http://127.0.0.1:5000"
-  $env:NEXT_PUBLIC_KPI_TEST_TIME_URL = "http://127.0.0.1:8787"
+  $env:NEXT_PUBLIC_KPI_M_BIST_SHMOO_URL = "http://127.0.0.1:8006"
+  $env:NEXT_PUBLIC_KPI_TEST_TIME_URL = "http://127.0.0.1:8008"
   $env:NEXT_PUBLIC_KPI_RETEST_URL = "http://127.0.0.1:8002"
   $env:NEXT_PUBLIC_KPI_DTL_URL = "http://127.0.0.1:8001/three-month"
   $env:NEXT_PUBLIC_KPI_LOG_ANALYZER_URL = "http://127.0.0.1:8004"
@@ -129,6 +130,7 @@ function Build-Vite($dir, $label) {
 Build-Vite (Join-Path $RepoRoot "tools\test_time_opt") "test_time_opt build"
 Build-Vite (Join-Path $RepoRoot "tools\dtl\frontend") "dtl frontend build"
 Build-Vite (Join-Path $RepoRoot "tools\retest_reduction\frontend") "retest frontend build"
+Build-Vite (Join-Path $RepoRoot "tools\ra_advisor\frontend") "ra_advisor frontend build"
 
 Write-Host "==> Stage suite"
 if (Test-Path $SuiteDir) { Remove-Item -Recurse -Force $SuiteDir }
@@ -251,6 +253,7 @@ function Copy-Dist($from, $to) {
 Copy-Dist (Join-Path $RepoRoot "tools\test_time_opt\client\dist") (Join-Path $SuiteDir "tools\test_time_opt\client\dist")
 Copy-Dist (Join-Path $RepoRoot "tools\dtl\frontend\dist") (Join-Path $SuiteDir "tools\dtl\frontend\dist")
 Copy-Dist (Join-Path $RepoRoot "tools\retest_reduction\frontend\dist") (Join-Path $SuiteDir "tools\retest_reduction\frontend\dist")
+Copy-Dist (Join-Path $RepoRoot "tools\ra_advisor\frontend\dist") (Join-Path $SuiteDir "tools\ra_advisor\frontend\dist")
 
 $yieldFe = Join-Path $RepoRoot "Yeild-Adivisor\Yeild-Adivisor-main\frontend"
 if (Test-Path (Join-Path $yieldFe "package.json")) {
@@ -264,19 +267,22 @@ if (Test-Path (Join-Path $logFe "package.json")) {
   Copy-Dist (Join-Path $logFe "dist") (Join-Path $SuiteDir "log analyzer\log analyzer\adaptive_scan_agent\frontend\dist")
 }
 
-Write-Host "==> Production npm deps for Test Time Express"
-Push-Location (Join-Path $SuiteDir "tools\test_time_opt")
-try {
-  Invoke-Native "npm install --omit=dev (test_time_opt)" { npm install --omit=dev }
-} finally {
-  Pop-Location
-}
-
 $pythonExe = Join-Path $PythonDir "python.exe"
 $torchMarker = Join-Path $PythonDir "Lib\site-packages\torch\__init__.py"
+$reqFile = Join-Path $DesktopRoot "requirements-desktop.txt"
+$reqHash = (Get-FileHash -Path $reqFile -Algorithm SHA256).Hash
+$reqHashMarker = Join-Path $PythonDir ".requirements.sha256"
 $reusePython = $env:VL_REUSE_PYTHON -eq "1" -and (Test-Path $pythonExe) -and (Test-Path $torchMarker)
 if ($reusePython) {
   Write-Host "==> Reusing staged Python at $PythonDir (VL_REUSE_PYTHON=1)"
+  $savedHash = if (Test-Path $reqHashMarker) { (Get-Content $reqHashMarker -Raw).Trim() } else { "" }
+  if ($savedHash -ne $reqHash) {
+    Write-Host "==> requirements-desktop.txt changed; updating staged Python deps"
+    Invoke-Native "requirements-desktop update" {
+      & $pythonExe -m pip install --no-warn-script-location -r $reqFile
+    }
+    Set-Content -Path $reqHashMarker -Value $reqHash -Encoding ascii
+  }
 } else {
 
 Write-Host "==> Portable Python $PythonVer (staging at $PythonDir)"
@@ -305,8 +311,9 @@ Invoke-Native "torch install" {
   & $pythonExe -m pip install --no-warn-script-location "torch" --index-url "https://download.pytorch.org/whl/cpu"
 }
 Invoke-Native "requirements-desktop install" {
-  & $pythonExe -m pip install --no-warn-script-location -r (Join-Path $DesktopRoot "requirements-desktop.txt")
+  & $pythonExe -m pip install --no-warn-script-location -r $reqFile
 }
+Set-Content -Path $reqHashMarker -Value $reqHash -Encoding ascii
 
 }
 
@@ -370,7 +377,7 @@ foreach ($required in @("python\python.exe", "node\node.exe", "suite")) {
 $pythonExe = Join-Path $packedResources "python\python.exe"
 Write-Host "==> Verify bundled Python imports"
 Invoke-Native "bundled python imports" {
-  & $pythonExe -c "import flask, fastapi, uvicorn, torch, lightgbm, xgboost; print('OK')"
+  & $pythonExe -c "import fastapi, uvicorn, jinja2, multipart, greenlet, sqlalchemy.ext.asyncio, aiosqlite, httpx, fastmcp, mcp, keyring, pydantic, torch, lightgbm, xgboost, reportlab, openpyxl, matplotlib, psutil; print('OK')"
 }
 
 Write-Host "Installer output: $(Join-Path $DesktopRoot $OutDir)"

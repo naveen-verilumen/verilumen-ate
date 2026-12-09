@@ -2,7 +2,7 @@
 Verilumen ATE MCP Server -- End-to-End Stdio Verification & Pre-flight Suite
 ===========================================================================
 Verifies:
-  1. Connectivity to all 7 ATE microservices + Windows Credential Manager secret.
+  1. Connectivity to all 8 ATE microservices + Windows Credential Manager secret.
   2. Clean stdio JSON-RPC startup with zero stdout pollution (stdout hygiene).
   3. Tool consolidation (9 tools), Pydantic output_schema, concise summaries, and ToolAnnotations.
   4. Shared httpx client & cached suite_health behavior (live probe -> TTL cache hit).
@@ -40,13 +40,14 @@ from verilumen_secrets import get_shmoo_api_key
 ROOT_DIR = Path(__file__).resolve().parent
 
 SERVICES = {
-    "shmoo         (port 5000)": "http://127.0.0.1:5000/api/index",
-    "test_time     (port 8787)": "http://127.0.0.1:8787/api/health",
+    "shmoo         (port 8006)": "http://127.0.0.1:8006/api/health",
+    "test_time     (port 8008)": "http://127.0.0.1:8008/api/health",
     "dtl           (port 8001)": "http://127.0.0.1:8001/api/v1/health",
     "retest        (port 8002)": "http://127.0.0.1:8002/health",
-    "stil          (port 8765)": "http://127.0.0.1:8765/health",
+    "stil          (port 8007)": "http://127.0.0.1:8007/health",
     "yield_advisor (port 8003)": "http://127.0.0.1:8003/api/health",
     "log_analyzer  (port 8004)": "http://127.0.0.1:8004/api/health",
+    "ra_advisor    (port 8005)": "http://127.0.0.1:8005/health",
 }
 
 EXPECTED_READ_ONLY = {
@@ -224,8 +225,8 @@ async def run_stdio_e2e(shmoo_token: str) -> None:
         # 7. Also verify full_wafer_analysis end-to-end
         full_res = await client.call_tool("full_wafer_analysis", {"wafer_id": "WFR-9082", "lot_id": "LOT-2024-001"})
         assert full_res.structured_content is not None
-        assert len(full_res.structured_content.get("agents_completed", [])) == 7
-        print("  [ OK ] full_wafer_analysis completed across all 7 agents")
+        assert len(full_res.structured_content.get("agents_completed", [])) == 8
+        print("  [ OK ] full_wafer_analysis completed across all 8 agents")
 
         # 8. Also verify generate_shmoo_report using Credential Manager SHMOO_API_KEY
         rep_res = await client.call_tool("generate_shmoo_report", {"text_mode": "template", "test_methodology": "MBIST"})

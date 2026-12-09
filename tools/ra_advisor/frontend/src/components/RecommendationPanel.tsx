@@ -29,9 +29,9 @@ export const RecommendationPanel: React.FC<RecommendationPanelProps> = ({
   isLoading
 }) => {
   return (
-    <div className="bg-white dark:bg-[#12162A] border border-slate-200 dark:border-[#233044] rounded-lg p-5 flex flex-col space-y-4 shadow-sm dark:shadow-none transition-colors">
+    <div className="bg-white dark:bg-[#0c121b] border border-slate-200 dark:border-[#1a2433] rounded-lg p-5 flex flex-col space-y-4 shadow-sm dark:shadow-none transition-colors">
       {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#233044]">
+      <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#1a2433]">
         <div className="flex items-center space-x-2">
           <Brain className="w-4 h-4 text-sky-600 dark:text-sky-400" />
           <h3 className="text-sm font-semibold text-slate-900 dark:text-white tracking-tight">
@@ -51,7 +51,7 @@ export const RecommendationPanel: React.FC<RecommendationPanelProps> = ({
           {/* Left 2 Cols: Main Recommendation & Probability Breakdown */}
           <div className="lg:col-span-2 space-y-4">
             {/* Top Box: Recommended Algorithm */}
-            <div className="bg-slate-50 dark:bg-[#0B0D12] border border-slate-200 dark:border-[#233044] rounded-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="bg-slate-50 dark:bg-[#08101a] border border-slate-200 dark:border-[#1a2433] rounded-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <span className="text-[10px] font-semibold tracking-wider text-slate-500 dark:text-slate-400 uppercase">
                   RECOMMENDED REPAIR ALGORITHM
@@ -87,7 +87,7 @@ export const RecommendationPanel: React.FC<RecommendationPanelProps> = ({
                 )}
 
                 <div className="flex items-center space-x-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                  <span className="px-2 py-0.5 rounded bg-slate-200 dark:bg-[#181E34] border border-slate-300 dark:border-[#26354F]">
+                  <span className="px-2 py-0.5 rounded bg-slate-200 dark:bg-[#101826] border border-slate-300 dark:border-[#2c3a50]">
                     {prediction.matches_optimal ? '✓ Matches Exhaustive Optimum' : '⚠ Non-Optimal Pair'}
                   </span>
                 </div>
@@ -95,7 +95,7 @@ export const RecommendationPanel: React.FC<RecommendationPanelProps> = ({
             </div>
 
             {/* Candidate Algorithm Ranked Probabilities */}
-            <div className="bg-slate-50 dark:bg-[#0B0D12] border border-slate-200 dark:border-[#233044] rounded-md p-4 space-y-3">
+            <div className="bg-slate-50 dark:bg-[#08101a] border border-slate-200 dark:border-[#1a2433] rounded-md p-4 space-y-3">
               <span className="text-[10px] font-semibold tracking-wider text-slate-500 dark:text-slate-400 uppercase">
                 ALL CANDIDATE ALGORITHM PROBABILITIES
               </span>
@@ -115,7 +115,7 @@ export const RecommendationPanel: React.FC<RecommendationPanelProps> = ({
                           {probPct}%
                         </span>
                       </div>
-                      <div className="h-1.5 w-full bg-slate-200 dark:bg-[#181E34] rounded-full overflow-hidden">
+                      <div className="h-1.5 w-full bg-slate-200 dark:bg-[#101826] rounded-full overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all ${
                             isTop ? 'bg-sky-500 shadow-sm shadow-sky-500/50' : 'bg-slate-400 dark:bg-slate-600'
@@ -131,9 +131,9 @@ export const RecommendationPanel: React.FC<RecommendationPanelProps> = ({
           </div>
 
           {/* Right Col: Spare Configuration Inputs */}
-          <div className="bg-slate-50 dark:bg-[#0B0D12] border border-slate-200 dark:border-[#233044] rounded-md p-4 flex flex-col justify-between">
+          <div className="bg-slate-50 dark:bg-[#08101a] border border-slate-200 dark:border-[#1a2433] rounded-md p-4 flex flex-col justify-between">
             <div className="space-y-4">
-              <div className="flex items-center space-x-2 pb-2 border-b border-slate-200 dark:border-[#233044]">
+              <div className="flex items-center space-x-2 pb-2 border-b border-slate-200 dark:border-[#1a2433]">
                 <Sliders className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                 <span className="text-xs font-semibold tracking-wider text-slate-700 dark:text-slate-300 uppercase">
                   MEMORY SPARE BUDGET CONFIG
@@ -188,7 +188,7 @@ export const RecommendationPanel: React.FC<RecommendationPanelProps> = ({
               </div>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-slate-200 dark:border-[#233044] text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="mt-4 pt-3 border-t border-slate-200 dark:border-[#1a2433] text-[11px] text-slate-500 dark:text-slate-400">
               <p>Feasibility Engine dynamically recalculates optimal spare coverage upon parameter change.</p>
             </div>
           </div>

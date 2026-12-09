@@ -33,15 +33,15 @@ export const BitmapVisualizer: React.FC<BitmapVisualizerProps> = ({
   const cols = bitmap[0]?.length || 0;
 
   return (
-    <div className="bg-white dark:bg-[#12162A] border border-slate-200 dark:border-[#233044] rounded-lg p-5 flex flex-col space-y-4 shadow-sm dark:shadow-none transition-colors">
+    <div className="bg-white dark:bg-[#0c121b] border border-slate-200 dark:border-[#1a2433] rounded-lg p-5 flex flex-col space-y-4 shadow-sm dark:shadow-none transition-colors">
       {/* Header & Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-[#233044]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-[#1a2433]">
         <div className="flex items-center space-x-2">
           <Grid className="w-4 h-4 text-sky-600 dark:text-sky-400" />
           <h3 className="text-sm font-semibold text-slate-900 dark:text-white tracking-tight">
             FAIL BITMAP VISUALIZER
           </h3>
-          <span className="text-xs font-mono text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-[#0B0D12] px-2 py-0.5 rounded border border-slate-300 dark:border-[#233044]">
+          <span className="text-xs font-mono text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-[#08101a] px-2 py-0.5 rounded border border-slate-300 dark:border-[#1a2433]">
             {rows} × {cols} Memory Array
           </span>
         </div>
@@ -55,7 +55,7 @@ export const BitmapVisualizer: React.FC<BitmapVisualizerProps> = ({
               className={`px-2.5 py-1 rounded text-xs font-medium transition-all flex items-center space-x-1 ${
                 archetype === arch.id
                   ? 'bg-sky-600 text-white shadow-sm font-semibold'
-                  : 'bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200 dark:bg-[#0B0D12] dark:text-slate-300 dark:border-[#233044] dark:hover:bg-[#1B2038] dark:hover:text-white'
+                  : 'bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200 dark:bg-[#08101a] dark:text-slate-300 dark:border-[#1a2433] dark:hover:bg-[#101826] dark:hover:text-white'
               }`}
             >
               {arch.id === 'random' && <Sparkles className="w-3 h-3 text-amber-500 dark:text-amber-300" />}
@@ -68,9 +68,9 @@ export const BitmapVisualizer: React.FC<BitmapVisualizerProps> = ({
       {/* Main Grid View & Features split */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start">
         {/* Left 2 Cols: 2D Grid */}
-        <div className="xl:col-span-2 flex flex-col items-center justify-center p-4 bg-slate-50 dark:bg-[#0B0D12] border border-slate-200 dark:border-[#233044] rounded-md overflow-x-auto relative min-h-[300px]">
+        <div className="xl:col-span-2 flex flex-col items-center justify-center p-4 bg-slate-50 dark:bg-[#08101a] border border-slate-200 dark:border-[#1a2433] rounded-md overflow-x-auto relative min-h-[300px]">
           {isLoading && (
-            <div className="absolute inset-0 bg-white/80 dark:bg-[#0B0D12]/80 backdrop-blur-sm flex items-center justify-center z-10">
+            <div className="absolute inset-0 bg-white/80 dark:bg-[#08101a]/80 backdrop-blur-sm flex items-center justify-center z-10">
               <div className="flex items-center space-x-2 text-sky-600 dark:text-sky-400 font-mono text-xs">
                 <RefreshCw className="w-4 h-4 animate-spin" />
                 <span>Simulating Die Failure...</span>
@@ -89,7 +89,7 @@ export const BitmapVisualizer: React.FC<BitmapVisualizerProps> = ({
                     className={`w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-[2px] transition-all transform hover:scale-125 focus:outline-none ${
                       val === 1
                         ? 'bg-rose-500 shadow-sm shadow-rose-500/50 border border-rose-600 dark:border-rose-400'
-                        : 'bg-slate-200 dark:bg-[#181E34] border border-slate-300 dark:border-[#26354F] hover:bg-slate-300 dark:hover:bg-slate-700'
+                        : 'bg-slate-200 dark:bg-[#101826] border border-slate-300 dark:border-[#2c3a50] hover:bg-slate-300 dark:hover:bg-slate-700'
                     }`}
                   />
                 ))}
@@ -99,7 +99,7 @@ export const BitmapVisualizer: React.FC<BitmapVisualizerProps> = ({
 
           <div className="mt-4 flex items-center space-x-6 text-[11px] font-mono text-slate-600 dark:text-slate-400">
             <div className="flex items-center space-x-2">
-              <span className="w-3 h-3 bg-slate-200 dark:bg-[#181E34] border border-slate-300 dark:border-[#26354F] rounded-[2px]" />
+              <span className="w-3 h-3 bg-slate-200 dark:bg-[#101826] border border-slate-300 dark:border-[#2c3a50] rounded-[2px]" />
               <span>Good Bit Cell (0)</span>
             </div>
             <div className="flex items-center space-x-2">
@@ -111,9 +111,9 @@ export const BitmapVisualizer: React.FC<BitmapVisualizerProps> = ({
         </div>
 
         {/* Right Col: Extracted Features */}
-        <div className="bg-slate-50 dark:bg-[#0B0D12] border border-slate-200 dark:border-[#233044] rounded-md p-4 flex flex-col justify-between h-full">
+        <div className="bg-slate-50 dark:bg-[#08101a] border border-slate-200 dark:border-[#1a2433] rounded-md p-4 flex flex-col justify-between h-full">
           <div>
-            <div className="flex items-center space-x-2 pb-2 border-b border-slate-200 dark:border-[#233044]">
+            <div className="flex items-center space-x-2 pb-2 border-b border-slate-200 dark:border-[#1a2433]">
               <Layers className="w-4 h-4 text-sky-600 dark:text-sky-400" />
               <span className="text-xs font-semibold tracking-wider text-slate-700 dark:text-slate-300 uppercase">
                 EXTRACTED SPATIAL FEATURES
@@ -160,7 +160,7 @@ export const BitmapVisualizer: React.FC<BitmapVisualizerProps> = ({
             )}
           </div>
 
-          <div className="mt-4 pt-3 border-t border-slate-200 dark:border-[#233044] text-[11px] text-slate-500 dark:text-slate-400">
+          <div className="mt-4 pt-3 border-t border-slate-200 dark:border-[#1a2433] text-[11px] text-slate-500 dark:text-slate-400">
             <span>Features feed directly into LightGBM decision tree classifier.</span>
           </div>
         </div>

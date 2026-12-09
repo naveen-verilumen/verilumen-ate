@@ -4,6 +4,9 @@
 # DevOps / main orchestration
 /run_suite.py                         @naveen-verilumen
 /desktop/                             @naveen-verilumen
+/docs/                                @naveen-verilumen
+/CHANGELOG.md                         @naveen-verilumen
+/CONTRIBUTING.md                      @naveen-verilumen
 /mcp_server.py                        @naveen-verilumen
 /mcp_router.py                        @naveen-verilumen
 /mcp_schemas.py                       @naveen-verilumen
@@ -11,11 +14,13 @@
 /mcp_jobs.py                          @naveen-verilumen
 /verilumen_secrets.py                 @naveen-verilumen
 /packages/verilumen_db/               @naveen-verilumen
+/packages/verilumen_spa/              @naveen-verilumen
+/packages/verilumen_ui/               @naveen-verilumen
 /packages/migrations/                 @naveen-verilumen
 /.github/                             @naveen-verilumen
+/.githooks/                           @naveen-verilumen
 /scripts/                             @naveen-verilumen
 /unified_backend.py                   @naveen-verilumen
-/unified_backend_draft.py             @naveen-verilumen
 
 # Feature areas — update @handles when roles are assigned
 /tools/shmoo_ml/                      @naveen-verilumen

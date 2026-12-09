@@ -11,7 +11,7 @@ let supervisor = null;
 let quitting = false;
 let mainWindow = null;
 
-const SERVICE_PORTS = [3000, 5000, 8000, 8001, 8002, 5173, 5174, 5175, 8787, 8765, 8003, 5176, 8004, 5177, 8005];
+const SERVICE_PORTS = [3000, 5000, 8000, 8001, 8002, 5173, 5174, 5175, 5176, 5177, 8003, 8004, 8005, 8006, 8007, 8008, 8765, 8787];
 
 function waitForPort(port, timeoutMs) {
   const start = Date.now();
@@ -240,13 +240,29 @@ async function createWindow() {
     }
   });
 
-  await waitForPort(3000, 180000);
+  await waitForHttp("http://127.0.0.1:3000/", 180000);
   try {
-    await waitForHttp("http://127.0.0.1:8000/api/dashboard/summary", 120000);
+    await waitForHttp("http://127.0.0.1:8000/api/dashboard/summary", 90000);
   } catch (err) {
     fs.writeSync(logFd, `ate_backend not ready: ${String(err)}\n`);
   }
-  await win.loadURL("http://127.0.0.1:3000");
+  await waitForHttp("http://127.0.0.1:3000/", 30000);
+
+  let lastLoadErr = null;
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    try {
+      await win.loadURL("http://127.0.0.1:3000");
+      lastLoadErr = null;
+      break;
+    } catch (err) {
+      lastLoadErr = err;
+      fs.writeSync(logFd, `win.loadURL attempt ${attempt} failed: ${String(err)}\n`);
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+  }
+  if (lastLoadErr) {
+    throw lastLoadErr;
+  }
   setupAutoUpdater();
 }
 

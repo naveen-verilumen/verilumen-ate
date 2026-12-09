@@ -35,8 +35,31 @@ fs.mkdirSync(LOG_DIR, { recursive: true });
 /** @type {Map<string, import('child_process').ChildProcess>} */
 const jobs = new Map();
 
+const ALLOWED_ORIGINS = new Set([
+  "http://127.0.0.1:3000",
+  "http://localhost:3000",
+  "http://127.0.0.1:5173",
+  "http://localhost:5173",
+  "http://127.0.0.1:8787",
+  "http://localhost:8787",
+  ...(process.env.VERILUMEN_CORS_ORIGINS || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean),
+]);
+
 const app = express();
-app.use(cors());
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || ALLOWED_ORIGINS.has(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error(`Origin ${origin} not allowed by Verilumen CORS policy`));
+      }
+    },
+  })
+);
 app.use((req, res, next) => {
   res.setHeader(
     "Content-Security-Policy",
@@ -422,9 +445,10 @@ if (fs.existsSync(CLIENT_DIST)) {
   });
 }
 
+const HOST = process.env.HOST || "127.0.0.1";
 const PORT = Number(process.env.PORT || 8787);
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`ATE vector-memory app on http://0.0.0.0:${PORT}`);
+app.listen(PORT, HOST, () => {
+  console.log(`ATE vector-memory app on http://${HOST}:${PORT}`);
   if (fs.existsSync(CLIENT_DIST)) {
     console.log(`Serving UI from ${CLIENT_DIST}`);
   } else {

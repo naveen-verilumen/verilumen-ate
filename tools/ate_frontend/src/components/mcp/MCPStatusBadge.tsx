@@ -5,11 +5,11 @@ import { ChevronRight } from "lucide-react";
 import { MCPToolExplorerModal, MCPTool } from "./MCPToolExplorerModal";
 
 const DEFAULT_TOOLS: MCPTool[] = [
-  { name: "suite_health", agent: "Orchestrator", description: "Cached health probe across all 7 ATE microservices (supports refresh=true bypass)", args: ["refresh"], readOnlyHint: true },
-  { name: "list_context", agent: "Orchestrator", description: "Discover available lots, wafers, dies, STIL files, Yield datasets, and scan catalogs", args: ["agent", "lot_id"], readOnlyHint: true },
-  { name: "run_analysis", agent: "Multi-Agent", description: "Run bounded analysis on any ATE agent (shmoo, test_time, dtl, retest, stil, yield_advisor, log_analyzer)", args: ["agent", "params"], readOnlyHint: false },
+  { name: "suite_health", agent: "Orchestrator", description: "Cached health probe across all 8 ATE microservices (supports refresh=true bypass)", args: ["refresh"], readOnlyHint: true },
+  { name: "list_context", agent: "Orchestrator", description: "Discover available lots, wafers, dies, STIL files, Yield datasets, RA archetypes, and scan catalogs", args: ["agent", "lot_id"], readOnlyHint: true },
+  { name: "run_analysis", agent: "Multi-Agent", description: "Run bounded analysis on any ATE agent (shmoo, test_time, dtl, retest, stil, yield_advisor, log_analyzer, ra_advisor)", args: ["agent", "params"], readOnlyHint: false },
   { name: "get_results", agent: "Multi-Agent", description: "Read latest structured telemetry, wafer map, failing dies, DTL measurements, or job results", args: ["agent", "view", "lot_id", "die_id", "wafer_id", "dataset_id", "run_id"], readOnlyHint: true },
-  { name: "full_wafer_analysis", agent: "Orchestrator", description: "Parallel multi-agent wafer triangulation across all 7 engines updating wafer resources", args: ["wafer_id", "lot_id", "cost_per_hour"], readOnlyHint: false },
+  { name: "full_wafer_analysis", agent: "Orchestrator", description: "Parallel multi-agent wafer triangulation across all 8 engines updating wafer resources", args: ["wafer_id", "lot_id", "cost_per_hour"], readOnlyHint: false },
   { name: "explain_retest_decision", agent: "Retest AI", description: "Predict RETEST vs SKIP with feature attribution for a failed ATE die", args: ["fail_test", "voltage_v", "temperature_c", "fail_bin", "device_id"], readOnlyHint: true },
   { name: "generate_shmoo_report", agent: "Shmoo ML", description: "Generate PDF analysis report for a Shmoo characterization session", args: ["session_id", "text_mode", "test_methodology"], readOnlyHint: false },
   { name: "start_long_job", agent: "Long Jobs", description: "Launch non-blocking Yield ML retraining or STIL large-file parse returning run_id + progress notifications", args: ["job_type", "target"], readOnlyHint: false },
@@ -25,7 +25,7 @@ export function MCPStatusBadge({ onOpenChatWithQuery }: MCPStatusBadgeProps) {
   const [tools, setTools] = useState<MCPTool[]>(DEFAULT_TOOLS);
   const [isOnline, setIsOnline] = useState(true);
   const [activeCount, setActiveCount] = useState(9);
-  const [activeAgents, setActiveAgents] = useState(7);
+  const [activeAgents, setActiveAgents] = useState(8);
 
   useEffect(() => {
     let mounted = true;
@@ -40,7 +40,7 @@ export function MCPStatusBadge({ onOpenChatWithQuery }: MCPStatusBadgeProps) {
           setIsOnline(true);
           setActiveCount(data.tools_count ?? 9);
           // Count total configured agents from services object
-          const agentCount = data.total_services_count ?? Object.keys(data.services ?? {}).length ?? 7;
+          const agentCount = data.total_services_count ?? Object.keys(data.services ?? {}).length ?? 8;
           setActiveAgents(agentCount);
           if (data.tools && data.tools.length > 0) {
             setTools(data.tools);
@@ -51,7 +51,7 @@ export function MCPStatusBadge({ onOpenChatWithQuery }: MCPStatusBadgeProps) {
         if (mounted) {
           setIsOnline(false);
           setActiveCount(9);
-          setActiveAgents(7);
+          setActiveAgents(8);
         }
       }
     };

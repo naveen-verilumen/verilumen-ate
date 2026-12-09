@@ -9,12 +9,12 @@ Internal monorepo for the Verilumen Semiconductor ATE Intelligence platform.
 - **Database Layer**: `packages/verilumen_db/` (SQLAlchemy async core: SQLite WAL / PostgreSQL)
 - **SPA Hosting**: `packages/verilumen_spa/`
 - **Domain Agents**:
-  - `tools/shmoo_ml/` — M-BIST Shmoo ML Optimization (`:5000`)
-  - `tools/dtl/` — Dynamic Test Limits (`:8001`)
-  - `tools/retest_reduction/` — Retest Reduction AI (`:8002`)
-  - `Yeild-Adivisor/` — Yield Improvement Advisor (`:8003`)
-  - `log analyzer/log analyzer/adaptive_scan_agent/` — Adaptive Scan Log Analyzer (`:8004`)
-  - `tools/ra_advisor/` — RA Advisor (`:8005`)
-  - `still/still/` — STIL Test Setup Optimizer (`:8765`)
-  - `tools/test_time_opt/` — Test Time & Vector Memory Optimization (`:8787`)
+  - `tools/dtl/` — Dynamic Test Limits
+  - `tools/retest_reduction/` — Retest Reduction AI
+  - `Yeild-Adivisor/` — Yield Improvement Advisor
+  - `log analyzer/log analyzer/adaptive_scan_agent/` — Adaptive Scan Log Analyzer
+  - `tools/ra_advisor/` — RA Advisor
+  - `tools/shmoo_ml/` — M-BIST Shmoo ML Optimization
+  - `still/still/` — STIL Test Setup Optimizer
+  - `tools/test_time_opt/` — Test Time & Vector Memory Optimization
 - **Desktop Packaging**: `desktop/` (Electron + NSIS release pipeline)

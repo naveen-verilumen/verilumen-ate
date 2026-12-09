@@ -4,27 +4,33 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>STIL dashboard user guide</title>
+  <link rel="stylesheet" href="/vl-ui/fonts.css" />
+  <link rel="stylesheet" href="/vl-ui/theme.css" />
   <style>
     :root {
-      --bg: #14161a;
-      --panel: #1c1f26;
-      --panel-2: #22262e;
-      --line: #2d3340;
-      --text: #e8eaed;
-      --muted: #9aa3b2;
-      --accent: #4c8dff;
-      --accent-2: #1f3d73;
-      --ok: #3dba7a;
-      --warn: #d4a017;
+      --bg: #05080e;
+      --panel: #0c121b;
+      --panel-2: #08101a;
+      --line: #1a2433;
+      --text: #eef3f8;
+      --muted: #8b9bb0;
+      --accent: #6bc1f2;
+      --accent-2: rgba(107, 193, 242, 0.14);
+      --ok: #6ee7a8;
+      --warn: #f2b155;
     }
     * { box-sizing: border-box; }
-    html, body {
+    html { background: var(--bg); }
+    body {
       margin: 0; padding: 0;
-      background: var(--bg); color: var(--text);
-      font: 15px/1.5 system-ui, Segoe UI, sans-serif;
+      color: var(--text);
+      font-family: var(--vl-font-sans, "IBM Plex Sans", "Segoe UI", sans-serif);
+      font-size: 14px;
+      line-height: 1.5;
     }
     a { color: var(--accent); }
-    code { font-family: ui-monospace, Consolas, monospace; font-size: 0.92em; }
+    code { font-family: var(--vl-font-mono, "JetBrains Mono", Consolas, monospace); font-size: 0.92em; }
+    h1, h2 { font-family: var(--vl-font-display, "Space Grotesk", "IBM Plex Sans", sans-serif); }
     .wrap { max-width: 980px; margin: 0 auto; padding: 28px 24px 64px; }
     header.top {
       display: flex; justify-content: space-between; gap: 16px; align-items: flex-start;

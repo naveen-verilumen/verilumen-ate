@@ -1,75 +1,82 @@
-﻿@tailwind base;
-@tailwind components;
-@tailwind utilities;
+﻿@import "@verilumen/ui/tailwind.css";
 
-:root {
-  --bg-app: #F4F6FA;
-  --bg-panel: #FFFFFF;
-  --bg-panel-secondary: #F8FAFC;
-  --bg-panel-inset: #EEF2F6;
-  --border-subtle: #E2E8F0;
-  --border-muted: #CBD5E1;
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
-  --accent: #0891B2;
-  --accent-hover: #0E7490;
-  --accent-subtle: rgba(8, 145, 178, 0.08);
-  --success: #059669;
-  --warning: #D97706;
-  --danger: #DC2626;
-  color-scheme: light;
+@theme inline {
+  --color-eng-bg: var(--bg-app);
+  --color-eng-panel: var(--bg-panel);
+  --color-eng-panel-secondary: var(--bg-panel-secondary);
+  --color-eng-panel-inset: var(--bg-panel-inset);
+  --color-eng-border: var(--border-subtle);
+  --color-eng-border-muted: var(--border-muted);
+  --color-eng-accent: var(--accent);
+  --color-eng-accent-hover: var(--accent-hover);
+  --color-eng-accent-subtle: var(--accent-subtle);
 }
 
-.dark {
-  --bg-app: #0B0D12;
-  --bg-panel: #12162A;
-  --bg-panel-secondary: #0F1320;
-  --bg-panel-inset: #181F38;
-  --border-subtle: #233044;
-  --border-muted: #1E293B;
-  --text-primary: #F1F5F9;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
-  --accent: #06B6D4;
-  --accent-hover: #22D3EE;
-  --accent-subtle: rgba(6, 182, 212, 0.12);
-  --success: #10B981;
-  --warning: #F59E0B;
-  --danger: #EF4444;
+/* Verilumen Deep Silicon Dark (default) */
+:root,
+.dark,
+[data-theme="dark"] {
+  --bg-app: #05080e;
+  --bg-panel: #0c121b;
+  --bg-panel-secondary: #08101a;
+  --bg-panel-inset: #101826;
+  --border-subtle: #1a2433;
+  --border-muted: #2c3a50;
+  --text-primary: #eef3f8;
+  --text-secondary: #9eb6d0;
+  --text-muted: #8b9bb0;
+  --accent: #6bc1f2;
+  --accent-hover: #8dd1f7;
+  --accent-subtle: rgba(107, 193, 242, 0.12);
+  --success: #6ee7a8;
+  --warning: #f2b155;
+  --danger: #f0667a;
   color-scheme: dark;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background-color: var(--bg-app);
+.light,
+[data-theme="light"] {
+  --bg-app: #f4f6fa;
+  --bg-panel: #ffffff;
+  --bg-panel-secondary: #f8fafc;
+  --bg-panel-inset: #eef2f6;
+  --border-subtle: #e2e8f0;
+  --border-muted: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #0891b2;
+  --accent-hover: #0e7490;
+  --accent-subtle: rgba(8, 145, 178, 0.08);
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  color-scheme: light;
+}
+
+.light body,
+[data-theme="light"] body {
+  background: var(--bg-app);
+  background-image: none;
   color: var(--text-primary);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Engineering Tabular Numbers */
-.font-mono,
-.tabular-nums,
-table td,
-table th {
+/* Harmonize legacy Tailwind gray utility surfaces inside DTL components with Verilumen Deep Silicon */
+.dark .bg-gray-900,
+[data-theme="dark"] .bg-gray-900 {
+  background-color: var(--panel);
+}
+.dark .bg-gray-950,
+[data-theme="dark"] .bg-gray-950 {
+  background-color: var(--panel-2);
+}
+.dark .border-gray-800,
+.dark .border-gray-700,
+[data-theme="dark"] .border-gray-800,
+[data-theme="dark"] .border-gray-700 {
+  border-color: var(--line);
+}
+
+.tabular-nums {
   font-variant-numeric: tabular-nums;
-}
-
-/* Restrained Engineering Scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border-muted);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
 }

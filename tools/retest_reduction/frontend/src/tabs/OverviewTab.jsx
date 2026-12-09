@@ -196,12 +196,12 @@ export const OverviewTab = ({
                 }
               ]}
               layout={{
-                title: { text: 'AI Recommendation Distribution', font: { color: '#f1f5f9', size: 14 } },
+                title: { text: 'AI Recommendation Distribution', font: { color: '#f2f7fc', size: 14 } },
                 paper_bgcolor: 'rgba(0,0,0,0)',
                 plot_bgcolor: 'rgba(0,0,0,0)',
-                font: { family: 'Inter', color: '#f1f5f9' },
-                xaxis: { gridcolor: '#1e293b' },
-                yaxis: { gridcolor: '#1e293b' },
+                font: { family: 'IBM Plex Sans, Segoe UI, sans-serif', color: '#eef3f8' },
+                xaxis: { gridcolor: '#1a2433' },
+                yaxis: { gridcolor: '#1a2433' },
                 margin: { l: 30, r: 20, t: 40, b: 30 },
                 height: 240,
               }}
@@ -229,13 +229,13 @@ export const OverviewTab = ({
                 }
               ]}
               layout={{
-                title: { text: 'Probability Distribution', font: { color: '#f1f5f9', size: 14 } },
+                title: { text: 'Probability Distribution', font: { color: '#f2f7fc', size: 14 } },
                 barmode: 'stack',
                 paper_bgcolor: 'rgba(0,0,0,0)',
                 plot_bgcolor: 'rgba(0,0,0,0)',
-                font: { family: 'Inter', color: '#f1f5f9' },
-                xaxis: { gridcolor: '#1e293b', title: 'P(RETEST_BENEFICIAL)' },
-                yaxis: { gridcolor: '#1e293b', title: 'Count' },
+                font: { family: 'IBM Plex Sans, Segoe UI, sans-serif', color: '#eef3f8' },
+                xaxis: { gridcolor: '#1a2433', title: 'P(RETEST_BENEFICIAL)' },
+                yaxis: { gridcolor: '#1a2433', title: 'Count' },
                 margin: { l: 30, r: 20, t: 40, b: 30 },
                 height: 240,
               }}
@@ -363,12 +363,12 @@ export const OverviewTab = ({
               }
             ]}
             layout={{
-              title: { text: `Probability Distribution of ${recLabel} Recommendations`, font: { color: '#f1f5f9', size: 14 } },
+              title: { text: `Probability Distribution of ${recLabel} Recommendations`, font: { color: '#f2f7fc', size: 14 } },
               paper_bgcolor: 'rgba(0,0,0,0)',
               plot_bgcolor: 'rgba(0,0,0,0)',
-              font: { family: 'Inter', color: '#f1f5f9' },
-              xaxis: { gridcolor: '#1e293b', title: 'P(RETEST_BENEFICIAL)' },
-              yaxis: { gridcolor: '#1e293b', title: 'Count' },
+              font: { family: 'IBM Plex Sans, Segoe UI, sans-serif', color: '#eef3f8' },
+              xaxis: { gridcolor: '#1a2433', title: 'P(RETEST_BENEFICIAL)' },
+              yaxis: { gridcolor: '#1a2433', title: 'Count' },
               margin: { l: 30, r: 20, t: 40, b: 30 },
               height: 240,
             }}
@@ -444,12 +444,12 @@ export const OverviewTab = ({
                 }
               ]}
               layout={{
-                title: { text: 'Tester-time cost comparison', font: { color: '#f1f5f9', size: 14 } },
+                title: { text: 'Tester-time cost comparison', font: { color: '#f2f7fc', size: 14 } },
                 paper_bgcolor: 'rgba(0,0,0,0)',
                 plot_bgcolor: 'rgba(0,0,0,0)',
-                font: { family: 'Inter', color: '#f1f5f9' },
-                xaxis: { gridcolor: '#1e293b' },
-                yaxis: { gridcolor: '#1e293b' },
+                font: { family: 'IBM Plex Sans, Segoe UI, sans-serif', color: '#eef3f8' },
+                xaxis: { gridcolor: '#1a2433' },
+                yaxis: { gridcolor: '#1a2433' },
                 margin: { l: 40, r: 20, t: 40, b: 30 },
                 height: 240,
               }}
@@ -469,12 +469,12 @@ export const OverviewTab = ({
                 }
               ]}
               layout={{
-                title: { text: `Estimated cost of ${isAiCost ? 'AI RETEST' : 'all-device'} events by Fail_Test`, font: { color: '#f1f5f9', size: 14 } },
+                title: { text: `Estimated cost of ${isAiCost ? 'AI RETEST' : 'all-device'} events by Fail_Test`, font: { color: '#f2f7fc', size: 14 } },
                 paper_bgcolor: 'rgba(0,0,0,0)',
                 plot_bgcolor: 'rgba(0,0,0,0)',
-                font: { family: 'Inter', color: '#f1f5f9' },
-                xaxis: { gridcolor: '#1e293b' },
-                yaxis: { gridcolor: '#1e293b' },
+                font: { family: 'IBM Plex Sans, Segoe UI, sans-serif', color: '#eef3f8' },
+                xaxis: { gridcolor: '#1a2433' },
+                yaxis: { gridcolor: '#1a2433' },
                 margin: { l: 40, r: 20, t: 40, b: 30 },
                 height: 240,
               }}
@@ -519,12 +519,12 @@ export const OverviewTab = ({
               }
             ]}
             layout={{
-              title: { text: isBenefit ? 'Outcome of AI Recommended RETEST Events' : 'Unnecessary Retests: Outcome Was Persistent Failure', font: { color: '#f1f5f9', size: 14 } },
+              title: { text: isBenefit ? 'Outcome of AI Recommended RETEST Events' : 'Unnecessary Retests: Outcome Was Persistent Failure', font: { color: '#f2f7fc', size: 14 } },
               paper_bgcolor: 'rgba(0,0,0,0)',
               plot_bgcolor: 'rgba(0,0,0,0)',
-              font: { family: 'Inter', color: '#f1f5f9' },
-              xaxis: { gridcolor: '#1e293b' },
-              yaxis: { gridcolor: '#1e293b' },
+              font: { family: 'IBM Plex Sans, Segoe UI, sans-serif', color: '#eef3f8' },
+              xaxis: { gridcolor: '#1a2433' },
+              yaxis: { gridcolor: '#1a2433' },
               margin: { l: 40, r: 20, t: 40, b: 30 },
               height: 240,
             }}
@@ -790,9 +790,9 @@ export const OverviewTab = ({
                         layout={{
                           paper_bgcolor: 'rgba(0,0,0,0)',
                           plot_bgcolor: 'rgba(0,0,0,0)',
-                          font: { family: 'Inter', color: '#f1f5f9' },
-                          xaxis: { gridcolor: '#1e293b' },
-                          yaxis: { gridcolor: '#1e293b' },
+                          font: { family: 'IBM Plex Sans, Segoe UI, sans-serif', color: '#eef3f8' },
+                          xaxis: { gridcolor: '#1a2433' },
+                          yaxis: { gridcolor: '#1a2433' },
                           margin: { l: 30, r: 20, t: 20, b: 30 },
                           height: 220,
                         }}

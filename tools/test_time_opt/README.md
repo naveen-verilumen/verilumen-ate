@@ -1,4 +1,4 @@
-# ATE Vector Memory Optimization (React + Node)
+# ATE Vector Memory Optimization (React + FastAPI)
 
 Live dashboard for the real test bottleneck:
 
@@ -15,7 +15,7 @@ npm run dev
 ```
 
 - UI: http://localhost:5173  
-- API: http://localhost:8787  
+- API: http://localhost:8008  
 
 1. Upload a `.stil` file  
 2. Click **Run live simulation**  
@@ -43,7 +43,7 @@ python ate_live_worker.py --stil "C:\Users\Mohit\Downloads\Production_SCAN_stuck
 | Piece | Role |
 |-------|------|
 | `client/` | React + Vite + Recharts live UI |
-| `server/` | Node Express upload + SSE |
+| `server/` | Python FastAPI upload + SSE (`server/app.py`) |
 | `ate_live_worker.py` | Python LSTM / ATE model (JSONL events) |
 
 ## Strategies

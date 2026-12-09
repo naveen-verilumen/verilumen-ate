@@ -28,7 +28,7 @@ This app needs **Node + Python (PyTorch)**. A tunnel through your laptop is only
 |------|--------|
 | [Railway](https://railway.app) | New project → Deploy from GitHub → select this repo → Docker |
 | [Fly.io](https://fly.io) | `fly launch` with the included Dockerfile |
-| Any VPS (DigitalOcean, AWS Lightsail) | Install Docker, `docker build` + `docker run -p 80:8787` |
+| Any VPS (DigitalOcean, AWS Lightsail) | Install Docker, `docker build` + `docker run -p 80:8008` |
 
 ## Local production (your machine only)
 
@@ -38,4 +38,4 @@ npm run build
 npm start
 ```
 
-Then open http://localhost:8787
+Then open http://localhost:8008

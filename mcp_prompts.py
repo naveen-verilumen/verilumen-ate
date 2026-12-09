@@ -237,18 +237,18 @@ def register_prompts(mcp: FastMCP, fetch_envelope: EnvelopeFetcher) -> None:
     async def full_wafer_triangulation_audit(
         wafer_id: str = "WFR-9082", lot_id: str = "LOT-2024-001", cost_per_hour: float = 250.0
     ) -> PromptResult:
-        """Scenario 10: Comprehensive cross-domain correlation audit across all 7 ATE engines."""
+        """Scenario 10: Comprehensive cross-domain correlation audit across all 8 ATE engines."""
         return await _build_scenario_prompt(
-            scenario_title="Full 7-Agent Wafer Intelligence Triangulation Audit",
+            scenario_title="Full 8-Agent Wafer Intelligence Triangulation Audit",
             objective=(
-                f"Synthesize cohesive engineering findings across all 7 ATE engines for {wafer_id} / {lot_id} "
+                f"Synthesize cohesive engineering findings across all 8 ATE engines for {wafer_id} / {lot_id} "
                 f"(tester rate ${cost_per_hour:.0f}/hr)."
             ),
-            agents=["shmoo", "test_time", "dtl", "retest", "stil", "yield_advisor", "log_analyzer"],
+            agents=["shmoo", "test_time", "dtl", "retest", "stil", "yield_advisor", "log_analyzer", "ra_advisor"],
             params={"wafer_id": wafer_id, "lot_id": lot_id, "cost_per_hour": cost_per_hour},
             reasoning_steps=[
-                "Summarize critical telemetry KPIs from each of the 7 engines with zero fabrication.",
-                "Highlight cross-engine reinforcements (e.g. Shmoo+DTL guardbands, STIL+TestTime+LogAnalyzer scan efficiency, Retest+Yield ROI).",
+                "Summarize critical telemetry KPIs from each of the 8 engines with zero fabrication.",
+                "Highlight cross-engine reinforcements (e.g. Shmoo+DTL guardbands, STIL+TestTime+LogAnalyzer scan efficiency, Retest+Yield+RAAdvisor ROI).",
                 "Produce prioritized, concrete ATE production floor recommendations.",
             ],
             fetch_envelope=fetch_envelope,

@@ -5,11 +5,11 @@
   "description": "ATE vector memory live dashboard (React + Node)",
   "scripts": {
     "dev": "npm run build --prefix client && concurrently -k \"npm run server\" \"npm run client\"",
-    "server": "node server/index.js",
+    "server": "python server/app.py",
     "client": "npm run dev --prefix client",
     "install:all": "npm install && npm install --prefix client",
     "build": "npm run build --prefix client",
-    "start": "node server/index.js"
+    "start": "python server/app.py"
   },
   "dependencies": {
     "cors": "^2.8.5",

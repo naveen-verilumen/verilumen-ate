@@ -13,12 +13,13 @@ const STORAGE_KEY = "dtl-theme";
 function getInitialTheme(): ThemeMode {
   if (typeof window === "undefined") return "dark";
   try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("embed") === "1") {
+      return "dark";
+    }
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === "dark" || saved === "light") {
       return saved;
-    }
-    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
-      return "light";
     }
   } catch {
     // Ignore localStorage access restrictions

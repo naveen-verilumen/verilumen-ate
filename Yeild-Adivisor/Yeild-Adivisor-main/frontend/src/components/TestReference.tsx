@@ -63,18 +63,18 @@ const NOTE =
 
 export function TestReference({ catalog }: Props) {
   return (
-    <section className="rounded-lg border border-slate-200 bg-white px-5 py-4" aria-label="Test reference">
+    <section className="vl-card px-5 py-4" aria-label="Test reference">
       <details>
-        <summary className="cursor-pointer select-none text-sm font-semibold uppercase tracking-wide text-slate-500">
+        <summary className="vl-section-title cursor-pointer select-none">
           Test Reference
         </summary>
         <div className="mt-3 overflow-x-auto">
-          <table className="w-full min-w-[40rem] text-left text-sm text-slate-700">
+          <table className="w-full min-w-[40rem] text-left text-sm text-[var(--text-soft)]">
             <thead>
-              <tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
-                <th className="py-2 pr-4 font-medium">Test</th>
-                <th className="py-2 pr-4 font-medium">What it means</th>
-                <th className="py-2 font-medium">What it checks</th>
+              <tr className="border-b border-[var(--line)] vl-label">
+                <th className="py-2 pr-4 font-semibold">Test</th>
+                <th className="py-2 pr-4 font-semibold">What it means</th>
+                <th className="py-2 font-semibold">What it checks</th>
               </tr>
             </thead>
             <tbody>
@@ -82,12 +82,12 @@ export function TestReference({ catalog }: Props) {
                 const label = formatTestLabel(row.testId, catalog);
                 const slot = label.includes("—") ? label.split("—").pop()?.trim() ?? "" : "";
                 return (
-                  <tr key={row.testId} className="border-b border-slate-100 align-top">
+                  <tr key={row.testId} className="border-b border-[var(--line)]/60 align-top">
                     <td className="whitespace-nowrap py-2 pr-4">
-                      <div className="font-medium text-slate-900">{row.testId}</div>
-                      <div className="text-xs tracking-wide text-slate-500">{slot}</div>
+                      <div className="font-mono font-medium text-[var(--cyan)]">{row.testId}</div>
+                      <div className="text-xs tracking-wide text-[var(--muted)]">{slot}</div>
                     </td>
-                    <td className="py-2 pr-4">{row.meaning}</td>
+                    <td className="py-2 pr-4 text-[var(--text)]">{row.meaning}</td>
                     <td className="py-2">{row.checks}</td>
                   </tr>
                 );
@@ -95,7 +95,7 @@ export function TestReference({ catalog }: Props) {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-xs text-slate-500">{NOTE}</p>
+        <p className="mt-3 text-xs text-[var(--muted)]">{NOTE}</p>
       </details>
     </section>
   );

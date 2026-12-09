@@ -215,9 +215,9 @@ export const SingleEventTab = ({ costPerHour }) => {
                 layout={{
                   paper_bgcolor: 'rgba(0,0,0,0)',
                   plot_bgcolor: 'rgba(0,0,0,0)',
-                  font: { family: 'Inter', color: '#f1f5f9' },
-                  xaxis: { gridcolor: '#1e293b', title: 'Contribution to model prediction' },
-                  yaxis: { gridcolor: '#1e293b', autorange: 'reversed' },
+                  font: { family: 'IBM Plex Sans, Segoe UI, sans-serif', color: '#eef3f8' },
+                  xaxis: { gridcolor: '#1a2433', title: 'Contribution to model prediction' },
+                  yaxis: { gridcolor: '#1a2433', autorange: 'reversed' },
                   margin: { l: 150, r: 20, t: 10, b: 30 },
                   height: 260,
                 }}

@@ -18,6 +18,7 @@ AgentName = Literal[
     "stil",
     "yield_advisor",
     "log_analyzer",
+    "ra_advisor",
 ]
 
 
@@ -34,7 +35,8 @@ class RunAnalysisParams(BaseModel):
             "retest ('predict' | 'batch'), "
             "stil ('analyze' | 'parse_async' | 'optimize' | 'explain'), "
             "yield_advisor ('dashboard' | 'recommendations' | 'retrain'), "
-            "log_analyzer ('session' | 'evaluation')."
+            "log_analyzer ('session' | 'evaluation'), "
+            "ra_advisor ('simulate' | 'evaluate' | 'predict')."
         ),
     )
     wafer_id: Optional[str] = Field(None, pattern=r"^(WFR-[A-Za-z0-9_-]+|W\d+|demo)?$")
@@ -59,6 +61,28 @@ class RunAnalysisParams(BaseModel):
     test_month: int = Field(default=12, ge=0, le=120)
     cost_per_hour: float = Field(default=250.0, ge=1.0, le=10000.0)
     log_summary: str = Field(default="demo")
+    archetype: Literal[
+        "random",
+        "scattered",
+        "row_dominant",
+        "column_dominant",
+        "localized_cluster",
+        "mixed_row_column",
+        "near_clean",
+    ] = Field(
+        default="random",
+        description="Defect archetype for RA Advisor fail-bitmap simulation.",
+    )
+    rows: int = Field(default=16, ge=4, le=128, description="Memory array rows for RA Advisor.")
+    cols: int = Field(default=32, ge=4, le=128, description="Memory array columns for RA Advisor.")
+    num_dies: int = Field(default=11, ge=1, le=500, description="Simulated dies for RA Advisor evaluation.")
+    spare_rows: int = Field(default=4, ge=0, le=32, description="BISR spare rows available for repair.")
+    spare_cols: int = Field(default=4, ge=0, le=32, description="BISR spare columns available for repair.")
+    spare_blocks: int = Field(default=1, ge=0, le=16, description="BIRA spare blocks available for repair.")
+    bitmap: Optional[List[List[int]]] = Field(
+        default=None,
+        description="Optional 2D binary fail bitmap for RA Advisor repair prediction.",
+    )
 
 
 class ServiceHealthItem(BaseModel):

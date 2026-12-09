@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@import "./theme.css";
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-panel: var(--panel);
+  --color-panel-deep: var(--panel-2);
+  --color-border: var(--line);
+  --color-cyan: var(--cyan);
+  --color-green: var(--green);
+  --color-amber: var(--amber);
+  --color-red: var(--red);
+  --color-violet: var(--violet);
+  --font-sans: "IBM Plex Sans", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", ui-monospace, monospace;
+  --font-display: "Space Grotesk", "IBM Plex Sans", ui-sans-serif, sans-serif;
+}

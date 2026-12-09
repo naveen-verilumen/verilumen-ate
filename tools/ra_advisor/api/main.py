@@ -18,14 +18,34 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Enable CORS for frontend integration
+# Restrict CORS to local dashboard and dev server origins (extend via VERILUMEN_CORS_ORIGINS)
+_RA_ORIGINS = [
+    "http://127.0.0.1:3000",
+    "http://localhost:3000",
+    "http://127.0.0.1:5173",
+    "http://localhost:5173",
+    "http://127.0.0.1:8005",
+    "http://localhost:8005",
+] + [o.strip() for o in os.environ.get("VERILUMEN_CORS_ORIGINS", "").split(",") if o.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
+    allow_origins=_RA_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def allow_dashboard_iframe(request, call_next):
+    response = await call_next(request)
+    response.headers["Content-Security-Policy"] = (
+        "frame-ancestors 'self' http://127.0.0.1:3000 http://localhost:3000"
+    )
+    if "x-frame-options" in response.headers:
+        del response.headers["x-frame-options"]
+    return response
 
 # Global system state
 feasibility_engine = FeasibilityEngine(spare_rows=4, spare_cols=4, spare_blocks=1, max_ecc_bits=2)

@@ -73,24 +73,24 @@ function tooltipFor(die: WaferMapDie, catalog: TestCatalogEntry[] | undefined): 
 
 function StatRow({ label, stats }: { label: string; stats: PassFailSummary }) {
   return (
-    <div>
-      <p className="text-sm font-medium text-slate-800">{label}</p>
-      <div className="mt-2 grid grid-cols-2 gap-2 text-sm text-slate-700 sm:grid-cols-4">
+    <div className="vl-surface-deep rounded-md p-3">
+      <p className="text-sm font-medium text-[var(--text-bright)]">{label}</p>
+      <div className="mt-2 grid grid-cols-2 gap-2 text-sm text-[var(--text-soft)] sm:grid-cols-4">
         <div>
-          <div className="text-xs uppercase tracking-wide text-slate-500">Dies</div>
-          <div className="font-mono font-semibold">{formatCount(stats.n)}</div>
+          <div className="vl-label">Dies</div>
+          <div className="font-mono font-semibold text-[var(--text-bright)]">{formatCount(stats.n)}</div>
         </div>
         <div>
-          <div className="text-xs uppercase tracking-wide text-slate-500">Passed</div>
-          <div className="font-mono font-semibold">{formatCount(stats.passed)}</div>
+          <div className="vl-label">Passed</div>
+          <div className="font-mono font-semibold text-[var(--green)]">{formatCount(stats.passed)}</div>
         </div>
         <div>
-          <div className="text-xs uppercase tracking-wide text-slate-500">Failed</div>
-          <div className="font-mono font-semibold">{formatCount(stats.failed)}</div>
+          <div className="vl-label">Failed</div>
+          <div className="font-mono font-semibold text-[var(--red)]">{formatCount(stats.failed)}</div>
         </div>
         <div>
-          <div className="text-xs uppercase tracking-wide text-slate-500">FPY</div>
-          <div className="font-mono font-semibold">{formatRate(stats.fpy)}</div>
+          <div className="vl-label">FPY</div>
+          <div className="font-mono font-semibold text-[var(--cyan)]">{formatRate(stats.fpy)}</div>
         </div>
       </div>
     </div>
@@ -118,7 +118,7 @@ export function WaferMap({ data, catalog, selectedLotId }: Props) {
     [data, selectedLot],
   );
   const dies = useMemo(
-    () => (data && selectedLot ? waferDies(data.dies, selectedLot.lot_id, activeWaferId) : []),
+    () => (data && selectedLot && activeWaferId ? waferDies(data.dies, selectedLot.lot_id, activeWaferId) : []),
     [data, selectedLot, activeWaferId],
   );
   const selected = dies.find((die) => dieKey(die) === selectedKey) ?? null;
@@ -140,14 +140,14 @@ export function WaferMap({ data, catalog, selectedLotId }: Props) {
   }
 
   return (
-    <section className="rounded-lg border border-slate-200 bg-white px-5 py-4" aria-label="Wafer map">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Wafer map</h2>
+    <section className="vl-card px-5 py-4" aria-label="Wafer map">
+      <h2 className="vl-section-title">Wafer map</h2>
       <div className="mt-3 flex flex-col gap-3">
-        <p className="text-sm text-slate-600">
-          Lot <span className="font-medium text-slate-800">{lotLabel}</span>
+        <p className="text-sm text-[var(--muted)]">
+          Lot <span className="font-mono font-medium text-[var(--text-bright)]">{lotLabel}</span>
         </p>
         <div>
-          <p className="text-sm text-slate-600">Wafer</p>
+          <p className="vl-label">Wafer</p>
           <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Wafer map wafer">
             {wafers.map((id) => {
               const selectedWafer = id === activeWaferId;
@@ -157,10 +157,10 @@ export function WaferMap({ data, catalog, selectedLotId }: Props) {
                   type="button"
                   aria-pressed={selectedWafer}
                   aria-label={`Wafer ${id}`}
-                  className={`rounded-full px-3 py-1.5 text-sm font-medium ${
+                  className={`rounded-full px-3 py-1 font-mono text-xs font-medium transition-colors ${
                     selectedWafer
-                      ? "bg-slate-900 text-white"
-                      : "border border-slate-300 bg-white text-slate-700 hover:border-slate-400"
+                      ? "border border-[var(--cyan)]/50 bg-[var(--cyan-dim)] text-[var(--cyan)]"
+                      : "border border-[var(--line)] bg-[var(--panel-2)] text-[var(--text-soft)] hover:border-[var(--line-bright)]"
                   }`}
                   onClick={() => {
                     setWaferId(id);
@@ -174,22 +174,22 @@ export function WaferMap({ data, catalog, selectedLotId }: Props) {
           </div>
         </div>
       </div>
-      <div className="mt-4 space-y-4">
+      <div className="mt-4 space-y-3">
         <StatRow label={lotLabel} stats={lotStats} />
         <StatRow label={`Selected wafer: ${activeWaferId || "—"}`} stats={waferStats} />
       </div>
-      <p className="mt-3 text-sm font-medium uppercase tracking-wide text-slate-800">
+      <p className="mt-3 font-mono text-xs font-semibold uppercase tracking-wide text-[var(--cyan)]">
         {lotLabel} · WAFER {activeWaferId || "—"}
       </p>
-      <p className="mt-3 text-sm text-slate-600">
+      <p className="mt-2 text-xs text-[var(--muted)]">
         Each square represents one die. Select a wafer to view its dies, then select a die to see its first-pass test
         result and failure reason.
       </p>
       <div className="mt-4 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.4fr)_20rem]">
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Wafer die map</h3>
+          <h3 className="vl-label">Wafer die map</h3>
           <div className="mt-3 flex gap-3">
-            <div className="flex flex-col items-center justify-between py-8 text-[10px] uppercase tracking-wide text-slate-400">
+            <div className="flex flex-col items-center justify-between py-8 text-[10px] font-mono uppercase tracking-wide text-[var(--muted-2)]">
               <span>Y</span>
               <span>↑</span>
             </div>
@@ -204,7 +204,7 @@ export function WaferMap({ data, catalog, selectedLotId }: Props) {
                     const x = minX + col;
                     const die = byCoord.get(`${x},${y}`);
                     if (!die) {
-                      return <div key={`empty-${x}-${y}`} className="aspect-square min-h-8 rounded-sm bg-slate-100" />;
+                      return <div key={`empty-${x}-${y}`} className="aspect-square min-h-8 rounded-sm bg-white/[0.03]" />;
                     }
                     const selectedDie = dieKey(die) === selectedKey;
                     const passedDie = die.first_pass_result === "PASS";
@@ -215,98 +215,102 @@ export function WaferMap({ data, catalog, selectedLotId }: Props) {
                         title={tooltipFor(die, catalog)}
                         aria-label={`Die ${die.die_id} ${die.first_pass_result} X ${die.x} Y ${die.y}`}
                         aria-pressed={selectedDie}
-                        className={`aspect-square min-h-8 rounded-sm ${
-                          passedDie ? "bg-emerald-500 hover:bg-emerald-600" : "bg-rose-500 hover:bg-rose-600"
-                        } ${selectedDie ? "ring-2 ring-slate-900 ring-offset-1" : ""}`}
+                        className={`aspect-square min-h-8 rounded-sm transition-transform hover:scale-105 ${
+                          passedDie
+                            ? "bg-[var(--green)]/85 hover:bg-[var(--green)]"
+                            : "bg-[var(--red)]/85 hover:bg-[var(--red)]"
+                        } ${selectedDie ? "ring-2 ring-white ring-offset-1 ring-offset-[var(--bg)]" : ""}`}
                         onClick={() => setSelectedKey(dieKey(die))}
                       />
                     );
                   }),
                 )}
               </div>
-              <p className="mt-2 text-center text-[10px] uppercase tracking-wide text-slate-400">→ X</p>
+              <p className="mt-2 text-center text-[10px] font-mono uppercase tracking-wide text-[var(--muted-2)]">→ X</p>
             </div>
           </div>
-          <ul className="mt-3 flex flex-wrap gap-4 text-xs text-slate-600">
+          <ul className="mt-3 flex flex-wrap gap-4 text-xs text-[var(--muted)]">
             <li className="flex items-center gap-2">
-              <span className="inline-block h-3 w-3 rounded-sm bg-emerald-500" /> PASS
+              <span className="inline-block h-3 w-3 rounded-sm bg-[var(--green)]" /> PASS
             </li>
             <li className="flex items-center gap-2">
-              <span className="inline-block h-3 w-3 rounded-sm bg-rose-500" /> FAIL
+              <span className="inline-block h-3 w-3 rounded-sm bg-[var(--red)]" /> FAIL
             </li>
             <li className="flex items-center gap-2">
-              <span className="inline-block h-3 w-3 rounded-sm bg-emerald-500 ring-2 ring-slate-900 ring-offset-1" />{" "}
+              <span className="inline-block h-3 w-3 rounded-sm bg-[var(--green)] ring-2 ring-white ring-offset-1 ring-offset-[var(--bg)]" />{" "}
               SELECTED
             </li>
           </ul>
         </div>
         <div className="space-y-4">
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">First-pass failure summary</h3>
+            <h3 className="vl-label">First-pass failure summary</h3>
             {summary.length === 0 ? (
-              <p className="mt-2 text-sm text-slate-600">No first-pass failures on this wafer.</p>
+              <p className="mt-2 text-sm text-[var(--muted)]">No first-pass failures on this wafer.</p>
             ) : (
-              <ul className="mt-2 space-y-2 text-sm text-slate-800">
+              <ul className="mt-2 space-y-2 text-sm text-[var(--text)]">
                 {summary.map((row) => (
-                  <li key={`${row.testId}-${row.failureCode}`} className="rounded border border-slate-200 px-3 py-2">
-                    <div className="font-medium">{formatTestLabel(row.testId, catalog)}</div>
-                    <div className="text-slate-600">{row.failureCode || "Unavailable"}</div>
-                    <div className="font-mono text-xs text-slate-600">{formatCount(row.count)} dies</div>
+                  <li key={`${row.testId}-${row.failureCode}`} className="rounded border border-[var(--line)] bg-[var(--panel-2)] px-3 py-2">
+                    <div className="font-medium text-[var(--text-bright)]">{formatTestLabel(row.testId, catalog)}</div>
+                    <div className="text-xs text-[var(--muted)]">{row.failureCode || "Unavailable"}</div>
+                    <div className="font-mono text-xs text-[var(--red)]">{formatCount(row.count)} dies</div>
                   </li>
                 ))}
               </ul>
             )}
           </div>
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Selected die</h3>
+            <h3 className="vl-label">Selected die</h3>
             {selected ? (
-              <dl className="mt-2 space-y-1 text-sm text-slate-800" data-testid="selected-die-panel">
+              <dl className="mt-2 space-y-1.5 rounded border border-[var(--line)] bg-[var(--panel-2)] p-3 text-sm text-[var(--text)]" data-testid="selected-die-panel">
                 <div>
-                  <dt className="text-xs uppercase text-slate-500">Die</dt>
-                  <dd className="font-medium">{selected.die_id}</dd>
+                  <dt className="vl-label">Die</dt>
+                  <dd className="font-mono font-medium text-[var(--cyan)]">{selected.die_id}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs uppercase text-slate-500">Position</dt>
-                  <dd>
+                  <dt className="vl-label">Position</dt>
+                  <dd className="font-mono text-xs">
                     X: {selected.x ?? "—"}
                     <br />
                     Y: {selected.y ?? "—"}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs uppercase text-slate-500">Result</dt>
-                  <dd>{selected.first_pass_result === "PASS" ? "Passed" : "Failed"}</dd>
+                  <dt className="vl-label">Result</dt>
+                  <dd className={selected.first_pass_result === "PASS" ? "text-[var(--green)]" : "text-[var(--red)]"}>
+                    {selected.first_pass_result === "PASS" ? "Passed" : "Failed"}
+                  </dd>
                 </div>
                 {selected.first_pass_result === "PASS" ? (
                   <div>
-                    <dt className="text-xs uppercase text-slate-500">First-pass result</dt>
+                    <dt className="vl-label">First-pass result</dt>
                     <dd>Passed all tests</dd>
                   </div>
                 ) : (
                   <>
                     <div>
-                      <dt className="text-xs uppercase text-slate-500">Failed test</dt>
+                      <dt className="vl-label">Failed test</dt>
                       <dd>{selected.failed_test_id ? formatTestLabel(selected.failed_test_id, catalog) : "Unavailable"}</dd>
                     </div>
                     <div>
-                      <dt className="text-xs uppercase text-slate-500">Failure reason</dt>
+                      <dt className="vl-label">Failure reason</dt>
                       <dd>{selected.failure_code || "Unavailable"}</dd>
                     </div>
                     <div>
-                      <dt className="text-xs uppercase text-slate-500">First-pass result</dt>
+                      <dt className="vl-label">First-pass result</dt>
                       <dd>Failed</dd>
                     </div>
                   </>
                 )}
                 {selected.retest_available ? (
                   <div>
-                    <dt className="text-xs uppercase text-slate-500">Retest</dt>
-                    <dd>Retest available</dd>
+                    <dt className="vl-label">Retest</dt>
+                    <dd className="text-[var(--amber)]">Retest available</dd>
                   </div>
                 ) : null}
               </dl>
             ) : (
-              <p className="mt-2 text-sm text-slate-600">Select a die on the map.</p>
+              <p className="mt-2 text-sm text-[var(--muted)]">Select a die on the map.</p>
             )}
           </div>
         </div>

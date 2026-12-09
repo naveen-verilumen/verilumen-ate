@@ -99,7 +99,7 @@ async function loadFiles() {
   renderFileList();
   populateSingleFileDropdown();
   if (state.folderFiles.length > 0) {
-    runAnalysis().catch(() => {});
+    analyze().catch(() => {});
   }
 }
 

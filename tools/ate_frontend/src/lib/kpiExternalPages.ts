@@ -11,8 +11,8 @@ function loopbackOnly(url: string | undefined, fallback?: string): string | unde
 }
 
 export const SHMOO_VL_BASE =
-  loopbackOnly(process.env.NEXT_PUBLIC_KPI_M_BIST_SHMOO_URL, "http://127.0.0.1:5000") ??
-  "http://127.0.0.1:5000";
+  loopbackOnly(process.env.NEXT_PUBLIC_KPI_M_BIST_SHMOO_URL, "http://127.0.0.1:8006") ??
+  "http://127.0.0.1:8006";
 
 /** Capability tabs + embedded metric ids (hidden KPIs powering the parent card). */
 export const SHMOO_CAPABILITIES = [
@@ -77,10 +77,10 @@ export function shmooCapabilityUrl(view: string): string {
   return `${base}?view=${encodeURIComponent(view)}`;
 }
 
-/** Combined Test Time Optimization — Express serves built client on :8787. */
+/** Combined Test Time Optimization — FastAPI serves built client on :8008. */
 export const TEST_TIME_OPT_URL =
-  loopbackOnly(process.env.NEXT_PUBLIC_KPI_TEST_TIME_URL, "http://127.0.0.1:8787") ??
-  "http://127.0.0.1:8787";
+  loopbackOnly(process.env.NEXT_PUBLIC_KPI_TEST_TIME_URL, "http://127.0.0.1:8008") ??
+  "http://127.0.0.1:8008";
 
 /** DTL SPA served from FastAPI :8001 (unified frontend — no Vite :5174). */
 export const DTL_AGENT_URL =

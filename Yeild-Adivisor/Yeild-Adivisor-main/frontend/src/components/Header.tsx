@@ -13,32 +13,34 @@ interface Props {
 export function Header({ selectedLotId, lots, generatedAt, onSelectLot, onRefresh, refreshing }: Props) {
   const lastAnalysis = formatAnalysisTimestampIst(generatedAt);
   return (
-    <header className="border-b border-slate-200 bg-white">
+    <header className="vl-header bg-[var(--panel-2)]/80 backdrop-blur-sm">
       <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-4 px-6 py-5">
         <div>
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-slate-500">Advisory analysis</p>
-          <h1 className="mt-1 text-2xl font-semibold text-slate-900">Yield Advisor — Pre-Production</h1>
+          <p className="vl-label">Advisory analysis</p>
+          <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-[var(--text-bright)]">
+            Yield Advisor — Pre-Production
+          </h1>
           <div className="mt-2 flex items-center gap-3">
             {lastAnalysis ? (
-              <p className="text-xs text-slate-500">Last analysis: {lastAnalysis}</p>
+              <p className="font-mono text-xs text-[var(--muted)]">Last analysis: {lastAnalysis}</p>
             ) : null}
             {onRefresh && (
               <button
                 type="button"
                 onClick={onRefresh}
                 disabled={refreshing}
-                className="text-xs text-indigo-600 hover:text-indigo-800 underline font-medium disabled:opacity-50"
+                className="vl-btn-secondary px-2.5 py-1 text-xs disabled:opacity-50"
               >
                 {refreshing ? "Re-running…" : "Re-run analysis"}
               </button>
             )}
           </div>
         </div>
-        <label className="text-sm text-slate-600">
-          Lot
+        <label className="vl-label flex items-center gap-2">
+          <span>Lot</span>
           <select
             aria-label="Lot"
-            className="ml-2 rounded border border-slate-300 bg-white px-2 py-1 text-sm text-slate-900"
+            className="vl-field px-2.5 py-1.5 font-mono text-xs text-[var(--text)]"
             value={selectedLotId}
             onChange={(event) => onSelectLot(event.target.value)}
             disabled={lots.length === 0}

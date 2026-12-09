@@ -7,27 +7,27 @@ interface Props {
 
 export function HypothesisCards({ cards, title = "Investigation Findings" }: Props) {
   return (
-    <section className="rounded-lg border border-slate-200 bg-white px-5 py-4" aria-label="Investigation findings">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">{title}</h2>
+    <section className="vl-card px-5 py-4" aria-label="Investigation findings">
+      <h2 className="vl-section-title">{title}</h2>
       {cards.length === 0 ? (
-        <p className="mt-3 text-slate-600">No strong systematic signal was detected.</p>
+        <p className="mt-3 text-sm text-[var(--muted)]">No strong systematic signal was detected.</p>
       ) : (
         <div className="mt-3 space-y-4">
           {cards.map((card) => (
-            <article key={card.hypothesisId} className="rounded-md border border-slate-200 px-4 py-3">
-              <h3 className="font-medium text-slate-900">{card.title}</h3>
-              <dl className="mt-3 space-y-2 text-sm text-slate-700">
+            <article key={card.hypothesisId} className="vl-surface-deep rounded-md px-4 py-3">
+              <h3 className="font-medium text-[var(--text-bright)]">{card.title}</h3>
+              <dl className="mt-3 space-y-2 text-sm text-[var(--text-soft)]">
                 <div>
-                  <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Finding</dt>
-                  <dd className="mt-0.5">{card.finding}</dd>
+                  <dt className="vl-label">Finding</dt>
+                  <dd className="mt-0.5 text-[var(--text)]">{card.finding}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Confidence</dt>
-                  <dd className="mt-0.5">{card.confidence}</dd>
+                  <dt className="vl-label">Confidence</dt>
+                  <dd className="mt-0.5 font-mono text-[var(--cyan)]">{card.confidence}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">Next</dt>
-                  <dd className="mt-0.5">{card.nextStep}</dd>
+                  <dt className="vl-label">Next</dt>
+                  <dd className="mt-0.5 text-[var(--text)]">{card.nextStep}</dd>
                 </div>
               </dl>
             </article>

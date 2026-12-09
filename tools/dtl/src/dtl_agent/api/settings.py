@@ -13,7 +13,7 @@ from dtl_agent.config.paths import default_project_root
 class ServiceSettings:
     """API/service configuration loaded from environment."""
 
-    host: str = "0.0.0.0"
+    host: str = "127.0.0.1"
     port: int = 8000
     api_prefix: str = "/api/v1"
     project_root: Path | None = None
@@ -27,7 +27,7 @@ class ServiceSettings:
         policy_raw = os.environ.get("DTL_POLICY_CONFIG_PATH", "").strip()
         port_raw = os.environ.get("API_PORT", "8000").strip()
         return cls(
-            host=os.environ.get("API_HOST", "0.0.0.0").strip() or "0.0.0.0",
+            host=os.environ.get("API_HOST", "127.0.0.1").strip() or "127.0.0.1",
             port=int(port_raw) if port_raw.isdigit() else 8000,
             api_prefix=os.environ.get("API_PREFIX", "/api/v1").strip() or "/api/v1",
             project_root=Path(root_raw) if root_raw else None,
