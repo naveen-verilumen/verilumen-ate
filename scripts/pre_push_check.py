@@ -32,6 +32,7 @@ CORE_PYTHON_FILES = [
     "tools/retest_reduction/retest_ai/api/main.py",
     "tools/dtl/src/dtl_agent/api/settings.py",
     "tools/test_time_opt/server/app.py",
+    "tools/stil_prioritization/src/dashboard_api/app.py",
     "still/still/dashboard/server.py",
     "desktop/supervisor.py",
     "scripts/smoke_unified_mcp.py",
@@ -66,6 +67,7 @@ VITE_FRONTEND_DIRS = [
     "Yeild-Adivisor/Yeild-Adivisor-main/frontend",
     "tools/test_time_opt/client",
     "log analyzer/log analyzer/adaptive_scan_agent/frontend",
+    "tools/stil_prioritization/frontend",
 ]
 
 REQUIRED_FONTS = [

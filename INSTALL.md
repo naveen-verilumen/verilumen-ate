@@ -14,19 +14,19 @@ Friends: download the installer from GitHub Releases (do not clone this repo):
 
 **https://github.com/naveen-verilumen/verilumen-ate/releases**
 
-File name: `Verilumen-ATE-Setup-1.1.4.exe`
+File name: `Verilumen-ATE-Setup-1.1.5.exe`
 
 Developers building locally will also find it at:
 
 ```
-desktop\dist\Verilumen-ATE-Setup-1.1.4.exe
+desktop\dist\Verilumen-ATE-Setup-1.1.5.exe
 ```
 
 ---
 
 ## Step 2 — Run the installer
 
-1. Double-click `Verilumen-ATE-Setup-1.1.4.exe`
+1. Double-click `Verilumen-ATE-Setup-1.1.5.exe`
 2. If Windows SmartScreen appears (“Windows protected your PC”), click **More info** → **Run anyway** (app is not code-signed)
 3. Choose install location (default suggestion: `C:\VERILUMEN`)
 4. Finish the wizard and launch **VERILUMEN ATE Intelligence**
@@ -73,6 +73,7 @@ From the dashboard, click any agent card. Demo data loads automatically.
 | SHMOO ML   | 8006  | ML shmoo characterization            |
 | STIL Setup | 8007  | STIL IEEE 1450 setup optimizer       |
 | Test Time  | 8008  | Vector memory & test time optimizer  |
+| STIL Prio  | 8009  | Historical STIL defect prioritization |
 
 ---
 
@@ -87,7 +88,7 @@ From the project root:
 Output installer:
 
 ```
-desktop\dist\Verilumen-ATE-Setup-1.1.4.exe
+desktop\dist\Verilumen-ATE-Setup-1.1.5.exe
 ```
 
 ---

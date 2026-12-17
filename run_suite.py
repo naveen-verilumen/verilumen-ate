@@ -25,7 +25,7 @@ _cleaned = False
 
 SUITE_LOGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".suite_logs")
 os.makedirs(SUITE_LOGS, exist_ok=True)
-SERVICE_PORTS = [3000, 8000, 8001, 8002, 8003, 8004, 8005, 8006, 8007, 8008]
+SERVICE_PORTS = [3000, 8000, 8001, 8002, 8003, 8004, 8005, 8006, 8007, 8008, 8009]
 
 
 def _npm_cmd() -> str:
@@ -203,6 +203,7 @@ def main():
     ra_dir = os.path.join(root, "tools", "ra_advisor")
     ate_frontend_dir = os.path.join(root, "tools", "ate_frontend")
     test_time_dir = os.path.join(root, "tools", "test_time_opt")
+    stil_prio_dir = os.path.join(root, "tools", "stil_prioritization")
 
     if unified:
         # Fresh clones don't track dist/ (gitignored); build any missing agent SPA once.
@@ -213,6 +214,7 @@ def main():
             (os.path.join(yield_dir, "frontend"), os.path.join(yield_dir, "frontend"), os.path.join(yield_dir, "frontend", "dist", "index.html"), "yield"),
             (os.path.join(log_analyzer_dir, "frontend"), os.path.join(log_analyzer_dir, "frontend"), os.path.join(log_analyzer_dir, "frontend", "dist", "index.html"), "log_analyzer"),
             (os.path.join(ra_dir, "frontend"), os.path.join(ra_dir, "frontend"), os.path.join(ra_dir, "frontend", "dist", "index.html"), "ra_advisor"),
+            (os.path.join(stil_prio_dir, "frontend"), os.path.join(stil_prio_dir, "frontend"), os.path.join(stil_prio_dir, "frontend", "dist", "index.html"), "stil_prioritization"),
         ]
         for build_cwd, install_cwd, dist_index, label in spa_targets:
             if os.path.isdir(build_cwd) and not os.path.isfile(dist_index):
@@ -224,7 +226,7 @@ def main():
                 subprocess.run([npm, "run", "build"], cwd=build_cwd, check=False)
 
         print("\n[unified] Starting unified_backend on http://127.0.0.1:8000")
-        print("          (companions: :8001 :8002 :8003 :8004 :8005 :8006 :8007 :8008)")
+        print("          (companions: :8001 :8002 :8003 :8004 :8005 :8006 :8007 :8008 :8009)")
         try:
             _popen(
                 [
@@ -274,6 +276,7 @@ def main():
             f.write("NEXT_PUBLIC_KPI_DTL_URL=http://127.0.0.1:8001/three-month\n")
             f.write("NEXT_PUBLIC_KPI_LOG_ANALYZER_URL=http://127.0.0.1:8004\n")
             f.write("NEXT_PUBLIC_KPI_YIELD_URL=http://127.0.0.1:8003\n")
+            f.write("NEXT_PUBLIC_KPI_STIL_PRIORITIZATION_URL=http://127.0.0.1:8009\n")
             f.write("NEXT_PUBLIC_OFFLINE=1\n")
 
         if not unified:
@@ -394,8 +397,40 @@ def main():
                 )
             except Exception as e:
                 print(f"Failed to start RA Advisor: {e}")
+
+        if os.path.isdir(stil_prio_dir):
+            print("[13] Starting STIL File Prioritization Backend on http://127.0.0.1:8009 ...")
+            try:
+                sp_env = {
+                    **service_env,
+                    "STIL_PRIORITIZATION_PORT": "8009",
+                    "PYTHONPATH": os.path.join(stil_prio_dir, "src") + os.pathsep + os.path.join(root, "packages"),
+                }
+                _popen(
+                    [sys.executable, "-m", "uvicorn", "dashboard_api.app:app",
+                     "--host", "127.0.0.1", "--port", "8009"],
+                    cwd=stil_prio_dir,
+                    env=sp_env,
+                    name="stil_prioritization",
+                )
+            except Exception as e:
+                print(f"Failed to start STIL File Prioritization Backend: {e}")
+
+            sp_fe_dir = os.path.join(stil_prio_dir, "frontend")
+            if os.path.isdir(sp_fe_dir):
+                print("[14] Starting STIL File Prioritization React UI on http://127.0.0.1:5179 ...")
+                try:
+                    if not os.path.exists(os.path.join(sp_fe_dir, "node_modules")):
+                        print("Installing node_modules for STIL Prioritization frontend...")
+                        subprocess.run([npm, "install"], cwd=sp_fe_dir, check=False)
+                    _popen(
+                        [npm, "run", "dev", "--", "--port", "5179", "--host", "127.0.0.1"],
+                        cwd=sp_fe_dir,
+                    )
+                except Exception as e:
+                    print(f"Failed to start STIL File Prioritization Frontend: {e}")
     else:
-        print("[unified-ui] Skipping Vite :5173–5177 — agent SPAs served from FastAPI dist")
+        print("[unified-ui] Skipping Vite :5173–5179 — agent SPAs served from FastAPI dist")
 
     print("\nWarming up servers and checking ports...")
     wait_for_port(8000, timeout=30 if unified else 15)
@@ -409,6 +444,7 @@ def main():
         wait_for_port(8005, timeout=30)
         wait_for_port(8008, timeout=20)
         wait_for_port(8006, timeout=15)
+        wait_for_port(8009, timeout=20)
     else:
         wait_for_port(5174, timeout=15)
         wait_for_port(5175, timeout=15)
@@ -420,6 +456,8 @@ def main():
         wait_for_port(8005, timeout=30)
         wait_for_port(8008, timeout=20)
         wait_for_port(8006, timeout=15)
+        wait_for_port(8009, timeout=20)
+        wait_for_port(5179, timeout=15)
 
     print("\nOpening the central dashboard (agents open in-app from KPI cards):")
     print("  -> http://127.0.0.1:3000")

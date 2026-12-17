@@ -10,6 +10,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [1.1.5] - 2026-12-17
+
+### Added
+- **STIL Prioritizer Updated & Integrated (`:8009`)**:
+  - Wired `tools/stil_prioritization` into `unified_backend.py`, `run_suite.py`, `docs/sdlc/port-registry.md`, `tools/ate_frontend/ate_backend.py`, `tools/ate_frontend/src/lib/agentEmbedUrls.ts`, `DashboardShell.tsx` (alphabetical entry in the **Agents** navigation drawer), `scripts/pre_push_check.py`, `.github/workflows/ci.yml`, and Windows desktop packaging (`desktop/electron/main.js`, `desktop/supervisor.py`, `desktop/scripts/build-windows.ps1`).
+
+### Changed
+- **Homepage Updated**:
+  - Removed the Overview window and all Overview navigation controls from `tools/ate_frontend/src/components/dashboard/DashboardShell.tsx`.
+  - Set **Test Time Optimization (`TTO`)** (`TestTimeAnalyticsView`) as the main homepage on initial launch and updated agent back-navigation to `← Test Time (TTO)`.
+
+---
+
 ## [1.1.4] - 2026-12-09
 
 ### Added

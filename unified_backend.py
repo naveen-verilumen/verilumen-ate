@@ -12,6 +12,7 @@ One entrypoint starts:
   :8006  Shmoo ML FastAPI                        ← child process
   :8007  STIL setup FastAPI                      ← child process
   :8008  Test Time Opt FastAPI + SPA             ← child process
+  :8009  STIL File Prioritization FastAPI + SPA  ← child process
 
 Companions are **subprocesses** (not in-process threads). Loading every ML stack
 into one Python address space exhausted Windows pagefile on this machine and
@@ -246,6 +247,23 @@ def _start_all_companions() -> None:
                 "PORT": "8008",
                 "PYTHON": py,
                 "PYTHONPATH": str(ROOT / "tools" / "test_time_opt") + os.pathsep + str(ROOT / "packages"),
+            },
+        ))
+
+    stil_prio_dir = ROOT / "tools" / "stil_prioritization"
+    if (stil_prio_dir / "src" / "dashboard_api" / "app.py").is_file():
+        specs.append((
+            "stil_prioritization",
+            8009,
+            [
+                py, "-m", "uvicorn", "dashboard_api.app:app",
+                "--host", "127.0.0.1", "--port", "8009",
+            ],
+            stil_prio_dir,
+            {
+                **base_env,
+                "STIL_PRIORITIZATION_PORT": "8009",
+                "PYTHONPATH": str(stil_prio_dir / "src") + os.pathsep + str(ROOT / "packages"),
             },
         ))
 
