@@ -1,0 +1,152 @@
+{
+  "m5_verified_char_fails": 1925,
+  "m5_verified_prod_fails": 30,
+  "char_pattern_metrics": {
+    "precision_at_1": 1.0,
+    "precision_at_3": 1.0,
+    "precision_at_5": 1.0,
+    "recall_at_1": 0.000649,
+    "recall_at_3": 0.001946,
+    "recall_at_5": 0.003243,
+    "pr_auc": 0.999863,
+    "roc_auc": 0.999915
+  },
+  "prod_pattern_metrics": {
+    "precision_at_1": 1.0,
+    "precision_at_3": 0.666667,
+    "precision_at_5": 0.8,
+    "recall_at_1": 0.000649,
+    "recall_at_3": 0.001297,
+    "recall_at_5": 0.002594,
+    "pr_auc": 0.408983,
+    "roc_auc": 0.5118
+  },
+  "char_stil_metrics": {
+    "precision_at_1": 1.0,
+    "precision_at_3": 1.0,
+    "precision_at_5": 0.6,
+    "recall_at_1": 0.333333,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "pr_auc": 1.0,
+    "roc_auc": 1.0
+  },
+  "prod_stil_metrics": {
+    "precision_at_1": 1.0,
+    "precision_at_3": 0.333333,
+    "precision_at_5": 0.2,
+    "recall_at_1": 0.333333,
+    "recall_at_3": 0.333333,
+    "recall_at_5": 0.333333,
+    "pr_auc": 0.507407,
+    "roc_auc": 0.333333
+  },
+  "smoothing_sensitivity": {
+    "alpha=0.5,beta=0.5": 1.0,
+    "alpha=1.0,beta=1.0": 1.0,
+    "alpha=2.0,beta=2.0": 1.0,
+    "alpha=5.0,beta=5.0": 1.0
+  },
+  "per_file_summary": [
+    {
+      "stil_file": "STIL_001.stil",
+      "latent_failures": 235,
+      "char_executions": 10000,
+      "char_failures": 235,
+      "char_coverage": 1.0,
+      "prod_executions": 5201,
+      "prod_failures": 1,
+      "prod_coverage": 0.5201
+    },
+    {
+      "stil_file": "STIL_002.stil",
+      "latent_failures": 166,
+      "char_executions": 10000,
+      "char_failures": 166,
+      "char_coverage": 1.0,
+      "prod_executions": 5642,
+      "prod_failures": 3,
+      "prod_coverage": 0.5642
+    },
+    {
+      "stil_file": "STIL_003.stil",
+      "latent_failures": 292,
+      "char_executions": 10000,
+      "char_failures": 292,
+      "char_coverage": 1.0,
+      "prod_executions": 4707,
+      "prod_failures": 6,
+      "prod_coverage": 0.4707
+    },
+    {
+      "stil_file": "STIL_004.stil",
+      "latent_failures": 185,
+      "char_executions": 10000,
+      "char_failures": 185,
+      "char_coverage": 1.0,
+      "prod_executions": 4848,
+      "prod_failures": 5,
+      "prod_coverage": 0.4848
+    },
+    {
+      "stil_file": "STIL_005.stil",
+      "latent_failures": 227,
+      "char_executions": 10000,
+      "char_failures": 227,
+      "char_coverage": 1.0,
+      "prod_executions": 5012,
+      "prod_failures": 1,
+      "prod_coverage": 0.5012
+    },
+    {
+      "stil_file": "STIL_006.stil",
+      "latent_failures": 203,
+      "char_executions": 10000,
+      "char_failures": 203,
+      "char_coverage": 1.0,
+      "prod_executions": 4875,
+      "prod_failures": 4,
+      "prod_coverage": 0.4875
+    },
+    {
+      "stil_file": "STIL_007.stil",
+      "latent_failures": 157,
+      "char_executions": 10000,
+      "char_failures": 157,
+      "char_coverage": 1.0,
+      "prod_executions": 5446,
+      "prod_failures": 3,
+      "prod_coverage": 0.5446
+    },
+    {
+      "stil_file": "STIL_008.stil",
+      "latent_failures": 112,
+      "char_executions": 10000,
+      "char_failures": 112,
+      "char_coverage": 1.0,
+      "prod_executions": 4827,
+      "prod_failures": 4,
+      "prod_coverage": 0.4827
+    },
+    {
+      "stil_file": "STIL_009.stil",
+      "latent_failures": 149,
+      "char_executions": 10000,
+      "char_failures": 149,
+      "char_coverage": 1.0,
+      "prod_executions": 5218,
+      "prod_failures": 2,
+      "prod_coverage": 0.5218
+    },
+    {
+      "stil_file": "STIL_010.stil",
+      "latent_failures": 199,
+      "char_executions": 10000,
+      "char_failures": 199,
+      "char_coverage": 1.0,
+      "prod_executions": 4801,
+      "prod_failures": 1,
+      "prod_coverage": 0.4801
+    }
+  ]
+}
