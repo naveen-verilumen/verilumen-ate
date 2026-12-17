@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# Node / frontend
+node_modules/
+frontend/dist/
+# Backups and scratch files made during development
+*.bak
+*.m5_backup
+backups/
+_prepared_not_applied/
+m15_out/
+*.zip
+# Secrets and local settings - never commit these
+.env
+*.key
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
