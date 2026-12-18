@@ -14,19 +14,19 @@ Friends: download the installer from GitHub Releases (do not clone this repo):
 
 **https://github.com/naveen-verilumen/verilumen-ate/releases**
 
-File name: `Verilumen-ATE-Setup-1.1.5.exe`
+File name: `Verilumen-ATE-Setup-1.1.6.exe`
 
 Developers building locally will also find it at:
 
 ```
-desktop\dist\Verilumen-ATE-Setup-1.1.5.exe
+desktop\dist\Verilumen-ATE-Setup-1.1.6.exe
 ```
 
 ---
 
 ## Step 2 — Run the installer
 
-1. Double-click `Verilumen-ATE-Setup-1.1.5.exe`
+1. Double-click `Verilumen-ATE-Setup-1.1.6.exe`
 2. If Windows SmartScreen appears (“Windows protected your PC”), click **More info** → **Run anyway** (app is not code-signed)
 3. Choose install location (default suggestion: `C:\VERILUMEN`)
 4. Finish the wizard and launch **VERILUMEN ATE Intelligence**
@@ -89,7 +89,7 @@ From the project root:
 Output installer:
 
 ```
-desktop\dist\Verilumen-ATE-Setup-1.1.5.exe
+desktop\dist\Verilumen-ATE-Setup-1.1.6.exe
 ```
 
 ---

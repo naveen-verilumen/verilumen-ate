@@ -27,6 +27,16 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Cache Portable Python & Wheel Bundle
+        uses: actions/cache@v4
+        with:
+          path: |
+            C:\vlb\rt
+            C:\vlb\stage\python
+          key: win-python-bundle-${{ hashFiles('desktop/requirements-desktop.txt') }}
+          restore-keys: |
+            win-python-bundle-
+
       - name: Install Desktop Build Dependencies
         working-directory: desktop
         run: npm ci
@@ -34,7 +44,7 @@ jobs:
       - name: Build Windows Installer & Update Artifacts
         shell: powershell
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VL_REUSE_PYTHON: '1'
           # Code signing (optional): set secrets in repository settings if cert available
           CSC_LINK: ${{ secrets.CSC_LINK }}
           CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
