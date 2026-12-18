@@ -1,0 +1,9 @@
+@import "tailwindcss";
+/* TODO(repo): once confirmed, also add:  @import "@verilumen/ui/tailwind.css";  (not available to me when building this). */
+@theme {
+  --color-bg: #05080e; --color-panel: #0c121b; --color-panel2: #08101a; --color-line: #1a2433;
+  --color-cyan: #6bc1f2; --color-pass: #6ee7a8; --color-warn: #f2b155; --color-fail: #f0667a;
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; /* offline: system fonts only */
+}
+html, body, #root { height: 100%; }
+body { background: var(--color-bg); color: #d7e1ee; font-family: var(--font-sans); }

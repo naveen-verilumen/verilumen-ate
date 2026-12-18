@@ -1,0 +1,5 @@
+optimise_slots original: 3.29 s
+optimise_slots_fast:     0.16 s
+speed-up: 20.7x
+same card order: True; same socket map: True; cost diff: 0.00e+00
+GPU not used: the loop is ~10^4 tiny array operations; a GPU would be slower (transfer overhead).

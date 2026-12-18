@@ -1,0 +1,4 @@
+379c379
+<     kpi = dict(id="B", sites=n_sites, layers=layers, hs_laminate=hs_lam, worst_serdes_in=round(worst_in, 2),
+---
+>     kpi = dict(id=scenario, sites=n_sites, layers=layers, hs_laminate=hs_lam, worst_serdes_in=round(worst_in, 2),
