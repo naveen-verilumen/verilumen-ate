@@ -9,7 +9,9 @@
 - [ ] Log Analyzer (`log analyzer`)
 - [ ] RA Advisor (`tools/ra_advisor`)
 - [ ] STIL Setup (`still`)
+- [ ] STIL Prioritization (`tools/stil_prioritization`)
 - [ ] Test Time Opt (`tools/test_time_opt`)
+- [ ] Load Board Configurator (`tools/load_board_configurator`)
 - [ ] Hub / ATE Frontend / Design System (`tools/ate_frontend`, `packages/verilumen_ui`)
 - [ ] DevOps / DB / Security / Docs (`packages/verilumen_db`, `.github`, `docs`)
 

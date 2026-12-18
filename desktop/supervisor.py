@@ -297,6 +297,7 @@ def start_dev(repo: str) -> None:
         f.write("NEXT_PUBLIC_KPI_DTL_URL=http://127.0.0.1:5174/three-month\n")
         f.write("NEXT_PUBLIC_KPI_LOG_ANALYZER_URL=http://127.0.0.1:5177\n")
         f.write("NEXT_PUBLIC_KPI_STIL_PRIORITIZATION_URL=http://127.0.0.1:5179\n")
+        f.write("NEXT_PUBLIC_KPI_LOAD_BOARD_URL=http://127.0.0.1:5180\n")
         f.write("NEXT_PUBLIC_OFFLINE=1\n")
 
     print("[3] ATE backend :8000")
@@ -416,8 +417,25 @@ def start_dev(repo: str) -> None:
         if os.path.isdir(sp_fe):
             print("[13b] STIL Prioritization UI :5179")
             popen(
-                [npm(), "run", "dev", "--", "--port", "5179", "--host", "127.0.0.1"],
+                [npm, "run", "dev", "--", "--port", "5179", "--host", "127.0.0.1"],
                 cwd=sp_fe,
+                shell=(sys.platform == "win32"),
+            )
+
+    lbc_dir = os.path.join(repo, "tools", "load_board_configurator")
+    if os.path.isdir(lbc_dir):
+        print("[14] Load Board Configurator API :8010")
+        popen(
+            [py(), "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8010"],
+            cwd=lbc_dir,
+            env=demo_env({"LBC_PORT": "8010", "PYTHONPATH": lbc_dir}),
+        )
+        lbc_fe = os.path.join(lbc_dir, "frontend")
+        if os.path.isdir(lbc_fe):
+            print("[14b] Load Board Configurator UI :5180")
+            popen(
+                [npm(), "run", "dev", "--", "--port", "5180", "--host", "127.0.0.1"],
+                cwd=lbc_fe,
                 shell=(sys.platform == "win32"),
             )
 
@@ -554,6 +572,18 @@ def start_packaged(repo: str) -> None:
             env=demo_env({
                 "STIL_PRIORITIZATION_PORT": "8009",
                 "PYTHONPATH": os.path.join(sp_dir, "src"),
+            }),
+        )
+
+    lbc_dir = os.path.join(repo, "tools", "load_board_configurator")
+    if os.path.isdir(lbc_dir):
+        print("[12] Load Board Configurator API & UI :8010")
+        popen(
+            uvicorn_args("app.main:app", 8010, lbc_dir),
+            cwd=lbc_dir,
+            env=demo_env({
+                "LBC_PORT": "8010",
+                "PYTHONPATH": lbc_dir,
             }),
         )
 

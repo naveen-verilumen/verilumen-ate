@@ -28,6 +28,7 @@ import {
   Search,
   Cpu,
   ListOrdered,
+  CircuitBoard,
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useDashboardData } from "@/hooks/useDashboardData";
@@ -38,6 +39,7 @@ import versionData from "@/version.json";
 
 type TabType =
   | "test_time_window"
+  | "load_board"
   | "dtl"
   | "log_analyzer"
   | "shmoo"
@@ -217,7 +219,7 @@ export function DashboardShell() {
 
             {/* Navigation List */}
             <div className="flex-1 overflow-y-auto p-4 space-y-5 custom-scrollbar">
-              {/* MAIN HOMEPAGE: TEST TIME OPTIMIZATION (Placed above autonomous agents) */}
+              {/* MAIN TOOLS (Separate from Autonomous ATE Agents) */}
               <div className="space-y-1.5">
                 <button
                   onClick={() => {
@@ -240,6 +242,31 @@ export function DashboardShell() {
                     </div>
                   </div>
                   {activeTab === "test_time_window" && (
+                    <span className="h-2 w-2 rounded-full bg-[var(--cyan,#6bc1f2)]" />
+                  )}
+                </button>
+
+                <button
+                  onClick={() => {
+                    setActiveTab("load_board");
+                    setIsSidebarOpen(false);
+                  }}
+                  className={`flex items-center justify-between w-full rounded-xl px-4 py-3.5 text-left transition-all ${
+                    activeTab === "load_board"
+                      ? "bg-[rgba(107,193,242,0.12)] border border-[rgba(107,193,242,0.3)] text-white shadow-sm"
+                      : "text-slate-200 hover:bg-white/[0.04] hover:text-white border border-transparent"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <CircuitBoard className="h-4 w-4 text-[var(--cyan,#6bc1f2)]" />
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-semibold">Load Board Configurator</span>
+                      <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300 border border-emerald-500/30">
+                        LBC
+                      </span>
+                    </div>
+                  </div>
+                  {activeTab === "load_board" && (
                     <span className="h-2 w-2 rounded-full bg-[var(--cyan,#6bc1f2)]" />
                   )}
                 </button>
@@ -313,7 +340,7 @@ export function DashboardShell() {
             <span>Agents</span>
           </button>
 
-          {/* Main Homepage Button: Test Time Optimization */}
+          {/* Standalone Navigation Buttons (Separate from Autonomous ATE Agents) */}
           <div className="flex items-center gap-1 rounded-lg border border-[var(--line,#1a2433)] bg-[var(--panel-2,#08101a)] p-1">
             <button
               onClick={() => setActiveTab("test_time_window")}
@@ -327,6 +354,20 @@ export function DashboardShell() {
               <span>Test Time</span>
               <span className="rounded bg-sky-500/20 px-1 py-0.2 font-mono text-[9px] font-bold text-sky-300">
                 TTO
+              </span>
+            </button>
+            <button
+              onClick={() => setActiveTab("load_board")}
+              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-all flex items-center gap-1.5 ${
+                activeTab === "load_board"
+                  ? "bg-sky-500/15 text-white border border-sky-500/30 shadow-xs"
+                  : "text-slate-400 hover:text-slate-200"
+              }`}
+            >
+              <CircuitBoard className="h-3.5 w-3.5 text-emerald-300" />
+              <span>Load Board</span>
+              <span className="rounded bg-emerald-500/15 px-1 py-0.2 font-mono text-[9px] font-bold text-emerald-300">
+                LBC
               </span>
             </button>
           </div>
@@ -361,6 +402,7 @@ export function DashboardShell() {
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-3.5">
             <div className="flex items-center gap-3">
               <span className="text-base font-bold tracking-wide text-white">
+                {activeTab === "load_board" && "V93000 Load Board Configurator"}
                 {activeTab === "dtl" && "Dynamic Test Limits (DTL) Recommendation Engine"}
                 {activeTab === "log_analyzer" && "Log Analyzer (Adaptive Scan Pattern Recommendation Agent)"}
                 {activeTab === "shmoo" && "M-BIST Shmoo Margin Optimization Engine"}
@@ -378,6 +420,16 @@ export function DashboardShell() {
 
             {/* ONE-CLICK AI ACTIONS */}
             <div className="flex items-center gap-2 flex-wrap">
+              {activeTab === "load_board" && (
+                <button
+                  onClick={() => triggerCopilot("Summarize V93000 load board slot utilization, pin compatibility, and multi-site risks")}
+                  className="flex items-center gap-1.5 rounded-lg border border-[var(--line-bright,#2c3a50)] bg-white/[0.05] px-3.5 py-1.5 text-xs font-semibold text-slate-200 hover:bg-white/[0.09] transition-colors"
+                >
+                  <Sparkles className="h-3.5 w-3.5 text-emerald-300" />
+                  Analyze Load Board Plan
+                </button>
+              )}
+
               {activeTab === "dtl" && (
                 <button
                   onClick={() => triggerCopilot("Explain recommended tight/relax test limits and Cpk capability")}
@@ -536,7 +588,9 @@ export function DashboardShell() {
 
           <iframe
             src={
-              activeTab === "dtl"
+              activeTab === "load_board"
+                ? AGENT_EMBED_URLS.load_board
+                : activeTab === "dtl"
                 ? AGENT_EMBED_URLS.dtl
                 : activeTab === "log_analyzer"
                 ? AGENT_EMBED_URLS.log_analyzer

@@ -74,6 +74,7 @@ From the dashboard, click any agent card. Demo data loads automatically.
 | STIL Setup | 8007  | STIL IEEE 1450 setup optimizer       |
 | Test Time  | 8008  | Vector memory & test time optimizer  |
 | STIL Prio  | 8009  | Historical STIL defect prioritization |
+| Load Board | 8010  | V93000 load board configurator        |
 
 ---
 

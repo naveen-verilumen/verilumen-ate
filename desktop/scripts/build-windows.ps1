@@ -95,6 +95,7 @@ Npm-Install (Join-Path $RepoRoot "Yeild-Adivisor\Yeild-Adivisor-main\frontend")
 Npm-Install (Join-Path $RepoRoot "log analyzer\log analyzer\adaptive_scan_agent\frontend")
 Npm-Install (Join-Path $RepoRoot "tools\ra_advisor\frontend")
 Npm-Install (Join-Path $RepoRoot "tools\stil_prioritization\frontend")
+Npm-Install (Join-Path $RepoRoot "tools\load_board_configurator\frontend")
 Npm-Install $DesktopRoot
 
 Write-Host "==> Build Next.js dashboard (offline + standalone)"
@@ -114,6 +115,7 @@ try {
   $env:NEXT_PUBLIC_KPI_LOG_ANALYZER_URL = "http://127.0.0.1:8004"
   $env:NEXT_PUBLIC_KPI_YIELD_URL = "http://127.0.0.1:8003"
   $env:NEXT_PUBLIC_KPI_STIL_PRIORITIZATION_URL = "http://127.0.0.1:8009"
+  $env:NEXT_PUBLIC_KPI_LOAD_BOARD_URL = "http://127.0.0.1:8010"
   Remove-Item -Recurse -Force ".next" -ErrorAction SilentlyContinue
   Invoke-Native "next build" { npm run build }
 } finally {
@@ -134,6 +136,7 @@ Build-Vite (Join-Path $RepoRoot "tools\dtl\frontend") "dtl frontend build"
 Build-Vite (Join-Path $RepoRoot "tools\retest_reduction\frontend") "retest frontend build"
 Build-Vite (Join-Path $RepoRoot "tools\ra_advisor\frontend") "ra_advisor frontend build"
 Build-Vite (Join-Path $RepoRoot "tools\stil_prioritization\frontend") "stil_prioritization frontend build"
+Build-Vite (Join-Path $RepoRoot "tools\load_board_configurator\frontend") "load_board_configurator frontend build"
 
 Write-Host "==> Stage suite"
 if (Test-Path $SuiteDir) { Remove-Item -Recurse -Force $SuiteDir }
@@ -258,6 +261,7 @@ Copy-Dist (Join-Path $RepoRoot "tools\dtl\frontend\dist") (Join-Path $SuiteDir "
 Copy-Dist (Join-Path $RepoRoot "tools\retest_reduction\frontend\dist") (Join-Path $SuiteDir "tools\retest_reduction\frontend\dist")
 Copy-Dist (Join-Path $RepoRoot "tools\ra_advisor\frontend\dist") (Join-Path $SuiteDir "tools\ra_advisor\frontend\dist")
 Copy-Dist (Join-Path $RepoRoot "tools\stil_prioritization\frontend\dist") (Join-Path $SuiteDir "tools\stil_prioritization\frontend\dist")
+Copy-Dist (Join-Path $RepoRoot "tools\load_board_configurator\frontend\dist") (Join-Path $SuiteDir "tools\load_board_configurator\frontend\dist")
 
 $yieldFe = Join-Path $RepoRoot "Yeild-Adivisor\Yeild-Adivisor-main\frontend"
 if (Test-Path (Join-Path $yieldFe "package.json")) {

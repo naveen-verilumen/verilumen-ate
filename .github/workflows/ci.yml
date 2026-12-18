@@ -106,6 +106,10 @@ jobs:
             dir: tools/stil_prioritization/frontend
             has_tsc: true
             has_test: true
+          - name: load_board_configurator
+            dir: tools/load_board_configurator/frontend
+            has_tsc: true
+            has_test: true
     defaults:
       run:
         working-directory: ${{ matrix.dir }}

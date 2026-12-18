@@ -25,7 +25,7 @@ _cleaned = False
 
 SUITE_LOGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".suite_logs")
 os.makedirs(SUITE_LOGS, exist_ok=True)
-SERVICE_PORTS = [3000, 8000, 8001, 8002, 8003, 8004, 8005, 8006, 8007, 8008, 8009]
+SERVICE_PORTS = [3000, 8000, 8001, 8002, 8003, 8004, 8005, 8006, 8007, 8008, 8009, 8010]
 
 
 def _npm_cmd() -> str:
@@ -204,6 +204,7 @@ def main():
     ate_frontend_dir = os.path.join(root, "tools", "ate_frontend")
     test_time_dir = os.path.join(root, "tools", "test_time_opt")
     stil_prio_dir = os.path.join(root, "tools", "stil_prioritization")
+    lbc_dir = os.path.join(root, "tools", "load_board_configurator")
 
     if unified:
         # Fresh clones don't track dist/ (gitignored); build any missing agent SPA once.
@@ -215,6 +216,7 @@ def main():
             (os.path.join(log_analyzer_dir, "frontend"), os.path.join(log_analyzer_dir, "frontend"), os.path.join(log_analyzer_dir, "frontend", "dist", "index.html"), "log_analyzer"),
             (os.path.join(ra_dir, "frontend"), os.path.join(ra_dir, "frontend"), os.path.join(ra_dir, "frontend", "dist", "index.html"), "ra_advisor"),
             (os.path.join(stil_prio_dir, "frontend"), os.path.join(stil_prio_dir, "frontend"), os.path.join(stil_prio_dir, "frontend", "dist", "index.html"), "stil_prioritization"),
+            (os.path.join(lbc_dir, "frontend"), os.path.join(lbc_dir, "frontend"), os.path.join(lbc_dir, "frontend", "dist", "index.html"), "load_board_configurator"),
         ]
         for build_cwd, install_cwd, dist_index, label in spa_targets:
             if os.path.isdir(build_cwd) and not os.path.isfile(dist_index):
@@ -226,7 +228,7 @@ def main():
                 subprocess.run([npm, "run", "build"], cwd=build_cwd, check=False)
 
         print("\n[unified] Starting unified_backend on http://127.0.0.1:8000")
-        print("          (companions: :8001 :8002 :8003 :8004 :8005 :8006 :8007 :8008 :8009)")
+        print("          (companions: :8001 :8002 :8003 :8004 :8005 :8006 :8007 :8008 :8009 :8010)")
         try:
             _popen(
                 [
@@ -277,6 +279,7 @@ def main():
             f.write("NEXT_PUBLIC_KPI_LOG_ANALYZER_URL=http://127.0.0.1:8004\n")
             f.write("NEXT_PUBLIC_KPI_YIELD_URL=http://127.0.0.1:8003\n")
             f.write("NEXT_PUBLIC_KPI_STIL_PRIORITIZATION_URL=http://127.0.0.1:8009\n")
+            f.write("NEXT_PUBLIC_KPI_LOAD_BOARD_URL=http://127.0.0.1:8010\n")
             f.write("NEXT_PUBLIC_OFFLINE=1\n")
 
         if not unified:
@@ -429,8 +432,40 @@ def main():
                     )
                 except Exception as e:
                     print(f"Failed to start STIL File Prioritization Frontend: {e}")
+
+        if os.path.isdir(lbc_dir):
+            print("[15] Starting Load Board Configurator Backend on http://127.0.0.1:8010 ...")
+            try:
+                lbc_env = {
+                    **service_env,
+                    "LBC_PORT": "8010",
+                    "PYTHONPATH": lbc_dir + os.pathsep + os.path.join(root, "packages"),
+                }
+                _popen(
+                    [sys.executable, "-m", "uvicorn", "app.main:app",
+                     "--host", "127.0.0.1", "--port", "8010"],
+                    cwd=lbc_dir,
+                    env=lbc_env,
+                    name="load_board",
+                )
+            except Exception as e:
+                print(f"Failed to start Load Board Configurator Backend: {e}")
+
+            lbc_fe_dir = os.path.join(lbc_dir, "frontend")
+            if os.path.isdir(lbc_fe_dir):
+                print("[16] Starting Load Board Configurator React UI on http://127.0.0.1:5180 ...")
+                try:
+                    if not os.path.exists(os.path.join(lbc_fe_dir, "node_modules")):
+                        print("Installing node_modules for Load Board Configurator frontend...")
+                        subprocess.run([npm, "install"], cwd=lbc_fe_dir, check=False)
+                    _popen(
+                        [npm, "run", "dev", "--", "--port", "5180", "--host", "127.0.0.1"],
+                        cwd=lbc_fe_dir,
+                    )
+                except Exception as e:
+                    print(f"Failed to start Load Board Configurator Frontend: {e}")
     else:
-        print("[unified-ui] Skipping Vite :5173–5179 — agent SPAs served from FastAPI dist")
+        print("[unified-ui] Skipping Vite :5173–5180 — agent SPAs served from FastAPI dist")
 
     print("\nWarming up servers and checking ports...")
     wait_for_port(8000, timeout=30 if unified else 15)
@@ -445,6 +480,7 @@ def main():
         wait_for_port(8008, timeout=20)
         wait_for_port(8006, timeout=15)
         wait_for_port(8009, timeout=20)
+        wait_for_port(8010, timeout=20)
     else:
         wait_for_port(5174, timeout=15)
         wait_for_port(5175, timeout=15)
@@ -458,6 +494,8 @@ def main():
         wait_for_port(8006, timeout=15)
         wait_for_port(8009, timeout=20)
         wait_for_port(5179, timeout=15)
+        wait_for_port(8010, timeout=20)
+        wait_for_port(5180, timeout=15)
 
     print("\nOpening the central dashboard (agents open in-app from KPI cards):")
     print("  -> http://127.0.0.1:3000")

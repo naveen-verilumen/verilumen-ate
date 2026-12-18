@@ -16,5 +16,7 @@ Internal monorepo for the Verilumen Semiconductor ATE Intelligence platform.
   - `tools/ra_advisor/` — RA Advisor
   - `tools/shmoo_ml/` — M-BIST Shmoo ML Optimization
   - `still/still/` — STIL Test Setup Optimizer
+  - `tools/stil_prioritization/` — STIL File Prioritization
   - `tools/test_time_opt/` — Test Time & Vector Memory Optimization
+  - `tools/load_board_configurator/` — V93000 Load Board Configurator
 - **Desktop Packaging**: `desktop/` (Electron + NSIS release pipeline)

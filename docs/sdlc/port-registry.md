@@ -10,7 +10,7 @@ Any PR adding a new service or port **must** register it here and update [`run_s
 
 | Port | Service | Framework / Entrypoint | Health Endpoint | Bind Default | Notes |
 |------|---------|------------------------|-----------------|--------------|-------|
-| **3000** | Central ATE Dashboard UI | Next.js (`tools/ate_frontend`) | `/` | `127.0.0.1` | Main shell embedding all 9 agents + native TTO view |
+| **3000** | Central ATE Dashboard UI | Next.js (`tools/ate_frontend`) | `/` | `127.0.0.1` | Main shell embedding all 9 agents + native TTO & Load Board views |
 | **8000** | Unified Hub & DB Backend | FastAPI (`unified_backend.py` / `ate_backend.py`) | `/health`, `/api/unified/status` | `127.0.0.1` | Owns `verilumen_ate.db`, WebSockets, Copilot & MCP supervisor |
 | **8001** | Dynamic Test Limits (DTL) | FastAPI (`tools/dtl`) | `/api/v1/health` | `127.0.0.1` | Serves built DTL Vite SPA (`/three-month`) |
 | **8002** | Retest Reduction AI | FastAPI (`tools/retest_reduction`) | `/health` | `127.0.0.1` | Serves built Retest Vite SPA |
@@ -21,6 +21,7 @@ Any PR adding a new service or port **must** register it here and update [`run_s
 | **8007** | STIL Test-Setup Optimizer | FastAPI (`still/still/dashboard/server.py`) | `/health` | `127.0.0.1` | Serves `/vl-ui/` tokens & offline fonts |
 | **8008** | Test Time & Vector Memory Opt | FastAPI (`tools/test_time_opt/server/app.py`) | `/api/health` | `127.0.0.1` | Serves built Vector Memory Vite SPA (`client/dist`) |
 | **8009** | STIL File Prioritization | FastAPI (`tools/stil_prioritization/src/dashboard_api/app.py`) | `/health` | `127.0.0.1` | Serves built STIL Prioritization Vite SPA (`frontend/dist`) |
+| **8010** | Load Board Configurator | FastAPI (`tools/load_board_configurator/app/main.py`) | `/health` | `127.0.0.1` | Serves built Load Board Configurator Vite SPA (`frontend/dist`) |
 
 ---
 
@@ -37,6 +38,7 @@ Only started when running standalone hot-reload Vite dev servers during UI devel
 | **5177** | Adaptive Log Analyzer (`log analyzer/.../frontend`) | Hot-reload dev server |
 | **5178** *(reserved)* | RA Advisor (`tools/ra_advisor/frontend`) | Use `--port 5178` if running Vite HMR standalone |
 | **5179** *(reserved)* | STIL File Prioritization (`tools/stil_prioritization/frontend`) | Hot-reload dev server (`vite.config.ts` port `5179`) |
+| **5180** *(reserved)* | Load Board Configurator (`tools/load_board_configurator/frontend`) | Hot-reload dev server (`vite.config.ts` port `5180`) |
 | **3001** | Legacy Express bridge (`tools/retest_reduction/server/index.js`) | Optional Retest Express proxy; binds `127.0.0.1` |
 
 ---
