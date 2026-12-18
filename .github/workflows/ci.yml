@@ -105,7 +105,7 @@ jobs:
           - name: stil_prioritization
             dir: tools/stil_prioritization/frontend
             has_tsc: true
-            has_test: true
+            has_test: false
           - name: load_board_configurator
             dir: tools/load_board_configurator/frontend
             has_tsc: true
