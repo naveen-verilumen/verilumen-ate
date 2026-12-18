@@ -10,6 +10,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [1.1.6] - 2026-12-18
+
+### Fixed
+- **Differential `.blockmap` Auto-Updates & Single-Release Publishing**:
+  - Passed `--publish never` in `desktop/scripts/build-windows.ps1` and removed `GITHUB_TOKEN` from the `Build Windows Installer & Update Artifacts` step in `.github/workflows/release.yml` so `electron-builder` no longer races with `softprops/action-gh-release@v2` to create duplicate GitHub releases that left `.exe.blockmap` 404ing.
+  - Added `actions/cache` for `C:\vlb\rt` and `C:\vlb\stage\python` in `.github/workflows/release.yml` (`VL_REUSE_PYTHON=1`) to speed up tag builds and preserve identical Python blocks across differential updates.
+
+---
+
 ## [1.1.5] - 2026-12-18
 
 ### Added

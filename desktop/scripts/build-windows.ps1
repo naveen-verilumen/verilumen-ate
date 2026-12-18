@@ -370,7 +370,7 @@ Write-Host "==> electron-builder NSIS (output: $OutDir)"
 Push-Location $DesktopRoot
 try {
   Invoke-Native "electron-builder" {
-    npx electron-builder --config electron-builder.yml --config.directories.output=$OutDir
+    npx electron-builder --config electron-builder.yml --config.directories.output=$OutDir --publish never
   }
 } finally {
   Pop-Location
