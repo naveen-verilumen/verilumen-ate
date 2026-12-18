@@ -33,9 +33,9 @@ This document complements [`.github/CODEOWNERS`](../../.github/CODEOWNERS) and d
 | Adaptive Scan Log Analyzer | `log analyzer/log analyzer/adaptive_scan_agent/` | Log Analyzer Owner + DevOps (`app.py`, `vite.config.ts`) |
 | M-BIST Shmoo ML | `tools/shmoo_ml/` | Shmoo Owner |
 | STIL Test-Setup Optimizer | `still/still/` | STIL Owner |
-| STIL File Prioritization | `tools/stil_prioritization/` | STIL Prioritization Owner + DevOps (deps/CI) |
+| STIL File Prioritization | `tools/stil_prioritization/` | `@keerthan186` + DevOps (deps/CI) |
 | Test Time & Vector Memory Opt | `tools/test_time_opt/` | TTO Owner |
-| V93000 Load Board Configurator | `tools/load_board_configurator/` | Load Board Owner + DevOps (deps/CI) |
+| V93000 Load Board Configurator | `tools/load_board_configurator/` | `@manasajhr` + DevOps (deps/CI) |
 
 ---
 

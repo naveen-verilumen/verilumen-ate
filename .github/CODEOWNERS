@@ -31,8 +31,8 @@
 /tools/test_time_opt/                 @naveen-verilumen
 /tools/dtl/                           @naveen-verilumen
 /tools/ra_advisor/                    @naveen-verilumen
-/tools/stil_prioritization/           @naveen-verilumen
-/tools/load_board_configurator/       @naveen-verilumen
+/tools/stil_prioritization/           @keerthan186
+/tools/load_board_configurator/       @manasajhr
 /log\ analyzer/                       @naveen-verilumen
 # DevOps must co-review suite SPA/CSP integration in Log Analyzer
 /log\ analyzer/log\ analyzer/adaptive_scan_agent/src/api/app.py @naveen-verilumen
