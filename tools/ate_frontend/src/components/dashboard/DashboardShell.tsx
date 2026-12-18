@@ -7,15 +7,8 @@ import { LiveStatusIndicator } from "@/components/common/LiveStatusIndicator";
 import { LoadingState } from "@/components/common/LoadingState";
 import { VerilumenBrand } from "@/components/branding/VerilumenBrand";
 import { SessionControl } from "@/components/auth/SessionControl";
-import { EnterpriseControls } from "@/components/dashboard/EnterpriseControls";
-import { TestFloorEventLog } from "@/components/events/TestFloorEventLog";
 import { HeaderStats } from "@/components/kpi/HeaderStats";
-import { OptimizationKpiGrid } from "@/components/kpi/OptimizationKpiGrid";
-import { DynamicTestLimits } from "@/components/limits/DynamicTestLimits";
-import { PredictiveMaintenanceCard } from "@/components/maintenance/PredictiveMaintenanceCard";
 import { UploadControl } from "@/components/uploads/UploadControl";
-import { WaferMap } from "@/components/wafer/WaferMap";
-import { YieldSummary } from "@/components/wafer/YieldSummary";
 import { AICopilotDrawer } from "@/components/mcp/AICopilotDrawer";
 import { MultiAgentTelemetryCockpit } from "@/components/dashboard/MultiAgentTelemetryCockpit";
 import { TestTimeAnalyticsView } from "@/components/testtime/TestTimeAnalyticsView";
@@ -26,7 +19,6 @@ import {
   Zap,
   Menu,
   X,
-  LayoutDashboard,
   Clock,
   Timer,
   Sliders,
@@ -35,6 +27,8 @@ import {
   TrendingUp,
   Search,
   Cpu,
+  ListOrdered,
+  CircuitBoard,
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useDashboardData } from "@/hooks/useDashboardData";
@@ -44,18 +38,19 @@ import { useOpsStore } from "@/stores/opsStore";
 import versionData from "@/version.json";
 
 type TabType =
-  | "overview"
   | "test_time_window"
+  | "load_board"
   | "dtl"
   | "log_analyzer"
   | "shmoo"
   | "ra_advisor"
   | "retest"
+  | "stil_prioritization"
   | "stil"
   | "test_time"
   | "yield";
 
-// Strictly Alphabetical Order: DTL -> Log Analyzer -> M-BIST Shmoo -> RA Advisor -> Retest AI -> STIL Setup -> Vector Memory -> Yield Advisor
+// Strictly Alphabetical Order: DTL -> Log Analyzer -> M-BIST Shmoo -> RA Advisor -> Retest AI -> STIL Prioritization -> STIL Setup -> Vector Memory -> Yield Advisor
 const AGENTS = [
   {
     id: "dtl" as const,
@@ -83,6 +78,11 @@ const AGENTS = [
     icon: RotateCcw,
   },
   {
+    id: "stil_prioritization" as const,
+    name: "STIL Prioritization",
+    icon: ListOrdered,
+  },
+  {
     id: "stil" as const,
     name: "STIL Setup",
     icon: FileCode,
@@ -103,7 +103,7 @@ export function DashboardShell() {
   const { summary, isLoading, isError, refetch } = useDashboardData();
   const selectedWaferId = useOpsStore((s) => s.waferId);
   const hydrateFromSummary = useOpsStore((s) => s.hydrateFromSummary);
-  const [activeTab, setActiveTab] = useState<TabType>("overview");
+  const [activeTab, setActiveTab] = useState<TabType>("test_time_window");
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isCockpitOpen, setIsCockpitOpen] = useState(false);
   const [displayVersion, setDisplayVersion] = useState(versionData.version);
@@ -219,29 +219,8 @@ export function DashboardShell() {
 
             {/* Navigation List */}
             <div className="flex-1 overflow-y-auto p-4 space-y-5 custom-scrollbar">
-              {/* SYSTEM OVERVIEW & TEST TIME (Placed above and separate from autonomous agents) */}
+              {/* MAIN TOOLS (Separate from Autonomous ATE Agents) */}
               <div className="space-y-1.5">
-                <button
-                  onClick={() => {
-                    setActiveTab("overview");
-                    setIsSidebarOpen(false);
-                  }}
-                  className={`flex items-center justify-between w-full rounded-xl px-4 py-3.5 text-left transition-all ${
-                    activeTab === "overview"
-                      ? "bg-[rgba(107,193,242,0.12)] border border-[rgba(107,193,242,0.3)] text-white shadow-sm"
-                      : "text-slate-200 hover:bg-white/[0.04] hover:text-white border border-transparent"
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <LayoutDashboard className="h-4 w-4 text-[var(--cyan,#6bc1f2)]" />
-                    <span className="text-sm font-semibold">Overview</span>
-                  </div>
-                  {activeTab === "overview" && (
-                    <span className="h-2 w-2 rounded-full bg-[var(--cyan,#6bc1f2)]" />
-                  )}
-                </button>
-
-                {/* TEST TIME TAB (Placed below Overview, not with agents section) */}
                 <button
                   onClick={() => {
                     setActiveTab("test_time_window");
@@ -256,13 +235,38 @@ export function DashboardShell() {
                   <div className="flex items-center gap-3">
                     <Timer className="h-4 w-4 text-[var(--cyan,#6bc1f2)]" />
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-semibold">Test time</span>
+                      <span className="text-sm font-semibold">Test Time</span>
                       <span className="rounded bg-sky-500/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-sky-300 border border-sky-500/30">
                         TTO
                       </span>
                     </div>
                   </div>
                   {activeTab === "test_time_window" && (
+                    <span className="h-2 w-2 rounded-full bg-[var(--cyan,#6bc1f2)]" />
+                  )}
+                </button>
+
+                <button
+                  onClick={() => {
+                    setActiveTab("load_board");
+                    setIsSidebarOpen(false);
+                  }}
+                  className={`flex items-center justify-between w-full rounded-xl px-4 py-3.5 text-left transition-all ${
+                    activeTab === "load_board"
+                      ? "bg-[rgba(107,193,242,0.12)] border border-[rgba(107,193,242,0.3)] text-white shadow-sm"
+                      : "text-slate-200 hover:bg-white/[0.04] hover:text-white border border-transparent"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <CircuitBoard className="h-4 w-4 text-[var(--cyan,#6bc1f2)]" />
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-semibold">Load Board Configurator</span>
+                      <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300 border border-emerald-500/30">
+                        LBC
+                      </span>
+                    </div>
+                  </div>
+                  {activeTab === "load_board" && (
                     <span className="h-2 w-2 rounded-full bg-[var(--cyan,#6bc1f2)]" />
                   )}
                 </button>
@@ -336,18 +340,8 @@ export function DashboardShell() {
             <span>Agents</span>
           </button>
 
-          {/* Direct System View Switcher: Overview <-> Test Time Window */}
+          {/* Standalone Navigation Buttons (Separate from Autonomous ATE Agents) */}
           <div className="flex items-center gap-1 rounded-lg border border-[var(--line,#1a2433)] bg-[var(--panel-2,#08101a)] p-1">
-            <button
-              onClick={() => setActiveTab("overview")}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-all ${
-                activeTab === "overview"
-                  ? "bg-sky-500/15 text-white border border-sky-500/30 shadow-xs"
-                  : "text-slate-400 hover:text-slate-200"
-              }`}
-            >
-              Overview
-            </button>
             <button
               onClick={() => setActiveTab("test_time_window")}
               className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-all flex items-center gap-1.5 ${
@@ -360,6 +354,20 @@ export function DashboardShell() {
               <span>Test Time</span>
               <span className="rounded bg-sky-500/20 px-1 py-0.2 font-mono text-[9px] font-bold text-sky-300">
                 TTO
+              </span>
+            </button>
+            <button
+              onClick={() => setActiveTab("load_board")}
+              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-all flex items-center gap-1.5 ${
+                activeTab === "load_board"
+                  ? "bg-sky-500/15 text-white border border-sky-500/30 shadow-xs"
+                  : "text-slate-400 hover:text-slate-200"
+              }`}
+            >
+              <CircuitBoard className="h-3.5 w-3.5 text-emerald-300" />
+              <span>Load Board</span>
+              <span className="rounded bg-emerald-500/15 px-1 py-0.2 font-mono text-[9px] font-bold text-emerald-300">
+                LBC
               </span>
             </button>
           </div>
@@ -384,37 +392,9 @@ export function DashboardShell() {
       </header>
 
       {/* ─────────────────────────────────────────────────────────────────────────────
-          ACTIVE CONTENT AREA: OVERVIEW OR EMBEDDED AGENT
+          ACTIVE CONTENT AREA: TEST TIME HOMEPAGE OR EMBEDDED AGENT
           ───────────────────────────────────────────────────────────────────────────── */}
-      {activeTab === "overview" ? (
-        <>
-          <div className="vl-section-enter vl-section-enter-delay-1 mb-3">
-            <EnterpriseControls />
-          </div>
-
-          <section
-            id="live-wafer-map"
-            className="vl-surface-deep vl-section-enter vl-section-enter-delay-2 mb-[30px] grid grid-cols-1 gap-[26px] p-6 md:grid-cols-[340px_1fr]"
-          >
-            <WaferMap waferId={wafer?.wafer_id ?? null} />
-            <YieldSummary wafer={wafer} />
-          </section>
-
-          <div id="optimization-parameters" className="vl-section-title mb-3 scroll-mt-6 vl-section-enter vl-section-enter-delay-3">
-            Optimization Parameters
-          </div>
-          <div className="vl-section-enter vl-section-enter-delay-3">
-            <OptimizationKpiGrid>
-              <PredictiveMaintenanceCard />
-              <DynamicTestLimits data={summary?.test_limits ?? null} />
-            </OptimizationKpiGrid>
-          </div>
-
-          <div className="mt-1 vl-section-enter vl-section-enter-delay-4">
-            <TestFloorEventLog />
-          </div>
-        </>
-      ) : activeTab === "test_time_window" ? (
+      {activeTab === "test_time_window" ? (
         <TestTimeAnalyticsView />
       ) : (
         <div className="vl-surface-deep relative flex flex-col overflow-hidden rounded-xl border border-[var(--line)] p-5 shadow-2xl">
@@ -422,11 +402,13 @@ export function DashboardShell() {
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-3.5">
             <div className="flex items-center gap-3">
               <span className="text-base font-bold tracking-wide text-white">
+                {activeTab === "load_board" && "V93000 Load Board Configurator"}
                 {activeTab === "dtl" && "Dynamic Test Limits (DTL) Recommendation Engine"}
                 {activeTab === "log_analyzer" && "Log Analyzer (Adaptive Scan Pattern Recommendation Agent)"}
                 {activeTab === "shmoo" && "M-BIST Shmoo Margin Optimization Engine"}
                 {activeTab === "ra_advisor" && "RA Advisor — Memory Built-in Self-Repair (BISR / BIRA)"}
                 {activeTab === "retest" && "AI Retest-Benefit Prediction Intelligence"}
+                {activeTab === "stil_prioritization" && "STIL File Prioritization — Historical Defect Ranking"}
                 {activeTab === "stil" && "STIL Test Setup & CUDA GBC Optimization Dashboard"}
                 {activeTab === "test_time" && "Vector Memory & Test Time Optimization (LSTM Compressor)"}
                 {activeTab === "yield" && "Yield Improvement Advisor (FPY & Pareto Recovery Engine)"}
@@ -438,6 +420,16 @@ export function DashboardShell() {
 
             {/* ONE-CLICK AI ACTIONS */}
             <div className="flex items-center gap-2 flex-wrap">
+              {activeTab === "load_board" && (
+                <button
+                  onClick={() => triggerCopilot("Summarize V93000 load board slot utilization, pin compatibility, and multi-site risks")}
+                  className="flex items-center gap-1.5 rounded-lg border border-[var(--line-bright,#2c3a50)] bg-white/[0.05] px-3.5 py-1.5 text-xs font-semibold text-slate-200 hover:bg-white/[0.09] transition-colors"
+                >
+                  <Sparkles className="h-3.5 w-3.5 text-emerald-300" />
+                  Analyze Load Board Plan
+                </button>
+              )}
+
               {activeTab === "dtl" && (
                 <button
                   onClick={() => triggerCopilot("Explain recommended tight/relax test limits and Cpk capability")}
@@ -524,6 +516,18 @@ export function DashboardShell() {
                 </>
               )}
 
+              {activeTab === "stil_prioritization" && (
+                <>
+                  <button
+                    onClick={() => triggerCopilot("Summarize top defect-prioritized STIL files and transition vs stuck-at failure rates")}
+                    className="flex items-center gap-1.5 rounded-lg border border-[var(--line-bright,#2c3a50)] bg-white/[0.05] px-3.5 py-1.5 text-xs font-semibold text-slate-200 hover:bg-white/[0.09] transition-colors"
+                  >
+                    <Sparkles className="h-3.5 w-3.5 text-sky-300" />
+                    Summarize STIL Priorities
+                  </button>
+                </>
+              )}
+
               {activeTab === "stil" && (
                 <>
                   <button
@@ -573,24 +577,20 @@ export function DashboardShell() {
               )}
 
               <button
-                onClick={() => setActiveTab("overview")}
-                className="rounded-lg border border-[var(--line)] bg-[rgba(255,255,255,0.06)] px-3.5 py-1.5 text-xs font-semibold text-[var(--cyan)] transition-colors hover:bg-[rgba(107,193,242,0.15)] ml-2"
-              >
-                ← Overview
-              </button>
-              <button
                 onClick={() => setActiveTab("test_time_window")}
-                className="rounded-lg border border-sky-800/50 bg-sky-950/40 px-3.5 py-1.5 text-xs font-semibold text-sky-300 transition-colors hover:bg-sky-900/50 ml-1.5 flex items-center gap-1.5"
+                className="rounded-lg border border-sky-800/50 bg-sky-950/40 px-3.5 py-1.5 text-xs font-semibold text-sky-300 transition-colors hover:bg-sky-900/50 ml-2 flex items-center gap-1.5"
               >
                 <Timer className="h-3 w-3 text-[var(--cyan,#6bc1f2)]" />
-                <span>Test Time (TTO)</span>
+                <span>← Test Time (TTO)</span>
               </button>
             </div>
           </div>
 
           <iframe
             src={
-              activeTab === "dtl"
+              activeTab === "load_board"
+                ? AGENT_EMBED_URLS.load_board
+                : activeTab === "dtl"
                 ? AGENT_EMBED_URLS.dtl
                 : activeTab === "log_analyzer"
                 ? AGENT_EMBED_URLS.log_analyzer
@@ -600,6 +600,8 @@ export function DashboardShell() {
                 ? AGENT_EMBED_URLS.ra_advisor
                 : activeTab === "retest"
                 ? AGENT_EMBED_URLS.retest
+                : activeTab === "stil_prioritization"
+                ? AGENT_EMBED_URLS.stil_prioritization
                 : activeTab === "stil"
                 ? AGENT_EMBED_URLS.stil
                 : activeTab === "test_time"

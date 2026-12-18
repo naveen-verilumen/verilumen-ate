@@ -131,6 +131,10 @@ _DEFAULT_CORS_ORIGINS = [
     "http://localhost:5176",
     "http://127.0.0.1:5177",
     "http://localhost:5177",
+    "http://127.0.0.1:5179",
+    "http://localhost:5179",
+    "http://127.0.0.1:5180",
+    "http://localhost:5180",
     "http://127.0.0.1:8000",
     "http://localhost:8000",
     "http://127.0.0.1:8001",
@@ -149,6 +153,10 @@ _DEFAULT_CORS_ORIGINS = [
     "http://localhost:8007",
     "http://127.0.0.1:8008",
     "http://localhost:8008",
+    "http://127.0.0.1:8009",
+    "http://localhost:8009",
+    "http://127.0.0.1:8010",
+    "http://localhost:8010",
     "app://.",
 ]
 _EXTRA_CORS_ORIGINS = [
@@ -687,6 +695,8 @@ STIL_URL = "http://127.0.0.1:8007"
 YIELD_URL = "http://127.0.0.1:8003"
 LOG_ANALYZER_URL = "http://127.0.0.1:8004"
 RA_ADVISOR_URL = "http://127.0.0.1:8005"
+STIL_PRIORITIZATION_URL = "http://127.0.0.1:8009"
+LOAD_BOARD_URL = "http://127.0.0.1:8010"
 
 import time as _time
 _MCP_HTTP_CLIENT: Optional[httpx.AsyncClient] = None
@@ -773,7 +783,7 @@ MCP_REGISTERED_TOOLS = [
 
 @app.get("/api/mcp/status")
 async def get_mcp_status(refresh: bool = False):
-    """Live (TTL-cached) status of all 8 microservices and 9 consolidated MCP tools."""
+    """Live (TTL-cached) status of all 9 ATE microservices and 9 consolidated MCP tools."""
     now = _time.monotonic()
     if (
         not refresh
@@ -782,11 +792,12 @@ async def get_mcp_status(refresh: bool = False):
     ):
         cached_services = _MCP_STATUS_CACHE["services"]
         online_count = sum(1 for v in cached_services.values() if v.get("online"))
+        total_count = len(cached_services)
         return {
             "status": "connected" if online_count > 0 else "offline",
-            "all_online": online_count == 8,
+            "all_online": online_count == total_count,
             "online_services_count": online_count,
-            "total_services_count": 8,
+            "total_services_count": total_count,
             "tools_count": len(MCP_REGISTERED_TOOLS),
             "cached": True,
             "services": cached_services,
@@ -803,7 +814,7 @@ async def get_mcp_status(refresh: bool = False):
             return False
 
     # Prefer /api/health (or /health) — never /api/index (HTML) for liveness.
-    shmoo_ok, tt_ok, dtl_ok, retest_ok, stil_ok, yield_ok, log_ok, ra_ok = await asyncio.gather(
+    shmoo_ok, tt_ok, dtl_ok, retest_ok, stil_ok, yield_ok, log_ok, ra_ok, stil_prio_ok, lbc_ok = await asyncio.gather(
         check(SHMOO_URL, "/api/health"),
         check(TEST_TIME_URL, "/api/health"),
         check(DTL_URL, "/api/v1/health"),
@@ -812,27 +823,32 @@ async def get_mcp_status(refresh: bool = False):
         check(YIELD_URL, "/api/health"),
         check(LOG_ANALYZER_URL, "/api/health"),
         check(RA_ADVISOR_URL, "/health"),
+        check(STIL_PRIORITIZATION_URL, "/health"),
+        check(LOAD_BOARD_URL, "/health"),
     )
 
     services_payload = {
         "dtl": {"name": "Dynamic Test Limits", "port": 8001, "online": dtl_ok},
+        "load_board": {"name": "Load Board Configurator", "port": 8010, "online": lbc_ok},
         "log_analyzer": {"name": "Log Analyzer", "port": 8004, "online": log_ok},
         "ra_advisor": {"name": "RA Advisor (BISR/BIRA)", "port": 8005, "online": ra_ok},
         "retest": {"name": "Retest Reduction AI", "port": 8002, "online": retest_ok},
         "shmoo": {"name": "Shmoo ML", "port": 8006, "online": shmoo_ok},
         "stil": {"name": "STIL Test Setup", "port": 8007, "online": stil_ok},
+        "stil_prioritization": {"name": "STIL Prioritization", "port": 8009, "online": stil_prio_ok},
         "test_time": {"name": "Vector Memory Opt", "port": 8008, "online": tt_ok},
         "yield_advisor": {"name": "Yield Improvement Advisor", "port": 8003, "online": yield_ok},
     }
     _MCP_STATUS_CACHE["ts"] = now
     _MCP_STATUS_CACHE["services"] = services_payload
     online_count = sum(1 for v in services_payload.values() if v["online"])
+    total_count = len(services_payload)
 
     return {
         "status": "connected" if online_count > 0 else "offline",
-        "all_online": online_count == 8,
+        "all_online": online_count == total_count,
         "online_services_count": online_count,
-        "total_services_count": 8,
+        "total_services_count": total_count,
         "tools_count": len(MCP_REGISTERED_TOOLS),
         "cached": False,
         "services": services_payload,

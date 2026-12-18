@@ -25,7 +25,7 @@ export function MCPStatusBadge({ onOpenChatWithQuery }: MCPStatusBadgeProps) {
   const [tools, setTools] = useState<MCPTool[]>(DEFAULT_TOOLS);
   const [isOnline, setIsOnline] = useState(true);
   const [activeCount, setActiveCount] = useState(9);
-  const [activeAgents, setActiveAgents] = useState(8);
+  const [activeAgents, setActiveAgents] = useState(10);
 
   useEffect(() => {
     let mounted = true;
@@ -40,7 +40,7 @@ export function MCPStatusBadge({ onOpenChatWithQuery }: MCPStatusBadgeProps) {
           setIsOnline(true);
           setActiveCount(data.tools_count ?? 9);
           // Count total configured agents from services object
-          const agentCount = data.total_services_count ?? Object.keys(data.services ?? {}).length ?? 8;
+          const agentCount = data.total_services_count ?? Object.keys(data.services ?? {}).length ?? 10;
           setActiveAgents(agentCount);
           if (data.tools && data.tools.length > 0) {
             setTools(data.tools);
@@ -51,7 +51,7 @@ export function MCPStatusBadge({ onOpenChatWithQuery }: MCPStatusBadgeProps) {
         if (mounted) {
           setIsOnline(false);
           setActiveCount(9);
-          setActiveAgents(8);
+          setActiveAgents(10);
         }
       }
     };

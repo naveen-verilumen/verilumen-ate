@@ -10,6 +10,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [1.1.5] - 2026-12-18
+
+### Added
+- **STIL Prioritizer Updated & Integrated (`:8009`)**:
+  - Wired `tools/stil_prioritization` into `unified_backend.py`, `run_suite.py`, `docs/sdlc/port-registry.md`, `tools/ate_frontend/ate_backend.py`, `tools/ate_frontend/src/lib/agentEmbedUrls.ts`, `DashboardShell.tsx` (alphabetical entry in the **Agents** navigation drawer), `scripts/pre_push_check.py`, `.github/workflows/ci.yml`, and Windows desktop packaging (`desktop/electron/main.js`, `desktop/supervisor.py`, `desktop/scripts/build-windows.ps1`).
+- **V93000 Load Board Configurator Integrated (`:8010`)**:
+  - Merged `tools/load_board_configurator` and wired it into `unified_backend.py`, `run_suite.py`, `docs/sdlc/port-registry.md`, `tools/ate_frontend/ate_backend.py`, `agentEmbedUrls.ts`, `scripts/pre_push_check.py`, `.github/workflows/ci.yml`, and Windows desktop packaging.
+  - Added **Load Board Configurator (`LBC`)** separately in the top navigation bar and standalone drawer section (separate from `Autonomous ATE Agents`).
+- **Registry & Governance**:
+  - Updated `docs/sdlc/port-registry.md` (`:8009`, `:8010`, `:5179`, `:5180`), `.github/CODEOWNERS`, `docs/sdlc/ownership.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `INSTALL.md`, and `README.md`.
+
+### Changed
+- **Homepage Updated**:
+  - Removed the Overview window and all Overview navigation controls from `tools/ate_frontend/src/components/dashboard/DashboardShell.tsx`.
+  - Set **Test Time Optimization (`TTO`)** (`TestTimeAnalyticsView`) as the main homepage on initial launch and updated agent back-navigation to `← Test Time (TTO)`.
+
+---
+
 ## [1.1.4] - 2026-12-09
 
 ### Added

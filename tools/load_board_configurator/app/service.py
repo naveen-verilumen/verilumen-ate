@@ -247,13 +247,19 @@ def build_report_file(run_id):
 
 
 def try_mount_spa(app):
-    """M9.5. NOT TESTED: I have not seen packages/verilumen_spa/mount.py. Read it and fix the call before use."""
+    """Mount built Vite SPA (`frontend/dist`) onto FastAPI without shadowing /api routes."""
     if not os.path.isdir(config.FRONTEND_DIST):
         return False
     try:
-        from packages.verilumen_spa.mount import mount_spa
-        mount_spa(app, config.FRONTEND_DIST)
-        return True
+        import sys
+        from pathlib import Path
+
+        packages_dir = Path(__file__).resolve().parents[3] / "packages"
+        if packages_dir.is_dir() and str(packages_dir) not in sys.path:
+            sys.path.insert(0, str(packages_dir))
+        from verilumen_spa.mount import mount_spa
+
+        return mount_spa(app, config.FRONTEND_DIST)
     except Exception as e:                              # noqa: BLE001
-        print("SPA not mounted:", type(e).__name__)
+        print("SPA not mounted:", type(e).__name__, e)
         return False

@@ -16,6 +16,8 @@ export const AGENT_EMBED_URLS = {
   ra_advisor: loop(8005),
   retest: loop(8002),
   stil: loop(8007),
+  stil_prioritization: loop(8009),
+  load_board: loop(8010),
   /** FastAPI serves the built client (and /api) on 8008 */
   test_time: loop(8008),
   yield: loop(8003),

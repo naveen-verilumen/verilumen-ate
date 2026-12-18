@@ -38,8 +38,12 @@ def _pattern_type_from_id(pattern_id: str) -> str:
 
 
 def create_app(dataset_root: Path | None = None) -> FastAPI:
-    root = dataset_root or Path("dataset")
+    default_dataset = Path(__file__).resolve().parents[2] / "dataset"
+    root = dataset_root or (default_dataset if default_dataset.is_dir() else Path("dataset"))
     app = FastAPI(title="STIL File Prioritization API", version="1.0.0")
+    extra_origins = [
+        o.strip() for o in os.getenv("VERILUMEN_CORS_ORIGINS", "").split(",") if o.strip()
+    ]
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[
@@ -47,6 +51,11 @@ def create_app(dataset_root: Path | None = None) -> FastAPI:
             "http://localhost:3000",
             "http://127.0.0.1:5173",
             "http://localhost:5173",
+            "http://127.0.0.1:5179",
+            "http://localhost:5179",
+            "http://127.0.0.1:8009",
+            "http://localhost:8009",
+            *extra_origins,
         ],
         allow_methods=["GET"],
         allow_headers=["*"],

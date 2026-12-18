@@ -102,6 +102,14 @@ jobs:
             dir: log analyzer/log analyzer/adaptive_scan_agent/frontend
             has_tsc: true
             has_test: false
+          - name: stil_prioritization
+            dir: tools/stil_prioritization/frontend
+            has_tsc: true
+            has_test: true
+          - name: load_board_configurator
+            dir: tools/load_board_configurator/frontend
+            has_tsc: true
+            has_test: true
     defaults:
       run:
         working-directory: ${{ matrix.dir }}
