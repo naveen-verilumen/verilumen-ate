@@ -89,6 +89,45 @@ class CopilotTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(data["mode"], "llm")
             self.assertEqual(infer.call_args.args[1]["wafer"]["tested_dies"], 17)
 
+    async def test_local_probe_and_reconnect(self):
+        with patch.object(router, "_connect_ollama", AsyncMock(return_value={"online": True, "models": []})):
+            status = (await self.client.get("/api/mcp/local-model")).json()
+            self.assertFalse(status["ready"])
+        ok = {"online": True, "installed": True}
+        answer = {"answer": "Dynamic test limits", "sources": ["guide"]}
+        mock = httpx.Response(200, request=httpx.Request("POST", router.OLLAMA_URL),
+                              json={"message": {"content": router.json.dumps(answer)}})
+        with patch.object(router, "local_model_status", AsyncMock(return_value=ok)), \
+             patch.object(httpx.AsyncClient, "post", AsyncMock(side_effect=[httpx.ConnectError("lost"), mock])) as post:
+            result = await router._infer("Explain DTL", {"guide": ["Dynamic test limits"]})
+            self.assertEqual(result, answer)
+            self.assertEqual(post.await_count, 2)
+            self.assertTrue(all(c.args[0].startswith(router.OLLAMA_URL) for c in post.await_args_list))
+
+    async def test_model_selection_and_no_fallback(self):
+        payload = {"query": "Explain DTL", "provider": "openai", "model": "gpt-4.1-mini"}
+        url = "/api/mcp/copilot"
+        headers = {"x-ate-model-key": "unit-test-only"}
+        self.assertEqual((await self.client.post(url, json=payload)).status_code, 422)
+        with patch.object(router, "_infer") as local, patch.object(router, "_infer_online") as online:
+            online.return_value = {"answer": "Dynamic test limits", "sources": ["guide"]}
+            response = await self.client.post(url, json=payload, headers=headers)
+            self.assertEqual(response.json()["engine_used"], "openai/gpt-4.1-mini")
+            self.assertNotIn("unit-test-only", response.text)
+            online.side_effect = httpx.ConnectError("unit-test-only")
+            response = await self.client.post(url, json=payload, headers=headers)
+            self.assertEqual(response.json()["mode"], "unavailable")
+            self.assertNotIn("unit-test-only", response.text)
+            local.assert_not_called()
+            online.reset_mock()
+            local.side_effect = ConnectionError("offline")
+            self.assertEqual((await self.ask("Explain DTL")).json()["mode"], "unavailable")
+            online.assert_not_called()
+
+    async def test_log_analyzer_routes(self):
+        for label, domain in [("Production", "stil_prioritization"), ("Engineering", "log_analyzer")]:
+            self.assertEqual(router.domains("Explain Log Analyzer - " + label), [domain])
+
     async def test_limits_and_expiry(self):
         window = hub._RequestWindow(1)
         with patch.object(hub._time, "monotonic", side_effect=[0, 59, 60]):

@@ -93,7 +93,7 @@ export default function App() {
   return (
     <div className="dashboard">
       <header className="topbar">
-        <div className="title">STIL File Prioritization</div>
+        <div className="title">Log Analyzer - Production</div>
         <div className="controls">
           <label className="control-group">
             Mode

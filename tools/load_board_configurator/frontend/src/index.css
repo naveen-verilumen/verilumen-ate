@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../../../../packages/verilumen_ui/light.css";
 /* TODO(repo): once confirmed, also add:  @import "@verilumen/ui/tailwind.css";  (not available to me when building this). */
 @theme {
   --color-bg: #05080e; --color-panel: #0c121b; --color-panel2: #08101a; --color-line: #1a2433;

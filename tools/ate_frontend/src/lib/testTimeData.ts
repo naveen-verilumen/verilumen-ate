@@ -1,3 +1,5 @@
+import type { AgentEmbedKey } from "./agentEmbedUrls";
+
 /**
  * Verilumen ATE Test Time Optimization & Analytics Engine
  * Grounded data model correlating all 8 autonomous ATE agents and hardware parameters
@@ -48,7 +50,7 @@ export interface TestBlockDefinition {
   /** Nominal saved ms at reference budget (0.05% / 50 ppm) matching reference artifact */
   nominalSavedMs: number;
   correlatedAgents: Array<{
-    id: string;
+    id: AgentEmbedKey;
     name: string;
     parameter: string;
   }>;
@@ -287,12 +289,12 @@ export const TEST_BLOCKS: TestBlockDefinition[] = [
     correlatedAgents: [
       {
         id: "test_time",
-        name: "Vector Memory (TTO)",
+        name: "Vector Memory",
         parameter: "LSTM Vector Compression & VRAM Depth",
       },
       {
         id: "log_analyzer",
-        name: "Log Analyzer",
+        name: "Log Analyzer - Engineering",
         parameter: "Adaptive Pattern Ranking & Early Abort",
       },
     ],
@@ -1366,7 +1368,7 @@ export const TEST_BLOCKS: TestBlockDefinition[] = [
       },
       {
         id: "retest",
-        name: "Retest AI",
+        name: "Retest Reduction",
         parameter: "Persistent Leakage Fail Suppression",
       },
     ],
@@ -1768,7 +1770,7 @@ export const ALL_EIGHT_AGENTS_CORRELATION: AgentCorrelationSummary[] = [
   },
   {
     agentId: "test_time",
-    name: "Vector Memory (TTO)",
+    name: "Vector Memory",
     acronym: "TTO",
     role: "LSTM STIL Scan Vector Compression & VRAM Optimizer",
     primaryParameters: ["Scan Vector Depth", "VRAM Buffer Usage (MB)", "LSTM State Transitions"],
@@ -1783,7 +1785,7 @@ export const ALL_EIGHT_AGENTS_CORRELATION: AgentCorrelationSummary[] = [
   },
   {
     agentId: "log_analyzer",
-    name: "Log Analyzer",
+    name: "Log Analyzer - Engineering",
     acronym: "LGA",
     role: "Adaptive Scan Pattern Recommendation & Early Fail Abort",
     primaryParameters: ["Pattern Failure Probability", "Compare Record Fault Coverage", "Stop-on-First-Fail"],
@@ -1813,7 +1815,7 @@ export const ALL_EIGHT_AGENTS_CORRELATION: AgentCorrelationSummary[] = [
   },
   {
     agentId: "retest",
-    name: "Retest AI Agent",
+    name: "Retest Reduction",
     acronym: "RTR",
     role: "XGBoost Retest-Benefit Prediction & Tester Recovery",
     primaryParameters: ["P(RETEST_BENEFICIAL)", "Threshold (0.30)", "Persistent vs Contact Fails"],

@@ -1,28 +1,19 @@
 "use client";
 
 import React, { useState } from "react";
-import {
-  Activity,
-  Zap,
-  Sparkles,
-  TrendingUp,
-  Sliders,
-  RotateCcw,
-  FileCode,
-  Search,
-  CheckCircle2,
-  AlertTriangle,
-  ArrowUpRight,
-  Maximize2,
-} from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
+import type { AgentEmbedKey } from "@/lib/agentEmbedUrls";
+import { suiteTools, toolKeys } from "@/lib/suiteTools";
 
 interface MultiAgentTelemetryCockpitProps {
+  onNavigate: (id: AgentEmbedKey | "test_time_window") => void;
   onInvestigate: (query: string) => void;
   activeWaferId?: string | null;
 }
 
 export function MultiAgentTelemetryCockpit({
   onInvestigate,
+  onNavigate,
   activeWaferId = "WFR-9082",
 }: MultiAgentTelemetryCockpitProps) {
   const [selectedDie, setSelectedDie] = useState<{ id: string; x: number; y: number; bin: string; code?: string } | null>({
@@ -92,76 +83,9 @@ export function MultiAgentTelemetryCockpit({
     { x: 105, y: 15, pass: false },
   ];
 
-  return (
-    <div className="flex flex-col gap-5 text-white">
-      {/* ─────────────────────────────────────────────────────────────────────────────
-          1. TOP OPERATIONAL STATUS BAR (Clean, Professional, No Port Numbers)
-          ───────────────────────────────────────────────────────────────────────────── */}
-      <div className="rounded-xl border border-[var(--line,#1a2433)] bg-[var(--panel,#0c121b)] p-5 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div>
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-base font-bold text-white tracking-wide">
-                  {activeWaferId ?? "WFR-9082"}
-                </span>
-                <span className="rounded bg-white/[0.05] border border-white/10 px-2.5 py-0.5 text-xs font-mono text-slate-300">
-                  LOT-2024-001 · 300mm
-                </span>
-                <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                  ATE RUNNING
-                </span>
-              </div>
-              <div className="flex items-center gap-6 text-xs text-slate-400 mt-1.5">
-                <span>First Pass Yield: <strong className="text-white font-mono text-sm">92.4%</strong></span>
-                <span>Final Yield: <strong className="text-emerald-400 font-mono text-sm">94.2%</strong></span>
-                <span>Tested: <strong className="text-slate-200 font-mono text-sm">180 / 180 dies</strong></span>
-              </div>
-            </div>
-          </div>
-
-          <button
-            onClick={() => onInvestigate("Audit current wafer across all models and summarize the findings")}
-            className="flex items-center gap-2 rounded-lg border border-[var(--line-bright,#2c3a50)] bg-white/[0.05] px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-white/[0.09] hover:text-white transition-colors"
-          >
-            <Sparkles className="h-4 w-4 text-cyan-300" />
-            <span>Full Wafer Audit</span>
-          </button>
-        </div>
-      </div>
-
-      {/* ─────────────────────────────────────────────────────────────────────────────
-          2. MULTI-AGENT TELEMETRY GRID (ARRANGED IN STRICT ALPHABETICAL ORDER)
-          1. Dynamic Limits (DTL)
-          2. Log Analyzer
-          3. M-BIST Shmoo
-          4. RA Advisor
-          5. Retest AI
-          6. STIL Setup
-          7. Vector Memory
-          8. Yield Advisor
-          ───────────────────────────────────────────────────────────────────────────── */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-        {/* ── 1. DYNAMIC LIMITS (DTL) ── */}
-        <div className="rounded-xl border border-[var(--line,#1a2433)] bg-[var(--panel,#0c121b)] p-5 shadow-sm hover:border-[var(--line-bright,#2c3a50)] transition-colors flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between border-b border-[var(--line,#1a2433)] pb-3 mb-3">
-              <div>
-                <h4 className="text-sm font-bold text-white tracking-wide">
-                  Dynamic Limits (DTL)
-                </h4>
-                <p className="text-xs text-slate-400 mt-0.5">Temporal GRU · 3-Month Drift Guardbands</p>
-              </div>
-              <button
-                onClick={() => onInvestigate("Recommend dynamic test limits for the current wafer lot")}
-                className="flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-[var(--line,#1a2433)] rounded-lg px-3 py-1.5 transition-colors"
-              >
-                <span>Ask AI</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
+  const telemetry: Partial<Record<AgentEmbedKey, React.ReactNode>> = {
+    dtl: (
+      <>
 
             {/* Dynamic Guardband Trend Comparison */}
             <div className="rounded-lg border border-[var(--line,#1a2433)] bg-[var(--panel-2,#08101a)] p-3.5 mb-3.5">
@@ -196,27 +120,10 @@ export function MultiAgentTelemetryCockpit({
                 <span className="font-mono text-sm font-bold text-white">0.00% Zero</span>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* ── 2. LOG ANALYZER ── */}
-        <div className="rounded-xl border border-[var(--line,#1a2433)] bg-[var(--panel,#0c121b)] p-5 shadow-sm hover:border-[var(--line-bright,#2c3a50)] transition-colors flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between border-b border-[var(--line,#1a2433)] pb-3 mb-3">
-              <div>
-                <h4 className="text-sm font-bold text-white tracking-wide">
-                  Log Analyzer
-                </h4>
-                <p className="text-xs text-slate-400 mt-0.5">Adaptive Scan Pattern Prior · Likelihood Diagnostics</p>
-              </div>
-              <button
-                onClick={() => onInvestigate("Audit scan pattern failure probabilities and adaptive log analyzer rankings")}
-                className="flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-[var(--line,#1a2433)] rounded-lg px-3 py-1.5 transition-colors"
-              >
-                <span>Ask AI</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
+      </>
+    ),
+    log_analyzer: (
+      <>
 
             {/* Pattern Prior Diagnostics */}
             <div className="rounded-lg border border-[var(--line,#1a2433)] bg-[var(--panel-2,#08101a)] p-3.5 mb-3.5">
@@ -251,27 +158,10 @@ export function MultiAgentTelemetryCockpit({
                 <span className="font-mono text-sm font-bold text-emerald-400">ML Adaptive</span>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* ── 3. M-BIST SHMOO ── */}
-        <div className="rounded-xl border border-[var(--line,#1a2433)] bg-[var(--panel,#0c121b)] p-5 shadow-sm hover:border-[var(--line-bright,#2c3a50)] transition-colors flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between border-b border-[var(--line,#1a2433)] pb-3 mb-3">
-              <div>
-                <h4 className="text-sm font-bold text-white tracking-wide">
-                  M-BIST Shmoo
-                </h4>
-                <p className="text-xs text-slate-400 mt-0.5">Operating Margin · Statistical Process Capability</p>
-              </div>
-              <button
-                onClick={() => onInvestigate("Explain the current Shmoo operating margin, speedpath boundary, and recommended Vdd/Freq")}
-                className="flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-[var(--line,#1a2433)] rounded-lg px-3 py-1.5 transition-colors"
-              >
-                <span>Ask AI</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
+      </>
+    ),
+    shmoo: (
+      <>
 
             {/* Interactive Visual Shmoo Plot Canvas */}
             <div className="relative rounded-lg border border-[var(--line,#1a2433)] bg-[var(--panel-2,#08101a)] p-3 mb-3.5">
@@ -328,27 +218,10 @@ export function MultiAgentTelemetryCockpit({
                 <span className="font-mono text-sm font-bold text-cyan-300">1.45 Capable</span>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* ── 4. RA ADVISOR (MEMORY BISR / BIRA) ── */}
-        <div className="rounded-xl border border-[var(--line,#1a2433)] bg-[var(--panel,#0c121b)] p-5 shadow-sm hover:border-[var(--line-bright,#2c3a50)] transition-colors flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between border-b border-[var(--line,#1a2433)] pb-3 mb-3">
-              <div>
-                <h4 className="text-sm font-bold text-white tracking-wide">
-                  RA Advisor
-                </h4>
-                <p className="text-xs text-slate-400 mt-0.5">Memory Built-in Self-Repair · Feasibility Safety Net</p>
-              </div>
-              <button
-                onClick={() => onInvestigate("How does RA Advisor solve memory repair using LightGBM and spare budget constraints?")}
-                className="flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-[var(--line,#1a2433)] rounded-lg px-3 py-1.5 transition-colors"
-              >
-                <span>Ask AI</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
+      </>
+    ),
+    ra_advisor: (
+      <>
 
             {/* Bitmap & Repair Strategy Preview */}
             <div className="rounded-lg border border-[var(--line,#1a2433)] bg-[var(--panel-2,#08101a)] p-3.5 mb-3.5">
@@ -383,27 +256,10 @@ export function MultiAgentTelemetryCockpit({
                 <span className="font-mono text-sm font-bold text-white">0.00% Zero</span>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* ── 5. RETEST AI ── */}
-        <div className="rounded-xl border border-[var(--line,#1a2433)] bg-[var(--panel,#0c121b)] p-5 shadow-sm hover:border-[var(--line-bright,#2c3a50)] transition-colors flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between border-b border-[var(--line,#1a2433)] pb-3 mb-3">
-              <div>
-                <h4 className="text-sm font-bold text-white tracking-wide">
-                  Retest AI
-                </h4>
-                <p className="text-xs text-slate-400 mt-0.5">Second-Pass Classifier · Recovery Attribution</p>
-              </div>
-              <button
-                onClick={() => onInvestigate("Why did the retest evaluation recommend SKIP? Show decision factors for fail bin 45")}
-                className="flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-[var(--line,#1a2433)] rounded-lg px-3 py-1.5 transition-colors"
-              >
-                <span>Ask AI</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
+      </>
+    ),
+    retest: (
+      <>
 
             {/* Decision Status */}
             <div className="rounded-lg border border-[var(--line,#1a2433)] bg-[var(--panel-2,#08101a)] p-3.5 mb-3.5">
@@ -446,27 +302,10 @@ export function MultiAgentTelemetryCockpit({
                 <span className="font-mono text-sm font-bold text-white">$250/hr</span>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* ── 6. STIL SETUP ── */}
-        <div className="rounded-xl border border-[var(--line,#1a2433)] bg-[var(--panel,#0c121b)] p-5 shadow-sm hover:border-[var(--line-bright,#2c3a50)] transition-colors flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between border-b border-[var(--line,#1a2433)] pb-3 mb-3">
-              <div>
-                <h4 className="text-sm font-bold text-white tracking-wide">
-                  STIL Setup
-                </h4>
-                <p className="text-xs text-slate-400 mt-0.5">IEEE 1450 STIL · 48 I/O Channels · CUDA GBC</p>
-              </div>
-              <button
-                onClick={() => onInvestigate("Optimize STIL timing setup and minimize clock skew with CUDA GBC")}
-                className="flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-[var(--line,#1a2433)] rounded-lg px-3 py-1.5 transition-colors"
-              >
-                <span>Ask AI</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
+      </>
+    ),
+    stil: (
+      <>
 
             {/* 48-Pin Tester Channel Heatmap */}
             <div className="rounded-lg border border-[var(--line,#1a2433)] bg-[var(--panel-2,#08101a)] p-3 mb-3.5">
@@ -511,27 +350,10 @@ export function MultiAgentTelemetryCockpit({
                 <span className="font-mono text-sm font-bold text-indigo-300">100 MHz</span>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* ── 7. VECTOR MEMORY ── */}
-        <div className="rounded-xl border border-[var(--line,#1a2433)] bg-[var(--panel,#0c121b)] p-5 shadow-sm hover:border-[var(--line-bright,#2c3a50)] transition-colors flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between border-b border-[var(--line,#1a2433)] pb-3 mb-3">
-              <div>
-                <h4 className="text-sm font-bold text-white tracking-wide">
-                  Vector Memory
-                </h4>
-                <p className="text-xs text-slate-400 mt-0.5">LSTM STIL Compressor · Cycle Pruning</p>
-              </div>
-              <button
-                onClick={() => onInvestigate("How much test time did STIL vector compression save?")}
-                className="flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-[var(--line,#1a2433)] rounded-lg px-3 py-1.5 transition-colors"
-              >
-                <span>Ask AI</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
+      </>
+    ),
+    test_time: (
+      <>
 
             {/* Vector RAM Reduction Bar */}
             <div className="rounded-lg border border-[var(--line,#1a2433)] bg-[var(--panel-2,#08101a)] p-3.5 mb-3.5">
@@ -567,27 +389,10 @@ export function MultiAgentTelemetryCockpit({
                 <span className="font-mono text-sm font-bold text-white">100.0% Cov</span>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* ── 8. YIELD ADVISOR ── */}
-        <div className="rounded-xl border border-[var(--line,#1a2433)] bg-[var(--panel,#0c121b)] p-5 shadow-sm hover:border-[var(--line-bright,#2c3a50)] transition-colors flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between border-b border-[var(--line,#1a2433)] pb-3 mb-3">
-              <div>
-                <h4 className="text-sm font-bold text-white tracking-wide">
-                  Yield Advisor
-                </h4>
-                <p className="text-xs text-slate-400 mt-0.5">FPY Pareto Recovery · Thermal Soak Spatial Analytics</p>
-              </div>
-              <button
-                onClick={() => onInvestigate("Audit First Pass Yield and failure bin Pareto distribution")}
-                className="flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-[var(--line,#1a2433)] rounded-lg px-3 py-1.5 transition-colors"
-              >
-                <span>Ask AI</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
+      </>
+    ),
+    yield: (
+      <>
 
             {/* Interactive Circular 300mm Wafer Map & Pareto */}
             <div className="flex items-center gap-4 rounded-lg border border-[var(--line,#1a2433)] bg-[var(--panel-2,#08101a)] p-3 mb-3.5">
@@ -653,10 +458,73 @@ export function MultiAgentTelemetryCockpit({
                 <span className="font-mono text-sm font-bold text-rose-300">{selectedDie?.id ?? "None"}</span>
               </div>
             </div>
-          </div>
-        </div>
+      </>
+    ),
+  };
 
+  return (
+    <div className="cockpit-tools space-y-2">
+      <div className="flex items-center justify-between py-1">
+        <h2 className="font-semibold">ATE workspace</h2>
+        <button className="suite-action" onClick={() => onNavigate("test_time_window")}>Dashboard</button>
       </div>
+      <div className="rounded-xl border border-[var(--line,#1a2433)] bg-[var(--panel,#0c121b)] p-3 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex min-w-0 items-center gap-4">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-base font-bold text-white tracking-wide">
+                  {activeWaferId ?? "WFR-9082"}
+                </span>
+                <span className="rounded bg-white/[0.05] border border-white/10 px-2.5 py-0.5 text-xs font-mono text-slate-300">
+                  LOT-2024-001 · 300mm
+                </span>
+                <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                  ATE RUNNING
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 mt-1.5">
+                <span>First Pass Yield: <strong className="text-white font-mono text-sm">92.4%</strong></span>
+                <span>Final Yield: <strong className="text-emerald-400 font-mono text-sm">94.2%</strong></span>
+                <span>Tested: <strong className="text-slate-200 font-mono text-sm">180 / 180 dies</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <button
+            onClick={() => onInvestigate("Audit current wafer across all models and summarize the findings")}
+            className="flex items-center gap-2 rounded-lg border border-[var(--line-bright,#2c3a50)] bg-white/[0.05] px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-white/[0.09] hover:text-white transition-colors"
+          >
+            <Sparkles className="h-4 w-4 text-cyan-300" />
+            <span>Full Wafer Audit</span>
+          </button>
+        </div>
+      </div>
+
+      {toolKeys.map((id) => {
+        const { name, icon: Icon, query } = suiteTools[id];
+        return (
+          <section key={id} className="rounded-xl border border-[var(--line)] bg-[var(--panel)] p-3">
+            <div className="flex items-center justify-between gap-2">
+              <button className="flex items-center gap-2 text-left text-sm font-semibold hover:text-[var(--cyan)]" onClick={() => onNavigate(id)}>
+                <Icon size={17} className="shrink-0 text-[var(--cyan)]" />
+                {name}
+                <ArrowUpRight size={14} className="shrink-0 text-[var(--muted)]" />
+              </button>
+              <button className="suite-action shrink-0" aria-label={`Ask AI about ${name}`} onClick={() => onInvestigate(query)}>
+                Ask AI
+              </button>
+            </div>
+            {telemetry[id] && (
+              <details className="mt-1">
+                <summary className="cursor-pointer text-xs text-[var(--muted)] hover:text-[var(--cyan)]">Telemetry</summary>
+                <div className="mt-3">{telemetry[id]}</div>
+              </details>
+            )}
+          </section>
+        );
+      })}
     </div>
   );
 }

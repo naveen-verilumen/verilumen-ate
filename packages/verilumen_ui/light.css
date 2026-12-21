@@ -1,0 +1,45 @@
+/* Shared light palette for the dashboard and embedded workspaces. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f2f6fa;
+  --panel: #fff;
+  --panel-2: #f7fafd;
+  --panel-elevated: #edf4fa;
+  --line: #d6e1eb;
+  --line-bright: #b5cada;
+  --text: #14283d;
+  --text-bright: #102438;
+  --muted: #475e76;
+  --muted-2: #506780;
+  --green: #087047;
+  --amber: #945600;
+  --red: #b52c44;
+  --cyan: #00658e;
+  --violet: #6543aa;
+  --violet-muted: #6543aa;
+  --accent: var(--cyan);
+  --border: var(--line);
+  --card: var(--panel);
+  --success: var(--green);
+  --pass: var(--green);
+  --fail: var(--red);
+  --unknown: var(--amber);
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel2: var(--panel-2);
+  --color-line: var(--line);
+  --color-cyan: var(--cyan);
+  --color-pass: var(--green);
+  --color-warn: var(--amber);
+  --color-fail: var(--red);
+  background: var(--bg);
+  color: var(--text);
+}
+:root[data-theme="light"] body { background: var(--bg); color: var(--text); }
+:root[data-theme="light"] :is(.text-white, .text-slate-100, .text-slate-200, [class~="text-[#f2f6fb]"]) { color: var(--text); }
+:root[data-theme="light"] :is(.text-slate-300, .text-slate-400, .text-slate-500) { color: var(--muted); }
+:root[data-theme="light"] :is(.text-cyan-200, .text-cyan-300, .text-cyan-400, .text-sky-300, .text-sky-400) { color: var(--cyan); }
+:root[data-theme="light"] :is(.text-emerald-300, .text-emerald-400, .text-green-400) { color: var(--green); }
+:root[data-theme="light"] :is(.text-amber-300, .text-amber-400, .text-yellow-400) { color: var(--amber); }
+:root[data-theme="light"] :is(.text-rose-300, .text-rose-400, .text-red-300, .text-red-400) { color: var(--red); }
+:root[data-theme="light"] :is(.text-purple-300, .text-violet-300, .text-indigo-300) { color: var(--violet); }

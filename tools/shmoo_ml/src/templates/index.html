@@ -1141,21 +1141,6 @@
       </div>
       
       <div class="header-right">
-        <button id="theme-toggle-btn" class="engine-select" style="margin-right: 0.5rem; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border-base);">
-          <svg id="theme-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <span id="theme-btn-text">Light Mode</span>
-        </button>
-        <span class="header-label">Methodology:</span>
         <select id="methodology-select" class="engine-select">
           <option value="Scan Chain Testing">Scan Chain Testing</option>
           <option value="MBIST">MBIST (Memory Built-In Self-Test)</option>
@@ -1476,45 +1461,14 @@
     let globalResults = null;
     let globalOptimizations = null;
 
-    // ── Theme Switcher Engine ──────────────────────────────────────────────────
-    const themeToggleBtn = document.getElementById('theme-toggle-btn');
-    const themeBtnText = document.getElementById('theme-btn-text');
-
-    function updateThemeIcon(isLight) {
-      const themeIcon = document.getElementById('theme-icon');
-      if (!themeIcon) return;
-      if (isLight) {
-        // Moon icon when in light theme
-        themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
-        if (themeBtnText) themeBtnText.textContent = 'Dark Mode';
-      } else {
-        // Sun icon when in dark theme
-        themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
-        if (themeBtnText) themeBtnText.textContent = 'Light Mode';
-      }
-    }
-
-    // Load initial theme from storage or default to dark (always dark when embedded)
-    const isEmbedded = new URLSearchParams(window.location.search).get('embed') === '1';
-    const storedTheme = isEmbedded ? 'dark' : (localStorage.getItem('theme') || 'dark');
-    if (storedTheme === 'light') {
-      document.body.classList.add('light-theme');
-      updateThemeIcon(true);
-    } else {
-      document.body.classList.remove('light-theme');
-      updateThemeIcon(false);
-    }
-
-    if (themeToggleBtn) {
-      themeToggleBtn.addEventListener('click', () => {
-        const isLight = document.body.classList.toggle('light-theme');
-        localStorage.setItem('theme', isLight ? 'light' : 'dark');
-        updateThemeIcon(isLight);
-        // Redraw canvas with new theme variables
-        if (globalPlotData) {
-          drawInteractivePlot();
-        }
-      });
+    if (window.parent !== window) {
+      const light = window.matchMedia("(prefers-color-scheme: light)");
+      const syncTheme = () => {
+        document.body.classList.toggle('light-theme', light.matches);
+        if (globalPlotData) drawInteractivePlot();
+      };
+      syncTheme();
+      light.addEventListener("change", syncTheme);
     }
 
     dropZone.addEventListener('click', () => fileInput.click());

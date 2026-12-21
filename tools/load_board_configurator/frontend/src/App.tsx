@@ -22,7 +22,6 @@ function Shell() {
   const [page, setPage] = useState<(typeof PAGES)[number]["id"]>("project");
   const [err, setErr] = useState<string | null>(null);
   const embed = new URLSearchParams(window.location.search).get("embed") === "1";
-  useEffect(() => { if (embed) { document.documentElement.classList.add("dark"); document.documentElement.dataset.theme = "dark"; } }, [embed]);
   useEffect(() => { getDefaults().then((defaults) => set({ defaults })).catch((e: Error) => setErr(e.message)); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
   const Cur = PAGES.find((p) => p.id === page)!.C;
   return (

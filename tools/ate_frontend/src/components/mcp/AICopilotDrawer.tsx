@@ -13,20 +13,24 @@ import {
   Minimize2,
 } from "lucide-react";
 
+import { askCopilot, type ModelConfig } from "@/lib/copilot";
+import { suiteTools } from "@/lib/suiteTools";
+
 interface Message {
   id: string;
   sender: "user" | "assistant";
   text: string;
   toolsCalled?: string[];
   timestamp: string;
+  retry?: string;
 }
 
 const INITIAL_MESSAGES: Message[] = [
   {
     id: "welcome-1",
     sender: "assistant",
-    text: `**Welcome to Verilumen ATE Copilot!**\n\nConnected to all ATE AI engines via **MCP (Model Context Protocol)**:\n* **Dynamic Limits (DTL)** — Cpk guardband tightening & relaxation\n* **Log Analyzer** — Adaptive scan pattern ranking & diagnostics\n* **M-BIST Shmoo** — Voltage speedpath boundary & operational headroom\n* **RA Advisor** — Memory built-in self-repair & spare allocation\n* **Retest AI** — Recovery probability & root-cause feature attribution\n* **STIL Setup** — STIL syntax analysis & CUDA clock deskew\n* **Vector Memory** — LSTM STIL scan vector compression & time savings\n* **Yield Advisor** — FPY Pareto recovery & wafer spatial analytics\n\nClick any prompt below or type your question!`,
-    timestamp: "Just now",
+    text: "Welcome to Verilumen ATE Copilot!",
+    timestamp: "",
   },
 ];
 
@@ -39,7 +43,9 @@ const SUGGESTED_PROMPTS = [
   { label: "STIL Timing & Clocks", query: "Optimize STIL timing setup and minimize clock skew with CUDA GBC" },
   { label: "Yield Recovery & Pareto", query: "Audit First Pass Yield and failure bin Pareto distribution" },
   { label: "RA Repair Strategy", query: "Explain RA Advisor repair strategy for the current fail bitmap" },
-  { label: "Log Analyzer Patterns", query: "Audit scan pattern failure probabilities and adaptive log analyzer rankings" },
+  { label: suiteTools.log_analyzer.name, query: suiteTools.log_analyzer.query },
+  { label: suiteTools.stil_prioritization.name, query: suiteTools.stil_prioritization.query },
+  { label: suiteTools.load_board.name, query: suiteTools.load_board.query },
 ];
 
 function FormattedMarkdown({ content }: { content: string }) {
@@ -186,10 +192,12 @@ function FormattedMarkdown({ content }: { content: string }) {
 
 interface AICopilotDrawerProps {
   mode?: "drawer" | "docked";
+  model?: ModelConfig;
   onClose?: () => void;
+  prompt?: { query: string } | null;
 }
 
-export function AICopilotDrawer({ mode = "drawer", onClose }: AICopilotDrawerProps) {
+export function AICopilotDrawer({ mode = "drawer", model = { provider: "local" }, prompt, onClose }: AICopilotDrawerProps) {
   const [isOpen, setIsOpen] = useState(mode === "docked");
   const [isExpanded, setIsExpanded] = useState(false);
   const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);
@@ -198,7 +206,8 @@ export function AICopilotDrawer({ mode = "drawer", onClose }: AICopilotDrawerPro
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    const pane = messagesEndRef.current?.parentElement;
+    pane?.scrollTo({ top: pane.scrollHeight, behavior: "smooth" });
   };
 
   useEffect(() => {
@@ -207,19 +216,12 @@ export function AICopilotDrawer({ mode = "drawer", onClose }: AICopilotDrawerPro
     }
   }, [messages, isOpen]);
 
-  // Listen for programmatic open events from other screens
+  const lastPrompt = useRef<typeof prompt>(null);
   useEffect(() => {
-    const handleOpenCopilot = (e: Event) => {
-      const customEvent = e as CustomEvent<{ query?: string }>;
-      setIsOpen(true);
-      if (customEvent.detail?.query) {
-        handleSend(customEvent.detail.query);
-      }
-    };
-
-    window.addEventListener("openCopilot", handleOpenCopilot);
-    return () => window.removeEventListener("openCopilot", handleOpenCopilot);
-  }, []);
+    if (!prompt || lastPrompt.current === prompt || loading) return;
+    lastPrompt.current = prompt;
+    void handleSend(prompt.query);
+  }, [prompt, loading]);
 
   const handleSend = async (textToSend?: string) => {
     const query = (textToSend || inputValue).trim();
@@ -237,19 +239,13 @@ export function AICopilotDrawer({ mode = "drawer", onClose }: AICopilotDrawerPro
     setLoading(true);
 
     try {
-      const res = await fetch("/api/mcp/copilot", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query }),
-      });
-
-      if (!res.ok) throw new Error(`HTTP error ${res.status}`);
-      const data = await res.json();
+      const data = await askCopilot(query, model);
 
       const assistantMsg: Message = {
         id: (Date.now() + 1).toString(),
         sender: "assistant",
-        text: data.reply || "Analysis completed.",
+        text: data.reply,
+        retry: ["busy", "unavailable", "unverified"].includes(data.mode) ? query : undefined,
         toolsCalled: data.tools_called || [],
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
       };
@@ -259,7 +255,8 @@ export function AICopilotDrawer({ mode = "drawer", onClose }: AICopilotDrawerPro
       const errorMsg: Message = {
         id: (Date.now() + 1).toString(),
         sender: "assistant",
-        text: `Unable to reach the ATE Central Intelligence services. Ensure the suite is running via \`run_suite.py\`.`,
+        text: "Could not reach Copilot. Check the ATE service and retry.",
+        retry: query,
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
       };
       setMessages((prev) => [...prev, errorMsg]);
@@ -270,12 +267,13 @@ export function AICopilotDrawer({ mode = "drawer", onClose }: AICopilotDrawerPro
 
   if (mode === "docked") {
     return (
-      <div className="flex h-full w-full flex-col rounded-xl border border-[var(--line,#1e293b)] bg-[var(--panel,#0c121b)] shadow-sm overflow-hidden">
+      <div className="flex h-full min-h-0 min-w-0 w-full flex-col rounded-xl border border-[var(--line,#1e293b)] bg-[var(--panel,#0c121b)] shadow-sm overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[var(--line,#1e293b)] px-5 py-4 bg-[var(--panel-2,#08101a)]">
           <div>
             <h3 className="text-sm font-bold text-white tracking-wide">
               Verilumen ATE Copilot
+              {model.provider === "openai" && <span className="ml-2 text-xs text-[var(--cyan)]">OpenAI · {model.model}</span>}
             </h3>
           </div>
 
@@ -300,21 +298,21 @@ export function AICopilotDrawer({ mode = "drawer", onClose }: AICopilotDrawerPro
           </div>
         </div>
 
-        {/* Quick Action Suggestion Bar */}
-        <div className="flex items-center gap-2 overflow-x-auto border-b border-[var(--line,#1e293b)] px-4 py-2.5 bg-[var(--panel-2,#08101a)] no-scrollbar">
-          {SUGGESTED_PROMPTS.map((item, idx) => (
-            <button
-              key={idx}
-              onClick={() => handleSend(item.query)}
-              className="whitespace-nowrap rounded-lg border border-[var(--line,#1a2433)] bg-[var(--panel,#0c121b)] px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-slate-600 hover:text-white"
-            >
-              {item.label}
-            </button>
-          ))}
+        <div className="shrink-0 border-b border-[var(--line)] px-4 py-2">
+          <select
+            className="max-w-full rounded-lg border border-[var(--line)] bg-[var(--panel-2)] px-3 py-2 text-xs"
+            aria-label="Suggested questions"
+            value=""
+            disabled={loading}
+            onChange={(e) => void handleSend(e.target.value)}
+          >
+            <option value="" disabled>Suggested questions</option>
+            {SUGGESTED_PROMPTS.map(({ label, query }) => <option key={label} value={query}>{label}</option>)}
+          </select>
         </div>
 
         {/* Messages Area */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-4 custom-scrollbar">
+        <div className="min-h-0 flex-1 overflow-y-auto break-words p-5 space-y-4 custom-scrollbar">
           {messages.map((msg) => (
             <div
               key={msg.id}
@@ -343,6 +341,7 @@ export function AICopilotDrawer({ mode = "drawer", onClose }: AICopilotDrawerPro
                     msg.sender === "user" ? "text-cyan-200" : "text-slate-500"
                   }`}
                 >
+                  {msg.retry && <button className="suite-action" disabled={loading} onClick={() => handleSend(msg.retry)}>Retry</button>}
                   {msg.timestamp}
                 </div>
               </div>
@@ -371,7 +370,7 @@ export function AICopilotDrawer({ mode = "drawer", onClose }: AICopilotDrawerPro
         </div>
 
         {/* Input Box */}
-        <div className="border-t border-[var(--line,#1e293b)] p-4 bg-[var(--panel-2,#08101a)]">
+        <div className="shrink-0 border-t border-[var(--line,#1e293b)] p-4 bg-[var(--panel-2,#08101a)]">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -383,8 +382,9 @@ export function AICopilotDrawer({ mode = "drawer", onClose }: AICopilotDrawerPro
               type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
+              maxLength={1500}
               placeholder="Ask about Shmoo, STIL vectors, Cpk limits, RA repair, or Retest..."
-              className="flex-1 bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none"
+              className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none"
               disabled={loading}
             />
             <button
@@ -473,7 +473,7 @@ export function AICopilotDrawer({ mode = "drawer", onClose }: AICopilotDrawerPro
           </div>
 
           {/* Messages Area */}
-          <div className="flex-1 overflow-y-auto p-5 space-y-4 custom-scrollbar">
+          <div className="min-h-0 flex-1 overflow-y-auto break-words p-5 space-y-4 custom-scrollbar">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -531,7 +531,7 @@ export function AICopilotDrawer({ mode = "drawer", onClose }: AICopilotDrawerPro
           </div>
 
           {/* Input Box */}
-          <div className="border-t border-[var(--line,#1e293b)] p-4 bg-[rgba(13,20,35,0.85)]">
+          <div className="shrink-0 border-t border-[var(--line,#1e293b)] p-4 bg-[rgba(13,20,35,0.85)]">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -544,7 +544,7 @@ export function AICopilotDrawer({ mode = "drawer", onClose }: AICopilotDrawerPro
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Ask about Shmoo, STIL vectors, Cpk limits, or Retest..."
-                className="flex-1 bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none"
                 disabled={loading}
               />
               <button

@@ -20,23 +20,6 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState('overview');
   const [costPerHour, setCostPerHour] = useState(350.0);
   
-  // Theme state (default dark; always dark when embedded inside Verilumen suite)
-  const [theme, setTheme] = useState(() => {
-    try {
-      if (new URLSearchParams(window.location.search).get('embed') === '1') {
-        return 'dark';
-      }
-    } catch {
-      // ignore
-    }
-    return localStorage.getItem('retest_ai_theme') || 'dark';
-  });
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('retest_ai_theme', theme);
-  }, [theme]);
-
   // Data state
   const [dfM12, setDfM12] = useState([]);
   const [costImpact, setCostImpact] = useState(null);
@@ -105,7 +88,7 @@ export default function App() {
 
       <main style={{ flex: 1, height: '100vh', overflowY: 'auto', padding: '1.5rem 2rem 2rem 2rem' }}>
         <div style={{ maxWidth: '1600px', margin: '0 auto' }}>
-          <TopHeader theme={theme} setTheme={setTheme} />
+          <TopHeader />
 
           {demoError && (
             <div

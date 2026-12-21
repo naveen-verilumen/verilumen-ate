@@ -37,6 +37,15 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ThemeMode>(getInitialTheme);
 
   useEffect(() => {
+    if (window.parent === window) return;
+    const light = window.matchMedia("(prefers-color-scheme: light)");
+    const sync = () => setThemeState(light.matches ? "light" : "dark");
+    sync();
+    light.addEventListener("change", sync);
+    return () => light.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
     const root = document.documentElement;
     root.classList.remove("dark", "light");
     root.classList.add(theme);

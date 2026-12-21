@@ -10,6 +10,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [1.1.7] - 2026-12-21
+
+### Added
+- **Unified Light/Dark Theme & Settings (`@verilumen/ui`, `ate_frontend`, all 9 agent UIs)**:
+  - Added `packages/verilumen_ui/light.css` and `packages/verilumen_ui/suiteTheme.js` with cross-iframe theme synchronization across the central Next.js shell and all agent UIs, plus `SettingsPage.tsx` in `tools/ate_frontend`.
+- **Interactive Test Time Block & Copilot Upgrades**:
+  - Added `tools/ate_frontend/src/components/testtime/blockInteractions.ts`, `src/lib/copilot.ts`, and `src/lib/suiteTools.ts` for interactive TTO block exploration and local Ollama Copilot integration.
+
+### Changed
+- **Log Analyzer Dashboard UI (`#10`)**:
+  - Refined Adaptive Scan Log Analyzer UI and pattern prioritization layout (`tools/log analyzer/...`).
+- **Local Ollama Copilot & Security Guardrails (`#9`)**:
+  - Updated local Ollama Copilot routing and dashboard tool access guardrails (`mcp_router.py`, `packages/verilumen_copilot/knowledge.md`, `tests_copilot_security.py`, `tools/ate_frontend/ate_backend.py`).
+
+---
+
 ## [1.1.6] - 2026-12-18
 
 ### Fixed

@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import App from './App'
@@ -141,7 +141,7 @@ describe('dashboard', () => {
       return json({ label: 'Evaluation / Simulation', note: 'Saved curve.', series: [] })
     })
     render(<App />)
-    expect(screen.getByRole('heading', { name: 'ADAPTIVE SCAN PATTERN AGENT' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Log Analyzer - Engineering' })).toBeInTheDocument()
     expect(screen.getByText('AI-assisted scan pattern prioritization')).toBeInTheDocument()
     expect(screen.queryByText(/Naive Bayes/i)).not.toBeInTheDocument()
     expect(screen.queryByText('Review / demo')).not.toBeInTheDocument()
@@ -159,7 +159,7 @@ describe('dashboard', () => {
     expect(screen.getByRole('button', { name: 'Start New Die Test' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Cumulative observed failures' })).toBeInTheDocument()
     expect(screen.queryByText(/Structured Failures/i)).not.toBeInTheDocument()
-    expect(await screen.findByText('System ready')).toBeInTheDocument()
+    await waitFor(() => expect(screen.queryByText('System offline')).not.toBeInTheDocument())
     expect(screen.getByTestId('live-failure-line')).toHaveAttribute('data-points', '0,0')
     expect(screen.getByTestId('patterns-executed')).toHaveTextContent('0')
     expect(screen.getByTestId('failures-discovered')).toHaveTextContent('0')

@@ -7,13 +7,17 @@ import {
 } from "@/lib/testTimeData";
 import { CheckCircle2, AlertTriangle, MinusCircle, Layers } from "lucide-react";
 
+import { blockInteractions } from "./blockInteractions";
+
 interface BlockDetailsGridProps {
+  onOpenBlock: (blockId: string) => void;
   onSelectBlock: (blockId: string) => void;
   selectedBlockId?: string | null;
   escapeRiskBudget?: number;
 }
 
 export function BlockDetailsGrid({
+  onOpenBlock,
   onSelectBlock,
   selectedBlockId,
   escapeRiskBudget = 0.05,
@@ -29,7 +33,7 @@ export function BlockDetailsGrid({
             <span>Block details</span>
           </h3>
           <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">
-            12 blocks in flow order. 2,660 ms per die with the current selection. Open one to see its sub-tests, where its time goes and what the optimizer would change.
+            12 blocks in flow order. 2,660 ms per die with the current selection. Double-click a block to see its sub-tests, where its time goes and what the optimizer would change.
           </p>
         </div>
 
@@ -77,7 +81,7 @@ export function BlockDetailsGrid({
           return (
             <div
               key={block.id}
-              onClick={() => onSelectBlock(block.id)}
+              {...blockInteractions(block.id, onSelectBlock, onOpenBlock)}
               className={`group flex flex-col justify-between rounded-xl p-3.5 transition-all duration-200 cursor-pointer border ${
                 isSelected
                   ? "bg-white/[0.06] border-[var(--cyan,#6bc1f2)] ring-1 ring-[var(--cyan,#6bc1f2)]/40 shadow-lg"

@@ -28,7 +28,10 @@ import {
   Sparkles,
 } from "lucide-react";
 
-export function TestTimeAnalyticsView() {
+import type { AgentEmbedKey } from "@/lib/agentEmbedUrls";
+import { blockInteractions } from "./blockInteractions";
+
+export function TestTimeAnalyticsView({ onNavigate }: { onNavigate: (id: AgentEmbedKey) => void }) {
   const [escapeRiskBudget, setEscapeRiskBudget] = useState<number>(0.05); // Default to nominal 0.05% (50 ppm) matching reference
   const [selectedBlockId, setSelectedBlockId] = useState<string>("fmax_search");
   const [activeModalBlockId, setActiveModalBlockId] = useState<string | null>(null);
@@ -85,48 +88,8 @@ export function TestTimeAnalyticsView() {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      {/* ─────────────────────────────────────────────────────────────────────────────
-          1. HEADER & SYSTEM OVERVIEW BANNER
-          ───────────────────────────────────────────────────────────────────────────── */}
-      <div className="vl-surface-deep rounded-2xl border border-[var(--line,#1a2433)] p-6 bg-gradient-to-r from-[var(--panel,#0c121b)] via-[#09111c] to-[var(--panel,#0c121b)] shadow-2xl">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--line,#1a2433)] pb-5">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <span className="rounded-md bg-sky-500/15 px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--cyan,#6bc1f2)] border border-sky-500/25">
-                TTO ENGINE
-              </span>
-              <h2 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-                <span>Test Time Optimization & Analytics</span>
-              </h2>
-            </div>
-            <p className="mt-1 text-xs text-slate-400 max-w-2xl leading-relaxed">
-              Autonomous multi-agent test time pruning, STIL scan vector compression, and condition counterfactuals correlated with all 8 integrated Verilumen agents.
-            </p>
-          </div>
-
-          {/* Quick Stats Badges */}
-          <div className="flex items-center gap-3 flex-wrap font-mono text-xs">
-            <div className="rounded-xl border border-[var(--line,#1a2433)] bg-[#05080e]/80 px-3.5 py-2">
-              <div className="text-[10px] text-slate-500 uppercase tracking-wider">Total Baseline</div>
-              <div className="text-sm font-bold text-white tabular-nums">{totalBaselineMs} ms</div>
-            </div>
-            <div className="rounded-xl border border-sky-900/40 bg-sky-950/20 px-3.5 py-2">
-              <div className="text-[10px] text-sky-400 uppercase tracking-wider">Optimized Time</div>
-              <div className="text-sm font-bold text-[var(--cyan,#6bc1f2)] tabular-nums">{totalRemainingMs} ms</div>
-            </div>
-            <div className="rounded-xl border border-emerald-900/40 bg-emerald-950/20 px-3.5 py-2">
-              <div className="text-[10px] text-emerald-400 uppercase tracking-wider">Time Saved</div>
-              <div className="text-sm font-bold text-[var(--green,#6ee7a8)] tabular-nums">
-                -{totalSavedMs} ms ({totalSavedPct.toFixed(1)}%)
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* ─────────────────────────────────────────────────────────────────────────────
-            2. ESCAPE-RISK BUDGET CONTROLLER (MATCHING REFERENCE ARTIFACT TOP SECTION)
-            ───────────────────────────────────────────────────────────────────────────── */}
-        <div className="mt-5 space-y-3">
+      <div className="vl-surface-deep rounded-2xl p-6">
+        <div className="space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <div className="flex items-center gap-2">
@@ -199,7 +162,7 @@ export function TestTimeAnalyticsView() {
               <div>
                 <h3 className="text-base font-bold text-white tracking-wide">Test time by block</h3>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Hatched segment is time the current selection removes. Click a block to open its details.
+                  Hatched segment is time the current selection removes. Click to inspect a block. Double-click to open details.
                 </p>
               </div>
 
@@ -236,10 +199,7 @@ export function TestTimeAnalyticsView() {
                 return (
                   <div
                     key={block.id}
-                    onClick={() => {
-                      setSelectedBlockId(block.id);
-                      setActiveModalBlockId(block.id);
-                    }}
+                    {...blockInteractions(block.id, setSelectedBlockId, setActiveModalBlockId)}
                     className={`group relative flex items-center gap-3 p-2 rounded-xl transition-all cursor-pointer border ${
                       isModalActive || isSelected
                         ? "bg-white/[0.04] border-[var(--cyan,#6bc1f2)]/50 shadow-sm"
@@ -352,33 +312,26 @@ export function TestTimeAnalyticsView() {
                 </p>
               </div>
 
-              <div>
-                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
-                  Optimization Mechanism
-                </div>
-                <p className="text-slate-300 leading-relaxed mt-0.5">
-                  {selectedBlock.optimizationMechanism}
-                </p>
-              </div>
-
               {/* Correlated Agents for this Block */}
               <div>
                 <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1.5">
                   Correlated Agent(s)
                 </div>
                 {selectedBlock.correlatedAgents.length > 0 ? (
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     {selectedBlock.correlatedAgents.map((ag) => (
-                      <div
+                      <button
                         key={ag.id}
-                        className="flex items-center justify-between rounded-lg border border-[var(--line-bright,#2c3a50)] bg-white/[0.03] px-3 py-1.5"
+                        onClick={() => onNavigate(ag.id)}
+                        className="flex w-full items-center gap-3 rounded-lg border border-[var(--line-bright)] bg-[var(--panel)] p-3 text-left hover:border-[var(--cyan)]"
                       >
-                        <div className="flex items-center gap-2">
-                          <Cpu className="h-3.5 w-3.5 text-[var(--cyan,#6bc1f2)]" />
-                          <span className="font-semibold text-white">{ag.name}</span>
-                        </div>
-                        <span className="text-[11px] font-mono text-slate-400">{ag.parameter}</span>
-                      </div>
+                        <Cpu className="size-5 shrink-0 text-[var(--cyan)]" />
+                        <span className="flex-1">
+                          <span className="block text-sm font-semibold">{ag.name}</span>
+                          <span className="mt-1 block text-xs text-[var(--muted)]">{ag.parameter}</span>
+                        </span>
+                        <ChevronRight className="size-4 text-[var(--cyan)]" />
+                      </button>
                     ))}
                   </div>
                 ) : (
@@ -388,15 +341,6 @@ export function TestTimeAnalyticsView() {
                 )}
               </div>
 
-              {/* Verified Evidence Path */}
-              <div className="border-t border-[var(--line,#1a2433)] pt-3">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
-                  Grounded Evidence Source
-                </div>
-                <div className="mt-1 font-mono text-[10px] text-sky-400/90 break-all bg-sky-950/20 p-2 rounded border border-sky-900/30">
-                  {selectedBlock.evidence}
-                </div>
-              </div>
             </div>
           </div>
 
@@ -454,22 +398,18 @@ export function TestTimeAnalyticsView() {
           4. BLOCK PASS/FAIL STATUS TABLE (MATCHING REFERENCE ARTIFACT TOP KPI CARD)
           ───────────────────────────────────────────────────────────────────────────── */}
       <BlockPassFailTable
-        onSelectBlock={(id) => {
-          setSelectedBlockId(id);
-          setActiveModalBlockId(id);
-        }}
-        selectedBlockId={activeModalBlockId}
+        onSelectBlock={setSelectedBlockId}
+        onOpenBlock={setActiveModalBlockId}
+        selectedBlockId={selectedBlockId}
       />
 
       {/* ─────────────────────────────────────────────────────────────────────────────
           5. BLOCK DETAILS 12-CARD GRID (MATCHING REFERENCE ARTIFACT BOTTOM KPI CARD)
           ───────────────────────────────────────────────────────────────────────────── */}
       <BlockDetailsGrid
-        onSelectBlock={(id) => {
-          setSelectedBlockId(id);
-          setActiveModalBlockId(id);
-        }}
-        selectedBlockId={activeModalBlockId}
+        onSelectBlock={setSelectedBlockId}
+        onOpenBlock={setActiveModalBlockId}
+        selectedBlockId={selectedBlockId}
         escapeRiskBudget={escapeRiskBudget}
       />
 
@@ -577,7 +517,7 @@ export function TestTimeAnalyticsView() {
       </div>
 
       {/* ─────────────────────────────────────────────────────────────────────────────
-          7. BLOCK DETAIL POPUP MODAL (OPENED BY CLICKING BAR, TABLE ROW, OR GRID CARD)
+          7. BLOCK DETAIL POPUP MODAL (OPENED BY DOUBLE-CLICKING BAR, TABLE ROW, OR GRID CARD)
           ───────────────────────────────────────────────────────────────────────────── */}
       <BlockDetailModal
         blockId={activeModalBlockId}

@@ -1,5 +1,4 @@
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { useTheme } from "@/state/ThemeContext";
 
 const navSections = [
   {
@@ -11,7 +10,6 @@ const navSections = [
 ];
 
 export function DashboardLayout() {
-  const { theme, toggleTheme } = useTheme();
   const location = useLocation();
 
   return (
@@ -61,20 +59,6 @@ export function DashboardLayout() {
           </nav>
         </div>
 
-        {/* Sidebar Footer — System Info */}
-        <div className="p-3 border-t border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)] font-mono space-y-1 bg-[var(--bg-panel-secondary)]">
-          <div className="flex items-center justify-between">
-            <span>Status</span>
-            <span className="inline-flex items-center gap-1 text-emerald-500 font-semibold text-[10px]">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              READY
-            </span>
-          </div>
-          <div className="flex items-center justify-between text-[10px]">
-            <span>Engine</span>
-            <span>v1.0-release</span>
-          </div>
-        </div>
       </aside>
 
       {/* Main Content Area */}
@@ -89,36 +73,11 @@ export function DashboardLayout() {
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
-            {/* Theme Toggle Button */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="inline-flex items-center gap-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-panel-secondary)] px-2.5 py-1 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-muted)] transition-colors focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
-              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              data-testid="theme-toggle"
-            >
-              {theme === "dark" ? (
-                <>
-                  <span aria-hidden="true" className="text-amber-400">☀</span>
-                  <span className="font-sans">Light</span>
-                </>
-              ) : (
-                <>
-                  <span aria-hidden="true" className="text-cyan-600">☾</span>
-                  <span className="font-sans">Dark</span>
-                </>
-              )}
-            </button>
-          </div>
         </header>
 
         {/* Page Content */}
         <main className="flex-1 overflow-auto p-6">
-          <div className="max-w-7xl mx-auto">
-            <Outlet />
-          </div>
+          <Outlet />
         </main>
       </div>
     </div>

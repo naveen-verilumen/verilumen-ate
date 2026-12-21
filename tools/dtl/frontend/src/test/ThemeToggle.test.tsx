@@ -1,4 +1,4 @@
-﻿import { fireEvent, render, screen } from "@testing-library/react";
+﻿import { render, screen } from "@testing-library/react";
 import { describe, expect, it, beforeEach } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
@@ -25,7 +25,7 @@ describe("ThemeContext & Toggle", () => {
     expect(document.documentElement.classList.contains("dark")).toBe(true);
   });
 
-  it("toggles theme immediately and persists to localStorage", () => {
+  it("leaves the theme switch to suite navigation", () => {
     render(
       <ThemeProvider>
         <MemoryRouter>
@@ -33,22 +33,7 @@ describe("ThemeContext & Toggle", () => {
         </MemoryRouter>
       </ThemeProvider>
     );
-
-    const toggleBtn = screen.getByTestId("theme-toggle");
-    expect(toggleBtn).toBeInTheDocument();
-    expect(document.documentElement.classList.contains("dark")).toBe(true);
-
-    // Click to switch to light
-    fireEvent.click(toggleBtn);
-    expect(document.documentElement.classList.contains("light")).toBe(true);
-    expect(document.documentElement.classList.contains("dark")).toBe(false);
-    expect(localStorage.getItem("dtl-theme")).toBe("light");
-
-    // Click to switch back to dark
-    fireEvent.click(toggleBtn);
-    expect(document.documentElement.classList.contains("dark")).toBe(true);
-    expect(document.documentElement.classList.contains("light")).toBe(false);
-    expect(localStorage.getItem("dtl-theme")).toBe("dark");
+    expect(screen.queryByTestId("theme-toggle")).not.toBeInTheDocument();
   });
 
   it("restores previously saved theme from localStorage", () => {

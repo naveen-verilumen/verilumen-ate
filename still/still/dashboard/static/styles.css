@@ -40,7 +40,7 @@ h1 {
   font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: #f2f7fc;
+  color: var(--heading, #f2f7fc);
 }
 h2 {
   margin: 22px 0 8px;
@@ -48,7 +48,7 @@ h2 {
   font-size: 14.5px;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: #f2f7fc;
+  color: var(--heading, #f2f7fc);
 }
 .sub, .hint, .caption, .status, .top-meta { color: var(--muted); }
 .sub { margin: 0; max-width: 720px; font-size: 12.5px; }
@@ -432,7 +432,7 @@ tr.row-waste td, tr.row-reject td { background: #3a2418; }
 .preset-btn.active {
   background: rgba(107, 193, 242, 0.16) !important;
   border-color: var(--accent) !important;
-  color: #f2f7fc !important;
+  color: var(--heading, #f2f7fc) !important;
   font-weight: 600 !important;
 }
 
@@ -510,7 +510,7 @@ tr.row-waste td, tr.row-reject td { background: #3a2418; }
 }
 
 .diff-editor {
-  background: #060a12;
+  background: var(--inset, #060a12);
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 12px 0;
@@ -616,7 +616,7 @@ tr.row-waste td, tr.row-reject td { background: #3a2418; }
 .full-file-box {
   margin-top: 8px;
   border: 1px solid var(--line);
-  background: #060a12;
+  background: var(--inset, #060a12);
   border-radius: 6px;
   overflow: hidden;
 }
@@ -657,7 +657,7 @@ tr.row-waste td, tr.row-reject td { background: #3a2418; }
 
 /* Right: LINE-BY-LINE CHANGES table */
 .pattern-table-wrap {
-  background: #060a12;
+  background: var(--inset, #060a12);
   border: 1px solid var(--line);
   border-radius: 6px;
   overflow-x: auto;
@@ -934,3 +934,15 @@ tr.row-waste td, tr.row-reject td { background: #3a2418; }
 .diff-line.diff-fleet .diff-gutter {
   color: #c084fc;
 }
+
+:root[data-theme="light"] {
+  --heading: var(--text);
+  --inset: var(--panel-2);
+  --ok: var(--green);
+  --bad: var(--red);
+  --info: var(--cyan);
+  --warn: var(--amber);
+}
+:root[data-theme="light"] :is(tr.table-same, tr.row-keep) td { background: var(--green-dim); }
+:root[data-theme="light"] :is(tr.table-diff, tr.row-waste, tr.row-reject) td { background: var(--amber-dim); }
+:root[data-theme="light"] button.primary { color: white !important; }

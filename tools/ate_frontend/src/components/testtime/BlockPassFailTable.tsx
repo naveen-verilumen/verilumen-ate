@@ -13,12 +13,16 @@ import {
   MinusCircle,
 } from "lucide-react";
 
+import { blockInteractions } from "./blockInteractions";
+
 interface BlockPassFailTableProps {
+  onOpenBlock: (blockId: string) => void;
   onSelectBlock: (blockId: string) => void;
   selectedBlockId?: string | null;
 }
 
 export function BlockPassFailTable({
+  onOpenBlock,
   onSelectBlock,
   selectedBlockId,
 }: BlockPassFailTableProps) {
@@ -108,7 +112,7 @@ export function BlockPassFailTable({
               return (
                 <tr
                   key={block.id}
-                  onClick={() => onSelectBlock(block.id)}
+                  {...blockInteractions(block.id, onSelectBlock, onOpenBlock)}
                   className={`group cursor-pointer transition-colors ${
                     isSelected
                       ? "bg-sky-500/10 border-l-2 border-l-[var(--cyan,#6bc1f2)]"
@@ -222,7 +226,7 @@ export function BlockPassFailTable({
           TABLE FOOTNOTE EXPLANATION
           ───────────────────────────────────────────────────────────────────────────── */}
       <p className="mt-3 text-[11px] text-slate-500 leading-relaxed">
-        Pass: fail count within the block&apos;s normal range. Marginal: above 2σ of the expected count. Fail: above the 3σ upper control limit, so hold the lot for review. Not run: the current selection removes it. Click a row for the block&apos;s details.
+        Pass: fail count within the block&apos;s normal range. Marginal: above 2σ of the expected count. Fail: above the 3σ upper control limit, so hold the lot for review. Not run: the current selection removes it. Double-click a row for the block&apos;s details.
       </p>
 
       {/* ─────────────────────────────────────────────────────────────────────────────

@@ -802,6 +802,14 @@ async function readSse(response, onEvent) {
 
 export default function App() {
   const [theme, setTheme] = useState(readStoredTheme);
+  useEffect(() => {
+    if (window.parent === window) return;
+    const light = window.matchMedia("(prefers-color-scheme: light)");
+    const sync = () => setTheme(light.matches ? "light" : "dark");
+    sync();
+    light.addEventListener("change", sync);
+    return () => light.removeEventListener("change", sync);
+  }, []);
   const [processMode, setProcessMode] = useState("pre"); // pre | post | cost
   const [ateBurdenRate, setAteBurdenRate] = useState(200);
   const [diesPerYear, setDiesPerYear] = useState(1000000);
@@ -1238,24 +1246,6 @@ export default function App() {
           <div className="flow">
             Pre: STIL → predict · Post: logs → fail analysis
           </div>
-        </div>
-        <div className="theme-toggle" role="group" aria-label="Color theme">
-          <button
-            type="button"
-            className={theme === "light" ? "active" : ""}
-            onClick={() => setTheme("light")}
-            aria-pressed={theme === "light"}
-          >
-            Light
-          </button>
-          <button
-            type="button"
-            className={theme === "dark" ? "active" : ""}
-            onClick={() => setTheme("dark")}
-            aria-pressed={theme === "dark"}
-          >
-            Dark
-          </button>
         </div>
       </header>
 
