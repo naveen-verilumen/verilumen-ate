@@ -13,7 +13,7 @@ export function ExplanationPanel({ session }: { session: SessionView | null }) {
     return (
       <section className="card">
         <h2>Why this pattern?</h2>
-        <p className="hint">Start a die to see the RF priority returned by the agent.</p>
+        <p className="hint">Start a die to see the priority returned by the agent.</p>
       </section>
     )
   }
@@ -23,7 +23,7 @@ export function ExplanationPanel({ session }: { session: SessionView | null }) {
       <h2>Why this pattern?</h2>
       <dl className="explanation-fields">
         <div>
-          <dt data-testid="why-score-label">Random Forest priority score</dt>
+          <dt data-testid="why-score-label">Priority score</dt>
           <dd data-testid="why-score">{score}</dd>
         </div>
         <div>
@@ -32,7 +32,7 @@ export function ExplanationPanel({ session }: { session: SessionView | null }) {
         </div>
         <div>
           <dt>Current status</dt>
-          <dd data-testid="why-status">Highest remaining RF rank</dd>
+          <dd data-testid="why-status">Highest remaining rank</dd>
         </div>
         <div>
           <dt>Observations</dt>
@@ -40,7 +40,7 @@ export function ExplanationPanel({ session }: { session: SessionView | null }) {
         </div>
       </dl>
       <p className="summary" data-testid="why-note">
-        This pattern received the highest RF priority score among the remaining patterns.
+        This pattern received the highest priority score among the remaining patterns.
       </p>
     </section>
   )

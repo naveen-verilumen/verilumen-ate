@@ -1,8 +1,9 @@
 import { useState } from 'react'
+import { clientText } from '../clientText'
 import type { ModelJustification as ModelJustificationType } from '../types/session'
 
 const DEFAULT_MODEL_OVERVIEW = {
-  model_name: 'Random Forest Classifier',
+  model_name: 'Ranking model',
   n_estimators: 100,
   max_depth: 8,
   min_samples_leaf: 5,
@@ -11,21 +12,21 @@ const DEFAULT_MODEL_OVERVIEW = {
   target: 'structured_pattern_failure',
   prediction_output: 'class-1 score used by the current ranking',
   active_feature_count: 30,
-  ranking_rule: 'patterns are ranked by RF score in descending order',
+  ranking_rule: 'patterns are ranked by score in descending order',
 }
 
 const DEFAULT_FLOW = {
   explanation:
-    'The Random Forest contains multiple decision trees. Each tree evaluates the pattern ' +
+    'The ranking model contains multiple decision trees. Each tree evaluates the pattern ' +
     'using learned splits on historical input features and produces a class score. ' +
-    'The forest averages the individual tree scores to obtain the final RF score used for ranking.',
+    'The model averages the individual tree scores to obtain the final score used for ranking.',
   flow_steps: [
     'Historical training data',
     'Feature values for the selected pattern',
     'Decision Tree 1, Decision Tree 2, ... Decision Tree 100',
     'Individual tree class-1 scores',
     'Average of tree scores',
-    'Final RF score',
+    'Final score',
     'Pattern rank',
   ],
   tree_count: 100,
@@ -75,11 +76,11 @@ export function ModelJustification({
               data-testid="justification-pattern-tag"
             >
               {isCurrentRecommendation ? '🎯 Recommendation: ' : '🔍 Inspected: '}
-              {justification.label} (RF Score: {justification.rf_score_display}, Rank: {justification.original_rank_display})
+              {justification.label} (Score: {justification.rf_score_display}, Rank: {justification.original_rank_display})
             </span>
           ) : (
             <span className="justification-pattern-tag default-tag" data-testid="justification-pattern-tag">
-              Random Forest Architecture (100 Trees)
+              Ranking details
             </span>
           )}
         </div>
@@ -147,12 +148,6 @@ export function ModelJustification({
             <h3>1. Model Overview</h3>
             <div className="overview-grid">
               <div>
-                <span className="overview-label">Model:</span>
-                <span className="overview-value mono" data-testid="overview-model-name">
-                  {overview.model_name}
-                </span>
-              </div>
-              <div>
                 <span className="overview-label">Number of decision trees:</span>
                 <span className="overview-value mono" data-testid="overview-n-estimators">
                   {overview.n_estimators}
@@ -167,7 +162,7 @@ export function ModelJustification({
               <div>
                 <span className="overview-label">Prediction output:</span>
                 <span className="overview-value" data-testid="overview-output">
-                  {overview.prediction_output}
+                  {clientText(overview.prediction_output)}
                 </span>
               </div>
               <div>
@@ -179,7 +174,7 @@ export function ModelJustification({
               <div>
                 <span className="overview-label">Ranking rule:</span>
                 <span className="overview-value" data-testid="overview-rule">
-                  {overview.ranking_rule}
+                  {clientText(overview.ranking_rule)}
                 </span>
               </div>
             </div>
@@ -189,14 +184,14 @@ export function ModelJustification({
           <div className="justification-section" data-testid="decision-trees-flow-section">
             <h3>2. What are the {flow.tree_count} Decision Trees?</h3>
             <p className="summary" data-testid="decision-trees-explanation">
-              {flow.explanation}
+              {clientText(flow.explanation)}
             </p>
             <div className="flow-container" data-testid="decision-trees-flow">
               {flow.flow_steps.map((step, idx) => (
                 <div key={step} className="flow-step-wrapper">
                   <div className="flow-node">
                     <span className="flow-index">{idx + 1}</span>
-                    <span className="flow-text">{step}</span>
+                    <span className="flow-text">{clientText(step)}</span>
                   </div>
                   {idx < flow.flow_steps.length - 1 ? (
                     <div className="flow-arrow" aria-hidden="true">
@@ -231,7 +226,7 @@ export function ModelJustification({
                       <tr key={feature.name} data-testid={`feature-row-${feature.name}`}>
                         <td className="mono feature-name-cell">{feature.name}</td>
                         <td className="mono feature-value-cell">{feature.formatted_value}</td>
-                        <td className="feature-def-cell">{feature.definition}</td>
+                        <td className="feature-def-cell">{clientText(feature.definition)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -298,7 +293,7 @@ export function ModelJustification({
                     </span>
                   </div>
                   <div className="tree-metric">
-                    <span className="metric-label">Existing RF Score</span>
+                    <span className="metric-label">Score</span>
                     <span className="metric-val mono" data-testid="tree-rf-val">
                       {justification.tree_breakdown.rf_score_display}
                     </span>
@@ -321,7 +316,7 @@ export function ModelJustification({
                         <tr>
                           <th>Tree</th>
                           <th>Class-1 Score</th>
-                          <th>Contribution to Forest Average</th>
+                          <th>Contribution to average</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -358,13 +353,13 @@ export function ModelJustification({
                     <span className="overview-value mono">{justification.label}</span>
                   </div>
                   <div>
-                    <span className="overview-label">RF Priority Score:</span>
+                    <span className="overview-label">Priority score:</span>
                     <span className="overview-value mono" data-testid="why-rf-score">
                       {justification.rf_score_display}
                     </span>
                   </div>
                   <div>
-                    <span className="overview-label">Original RF Rank:</span>
+                    <span className="overview-label">Original rank:</span>
                     <span className="overview-value mono" data-testid="why-original-rank">
                       {justification.original_rank_display}
                     </span>
@@ -378,7 +373,7 @@ export function ModelJustification({
                 </div>
 
                 <p className="summary justification-narrative" data-testid="justification-narrative">
-                  {justification.narrative}
+                  {clientText(justification.narrative)}
                 </p>
 
                 {justification.global_feature_importances.length > 0 ? (
@@ -398,7 +393,7 @@ export function ModelJustification({
                             <tr key={item.feature} data-testid={`importance-row-${item.feature}`}>
                               <td className="mono">{item.feature}</td>
                               <td className="mono">{item.importance_display}</td>
-                              <td>{item.definition}</td>
+                              <td>{clientText(item.definition)}</td>
                             </tr>
                           ))}
                         </tbody>

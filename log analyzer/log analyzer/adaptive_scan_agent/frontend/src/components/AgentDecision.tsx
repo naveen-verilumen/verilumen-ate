@@ -11,15 +11,15 @@ export function AgentDecision({ session }: { session: SessionView | null }) {
   return (
     <section className="card" data-testid="agent-decision">
       <h2>Agent decision</h2>
-      <p className="decision-kicker">Random Forest priority</p>
+      <p className="decision-kicker">Priority</p>
       <p className="summary" data-testid="decision-note">
         {session?.recommendation
-          ? 'This pattern received the highest RF priority score among the remaining patterns.'
-          : 'Start a test to receive the RF pattern ranking.'}
+          ? 'This pattern received the highest priority score among the remaining patterns.'
+          : 'Start a test to receive the pattern ranking.'}
       </p>
       {last ? (
         <p className="summary">
-          {last.label} was observed as {last.result}. The remaining patterns keep their RF ranking.
+          {last.label} was observed as {last.result}. The remaining patterns keep their ranking.
         </p>
       ) : null}
       {next ? (

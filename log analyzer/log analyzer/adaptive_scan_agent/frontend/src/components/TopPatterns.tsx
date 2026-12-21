@@ -3,47 +3,35 @@ import type { RfRankingRow } from '../types/session'
 
 export const PAGE_SIZE = 20
 
-export type SortMode = 'ml' | 'historical' | 'dqn'
+export type SortMode = 'ml' | 'historical'
 
 export const SORT_LABELS: Record<SortMode, string> = {
-  ml: 'Random Forest',
+  ml: 'Recommended',
   historical: 'Historical Support',
-  dqn: 'DQN',
 }
 
 const TITLES: Record<SortMode, string> = {
-  ml: 'Random Forest pattern priority',
+  ml: 'Recommended pattern priority',
   historical: 'Historical pattern priority',
-  dqn: 'DQN pattern priority',
 }
 
 export function pageForRank(rank: number): number {
   return Math.max(1, Math.ceil(rank / PAGE_SIZE))
 }
 
-/** Random Forest and historical ranks come from the backend. DQN ranks come from the loaded policy. */
-export function viewRank(row: RfRankingRow, mode: SortMode, dqnRanks?: ReadonlyMap<number, number> | null): number {
+/** Recommended and historical ranks both come from the backend. */
+export function viewRank(row: RfRankingRow, mode: SortMode): number {
   if (mode === 'historical') return row.historical_rank ?? row.rank
-  if (mode === 'dqn') return dqnRanks?.get(row.pattern_id) ?? Number.MAX_SAFE_INTEGER
   return row.rank
 }
 
-function viewRankDisplay(row: RfRankingRow, mode: SortMode, dqnRanks?: ReadonlyMap<number, number> | null): string {
+export function viewRankDisplay(row: RfRankingRow, mode: SortMode): string {
   if (mode === 'historical') return row.historical_rank_display || row.rank_display
-  if (mode === 'dqn') {
-    const rank = dqnRanks?.get(row.pattern_id)
-    return rank == null ? '—' : `#${rank}`
-  }
   return row.rank_display
 }
 
-export function sortRows(
-  rows: RfRankingRow[],
-  mode: SortMode,
-  dqnRanks?: ReadonlyMap<number, number> | null,
-): RfRankingRow[] {
-  if (mode === 'dqn' && !dqnRanks) return [...rows]
-  return [...rows].sort((a, b) => viewRank(a, mode, dqnRanks) - viewRank(b, mode, dqnRanks) || a.pattern_id - b.pattern_id)
+export function sortRows(rows: RfRankingRow[], mode: SortMode): RfRankingRow[] {
+  return [...rows].sort((a, b) => viewRank(a, mode) - viewRank(b, mode) || a.pattern_id - b.pattern_id)
 }
 
 function status(row: RfRankingRow, currentId: number | null): string {
@@ -56,11 +44,6 @@ function statusClass(label: string): string | undefined {
   if (label === 'PASS') return 'pass-text'
   if (label === 'FAIL') return 'fail-text'
   return undefined
-}
-
-function formatQ(value: number | null | undefined): string {
-  if (value == null || Number.isNaN(value)) return '—'
-  return value.toFixed(4)
 }
 
 function SupportCell({ row }: { row: RfRankingRow }) {
@@ -81,9 +64,6 @@ export function PatternQueue({
   onSortChange,
   selectedId,
   onSelect,
-  dqnRanks = null,
-  dqnScores = null,
-  dqnUnavailable = null,
 }: {
   rows: RfRankingRow[]
   currentId: number | null
@@ -93,34 +73,28 @@ export function PatternQueue({
   onSortChange: (mode: SortMode) => void
   selectedId: number | null
   onSelect: (patternId: number) => void
-  dqnRanks?: ReadonlyMap<number, number> | null
-  dqnScores?: ReadonlyMap<number, number | null> | null
-  dqnUnavailable?: string | null
 }) {
   const [page, setPage] = useState(1)
   const [searchQuery, setSearchQuery] = useState('')
   const [searchError, setSearchError] = useState<string | null>(null)
   const [searchMatchId, setSearchMatchId] = useState<number | null>(null)
 
-  const sorted = sortRows(rows, sortMode, dqnRanks)
+  const sorted = sortRows(rows, sortMode)
   const pageCount = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE))
   const currentRow = sorted.find((row) => row.pattern_id === currentId) ?? null
 
   useEffect(() => {
-    setPage(currentRow === null ? 1 : pageForRank(viewRank(currentRow, sortMode, dqnRanks)))
+    setPage(currentRow === null ? 1 : pageForRank(viewRank(currentRow, sortMode)))
     // Sort changes are left out: changing the view goes to page 1 instead of following the current pattern.
   }, [currentId, sessionId, viewEpoch])
 
   function changeSort(next: SortMode) {
     onSortChange(next)
+    // The new order starts from its own first-ranked pattern on page 1. A search match from the old order is
+    // dropped so the table never scrolls away from the pattern the dashboard has selected.
     setPage(1)
-    if (searchMatchId !== null) {
-      // Re-find target page in new sort order
-      const idx = sortRows(rows, next, dqnRanks).findIndex((r) => r.pattern_id === searchMatchId)
-      if (idx !== -1) {
-        setPage(Math.floor(idx / PAGE_SIZE) + 1)
-      }
-    }
+    setSearchMatchId(null)
+    setSearchError(null)
   }
 
   function handleSearch() {
@@ -165,7 +139,6 @@ export function PatternQueue({
   const start = (shownPage - 1) * PAGE_SIZE
   const visible = sorted.slice(start, start + PAGE_SIZE)
   const historical = sortMode === 'historical'
-  const showDqn = sortMode === 'dqn' && dqnRanks != null
 
   return (
     <section className="card" data-testid="pattern-queue">
@@ -173,9 +146,7 @@ export function PatternQueue({
         <div>
           <h2 data-testid="queue-title">{TITLES[sortMode]}</h2>
           <p className="sort-label" data-testid="sort-label">
-            {sortMode === 'dqn' && !dqnRanks
-              ? `${dqnUnavailable ? `${dqnUnavailable} ` : ''}This list was not reordered.`
-              : `Ranked by ${SORT_LABELS[sortMode]}`}
+            Ranked by {SORT_LABELS[sortMode]}
           </p>
         </div>
         <span className="current-legend">
@@ -240,7 +211,6 @@ export function PatternQueue({
           >
             <option value="ml">{SORT_LABELS.ml}</option>
             <option value="historical">{SORT_LABELS.historical}</option>
-            <option value="dqn">{SORT_LABELS.dqn}</option>
           </select>
         </div>
       </div>
@@ -251,8 +221,8 @@ export function PatternQueue({
             <tr>
               <th>Rank</th>
               <th>Pattern</th>
-              {historical || showDqn ? <th>Historical support</th> : <th>RF score</th>}
-              {showDqn ? <th>DQN score</th> : historical ? <th>RF score</th> : <th>Historical support</th>}
+              {historical ? <th>Historical support</th> : <th>Score</th>}
+              {historical ? <th>Score</th> : <th>Historical support</th>}
               <th>Status</th>
             </tr>
           </thead>
@@ -287,12 +257,10 @@ export function PatternQueue({
                     aria-current={current ? 'true' : undefined}
                     onClick={() => onSelect(row.pattern_id)}
                   >
-                    <td className="mono">{viewRankDisplay(row, sortMode, dqnRanks)}</td>
+                    <td className="mono">{viewRankDisplay(row, sortMode)}</td>
                     <td className="mono pattern-cell">{row.label}</td>
-                    {historical || showDqn ? <SupportCell row={row} /> : score}
-                    {showDqn ? (
-                      <td data-testid={`dqn-score-${row.pattern_id}`}>{formatQ(dqnScores?.get(row.pattern_id))}</td>
-                    ) : historical ? (
+                    {historical ? <SupportCell row={row} /> : score}
+                    {historical ? (
                       score
                     ) : (
                       <SupportCell row={row} />

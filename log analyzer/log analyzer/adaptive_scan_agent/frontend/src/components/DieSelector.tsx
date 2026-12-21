@@ -8,7 +8,6 @@ interface DieSelectorProps {
   lotId: string
   dieId: string
   busy: boolean
-  onModeChange: (mode: DashboardMode) => void
   onLotChange: (lotId: string) => void
   onDieChange: (dieId: string) => void
   onStart: () => void
@@ -21,7 +20,6 @@ export function DieSelector({
   lotId,
   dieId,
   busy,
-  onModeChange,
   onLotChange,
   onDieChange,
   onStart,
@@ -32,26 +30,6 @@ export function DieSelector({
   return (
     <section className={production ? 'card controls' : 'card controls replay-controls'}>
       <h2>{production ? 'NEW DIE TEST' : 'SYNTHETIC REPLAY'}</h2>
-      <div className="mode-switch" role="group" aria-label="Workflow">
-        <button
-          type="button"
-          className={production ? '' : 'secondary'}
-          aria-pressed={production}
-          onClick={() => onModeChange('production')}
-          disabled={busy}
-        >
-          New die test
-        </button>
-        <button
-          type="button"
-          className={production ? 'secondary' : ''}
-          aria-pressed={!production}
-          onClick={() => onModeChange('replay')}
-          disabled={busy}
-        >
-          Synthetic replay
-        </button>
-      </div>
       <div className="control-row">
         <label>
           Lot
