@@ -1,7 +1,9 @@
 from fastapi import FastAPI, File, Form, UploadFile, WebSocket, WebSocketDisconnect, Request, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response, JSONResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field
+from collections import deque
+from threading import Lock
 from typing import List, Optional, Dict, Any
 from pathlib import Path
 from contextlib import asynccontextmanager
@@ -708,6 +710,7 @@ def _get_mcp_http_client() -> httpx.AsyncClient:
     global _MCP_HTTP_CLIENT
     if _MCP_HTTP_CLIENT is None or _MCP_HTTP_CLIENT.is_closed:
         _MCP_HTTP_CLIENT = httpx.AsyncClient(
+            trust_env=False,
             timeout=httpx.Timeout(connect=1.0, read=2.5, write=2.0, pool=2.0),
             limits=httpx.Limits(max_connections=20, max_keepalive_connections=10),
         )
@@ -783,7 +786,7 @@ MCP_REGISTERED_TOOLS = [
 
 @app.get("/api/mcp/status")
 async def get_mcp_status(refresh: bool = False):
-    """Live (TTL-cached) status of all 9 ATE microservices and 9 consolidated MCP tools."""
+    """Live (TTL-cached) status of the ATE services and MCP tool catalog."""
     now = _time.monotonic()
     if (
         not refresh
@@ -856,151 +859,124 @@ async def get_mcp_status(refresh: bool = False):
     }
 
 
+class CopilotContext(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    wafer_id: Optional[str] = Field(None, max_length=64, pattern=r"^[A-Za-z0-9_][A-Za-z0-9_.-]*$")
+    lot_id: Optional[str] = Field(None, max_length=64, pattern=r"^[A-Za-z0-9_][A-Za-z0-9_.-]*$")
+
+
 class CopilotQuery(BaseModel):
-    query: str
-    context: Optional[Dict[str, Any]] = None
+    model_config = ConfigDict(extra="forbid", strict=True, str_strip_whitespace=True)
+    query: str = Field(min_length=1, max_length=1500)
+    context: Optional[CopilotContext] = None
+
+
+class _RequestWindow:
+    """Shared per process. The desktop proxy may map all callers to localhost."""
+
+    def __init__(self, limit):
+        self.limit = limit
+        self.times = deque()
+        self.lock = Lock()
+
+    def admit(self):
+        with self.lock:
+            now = _time.monotonic()
+            while self.times and now - self.times[0] >= 60:
+                self.times.popleft()
+            if len(self.times) >= self.limit:
+                return False
+            self.times.append(now)
+            return True
+
+
+_chat_window = _RequestWindow(20)
+_tool_window = _RequestWindow(60)
+_inference_slot = Lock()
+
+
+def _busy():
+    return JSONResponse(
+        status_code=429, headers={"Retry-After": "60"},
+        content={"reply": "Copilot is busy. Please retry shortly.", "mode": "busy", "ok": False},
+    )
 
 
 @app.post("/api/mcp/copilot")
 async def copilot_chat(payload: CopilotQuery):
-    """
-    AI Copilot — routes through mcp_router.route_and_execute (intent → telemetry → reply).
-    """
-    query = (payload.query or "").strip()
-    if not query:
-        return {
-            "reply": "Please enter an engineering question (for example: full suite health audit, shmoo margin, retest skip).",
-            "tools_called": [],
-            "data": None,
-        }
-
-    # Ensure repo root is importable when hub runs from tools/ate_frontend
-    root = str(PROJECT_ROOT)
-    if root not in sys.path:
-        sys.path.insert(0, root)
-
+    if not _chat_window.admit() or not _inference_slot.acquire(blocking=False):
+        return _busy()
     try:
         from mcp_router import route_and_execute
-    except Exception as exc:
-        return {
-            "reply": f"Router import error: unable to load mcp_router ({exc}). Ensure the suite root is on PYTHONPATH.",
-            "tools_called": ["error"],
-            "data": None,
-        }
 
-    try:
-        result = await route_and_execute(query)
-    except Exception as exc:
-        return {
-            "reply": f"Copilot dispatch failed: {type(exc).__name__}: {exc}",
-            "tools_called": ["error"],
-            "data": None,
-        }
+        context = payload.context or CopilotContext()
+        return await route_and_execute(
+            payload.query, health_reader=get_mcp_status,
+            wafer_id=context.wafer_id, lot_id=context.lot_id,
+        )
+    except Exception:
+        # Never include model payloads, environment values or SQL errors in responses.
+        return {"reply": "Copilot could not retrieve a result.", "mode": "unavailable",
+                "data": None, "tools_called": [], "engine_used": None}
+    finally:
+        _inference_slot.release()
 
-    return {
-        "reply": result.get("reply") or "No reply generated.",
-        "tools_called": result.get("tools") or result.get("tools_called") or [],
-        "data": result.get("data"),
-        "mode": os.environ.get("VERILUMEN_COPILOT_MODE", "template"),
-    }
+
+class HealthArgs(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    refresh: bool = False
+
+
+class JobArgs(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    run_id: str = Field(max_length=80, pattern=r"^[a-zA-Z0-9_-]+$")
+
+
+class CatalogArgs(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    agent: str = Field("all", max_length=32, pattern=r"^[a-z_]+$")
+    lot_id: str = Field("", max_length=64, pattern=r"^[A-Za-z0-9_.-]*$")
+
+
+# The local HTTP dashboard has a smaller surface than a trusted stdio MCP client.
+_HTTP_READS = {"suite_health": HealthArgs, "get_job_status": JobArgs, "list_context": CatalogArgs}
 
 
 @app.post("/api/mcp/tools/{tool_name}")
 async def mcp_tool_proxy(tool_name: str, request: Request):
-    """
-    HTTP bridge so the dashboard can invoke the same MCP tools Cursor uses
-    (suite_health, list_context, run_analysis, …) without a separate MCP client.
-    """
-    root = str(PROJECT_ROOT)
-    if root not in sys.path:
-        sys.path.insert(0, root)
-
+    schema = _HTTP_READS.get(tool_name)
+    if schema is None:
+        return JSONResponse({"ok": False, "error": "Tool unavailable over HTTP"}, status_code=403)
+    if not _tool_window.admit():
+        return _busy()
     try:
-        body = await request.json()
-    except Exception:
-        body = {}
-    if not isinstance(body, dict):
-        body = {}
-
+        raw = bytearray()
+        async for chunk in request.stream():
+            if len(raw) + len(chunk) > 4096:
+                return JSONResponse({"ok": False, "error": "Payload too large"}, status_code=413)
+            raw.extend(chunk)
+        args = schema.model_validate_json(bytes(raw))
+    except ValueError:
+        return JSONResponse({"ok": False, "error": "Invalid tool arguments"}, status_code=422)
     try:
         import mcp_server as ms
-    except Exception as exc:
-        return JSONResponse(
-            {"ok": False, "error": f"mcp_server import failed: {exc}"},
-            status_code=500,
-        )
 
-    # Call underlying implementations (avoid FastMCP ToolResult wrappers).
-    async def _call():
         if tool_name == "suite_health":
-            return await ms._probe_all_health(refresh=bool(body.get("refresh", False)))
-        if tool_name == "list_context":
-            return await ms.list_context(
-                agent=body.get("agent") or "all",
-                lot_id=body.get("lot_id") or "",
-            )
-        if tool_name == "run_analysis":
-            from mcp_schemas import RunAnalysisParams
-
-            raw = body.get("params") if isinstance(body.get("params"), dict) else body
-            params = RunAnalysisParams(**{
-                k: v for k, v in (raw or {}).items()
-                if k in RunAnalysisParams.model_fields
-            }) if raw else RunAnalysisParams()
-            return await ms.run_analysis(agent=body.get("agent") or "shmoo", params=params)
-        if tool_name == "get_results":
-            allowed = (
-                "agent", "view", "lot_id", "die_id", "wafer_id", "dataset_id",
-                "run_id", "test_parameter", "recommendation_id", "pattern_id",
-            )
-            return await ms.get_results(**{k: body[k] for k in allowed if k in body})
-        if tool_name == "explain_retest_decision":
-            return await ms.explain_retest_decision(**body)
-        if tool_name == "full_wafer_analysis":
-            return await ms.full_wafer_analysis(**body)
-        if tool_name == "generate_shmoo_report":
-            return await ms.generate_shmoo_report(**body)
-        if tool_name == "start_long_job":
-            return await ms.start_long_job(**body)
-        if tool_name == "get_job_status":
-            return await ms.get_job_status(run_id=body.get("run_id") or "")
-        return None
-
-    try:
-        result = await _call()
-        if result is None:
-            return JSONResponse(
-                {
-                    "ok": False,
-                    "error": f"Unknown tool '{tool_name}'",
-                    "available": [
-                        "suite_health", "list_context", "run_analysis", "get_results",
-                        "explain_retest_decision", "full_wafer_analysis",
-                        "generate_shmoo_report", "start_long_job", "get_job_status",
-                    ],
-                },
-                status_code=404,
-            )
-        # Unwrap FastMCP ToolResult if present
-        if hasattr(result, "structured_content") and result.structured_content is not None:
-            payload = result.structured_content
-        elif hasattr(result, "model_dump"):
-            payload = result.model_dump(mode="json")
-        elif hasattr(result, "dict"):
-            payload = result.dict()
+            result = await ms._probe_all_health(refresh=args.refresh)
+        elif tool_name == "list_context":
+            if args.agent != "all" and args.agent not in ms.AGENTS:
+                return JSONResponse({"ok": False, "error": "Invalid agent"}, status_code=422)
+            result = await ms.list_context(agent=args.agent, lot_id=args.lot_id)
+        elif tool_name == "get_job_status":
+            result = await ms.get_job_status(run_id=args.run_id)
         else:
-            payload = result
+            return JSONResponse({"ok": False}, status_code=403)
+        payload = getattr(result, "structured_content", None)
+        if payload is None:
+            payload = result.model_dump(mode="json") if hasattr(result, "model_dump") else result
         return {"ok": True, "tool": tool_name, "result": payload}
-    except TypeError as exc:
-        return JSONResponse(
-            {"ok": False, "error": f"Bad arguments for {tool_name}: {exc}"},
-            status_code=422,
-        )
-    except Exception as exc:
-        return JSONResponse(
-            {"ok": False, "error": f"{type(exc).__name__}: {exc}"},
-            status_code=500,
-        )
+    except Exception:
+        return JSONResponse({"ok": False, "error": "MCP read failed"}, status_code=503)
 
 
 if __name__ == "__main__":

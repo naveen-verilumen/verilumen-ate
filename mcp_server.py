@@ -105,8 +105,16 @@ SERVICE_PORTS: Dict[str, int] = {
     "yield_advisor": 8003,
     "log_analyzer": 8004,
     "ra_advisor": 8005,
+    "stil_prioritization": 8009,
+    "load_board": 8010,
 }
 AGENTS: tuple[str, ...] = tuple(SERVICE_REGISTRY.keys())
+# These additional services provide health endpoints but no run_analysis handler.
+HEALTH_REGISTRY = {
+    **SERVICE_REGISTRY,
+    "stil_prioritization": ("http://127.0.0.1:8009", "/health"),
+    "load_board": ("http://127.0.0.1:8010", "/health"),
+}
 HEALTH_CACHE_TTL_SEC = 15.0
 
 _READ_ONLY = ToolAnnotations(
@@ -147,6 +155,7 @@ def _get_http_client() -> httpx.AsyncClient:
     client = _http_clients.get(loop_id)
     if client is None or client.is_closed:
         client = httpx.AsyncClient(
+            trust_env=False,
             timeout=httpx.Timeout(connect=3.0, read=30.0, write=15.0, pool=5.0),
             limits=httpx.Limits(max_connections=40, max_keepalive_connections=16),
         )
@@ -226,7 +235,7 @@ mcp = FastMCP(
     lifespan=_lifespan,
     instructions=(
         "You have access to 8 ATE semiconductor validation engines via 9 consolidated MCP tools:\n"
-        "- `suite_health`: Cached health check across all 8 engines.\n"
+        "- `suite_health`: Cached health check across the suite.\n"
         "- `list_context`: Discover lots, wafers, dies, datasets, STIL files, RA archetypes, and scan pattern catalogs.\n"
         "- `run_analysis`: Run single-agent analysis (shmoo, test_time, dtl, retest, stil, yield_advisor, log_analyzer, ra_advisor).\n"
         "- `get_results`: Read latest telemetry, DTL measurements, wafer maps, failing dies, or job snapshots.\n"
@@ -311,7 +320,7 @@ async def _probe_all_health(refresh: bool = False) -> SuiteHealthEnvelope:
                 )
 
         pairs = await asyncio.gather(
-            *[_probe_one(agent, url, path) for agent, (url, path) in SERVICE_REGISTRY.items()]
+            *[_probe_one(agent, url, path) for agent, (url, path) in HEALTH_REGISTRY.items()]
         )
         services = dict(pairs)
         _health_cache["ts"] = time.monotonic()
@@ -1145,8 +1154,7 @@ async def _get_or_fetch_agent_payload(agent: str, params: Optional[Dict[str, Any
 @mcp.tool(annotations=_READ_ONLY)
 async def suite_health(refresh: bool = False) -> SuiteHealthEnvelope:
     """
-    Check health status across all 7 ATE microservices (shmoo, test_time, dtl, retest,
-    stil, yield_advisor, log_analyzer). Uses a 15-second TTL health cache by default;
+    Check all ten ATE services. Uses a 15-second TTL health cache by default;
     pass refresh=True to bypass the cache and probe live ports.
     """
     env = await _probe_all_health(refresh=refresh)
