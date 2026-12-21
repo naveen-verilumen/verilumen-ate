@@ -4,7 +4,7 @@ from fastapi.responses import Response, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from collections import deque
 from threading import Lock
-from typing import List, Optional, Dict, Any
+from typing import List, Optional, Dict, Any, Literal
 from pathlib import Path
 from contextlib import asynccontextmanager
 import asyncio
@@ -106,10 +106,16 @@ async def lifespan(app: FastAPI):
         await seed_database_if_empty(session)
 
     # Start background write-behind worker for WebSocket telemetry
+    from mcp_router import maintain_local_model
+
     worker_task = asyncio.create_task(telemetry_write_behind_worker())
+    monitor = asyncio.create_task(maintain_local_model()) if app_env != "test" else None
     try:
         yield
     finally:
+        if monitor:
+            monitor.cancel()
+            await asyncio.gather(monitor, return_exceptions=True)
         worker_task.cancel()
         try:
             await worker_task
@@ -833,12 +839,12 @@ async def get_mcp_status(refresh: bool = False):
     services_payload = {
         "dtl": {"name": "Dynamic Test Limits", "port": 8001, "online": dtl_ok},
         "load_board": {"name": "Load Board Configurator", "port": 8010, "online": lbc_ok},
-        "log_analyzer": {"name": "Log Analyzer", "port": 8004, "online": log_ok},
+        "log_analyzer": {"name": "Log Analyzer - Engineering", "port": 8004, "online": log_ok},
         "ra_advisor": {"name": "RA Advisor (BISR/BIRA)", "port": 8005, "online": ra_ok},
         "retest": {"name": "Retest Reduction AI", "port": 8002, "online": retest_ok},
         "shmoo": {"name": "Shmoo ML", "port": 8006, "online": shmoo_ok},
         "stil": {"name": "STIL Test Setup", "port": 8007, "online": stil_ok},
-        "stil_prioritization": {"name": "STIL Prioritization", "port": 8009, "online": stil_prio_ok},
+        "stil_prioritization": {"name": "Log Analyzer - Production", "port": 8009, "online": stil_prio_ok},
         "test_time": {"name": "Vector Memory Opt", "port": 8008, "online": tt_ok},
         "yield_advisor": {"name": "Yield Improvement Advisor", "port": 8003, "online": yield_ok},
     }
@@ -859,6 +865,12 @@ async def get_mcp_status(refresh: bool = False):
     }
 
 
+@app.get("/api/mcp/local-model")
+async def get_local_model():
+    from mcp_router import local_model_status
+    return await local_model_status()
+
+
 class CopilotContext(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     wafer_id: Optional[str] = Field(None, max_length=64, pattern=r"^[A-Za-z0-9_][A-Za-z0-9_.-]*$")
@@ -869,6 +881,8 @@ class CopilotQuery(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, str_strip_whitespace=True)
     query: str = Field(min_length=1, max_length=1500)
     context: Optional[CopilotContext] = None
+    provider: Literal["local", "openai"] = "local"
+    model: Optional[str] = Field(None, max_length=80, pattern=r"^[a-zA-Z0-9._-]+$")
 
 
 class _RequestWindow:
@@ -903,7 +917,14 @@ def _busy():
 
 
 @app.post("/api/mcp/copilot")
-async def copilot_chat(payload: CopilotQuery):
+async def copilot_chat(payload: CopilotQuery, request: Request):
+    # The key belongs only to this request. Never persist it or use the dashboard auth token.
+    api_key = request.headers.get("x-ate-model-key") if payload.provider == "openai" else None
+    if payload.provider == "openai" and (
+        not api_key or len(api_key) > 512 or not api_key.isascii() or not payload.model
+    ):
+        return JSONResponse(status_code=422, content={"mode": "unavailable",
+                            "reply": "Enter the API key and model in MCP Config."})
     if not _chat_window.admit() or not _inference_slot.acquire(blocking=False):
         return _busy()
     try:
@@ -913,6 +934,7 @@ async def copilot_chat(payload: CopilotQuery):
         return await route_and_execute(
             payload.query, health_reader=get_mcp_status,
             wafer_id=context.wafer_id, lot_id=context.lot_id,
+            provider=payload.provider, model=payload.model, api_key=api_key,
         )
     except Exception:
         # Never include model payloads, environment values or SQL errors in responses.

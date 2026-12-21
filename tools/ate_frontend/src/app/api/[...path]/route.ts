@@ -23,6 +23,10 @@ async function proxy(req: NextRequest, pathSegments: string[]) {
   const url = `${TARGET}/api/${path}${req.nextUrl.search}`;
 
   const headers = new Headers();
+  if (path === "mcp/copilot" && req.method === "POST") {
+    const modelKey = req.headers.get("x-ate-model-key");
+    if (modelKey) headers.set("x-ate-model-key", modelKey);
+  }
   const auth = req.headers.get("authorization");
   if (auth) headers.set("authorization", auth);
   const contentType = req.headers.get("content-type");
@@ -48,11 +52,11 @@ async function proxy(req: NextRequest, pathSegments: string[]) {
   try {
     upstream = await fetch(url, init);
   } catch {
-    const local = fallbackResponse(req.method, pathSegments);
+    const local = path.startsWith("mcp/") ? null : fallbackResponse(req.method, pathSegments);
     if (local) return local;
     return NextResponse.json(
       {
-        detail:
+        detail: path.startsWith("mcp/") ? "MCP backend unavailable." :
           "Local ATE backend unreachable at http://127.0.0.1:8000. Serving built-in dashboard data.",
       },
       { status: 502 },
@@ -60,7 +64,7 @@ async function proxy(req: NextRequest, pathSegments: string[]) {
   }
 
   if (upstream.status >= 500 || upstream.status === 404) {
-    const local = fallbackResponse(req.method, pathSegments);
+    const local = path.startsWith("mcp/") ? null : fallbackResponse(req.method, pathSegments);
     if (local) return local;
   }
 

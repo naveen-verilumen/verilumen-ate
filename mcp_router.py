@@ -18,13 +18,13 @@ MODEL = "qwen2.5:1.5b"
 
 DOMAINS = {
     "load_board": r"load[ -]?board",
-    "stil_prioritization": r"stil prioriti[sz]ation",
+    "stil_prioritization": r"stil (?:file )?prioriti[sz]ation|log analy[sz]er\s*[-:]?\s*production",
     "shmoo": r"shmoo|shmoo_ml|mbist|m-bist|fmax|vdd|vmin|voltage|frequency|boundary",
     "dtl": r"dtl|dynamic limits?|test limits?|guardbands?|cpk",
-    "log_analyzer": r"logs?|log analyzer|scan failure|atpg",
-    "ra_advisor": r"ra advisor|bira|bisr|spare rows?|repair|bitmap",
+    "log_analyzer": r"logs?(?! analy[sz]er\s*[-:]?\s*production)|scan failure|atpg",
+    "ra_advisor": r"ra advisor|bira|bisr|spare (?:rows?|budget)|repair|bitmap",
     "retest": r"retest|recovery|skip",
-    "stil": r"stil|scan chains?|deskew",
+    "stil": r"stil(?! (?:file )?prioriti[sz]ation)|scan chains?|deskew",
     "test_time": r"tto|test time|timings?|vector memory|compression|time saved|savings|optimized_ms|baseline_ms",
     "yield_advisor": r"yield|yeild|fpy|bins?|failed dies|pareto",
 }
@@ -122,6 +122,27 @@ async def _connect_ollama(url):
         return status
 
 
+async def maintain_local_model():
+    """Check the local service for the lifetime of the hub, including idle periods."""
+    while True:
+        try:
+            status = await _connect_ollama(OLLAMA_URL)
+            delay = 30 if status["online"] else 10
+        except Exception:
+            logger.warning("Local model health check failed")
+            delay = 10
+        await asyncio.sleep(delay)
+
+
+async def local_model_status():
+    status = await _connect_ollama(OLLAMA_URL)
+    installed = MODEL in status["models"]
+    return {
+        "model": MODEL, "online": status["online"], "installed": installed,
+        "ready": status["online"] and installed,
+    }
+
+
 POLICY = """You explain Verilumen ATE to semiconductor test engineers using only supplied evidence.
 Answer documented ATE questions, including informal questions about DTL, Shmoo MBIST, RA Advisor, yield and test time.
 Use plain language. Limit the answer to 80 words. Cite evidence IDs in sources.
@@ -143,12 +164,7 @@ def _supported(answer, facts):
     return values(answer) <= values(json.dumps(facts))
 
 
-async def _infer(question, evidence):
-    status = await _connect_ollama(OLLAMA_URL)
-    if not status["online"]:
-        raise ConnectionError("Ollama offline")
-    if MODEL not in status["models"]:
-        raise FileNotFoundError(MODEL)
+def _request_parts(question, evidence):
     schema = {
         "type": "object", "additionalProperties": False,
         "properties": {
@@ -158,16 +174,53 @@ async def _infer(question, evidence):
         "required": ["answer", "sources"],
     }
     prompt = {"evidence": evidence, "question": question, "allowed_source_ids": list(evidence)}
+    return schema, [{"role": "system", "content": POLICY},
+                    {"role": "user", "content": json.dumps(prompt)}]
+
+
+async def _infer(question, evidence):
+    schema, messages = _request_parts(question, evidence)
     body = {
-        "model": MODEL, "stream": False, "format": schema,
-        "messages": [{"role": "system", "content": POLICY},
-                     {"role": "user", "content": json.dumps(prompt)}],
+        "model": MODEL, "stream": False, "format": schema, "messages": messages,
+        "keep_alive": "15m",
         "options": {"temperature": 0, "num_ctx": 4096, "num_predict": 640},
     }
-    async with httpx.AsyncClient(timeout=180, trust_env=False) as client:
-        response = await client.post(OLLAMA_URL + "/api/chat", json=body)
+    for attempt in range(2):
+        try:
+            status = await local_model_status()
+            if not status["online"]:
+                raise ConnectionError("Ollama offline")
+            if not status["installed"]:
+                raise FileNotFoundError(MODEL)
+            async with httpx.AsyncClient(timeout=httpx.Timeout(180, connect=4), trust_env=False) as client:
+                response = await client.post(OLLAMA_URL + "/api/chat", json=body)
+                response.raise_for_status()
+                return json.loads(response.json()["message"]["content"])
+        except (httpx.ConnectError, httpx.ConnectTimeout, httpx.ReadError, httpx.RemoteProtocolError, ConnectionError):
+            if attempt:
+                raise
+            await asyncio.sleep(0.5)
+
+
+async def _infer_online(question, evidence, key, model):
+    """Only send the scoped evidence to the fixed provider explicitly selected for this request."""
+    schema, messages = _request_parts(question, evidence)
+    body = {
+        "model": model, "messages": messages, "store": False,
+        "response_format": {"type": "json_schema", "json_schema": {
+            "name": "ate_answer", "strict": True, "schema": schema,
+        }},
+    }
+    async with httpx.AsyncClient(timeout=httpx.Timeout(90, connect=8), trust_env=False) as client:
+        response = await client.post(
+            "https://api.openai.com/v1/chat/completions", json=body,
+            headers={"Authorization": f"Bearer {key}"},
+        )
         response.raise_for_status()
-        return json.loads(response.json()["message"]["content"])
+        message = response.json()["choices"][0]["message"]
+        if message.get("refusal"):
+            return {"answer": "", "sources": []}
+        return json.loads(message["content"])
 
 
 async def _wafer_metrics(wafer_id, lot_id):
@@ -189,7 +242,8 @@ async def _wafer_metrics(wafer_id, lot_id):
     return {"source": "Stored wafer summary, possibly demo data", **dict(row)}
 
 
-async def route_and_execute(query, *, health_reader, wafer_id=None, lot_id=None):
+async def route_and_execute(query, *, health_reader, wafer_id=None, lot_id=None,
+                            provider="local", api_key=None, model=None):
     """Only the application chooses reads. Model responses cannot invoke tools."""
     called = []
     engine = None
@@ -240,15 +294,32 @@ async def route_and_execute(query, *, health_reader, wafer_id=None, lot_id=None)
 
     start = time.monotonic()
     try:
-        output = await _infer(query, evidence)
+        if provider == "local":
+            output = await _infer(query, evidence)
+        elif provider == "openai" and api_key and model:
+            output = await _infer_online(query, evidence, api_key, model)
+        else:
+            return result("unavailable", "Configure the API key and model in Settings.")
     except FileNotFoundError:
         return result("unavailable", f"Install the local model with ollama pull {MODEL}.")
-    except (httpx.HTTPError, ConnectionError, KeyError, TypeError, ValueError):
-        return result("unavailable", "No usable local model response. Check Ollama and retry.")
+    except httpx.HTTPStatusError as exc:
+        if provider == "openai":
+            detail = {
+                401: "Check the API key.", 403: "Check model permissions.",
+                429: "Check your API quota or retry later.",
+                400: "Choose a model that supports structured outputs.",
+                404: "Check the model name and access.",
+            }.get(exc.response.status_code, "Retry later.")
+            return result("unavailable", f"OpenAI request failed. {detail}")
+        return result("unavailable", "Ollama rejected the request. Check the local model in Settings.")
+    except (httpx.HTTPError, ConnectionError, KeyError, TypeError, ValueError, IndexError):
+        message = ("Ollama did not respond with a usable answer. Check MCP Config and retry."
+                   if provider == "local" else "No usable OpenAI response. Check MCP Config and retry.")
+        return result("unavailable", message)
     elapsed = round((time.monotonic() - start) * 1000)
-    engine = f"ollama/{MODEL}"
+    engine = f"ollama/{MODEL}" if provider == "local" else f"openai/{model}"
     if not isinstance(output, dict) or output.get("sources") == [] or set(output) != {"answer", "sources"}:
-        return result("blocked", "The local model declined this question.")
+        return result("blocked", "The selected model declined this question.")
     sources = output.get("sources")
     if not isinstance(sources, list) or not sources or not all(
         isinstance(k, str) and k in evidence for k in sources

@@ -37,7 +37,7 @@ export const AGENTS: Record<AgentId, AgentDef> = {
   },
   "log-analyzer": {
     id: "log-analyzer",
-    title: "Log Analyzer",
+    title: "Log Analyzer - Engineering",
     description: "Adaptive scan pattern prioritization & fail log analysis",
     url: LOG_ANALYZER_URL,
   },

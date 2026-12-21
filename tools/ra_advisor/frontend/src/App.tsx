@@ -21,32 +21,6 @@ export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('overview');
   const [apiStatus, setApiStatus] = useState<'online' | 'offline' | 'loading'>('loading');
 
-  // Theme state (default dark; always dark when embedded inside Verilumen suite)
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    try {
-      if (new URLSearchParams(window.location.search).get('embed') === '1') {
-        return 'dark';
-      }
-    } catch {
-      // ignore
-    }
-    const saved = localStorage.getItem('ra_advisor_theme');
-    return (saved === 'light' || saved === 'dark') ? saved : 'dark';
-  });
-
-  useEffect(() => {
-    localStorage.setItem('ra_advisor_theme', theme);
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
-  };
-
   // Bitmap and feature states
   const [bitmap, setBitmap] = useState<number[][]>(() =>
     Array(16).fill(0).map(() => Array(32).fill(0))
@@ -214,15 +188,12 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-100 dark:bg-[#05080e] text-slate-900 dark:text-[#eef3f8] flex flex-col font-sans transition-colors duration-200">
-      <Header
-        theme={theme}
-        onToggleTheme={toggleTheme}
-      />
+      <Header />
 
       <div className="flex flex-1">
         <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
 
-        <main className="flex-1 p-6 space-y-6 overflow-y-auto max-w-[1600px] mx-auto">
+        <main className="flex-1 p-6 space-y-6 overflow-y-auto min-w-0">
           {/* Top KPI Cards */}
           <KpiCards summary={summary} />
 
