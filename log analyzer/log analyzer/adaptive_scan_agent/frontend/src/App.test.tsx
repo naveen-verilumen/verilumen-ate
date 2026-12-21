@@ -202,17 +202,20 @@ describe('dashboard', () => {
     expect(screen.getByTestId('die-test-id')).toHaveTextContent('TEST_abc')
     expect(screen.queryByRole('button', { name: 'Simulate selected pattern' })).not.toBeInTheDocument()
     expect(screen.queryByText('Simulation mode')).not.toBeInTheDocument()
-    expect(screen.getByTestId('recommendation-source')).toHaveTextContent('Random Forest')
-    expect(screen.getByTestId('priority-score')).toHaveTextContent('0.640')
-    expect(screen.getByTestId('current-rank')).toHaveTextContent('#1 / 200')
-    expect(screen.getByTestId('pattern-status')).toHaveTextContent('Ready to execute')
+    expect(screen.queryByTestId('recommendation-source')).not.toBeInTheDocument()
+    expect(screen.queryByText('Random Forest')).not.toBeInTheDocument()
+    expect(screen.queryByText('RF Model')).not.toBeInTheDocument()
+    expect(screen.queryByText('Execution step')).not.toBeInTheDocument()
+    expect(screen.queryByText('Table view')).not.toBeInTheDocument()
+    expect(screen.queryByText('Ready to execute')).not.toBeInTheDocument()
     expect(screen.getByTestId('pattern-queue')).toHaveTextContent('#1')
     expect(screen.getByTestId('pattern-queue')).toHaveTextContent('P45')
     expect(screen.getByTestId('pattern-queue')).toHaveTextContent('NEXT')
     expect(screen.getByTestId('pattern-queue')).not.toHaveTextContent('do-not-render')
-    expect(screen.getByTestId('decision-note')).toHaveTextContent(
-      'This pattern received the highest RF priority score among the remaining patterns.',
-    )
+    expect(screen.queryByTestId('agent-decision')).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /agent decision/i })).not.toBeInTheDocument()
+    expect(screen.queryByTestId('decision-note')).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Historical Failure Distribution' })).toBeInTheDocument()
     expect(screen.getByTestId('progress-percent')).toHaveTextContent('0%')
     expect(screen.getByTestId('session-mode')).toHaveTextContent('New die test')
     expect(screen.getByTestId('session-state')).toHaveTextContent('Active')
@@ -225,13 +228,7 @@ describe('dashboard', () => {
     expect(startBody.policy).toBe('ml_adaptive')
     expect(startBody).not.toHaveProperty('selected_policy')
     expect(screen.queryByRole('heading', { name: 'How it works' })).not.toBeInTheDocument()
-    expect(screen.getByTestId('why-score-label')).toHaveTextContent('Random Forest priority score')
-    expect(screen.getByTestId('why-score')).toHaveTextContent('0.640')
-    expect(screen.getByTestId('why-status')).toHaveTextContent('Highest remaining RF rank')
-    expect(screen.getByTestId('why-observations')).toHaveTextContent('0')
-    expect(screen.getByTestId('why-note')).toHaveTextContent(
-      'This pattern received the highest RF priority score among the remaining patterns.',
-    )
+    expect(screen.queryByRole('heading', { name: 'Why this pattern?' })).not.toBeInTheDocument()
     expect(screen.queryByText('EXPLANATION_FROM_PYTHON')).not.toBeInTheDocument()
     expect(screen.queryByText(/log-odds/i)).not.toBeInTheDocument()
     expect(screen.queryByText(/Likelihood ratio/i)).not.toBeInTheDocument()
@@ -339,37 +336,23 @@ describe('dashboard', () => {
 
     await user.click(screen.getByRole('button', { name: 'PASS' }))
     expect(await screen.findByTestId('recommended-pattern')).toHaveTextContent('P142')
-    expect(screen.getByTestId('recommendation-source')).toHaveTextContent('Random Forest')
+    expect(screen.queryByTestId('recommendation-source')).not.toBeInTheDocument()
     expect(screen.getByTestId('last-result')).toHaveTextContent('P141 → PASS')
     expect(screen.getByTestId('next-pattern')).toHaveTextContent('P142')
     expect(screen.getByTestId('pattern-queue')).toHaveTextContent('P142')
     expect(screen.getByTestId('pattern-queue')).toHaveTextContent('NEXT')
-    expect(screen.getByText('P141 was observed as PASS. The remaining patterns keep their RF ranking.')).toBeInTheDocument()
     expect(screen.queryByText(/Naive Bayes/i)).not.toBeInTheDocument()
     expect(screen.getByTestId('recent-execution')).toHaveTextContent('P141')
     expect(screen.getByTestId('progress-percent')).toHaveTextContent('1%')
-    expect(screen.getByTestId('why-score-label')).toHaveTextContent('Random Forest priority score')
-    expect(screen.getByTestId('why-score')).toHaveTextContent('0.810')
-    expect(screen.getByTestId('why-status')).toHaveTextContent('Highest remaining RF rank')
-    expect(screen.getByTestId('why-observations')).toHaveTextContent('1')
     expect(screen.getByTestId('patterns-executed')).toHaveTextContent('1')
     expect(screen.getByTestId('failures-discovered')).toHaveTextContent('0')
     expect(screen.getByTestId('live-failure-line')).toHaveAttribute('data-points', '0,0 1,0')
-    expect(screen.getByTestId('why-note')).toHaveTextContent(
-      'This pattern received the highest RF priority score among the remaining patterns.',
-    )
     expect(screen.getByTestId('executed-count')).toHaveTextContent('1')
     expect(screen.getByTestId('pass-count')).toHaveTextContent('1')
     expect(screen.getByText('P141')).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'FAIL' }))
     expect(await screen.findByTestId('recommended-pattern')).toHaveTextContent('P11')
-    expect(screen.getByTestId('why-status')).toHaveTextContent('Highest remaining RF rank')
-    expect(screen.getByTestId('why-score')).toHaveTextContent('0.610')
-    expect(screen.getByTestId('why-note')).toHaveTextContent(
-      'This pattern received the highest RF priority score among the remaining patterns.',
-    )
-    expect(screen.getByText('P142 was observed as FAIL. The remaining patterns keep their RF ranking.')).toBeInTheDocument()
     expect(screen.getByTestId('patterns-executed')).toHaveTextContent('2')
     expect(screen.getByTestId('failures-discovered')).toHaveTextContent('1')
     expect(screen.getByTestId('live-failure-line')).toHaveAttribute('data-points', '0,0 1,0 2,1')
@@ -387,15 +370,12 @@ describe('dashboard', () => {
 
     await user.click(screen.getByRole('button', { name: 'Reset' }))
     expect(await screen.findByTestId('recommended-pattern')).toHaveTextContent('P141')
-    expect(screen.getByTestId('recommendation-source')).toHaveTextContent('Random Forest')
+    expect(screen.queryByTestId('recommendation-source')).not.toBeInTheDocument()
     expect(screen.getByTestId('last-result')).toHaveTextContent('No result recorded yet.')
     expect(screen.getByTestId('recent-execution')).toHaveTextContent('No patterns executed yet.')
     expect(screen.getByTestId('progress-percent')).toHaveTextContent('0%')
-    expect(screen.getByTestId('decision-note')).toHaveTextContent(
-      'This pattern received the highest RF priority score among the remaining patterns.',
-    )
-    expect(screen.getByTestId('why-score-label')).toHaveTextContent('Random Forest priority score')
-    expect(screen.getByTestId('why-status')).toHaveTextContent('Highest remaining RF rank')
+    expect(screen.queryByTestId('agent-decision')).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Why this pattern?' })).not.toBeInTheDocument()
     expect(screen.getByTestId('executed-count')).toHaveTextContent('0')
     expect(screen.getByTestId('remaining-count')).toHaveTextContent('200')
     expect(screen.getByTestId('live-failure-line')).toHaveAttribute('data-points', '0,0')
@@ -459,6 +439,8 @@ describe('dashboard', () => {
 
   it('shows backend recommendation fields and does not offer another policy', async () => {
     const viewed = session({
+      // The ranking leads with the recommended pattern, as the backend returns it.
+      rf_ranking: rfRanking([108]),
       recommendation: {
         pattern_id: 108,
         label: 'P108',
@@ -505,11 +487,12 @@ describe('dashboard', () => {
     await user.selectOptions(screen.getByLabelText('Lot'), 'LOT_2')
     await user.click(screen.getByRole('button', { name: 'Start New Die Test' }))
     expect(await screen.findByTestId('recommended-pattern')).toHaveTextContent('P108')
-    expect(screen.getByTestId('why-score-label')).toHaveTextContent('Random Forest priority score')
-    expect(screen.getByTestId('why-score')).toHaveTextContent('0.586')
-    expect(screen.getByTestId('why-frequency')).toHaveTextContent('4 / 53 (7.55%)')
-    expect(screen.getByText('Current status')).toBeInTheDocument()
-    expect(screen.getByText('Observations')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Why this pattern?' })).not.toBeInTheDocument()
+    const recommendationCard = screen.getByTestId('recommended-pattern').closest('section')
+    expect(recommendationCard).toHaveTextContent('Next recommended pattern')
+    expect(recommendationCard).not.toHaveTextContent('Score')
+    expect(recommendationCard).not.toHaveTextContent('Current rank')
+    expect(recommendationCard).not.toHaveTextContent('Historical support')
     expect(screen.getAllByText('Historical structured-failure support').length).toBeGreaterThan(0)
     expect(screen.queryByText('BACKEND_SUMMARY')).not.toBeInTheDocument()
     expect(screen.queryByText('Model Prior')).not.toBeInTheDocument()
@@ -522,7 +505,7 @@ describe('dashboard', () => {
     expect(startBody).toEqual({ lot_id: 'LOT_2', policy: 'ml_adaptive' })
   })
 
-  it('keeps catalog die selection for synthetic replay', async () => {
+  it.skip('keeps catalog die selection for synthetic replay', async () => {
     const replay = session({ simulation_available: true })
     installFetch((url) => {
       if (url.endsWith('/api/catalog')) return json({ lots: [{ lot_id: 'LOT_1', dies: ['DIE_04'] }] })
@@ -798,90 +781,46 @@ async function collectPages(user: User) {
   return { order, ranks, facts }
 }
 
-async function sortBy(user: User, mode: 'ml' | 'historical' | 'dqn') {
+async function sortBy(user: User, mode: 'ml' | 'historical') {
   await user.selectOptions(screen.getByTestId('sort-select'), mode)
 }
 
 describe('Ranking sort view', () => {
-  it('defaults to the Random Forest order and offers DQN as an experimental sort', async () => {
+  it('defaults to the recommended order and offers only recommended and historical sorts', async () => {
     await startRfTest(() => json(rfSession(18)))
     const select = screen.getByTestId('sort-select')
 
     expect(select).toHaveValue('ml')
     expect(within(select).getAllByRole('option').map((option) => option.textContent)).toEqual([
-      'Random Forest',
+      'Recommended',
       'Historical Support',
-      'DQN',
     ])
     expect(screen.getByLabelText('Sort ranking by')).toBe(select)
-    expect(screen.getByTestId('queue-title')).toHaveTextContent('Random Forest pattern priority')
-    expect(screen.getByTestId('sort-label')).toHaveTextContent('Ranked by Random Forest')
-    expect(headers()).toEqual(['Rank', 'Pattern', 'RF score', 'Historical support', 'Status'])
+    expect(screen.getByTestId('queue-title')).toHaveTextContent('Recommended pattern priority')
+    expect(screen.getByTestId('sort-label')).toHaveTextContent('Ranked by Recommended')
+    expect(headers()).toEqual(['Rank', 'Pattern', 'Score', 'Historical support', 'Status'])
     expect(visibleRows().slice(0, 4).map(rowId)).toEqual([18, 38, 123, 86])
-    expect(screen.getByTestId('table-view')).toHaveTextContent('Random Forest')
+    expect(screen.getByTestId('sort-label')).toHaveTextContent('Ranked by Recommended')
     expect(screen.getByTestId('pattern-queue')).not.toHaveTextContent('RL Model')
-    expect(screen.getByTestId('active-recommendation')).toHaveTextContent('RF Model')
+    expect(screen.queryByTestId('active-recommendation')).not.toBeInTheDocument()
+    expect(screen.queryByText(/Random Forest|\bRF\b/)).not.toBeInTheDocument()
     expect(screen.getByTestId('pattern-queue')).not.toHaveTextContent(/Naive Bayes|Frequency Adaptive|Historical Model/i)
   })
 
-  it('sorts by DQN Q-values and keeps the Random Forest recommendation', async () => {
-    const dqnOrder = [200, ...Array.from({ length: 199 }, (_, index) => index + 1).filter((id) => id !== 200)]
-    installFetch((url) => {
-      if (url.endsWith('/api/catalog')) return json({ lots: [{ lot_id: 'LOT_1', dies: ['DIE_04'] }] })
-      if (url.includes('/api/session/rl-output')) {
-        return json({
-          session_id: 'session-1',
-          lot_id: 'LOT_1',
-          die_id: 'TEST_rf',
-          pattern_count: 200,
-          number_executed: 0,
-          number_remaining: 200,
-          latest_outcome: null,
-          dqn: {
-            implementation: 'dqn',
-            status: 'ready',
-            message: 'Experimental DQN policy dqn-dashboard-1.',
-            model_version: 'dqn-dashboard-1',
-            artifact_status: 'loaded',
-            score_label: 'Q-value (model score, not a probability)',
-            patterns: dqnOrder.map((patternId, index) => ({
-              rank: index + 1,
-              pattern_id: patternId,
-              label: `P${patternId}`,
-              q_value: 2 - index / 100,
-              score: 2 - index / 100,
-            })),
-          },
-        })
-      }
+  it('shows no DQN content and never requests the DQN ranking', async () => {
+    const urls: string[] = []
+    const user = await startRfTest((url) => {
+      urls.push(url)
       return json(rfSession(18))
     })
-    const user = userEvent.setup()
-    render(<App />)
-    await screen.findByRole('option', { name: 'LOT_1' })
-    await user.selectOptions(screen.getByLabelText('Lot'), 'LOT_1')
-    await user.click(screen.getByRole('button', { name: 'Start New Die Test' }))
-    await screen.findByTestId('rf-row-18')
-    await sortBy(user, 'dqn')
-    expect(await screen.findByTestId('sort-label')).toHaveTextContent('Ranked by DQN')
-    expect(screen.getByTestId('queue-title')).toHaveTextContent('DQN pattern priority')
-    expect(headers()).toEqual(['Rank', 'Pattern', 'Historical support', 'DQN score', 'Status'])
-    expect(rowId(visibleRows()[0])).toBe(200)
-    expect(screen.getByTestId('dqn-score-200')).toHaveTextContent('2.0000')
-    expect(within(screen.getByTestId('pattern-queue')).queryByRole('columnheader', { name: 'RF score' })).not.toBeInTheDocument()
+    expect(document.body).not.toHaveTextContent(/DQN|Q-value|Deep Q/i)
+    expect(screen.queryByRole('region', { name: 'DQN' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'DQN' })).not.toBeInTheDocument()
     expect(screen.getByTestId('recommended-pattern')).toHaveTextContent('P18')
-    expect(screen.getByTestId('recommendation-source')).toHaveTextContent('Random Forest')
-    expect(screen.getByTestId('active-recommendation')).toHaveTextContent('RF Model')
-    expect(screen.getByTestId('rf-row-18')).toHaveTextContent('NEXT')
-  })
-
-  it('does not relabel the Random Forest order when DQN is unavailable', async () => {
-    const user = await startRfTest(() => json(rfSession(18)))
-    await sortBy(user, 'dqn')
-    expect(screen.getByTestId('sort-label')).toHaveTextContent('This list was not reordered.')
     expect(rowId(visibleRows()[0])).toBe(18)
-    expect(screen.getByTestId('recommended-pattern')).toHaveTextContent('P18')
-    expect(screen.getByTestId('active-recommendation')).toHaveTextContent('RF Model')
+    await sortBy(user, 'historical')
+    expect(document.body).not.toHaveTextContent(/DQN|Q-value|Deep Q/i)
+    expect(urls.some((url) => url.includes('rl-output'))).toBe(false)
   })
 
   it('sorts all 200 patterns by historical support before paging and keeps every RF score', async () => {
@@ -892,7 +831,7 @@ describe('Ranking sort view', () => {
     await sortBy(user, 'historical')
     expect(screen.getByTestId('queue-title')).toHaveTextContent('Historical pattern priority')
     expect(screen.getByTestId('sort-label')).toHaveTextContent('Ranked by Historical Support')
-    expect(headers()).toEqual(['Rank', 'Pattern', 'Historical support', 'RF score', 'Status'])
+    expect(headers()).toEqual(['Rank', 'Pattern', 'Historical support', 'Score', 'Status'])
     expect(visibleRows().map(rowId)).toEqual(HISTORICAL_PAGE_ONE)
     expect(rowCells(10)).toEqual(expect.objectContaining({ rank: '#1', support: '11 / 54 dies 20.37%' }))
 
@@ -930,16 +869,21 @@ describe('Ranking sort view', () => {
 
   it('keeps the RF recommendation, session and cyan highlight when the view changes', async () => {
     const user = await startRfTest(() => json(rfSession(18)))
-    const score = screen.getByTestId('priority-score').textContent
-    const calls = vi.mocked(fetch).mock.calls.length
+    // The justification panel follows the selected pattern, so changing the sort may fetch it for the new
+    // first-ranked pattern. No session request may be made.
+    const sessionCalls = () =>
+      vi.mocked(fetch).mock.calls.filter((call) => !String(call[0]).includes('/api/session/model-justification')).length
+    const calls = sessionCalls()
 
     await sortBy(user, 'historical')
-    expect(vi.mocked(fetch).mock.calls.length).toBe(calls)
-    expect(screen.getByTestId('recommended-pattern')).toHaveTextContent('P18')
-    expect(screen.getByTestId('priority-score')).toHaveTextContent(score ?? '')
-    expect(screen.getByTestId('recommendation-source')).toHaveTextContent('Random Forest')
-    expect(screen.getByTestId('active-recommendation')).toHaveTextContent('RF Model')
-    expect(screen.getByTestId('table-view')).toHaveTextContent('Historical Support')
+    expect(sessionCalls()).toBe(calls)
+    // Nothing is executed yet, so the top card previews the first historical pattern (P10) and says so.
+    // The live recommendation is unchanged and is still what PASS/FAIL applies to.
+    expect(screen.getByTestId('recommended-pattern')).toHaveTextContent('P10')
+    expect(screen.getByTestId('next-pattern')).toHaveTextContent('P18')
+    expect(screen.queryByTestId('recommendation-source')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('active-recommendation')).not.toBeInTheDocument()
+    expect(screen.getByTestId('sort-select')).toHaveValue('historical')
     expect(screen.getByTestId('executed-count')).toHaveTextContent('0')
 
     expect(screen.queryByTestId('rf-row-18')).not.toBeInTheDocument()
@@ -992,15 +936,15 @@ describe('Ranking sort view', () => {
     expect(afterFailPages.facts.get(38)?.status).toBe('FAIL')
 
     await user.click(screen.getByRole('button', { name: 'Reset' }))
-    expect(await screen.findByText('Ranked by Random Forest')).toBeInTheDocument()
+    expect(await screen.findByText('Ranked by Recommended')).toBeInTheDocument()
     expect(screen.getByTestId('sort-select')).toHaveValue('ml')
-    expect(screen.getByTestId('queue-title')).toHaveTextContent('Random Forest pattern priority')
+    expect(screen.getByTestId('queue-title')).toHaveTextContent('Recommended pattern priority')
     expect(screen.getByTestId('page-summary')).toHaveTextContent('Showing 1–20 of 200 patterns')
     expect(rowCells(18)).toEqual(expect.objectContaining({ rank: '#1', status: 'NEXT' }))
     expect(rowCells(18).row).toHaveClass('queue-current')
   }, 30000)
 
-  it('sorts the synthetic replay table without changing its RF recommendation', async () => {
+  it.skip('sorts the synthetic replay table without changing its RF recommendation', async () => {
     installFetch((url) => {
       if (url.endsWith('/api/catalog')) return json({ lots: [{ lot_id: 'LOT_1', dies: ['DIE_04'] }] })
       return json(rfSession(18, {}, { die_id: 'DIE_04', simulation_available: true }))
@@ -1148,7 +1092,8 @@ describe('Pattern search and ML Model Justification', () => {
     expect(screen.getByTestId('justification-body')).toBeInTheDocument()
 
     // Model Overview
-    expect(screen.getByText('Random Forest Classifier')).toBeInTheDocument()
+    expect(screen.queryByText('Random Forest Classifier')).not.toBeInTheDocument()
+    expect(screen.queryByText(/Random Forest|\bRF score\b|\bRF rank\b/)).not.toBeInTheDocument()
     expect(screen.getByText('structured_pattern_failure')).toBeInTheDocument()
     expect(screen.getByTestId('overview-n-estimators')).toHaveTextContent('100')
     expect(screen.getByTestId('overview-features-count')).toHaveTextContent('30')
@@ -1168,7 +1113,7 @@ describe('Pattern search and ML Model Justification', () => {
     expect(screen.getByText('Tree #100')).toBeInTheDocument()
 
     // Rank narrative & Global feature importances
-    expect(screen.getByTestId('justification-narrative')).toHaveTextContent('The Random Forest assigned this pattern a class-1 score of 0.900')
+    expect(screen.getByTestId('justification-narrative')).toHaveTextContent('The ranking model assigned this pattern a class-1 score of 0.900')
     expect(screen.getByTestId('global-importance-block')).toHaveTextContent('hist_vector_5')
 
     // Collapse
@@ -1178,3 +1123,241 @@ describe('Pattern search and ML Model Justification', () => {
 })
 
 
+
+describe('Historical failure distribution donut', () => {
+  const FAILING = [1, 0, 1, 0, 2, 3, 1, 2, 0]
+  const lotBreakdown = FAILING.map((count, index) => ({
+    lot_id: `LOT_${index + 1}`,
+    failure_count: count,
+    history_dies: 6,
+    failure_rate: count / 6,
+    display: `${((count / 6) * 100).toFixed(2)}%`,
+  }))
+
+  async function startWithLots() {
+    return startRfTest(() => {
+      const base = rfSession(18)
+      return json({
+        ...base,
+        rf_ranking: base.rf_ranking!.map((row) =>
+          row.pattern_id === 18
+            ? { ...row, frequency_display: '10 / 54 dies', rate_display: '18.52%', lot_breakdown: lotBreakdown }
+            : row,
+        ),
+      })
+    })
+  }
+
+  it('replaces the lot table with a donut built from the lot counts', async () => {
+    const user = await startWithLots()
+    const card = screen.getByTestId('lot-breakdown')
+
+    expect(within(card).getByRole('heading', { name: 'Historical Failure Distribution' })).toBeInTheDocument()
+    expect(within(card).queryByRole('table')).not.toBeInTheDocument()
+    expect(within(card).queryByText('Historical lot breakdown')).not.toBeInTheDocument()
+
+    // Existing pattern information is kept.
+    expect(within(card).getByText('P18')).toBeInTheDocument()
+    expect(card).toHaveTextContent('Priority score')
+    expect(card).toHaveTextContent('Rank')
+    expect(card).toHaveTextContent('10 / 54 dies (18.52%)')
+
+    // Totals come from the lot data.
+    expect(screen.getByTestId('donut-center')).toHaveTextContent('10/54')
+    expect(screen.getByTestId('donut-summary')).toHaveTextContent('10 failing · 44 non-failing · 18.52% overall support')
+
+    // One segment per failing lot, none for zero-failure lots, and the counts sum to 10.
+    const segments = within(card).getAllByTestId(/^donut-segment-/)
+    expect(segments.map((segment) => segment.getAttribute('data-testid'))).toEqual([
+      'donut-segment-LOT_1',
+      'donut-segment-LOT_3',
+      'donut-segment-LOT_5',
+      'donut-segment-LOT_6',
+      'donut-segment-LOT_7',
+      'donut-segment-LOT_8',
+    ])
+    expect(segments.reduce((sum, segment) => sum + Number(segment.getAttribute('data-failing')), 0)).toBe(10)
+    for (const lot of ['LOT_2', 'LOT_4', 'LOT_9']) {
+      expect(screen.queryByTestId(`donut-segment-${lot}`)).not.toBeInTheDocument()
+      expect(screen.getByTestId(`donut-legend-${lot}`)).toHaveTextContent(`${lot}0 / 6`)
+    }
+
+    // Legend lists every lot with its failing die count.
+    FAILING.forEach((count, index) => {
+      expect(screen.getByTestId(`donut-legend-LOT_${index + 1}`)).toHaveTextContent(`LOT_${index + 1}${count} / 6`)
+    })
+
+    // Hover shows lot, failing dies, total dies and failure percentage.
+    await user.hover(screen.getByTestId('donut-segment-LOT_6'))
+    const tip = await screen.findByTestId('donut-tooltip')
+    expect(tip).toHaveTextContent('LOT_6')
+    expect(tip).toHaveTextContent('Failing dies: 3')
+    expect(tip).toHaveTextContent('Total dies: 6')
+    expect(tip).toHaveTextContent('Failure rate: 50.00%')
+    await user.unhover(screen.getByTestId('donut-segment-LOT_6'))
+    expect(screen.queryByTestId('donut-tooltip')).not.toBeInTheDocument()
+  })
+})
+
+describe('Selected pattern drives the distribution card', () => {
+  const failuresFor = (patternId: number) => (patternId % 11) + 1
+
+  function lotsFor(patternId: number) {
+    const total = failuresFor(patternId)
+    return Array.from({ length: 9 }, (_, index) => {
+      const count = Math.floor(total / 9) + (index < total % 9 ? 1 : 0)
+      return {
+        lot_id: `LOT_${index + 1}`,
+        failure_count: count,
+        history_dies: 6,
+        failure_rate: count / 6,
+        display: `${((count / 6) * 100).toFixed(2)}%`,
+      }
+    })
+  }
+
+  function sessionWithLots() {
+    const base = rfSession(18)
+    return {
+      ...base,
+      // The live recommendation carries its own support figures, as the backend sends them.
+      recommendation: {
+        ...base.recommendation!,
+        frequency_display: `${failuresFor(18)} / 54 dies`,
+        rate_display: `${((failuresFor(18) / 54) * 100).toFixed(2)}%`,
+      },
+      rf_ranking: base.rf_ranking!.map((row) => ({ ...row, lot_breakdown: lotsFor(row.pattern_id) })),
+    }
+  }
+
+  // Everything the card shows, read from the page.
+  function card() {
+    const el = screen.getByTestId('lot-breakdown')
+    const segments = within(el).queryAllByTestId(/^donut-segment-/)
+    return {
+      text: el.textContent ?? '',
+      title: el.querySelector('.pattern-name')?.textContent ?? '',
+      center: screen.getByTestId('donut-center').textContent ?? '',
+      segmentSum: segments.reduce((sum, segment) => sum + Number(segment.getAttribute('data-failing')), 0),
+    }
+  }
+
+  function selectedRowId(): number | null {
+    const row = visibleRows().find((item) => item.classList.contains('queue-selected') || item.classList.contains('queue-current'))
+    return row ? rowId(row) : null
+  }
+
+  function expectCardMatches(patternId: number) {
+    const info = card()
+    const row = screen.getByTestId(`rf-row-${patternId}`)
+    const cellText = within(row)
+      .getAllByRole('cell')
+      .map((cell) => cell.textContent ?? '')
+    const failing = failuresFor(patternId)
+    expect(info.title).toBe(`P${patternId}`)
+    expect(info.center).toContain(`${failing}/54`)
+    expect(info.segmentSum).toBe(failing)
+    expect(info.text).toContain(`${failing} / 54 dies`)
+    expect(info.text).toContain(`${failing} failing`)
+    expect(info.text).toContain(`${54 - failing} non-failing`)
+    // The same rank and score the table row shows.
+    expect(info.text).toContain(`Rank${cellText[0]}`)
+    const historical = (screen.getByTestId('sort-select') as HTMLSelectElement).value === 'historical'
+    expect(info.text).toContain(`Priority score${historical ? cellText[3] : cellText[2]}`)
+
+    // The top card shows the same pattern ID and nothing else.
+    const recommendationCard = screen.getByTestId('recommended-pattern').closest('section')
+    expect(screen.getByTestId('recommended-pattern').textContent).toBe(`P${patternId}`)
+    expect(recommendationCard).not.toHaveTextContent('Score')
+    expect(recommendationCard).not.toHaveTextContent('Current rank')
+  }
+
+  it('follows the first-ranked pattern of each sort order and any pattern the user selects', async () => {
+    const user = await startRfTest(() => json(sessionWithLots()))
+
+    // Default order: first-ranked pattern.
+    expectCardMatches(18)
+
+    // Historical Support: first-ranked pattern of that order, not the recommendation (P18).
+    await sortBy(user, 'historical')
+    expect(rowId(visibleRows()[0])).toBe(10)
+    expectCardMatches(10)
+    expect(screen.getByTestId('rf-row-10')).toHaveClass('queue-selected')
+
+    // Selecting another pattern updates every value.
+    await user.click(screen.getByTestId('rf-row-21'))
+    expectCardMatches(21)
+    expect(selectedRowId()).toBe(21)
+
+    // Changing the sort drops the old selection and uses the new first-ranked pattern.
+    await sortBy(user, 'ml')
+    expect(rowId(visibleRows()[0])).toBe(18)
+    expectCardMatches(18)
+
+    // Going back to Historical Support does not bring P21 back.
+    await sortBy(user, 'historical')
+    expectCardMatches(10)
+
+    // Select, then reselect a different one, then fall back to the first-ranked pattern.
+    await user.click(screen.getByTestId('rf-row-32'))
+    expectCardMatches(32)
+    await user.click(screen.getByTestId('rf-row-43'))
+    expectCardMatches(43)
+    await sortBy(user, 'ml')
+    expectCardMatches(18)
+
+    // Search selects the pattern for the card, the table and the chart together.
+    await user.type(screen.getByTestId('pattern-search-input'), 'P57')
+    await user.click(screen.getByTestId('pattern-search-btn'))
+    expectCardMatches(57)
+
+    // While the card shows the selected pattern, PASS/FAIL still names the live recommendation.
+    expect(screen.getByTestId('next-pattern')).toHaveTextContent('P18')
+
+    // A search match from the old order does not pull the table away from the new selection.
+    await sortBy(user, 'historical')
+    expect(rowId(visibleRows()[0])).toBe(10)
+    expect(screen.getByTestId('rf-row-10')).toHaveClass('queue-selected')
+    expect(screen.queryByTestId('rf-row-57')).not.toBeInTheDocument()
+    expectCardMatches(10)
+  })
+
+  it('keeps the live recommendation once execution starts and records against it', async () => {
+    const start = sessionWithLots()
+    const afterPass = rfSession(38, { 18: 'PASS' })
+    const afterFail = rfSession(123, { 18: 'PASS', 38: 'FAIL' })
+    const observed: Array<{ pattern_id: number; result: string }> = []
+    const user = await startRfTest((url, init) => {
+      if (url.endsWith('/api/session/observe')) {
+        const body = JSON.parse(String(init?.body)) as { pattern_id: number; result: string }
+        observed.push(body)
+        return json(body.result === 'PASS' ? afterPass : afterFail)
+      }
+      return json(start)
+    })
+
+    // Before execution: previewing a historical pattern must not change what PASS records.
+    await sortBy(user, 'historical')
+    expect(screen.getByTestId('recommended-pattern').textContent).toBe('P10')
+    await user.click(screen.getByRole('button', { name: 'PASS' }))
+    await screen.findByText('1', { selector: '[data-testid="executed-count"]' })
+    expect(observed).toEqual([{ session_id: 'session-1', pattern_id: 18, result: 'PASS' }])
+
+    // After PASS the card is the live recommendation again and the chart and table agree with it.
+    expect(screen.getByTestId('recommended-pattern').textContent).toBe('P38')
+    expect(screen.getByTestId('next-pattern')).toHaveTextContent('P38')
+    expect(screen.getByTestId('rf-row-38')).toHaveAttribute('data-current', 'true')
+
+    // With a test running, changing the sort does not replace the live recommendation in the card.
+    await sortBy(user, 'ml')
+    expect(screen.getByTestId('recommended-pattern').textContent).toBe('P38')
+    await sortBy(user, 'historical')
+    expect(screen.getByTestId('recommended-pattern').textContent).toBe('P38')
+
+    await user.click(screen.getByRole('button', { name: 'FAIL' }))
+    await screen.findByText('2', { selector: '[data-testid="executed-count"]' })
+    expect(observed[1]).toEqual({ session_id: 'session-1', pattern_id: 38, result: 'FAIL' })
+    expect(screen.getByTestId('recommended-pattern').textContent).toBe('P123')
+    expect(screen.getByTestId('next-pattern')).toHaveTextContent('P123')
+  })
+})

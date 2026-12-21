@@ -115,15 +115,6 @@ export interface RlOutput {
   dqn: RlPolicyOutput
 }
 
-export function fetchRlOutput(sessionId: string): Promise<RlOutput> {
-  return request<RlOutput>(`/api/session/rl-output?session_id=${encodeURIComponent(sessionId)}`).then((body) => {
-    if (!body || body.dqn?.status == null) {
-      throw new ApiError('Reinforcement learning output is unavailable.')
-    }
-    return body
-  })
-}
-
 export function fetchModelJustification(
   sessionId: string | null,
   patternId: number,

@@ -1,36 +1,36 @@
 import { useEffect, useMemo, useState } from 'react'
-import { AgentDecision } from '../components/AgentDecision'
 import { AgentStatePanel } from '../components/AgentStatePanel'
 import { CumulativeChart } from '../components/CumulativeChart'
 import { DieSelector, type DashboardMode } from '../components/DieSelector'
-import { ExplanationPanel } from '../components/ExplanationPanel'
 import { LotBreakdown } from '../components/LotBreakdown'
 import { Header } from '../components/Header'
 import { ModelJustification } from '../components/ModelJustification'
 import { ObservationControls } from '../components/ObservationControls'
 import { RecommendationCard } from '../components/RecommendationCard'
-import { RlOutputPanel } from '../components/RlOutputPanel'
 import { SessionBar } from '../components/SessionBar'
 import { StatusCards } from '../components/StatusCards'
 import { Timeline } from '../components/Timeline'
-import { PatternQueue, type SortMode } from '../components/TopPatterns'
+import { PatternQueue, sortRows, viewRankDisplay, type SortMode } from '../components/TopPatterns'
 import {
   fetchCatalog,
   fetchModelJustification,
-  fetchRlOutput,
   fetchState,
   observe,
   resetSession,
   simulateSelected,
   startNewDie,
   startSession,
-  type RlOutput,
 } from '../services/api'
 import type { CatalogLot, ModelJustification as ModelJustificationType, SessionView } from '../types/session'
 
+function supportText(frequency?: string | null, rate?: string | null): string {
+  if (frequency && rate) return `${frequency} (${rate})`
+  return frequency || '—'
+}
+
 export function DashboardPage() {
   const [lots, setLots] = useState<CatalogLot[]>([])
-  const [mode, setMode] = useState<DashboardMode>('production')
+  const [mode] = useState<DashboardMode>('production')
   const [lotId, setLotId] = useState('')
   const [dieId, setDieId] = useState('')
   const [session, setSession] = useState<SessionView | null>(null)
@@ -42,9 +42,6 @@ export function DashboardPage() {
   const [viewEpoch, setViewEpoch] = useState(0)
   const [justification, setJustification] = useState<ModelJustificationType | null>(null)
   const [justificationLoading, setJustificationLoading] = useState(false)
-  const [rlOutput, setRlOutput] = useState<RlOutput | null>(null)
-  const [rlError, setRlError] = useState<string | null>(null)
-
   useEffect(() => {
     let cancelled = false
     fetchCatalog()
@@ -63,13 +60,23 @@ export function DashboardPage() {
     }
   }, [])
 
-  async function run(action: () => Promise<SessionView>, freshView = false) {
+  // selectedPatternId is an explicit choice only. While it is null the selection is the first row of the
+  // current sort order, so the table highlight, the chart and the summary can never disagree.
+  //   fresh:   new die or reset - clear the choice and start from the first-ranked pattern.
+  //   advance: a result was recorded - follow the new recommendation.
+  //   keep:    a state refresh - leave the user's selection alone.
+  async function run(
+    action: () => Promise<SessionView>,
+    selection: 'fresh' | 'advance' | 'keep' = 'advance',
+  ) {
+    const freshView = selection === 'fresh'
     setBusy(true)
     setError(null)
     try {
       const next = await action()
       setSession(next)
-      setSelectedPatternId(next.recommendation?.pattern_id ?? null)
+      if (selection === 'fresh') setSelectedPatternId(null)
+      if (selection === 'advance') setSelectedPatternId(next.recommendation?.pattern_id ?? null)
       if (freshView) {
         setSortMode('ml')
         setViewEpoch((epoch) => epoch + 1)
@@ -79,6 +86,12 @@ export function DashboardPage() {
     } finally {
       setBusy(false)
     }
+  }
+
+  // A new sort order starts from its own first-ranked pattern; a pattern picked under the old order is dropped.
+  function onSortChange(next: SortMode) {
+    setSortMode(next)
+    setSelectedPatternId(null)
   }
 
   function onLotChange(nextLot: string) {
@@ -97,10 +110,10 @@ export function DashboardPage() {
       return
     }
     if (mode === 'production') {
-      void run(() => startNewDie(lotId), true)
+      void run(() => startNewDie(lotId), 'fresh')
       return
     }
-    void run(() => startSession(lotId, dieId), true)
+    void run(() => startSession(lotId, dieId), 'fresh')
   }
 
   function onReset() {
@@ -108,7 +121,7 @@ export function DashboardPage() {
       setError('Start a die before resetting.')
       return
     }
-    void run(() => resetSession(session.session_id), true)
+    void run(() => resetSession(session.session_id), 'fresh')
   }
 
   function onObserve(result: 'PASS' | 'FAIL') {
@@ -140,53 +153,49 @@ export function DashboardPage() {
       setError('Start a die before requesting session state.')
       return
     }
-    void run(() => fetchState(session.session_id))
+    void run(() => fetchState(session.session_id), 'keep')
   }
-
-  useEffect(() => {
-    if (!session?.session_id) {
-      setRlOutput(null)
-      setRlError(null)
-      return
-    }
-    let cancelled = false
-    fetchRlOutput(session.session_id)
-      .then((body) => {
-        if (!cancelled) {
-          setRlOutput(body)
-          setRlError(null)
-        }
-      })
-      .catch((reason: unknown) => {
-        if (!cancelled) {
-          setRlOutput(null)
-          setRlError(reason instanceof Error ? reason.message : 'Reinforcement learning output is unavailable.')
-        }
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [session?.session_id, session?.number_executed])
-
-  const dqnRanks = useMemo(() => {
-    const patterns = rlOutput?.dqn.status === 'ready' ? rlOutput.dqn.patterns : null
-    if (!patterns?.length) return null
-    return new Map(patterns.map((row) => [row.pattern_id, row.rank]))
-  }, [rlOutput])
-
-  const dqnScores = useMemo(() => {
-    const patterns = rlOutput?.dqn.status === 'ready' ? rlOutput.dqn.patterns : null
-    if (!patterns?.length) return null
-    return new Map(patterns.map((row) => [row.pattern_id, row.q_value ?? row.score]))
-  }, [rlOutput])
 
   const ranking = session?.rf_ranking ?? []
   const currentId = session?.recommendation?.pattern_id ?? null
-  const selectedRow =
-    ranking.find((row) => row.pattern_id === selectedPatternId) ??
-    ranking.find((row) => row.pattern_id === currentId) ??
-    null
+  const sortedRanking = useMemo(() => sortRows(ranking, sortMode), [ranking, sortMode])
+  // One selected pattern drives the table highlight, the chart header, the summary values and the donut.
+  // The default is the first-ranked eligible pattern: executed patterns are skipped once a test is running.
+  const firstEligible = sortedRanking.find((row) => !row.result) ?? sortedRanking[0] ?? null
+  const selectedRow = ranking.find((row) => row.pattern_id === selectedPatternId) ?? firstEligible
   const activePatternId = selectedRow?.pattern_id ?? currentId ?? selectedPatternId ?? 18
+
+  // Every value shown in the distribution card comes from this one object, never mixed with the recommendation.
+  const distribution = selectedRow
+    ? {
+        label: selectedRow.label,
+        score: selectedRow.rf_score_display || '—',
+        rank: viewRankDisplay(selectedRow, sortMode) || '—',
+        support: supportText(selectedRow.frequency_display, selectedRow.rate_display),
+        lots: selectedRow.lot_breakdown ?? [],
+      }
+    : session?.recommendation
+      ? {
+          label: session.recommendation.label,
+          score:
+            session.recommendation.rf_score_display ||
+            session.recommendation.static_score_display ||
+            session.recommendation.adaptive_score_display ||
+            '—',
+          rank: session.recommendation.rank_display || '—',
+          support: supportText(session.recommendation.frequency_display, session.recommendation.rate_display),
+          lots: session.recommendation.lot_breakdown ?? [],
+        }
+      : { label: '—', score: '—', rank: '—', support: '—', lots: [] }
+
+  // Before anything is executed the top card follows the selected pattern, so the card, the table and the chart
+  // agree. Once a test is running the card keeps showing the live next-to-execute recommendation, which is also
+  // the pattern PASS/FAIL is recorded against.
+  const executedCount = session?.number_executed ?? 0
+  const previewLabel =
+    session?.recommendation && selectedRow && executedCount === 0 && selectedRow.pattern_id !== currentId
+      ? distribution.label
+      : null
 
   useEffect(() => {
     if (activePatternId === session?.recommendation?.pattern_id && session?.model_justification) {
@@ -237,63 +246,36 @@ export function DashboardPage() {
         lotId={lotId}
         dieId={dieId}
         busy={busy}
-        onModeChange={setMode}
         onLotChange={onLotChange}
         onDieChange={setDieId}
         onStart={onStart}
         onReset={onReset}
       />
-      <div className="band">
-        <RecommendationCard
-          recommendation={session?.recommendation ?? null}
-          patternCount={session?.pattern_count ?? null}
-          complete={Boolean(session?.complete)}
-          tableView={sortMode}
-        />
-        <div className="stack">
-          <StatusCards session={session} />
-          <AgentStatePanel session={session} busy={busy} onRefresh={onRefresh} />
-        </div>
+      <div className="band band-summary">
+        <RecommendationCard recommendation={session?.recommendation ?? null} previewLabel={previewLabel} />
+        <StatusCards session={session} />
+        <AgentStatePanel session={session} busy={busy} onRefresh={onRefresh} />
       </div>
-      <div className="band">
+      <div className="band band-detail">
         <PatternQueue
           rows={ranking}
           currentId={currentId}
           sessionId={session?.session_id ?? null}
           viewEpoch={viewEpoch}
           sortMode={sortMode}
-          onSortChange={setSortMode}
+          onSortChange={onSortChange}
           selectedId={selectedRow?.pattern_id ?? null}
           onSelect={setSelectedPatternId}
-          dqnRanks={dqnRanks}
-          dqnScores={dqnScores}
-          dqnUnavailable={rlOutput?.dqn.message ?? rlError}
         />
-        <div className="stack">
-          <AgentDecision session={session} />
-          <LotBreakdown
-            label={selectedRow?.label ?? session?.recommendation?.label ?? '—'}
-            score={
-              selectedRow?.rf_score_display ||
-              session?.recommendation?.rf_score_display ||
-              session?.recommendation?.static_score_display ||
-              session?.recommendation?.adaptive_score_display ||
-              '—'
-            }
-            rank={selectedRow?.rank_display || session?.recommendation?.rank_display || '—'}
-            support={
-              selectedRow?.frequency_display && selectedRow.rate_display
-                ? `${selectedRow.frequency_display} (${selectedRow.rate_display})`
-                : selectedRow?.frequency_display ||
-                  (session?.recommendation?.frequency_display && session.recommendation.rate_display
-                    ? `${session.recommendation.frequency_display} (${session.recommendation.rate_display})`
-                    : session?.recommendation?.frequency_display || '—')
-            }
-            lots={selectedRow?.lot_breakdown ?? session?.recommendation?.lot_breakdown ?? []}
-          />
-        </div>
+        <LotBreakdown
+          key={`${selectedRow?.pattern_id ?? 'none'}-${sortMode}`}
+          label={distribution.label}
+          score={distribution.score}
+          rank={distribution.rank}
+          support={distribution.support}
+          lots={distribution.lots}
+        />
       </div>
-      <RlOutputPanel sessionId={session?.session_id ?? null} output={rlOutput} error={rlError} />
       <ModelJustification
         justification={justification}
         loading={justificationLoading}
@@ -308,10 +290,7 @@ export function DashboardPage() {
         onObserve={onObserve}
         onSimulate={onSimulate}
       />
-      <div className="band">
-        <Timeline rows={session?.timeline ?? []} />
-        <ExplanationPanel session={session} />
-      </div>
+      <Timeline rows={session?.timeline ?? []} />
       <CumulativeChart session={session} />
     </div>
   )
