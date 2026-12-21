@@ -5,8 +5,7 @@ Exposes the 10 pre-authored cross-domain and single-domain ATE engineering
 scenarios as FastMCP prompts backed by live structured telemetry envelopes so
 connected LLMs reason directly over measured silicon data instead of static text.
 
-Deterministic templates remain in `mcp_router.py` exclusively as the offline
-fallback for the in-dashboard copilot UI.
+The dashboard Copilot routes its own local model requests in mcp_router.py.
 """
 
 from __future__ import annotations
