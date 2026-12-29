@@ -1,0 +1,2 @@
+@import "@verilumen/ui/tailwind.css";
+body { background: var(--bg); color: var(--text); }
