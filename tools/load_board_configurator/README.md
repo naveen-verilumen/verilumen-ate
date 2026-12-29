@@ -33,9 +33,8 @@ It comes as a **Python API (FastAPI)** and a **web dashboard (React)** with five
 
 ## Quick start in Google Colab
 
-1. Open `Run_in_Colab.ipynb` from this repository in Colab (File > Open notebook > GitHub, or upload it).
-2. Put your repository link in the first cell and run the cells from top to bottom.
-3. The last cell prints a link: that is the dashboard.
+Upload `LBC_combined.zip` to Google Drive, open `Run_in_Colab.ipynb` and run its cells. The dashboard is already built, so Node is not needed.
+This copy combines modules M1, M2, M3, M5, M7 and M8: see [`docs/modules/COMBINED_M1_M8.md`](docs/modules/COMBINED_M1_M8.md).
 
 ## Quick start on your own computer (VS Code, Windows / Mac / Linux)
 
@@ -43,8 +42,8 @@ You need **Python 3.11 to 3.13** and **Node.js 20 or newer** (the project pins 2
 
 ```bash
 # 1. get the code
-git clone https://github.com/manashanu5-code/load-board-configurator
-cd load-board-configurator
+git clone <YOUR-REPO-URL>
+cd <repo-folder>
 
 # 2. Python side (API)
 python -m venv .venv
@@ -63,15 +62,19 @@ Check the API: open http://127.0.0.1:8009/health (should show `{"status":"ok","a
 
 The port can be changed with the environment variable `LBC_PORT`. If you change it, start the dashboard with `LBC_API=http://127.0.0.1:<port> npm run dev`.
 
+## Card catalog, card rules and ganging (M1 + M2 + M3)
+
+Card specs now come from a versioned catalog (`app/data/card_catalog_v1.xlsx`, with a source and a confidence A/B/C for every card), digital pins are placed by rate **and** voltage range with a reason for every placement, and DPS ganging has explicit limits with a per-rail explanation. Defaults reproduce all earlier results. Details: [`docs/modules/README_M1_M2_M3.md`](docs/modules/README_M1_M2_M3.md).
+
 ## Using the dashboard
 
-1. **Project:** device name, number of target sites, scenario (Target = buy cards as needed; Installed = fixed card inventory).
+1. **Project:** device name, number of target sites, scenario (Target = buy cards as needed; Installed = fixed card inventory), card catalog profile, digital card preference and DPS ganging ranking.
 2. **Pin list:** upload `.xlsx` (sheet `Pins`, optional `Rails`) or `.csv`, or use the built-in demo. Problems are listed as ERROR (blocks the run) or WARNING.
-3. **Tester resources:** edit the assumed card capacities and the installed inventory.
+3. **Tester resources:** edit card capacities (each card shows its data confidence), see the card spec catalog with sources, edit the installed inventory.
 4. **Results:** status, maximum sites, why a larger count fails, pin-to-channel map, card and power allocation, risks, advisor estimates.
 5. **Report:** download everything as an Excel file.
 
-Pin list columns: `Pin_Name`, `Pin_Type` (DIG_IN, DIG_OUT, DIG_IO, CLK, DIFF_P, DIFF_N, ANALOG_IN, ANALOG_OUT, UTILITY), `Group_Port`, `Data_Rate_Mbps`, `Voltage_V`, `Diff_Partner` (optional). Uploads: only `.xlsx` / `.csv`, up to 5 MB and 5000 pins.
+Pin list columns: `Pin_Name`, `Pin_Type` (DIG_IN, DIG_OUT, DIG_IO, CLK, DIFF_P, DIFF_N, ANALOG_IN, ANALOG_OUT, UTILITY), `Group_Port`, `Data_Rate_Mbps`, `Voltage_V`, `Diff_Partner` (optional). Uploads: `.xlsx`, `.csv`, `.tsv`, `.txt`, `.json`, up to 5 MB and 5000 pins; other column names and units are recognised.
 
 ## What the demo should show
 
@@ -91,6 +94,7 @@ Run files one at a time (the whole folder in one go is slow):
 ```bash
 python -m pytest tests/test_pins.py -q
 python -m pytest tests/test_m3_planner.py -q
+python -m pytest tests/test_m1_catalog.py tests/test_m2_rules.py tests/test_m3_ganging.py -q --import-mode=importlib
 python -m pytest tests/test_m9_api.py -q --import-mode=importlib
 python -m pytest tests/test_m6_advisor.py tests/test_m7_affinity.py tests/test_m8_ml.py -q
 cd frontend && npm test && npx tsc --noEmit && npm run build
@@ -138,4 +142,4 @@ requirements.txt exact Python versions
 
 ## Author
 
-K Manasa | Verilumen labs pvt ltd
+<your name> - <your college / email>

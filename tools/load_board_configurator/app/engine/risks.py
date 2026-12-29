@@ -59,6 +59,13 @@ def risk_list(res):
             add("High", f"{r.Rail} exceeds DPS capacity", f"{r.Min_Headroom:.0%}", ">= 0%", "Gang cannot deliver the rail current.", "Add channels to the gang or use higher-current DPS.")
         elif r.Min_Headroom < cfg["gang_headroom_min"]:
             add("Medium", f"{r.Rail} DPS gang headroom", f"{r.Min_Headroom:.0%}", f">= {cfg['gang_headroom_min']:.0%}", "Low spare current on ganged DPS channels.", "Add one channel to the gang or use a higher-current DPS.")
+    if "Card_Max_Current_A" in spec.columns and len(pl["railmap"]):          # M3 gang stress: per-card supply limit
+        rmx = pl["railmap"][pl["railmap"].Card != ""]
+        cty = dict(zip(pl["cards"].Card, pl["cards"].Card_Type))
+        for card, g in rmx.groupby("Card"):
+            lim = spec.loc[cty[card], "Card_Max_Current_A"]
+            if not pd.isna(lim) and g.Current_A.sum() > lim:
+                add("High", f"{card} exceeds the card supply limit", f"{g.Current_A.sum():.1f} A", f"{lim:g} A", "Rails on this DPS card together need more current than the card can deliver.", "Spread the rails over more cards or use a higher-current card.")
     spec_rate = pl["pinmap"][pl["pinmap"].Status == "MAPPED"]
     ctype = dict(zip(pl["cards"].Card, pl["cards"].Card_Type))
     if len(spec_rate):

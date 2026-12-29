@@ -1,0 +1,5 @@
+Case,Greedy_Max_Sites,Exact_Max_Sites,Verdict,Sites_where_greedy_uses_more_slots
+"Target, 110-pin demo (cards bought as needed)",9,9,greedy = optimal,"1, 2, 3, 4, 5, 6, 7, 8, 9"
+Installed default inventory,4,4,greedy = optimal,-
+"Installed, edited inventory (more of every card, 1024 slots)",8,8,greedy = optimal,-
+"Target, device without DDR",12,12,greedy = optimal,"1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12"

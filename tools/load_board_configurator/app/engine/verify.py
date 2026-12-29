@@ -8,6 +8,8 @@ slots, utility lines, inventory). An empty list means the plan is consistent.
 import numpy as np
 import pandas as pd
 
+from app.engine import rules
+
 
 def verify_plan(pl, pins, rails, spec, cfg):
     """Re-derive every constraint from the output tables only. Returns list of violations (empty = consistent)."""
@@ -22,6 +24,9 @@ def verify_plan(pl, pins, rails, spec, cfg):
         if spec.loc[t, "Resource_Class"] == "DIGITAL":
             bad = g[g.Data_Rate_Mbps > spec.loc[t, "Max_Rate_Mbps"]]
             if len(bad): v.append(f"{card}: {len(bad)} pins faster than card max rate")
+            volts = g.Pin_Name.map(pins.drop_duplicates("Pin_Name").set_index("Pin_Name")["Voltage_V"]).astype(float)
+            outside = volts[(volts > spec.loc[t, "Max_IO_V"]) | (volts < rules.io_lo(spec, t))]
+            if len(outside): v.append(f"{card}: {len(outside)} pins outside the card I/O voltage range")
     pr = pins.set_index("Pin_Name")
     for (site, card), g in mapped.groupby(["Site", "Card"]):
         for r in g.itertuples():
@@ -30,6 +35,10 @@ def verify_plan(pl, pins, rails, spec, cfg):
                 m = mapped[(mapped.Site == site) & (mapped.Pin_Name == n)]
                 if len(m) != 1 or m.iloc[0].Card != r.Card or abs(int(m.iloc[0].Channel) - int(r.Channel)) != 1:
                     v.append(f"differential pair {r.Pin_Name}/{n} broken at {site}")
+    rs = pl.get("pin_reasons")
+    if rs is not None and len(mapped):
+        m = mapped.merge(rs, on=["Site", "Pin_Name"], how="left")
+        if m.Reason.isna().any() or (m.Reason == "").any(): v.append("placement without a reason code")
     if pl["feasible"]:
         want = len(pins[pins.Pin_Type != "UTILITY"]) * pl["n"]
         if len(mapped) != want: v.append(f"mapped {len(mapped)} pins, expected {want}")
