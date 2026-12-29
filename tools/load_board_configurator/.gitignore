@@ -6,7 +6,6 @@ venv/
 .pytest_cache/
 # Node / frontend
 node_modules/
-frontend/dist/
 # Backups and scratch files made during development
 *.bak
 *.m5_backup

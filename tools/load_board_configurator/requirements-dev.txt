@@ -1,0 +1,3 @@
+# Test/report-only tools. The running app never imports these (runtime stays pure Python).
+-r requirements.txt
+ortools==9.15.6755

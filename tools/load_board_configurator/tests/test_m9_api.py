@@ -60,7 +60,7 @@ def test_04_validate_demo_pinlist():
 
 
 def test_05_validate_rejects_bad_files():
-    r = client.post("/api/pinlist/validate", files={"file": ("pins.txt", b"x", "text/plain")})
+    r = client.post("/api/pinlist/validate", files={"file": ("pins.pdf", b"x", "application/pdf")})
     assert r.status_code == 415 and "detail" in r.json()
     r = client.post("/api/pinlist/validate", files={"file": ("pins.csv", b"a" * (5 * 1024 * 1024 + 10), "text/csv")})
     assert r.status_code == 413

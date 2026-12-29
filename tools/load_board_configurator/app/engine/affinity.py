@@ -22,21 +22,16 @@ import math
 import numpy as np
 import pandas as pd
 
+from . import ganging, rules
 from .geometry import cluster_order, DEFAULT_COLS, DEFAULT_ROWS
 
 
 def _chain(pin, spec):
-    """Card types allowed for a pin, slowest first (same rule as planner._pin_chain)."""
-    t, r, v = pin["Pin_Type"], pin["Data_Rate_Mbps"], pin["Voltage_V"]
-    if t == "ANALOG_IN":
-        return list(spec.index[spec.Resource_Class == "ANALOG_IN"])
-    if t == "ANALOG_OUT":
-        return list(spec.index[spec.Resource_Class == "ANALOG_OUT"])
-    d = spec[spec.Resource_Class == "DIGITAL"].sort_values("Max_Rate_Mbps")
-    d = d[d.Max_Rate_Mbps >= (0 if pd.isna(r) else r)]
-    if not pd.isna(v):
-        d = d[d.Max_IO_V >= v]
-    return list(d.index)
+    """Card types allowed for a pin (the planner's own rule: rate AND voltage range, cheapest first)."""
+    return rules.pin_chain(pin, spec)
+
+
+RAIL_COLUMNS = ["Site", "Rail", "Card", "Headroom", "Voltage_V", "Current_A", "Gang_Channels", "Gang_Capacity_A", "First_Channel"]
 
 
 def plan_affinity(pins, rails, spec, cfg, n):
@@ -69,7 +64,7 @@ def plan_affinity(pins, rails, spec, cfg, n):
 
     def find_card(t, size):
         c = next((c for c in cards[t] if c["cap"] - c["used"] >= size), None)
-        if c is None and (inv is None or len(cards[t]) < inv.get(t, 0)):
+        if c is None and size <= cap_of(t) and (inv is None or len(cards[t]) < inv.get(t, 0)):
             c = dict(name=f"{t}_{len(cards[t]) + 1}", type=t, used=0, cap=cap_of(t))
             cards[t].append(c)
         return c
@@ -153,27 +148,20 @@ def plan_affinity(pins, rails, spec, cfg, n):
             place_single(site, members[i])
 
     # ---- rails: gang sizing identical to the planner; units go in site order
-    dps = spec[spec.Resource_Class == "DPS"].sort_values("Ch_Max_Current_A")
-    units, seq = [], 0
+    units, seq, rnotes = [], 0, []
     for s in range(1, n + 1):
         for r in rails.itertuples():
-            cand = []
-            for t in dps.index:
-                if r.Voltage_V <= dps.loc[t, "Ch_Max_Voltage_V"]:
-                    size = math.ceil(r.Max_Current_A / dps.loc[t, "Ch_Max_Current_A"] - 1e-9)
-                    if size <= dps.loc[t, "Channels_per_Card"]:
-                        cand.append((t, size))
-            if r.Max_Current_A >= cfg["hc_threshold_a"]:
-                cand = cand[::-1]
-            units.append(dict(site=f"S{s}", rail=r, chain=cand, idx=seq))
+            cand, rejected = ganging.rail_candidates(r.Voltage_V, r.Max_Current_A, spec, cfg["hc_threshold_a"], cfg.get("gang_rank", "legacy"))
+            units.append(dict(site=f"S{s}", rail=r, chain=cand, idx=seq, rejected=rejected))
             seq += 1
     units.sort(key=lambda u: (len(u["chain"]), u["idx"]))
     for u in units:
         r = u["rail"]
-        placed = False
+        placed, skipped = False, []
         for t, size in u["chain"]:
             c = find_card(t, size)
             if c is None:
+                skipped.append(t)
                 continue
             first = c["used"] + 1
             c["used"] += size
@@ -181,9 +169,13 @@ def plan_affinity(pins, rails, spec, cfg, n):
             rail_rows.append(dict(Site=u["site"], Rail=r.Rail_Name, Card=c["name"], Headroom=round(size * chI / r.Max_Current_A - 1, 4),
                                   Voltage_V=r.Voltage_V, Current_A=r.Max_Current_A, Gang_Channels=size,
                                   Gang_Capacity_A=round(size * chI, 3), First_Channel=first))
+            sel, rej = ganging.explain(t, u["chain"], u["rejected"], skipped)
+            rnotes.append(dict(Site=u["site"], Rail=r.Rail_Name, Card_Type=t, Selection=sel, Rejected_Candidates=rej))
             placed = True
             break
         if not placed:
+            sel, rej = ganging.explain(None, u["chain"], u["rejected"], skipped)
+            rnotes.append(dict(Site=u["site"], Rail=r.Rail_Name, Card_Type="", Selection=sel, Rejected_Candidates=rej))
             lab = u["chain"][0][0] if u["chain"] else "UNSUPPORTED rail V/I"
             short.setdefault(lab, dict(units=0, channels=0, sites=set()))
             short[lab]["units"] += 1
@@ -191,6 +183,10 @@ def plan_affinity(pins, rails, spec, cfg, n):
             short[lab]["sites"].add(u["site"])
             rail_rows.append(dict(Site=u["site"], Rail=r.Rail_Name, Card="", Headroom=None, Voltage_V=r.Voltage_V,
                                   Current_A=r.Max_Current_A, Gang_Channels=None, Gang_Capacity_A=None, First_Channel=None))
+
+    ctype = {c["name"]: c["type"] for t in order for c in cards[t]}
+    why = [dict(Site=r["Site"], Pin_Name=r["Pin_Name"], Reason=(rules.reason_for(ctype[r["Card"]], prow[r["Pin_Name"]], spec)
+                                                              if r["Card"] else "UNMAPPED")) for r in pin_rows]
 
     # ---- physical card list, slots, reasons, utility lines (same bookkeeping as planner.plan)
     phys = {t: list(cards[t]) for t in order}
@@ -225,5 +221,8 @@ def plan_affinity(pins, rails, spec, cfg, n):
             for s in range(1, n + 1) for k, p in enumerate(utility_pins)]
     limiting = list(short) + ([] if slots_ok else ["Tester slots"]) + ([] if util_ok else ["Utility lines"])
     return dict(n=n, feasible=not reasons, reasons=reasons, limiting=limiting, pinmap=pd.DataFrame(pin_rows),
-                railmap=pd.DataFrame(rail_rows), cards=pd.DataFrame(crow), slots_used=slots_used, slots_total=cfg["total_slots"],
-                utility_used=util_need, utility_total=cfg["utility_total"], utilmap=pd.DataFrame(umap), short=short)
+                railmap=pd.DataFrame(rail_rows, columns=None if rail_rows else RAIL_COLUMNS), cards=pd.DataFrame(crow), slots_used=slots_used, slots_total=cfg["total_slots"],
+                utility_used=util_need, utility_total=cfg["utility_total"], utilmap=pd.DataFrame(umap), short=short,
+                pin_reasons=pd.DataFrame(why, columns=["Site", "Pin_Name", "Reason"]),
+                rail_notes=pd.DataFrame(rnotes, columns=["Site", "Rail", "Card_Type", "Selection", "Rejected_Candidates"]),
+                card_strategy="cheapest_first", gang_rank=cfg.get("gang_rank", "legacy"))

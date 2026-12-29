@@ -9,9 +9,11 @@ DATA_DIR = os.environ.get("LBC_DATA_DIR", os.path.join(ROOT, "app", "data"))
 DATASET_XLSX = os.path.join(DATA_DIR, "Tester_Dataset.xlsx")
 BOARD_XLSX = os.path.join(DATA_DIR, "05_Board_Inputs.xlsx")
 PAST_XLSX = os.path.join(DATA_DIR, "06_Past_Boards.xlsx")
+CATALOG_XLSX = os.path.join(DATA_DIR, "card_catalog_v1.xlsx")      # M1: versioned card-spec catalog
 
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
-ALLOWED_EXTENSIONS = (".xlsx", ".csv")
+ALLOWED_EXTENSIONS = (".xlsx", ".csv")            # strict mode; app/ingest accepts more
+SAMPLES_DIR = os.path.join(ROOT, "app", "data", "samples")
 MAX_PINS = 5000
 MAX_SITES = 32
 MAX_RUNS_KEPT = 20
@@ -31,7 +33,9 @@ ALLOWED_ORIGINS = [
 ]
 CSP = "frame-ancestors 'self' http://127.0.0.1:3000 http://localhost:3000"
 
-CARD_FIELDS = ("Slots_per_Card", "Channels_per_Card", "Max_Rate_Mbps", "Ch_Max_Current_A", "Ch_Max_Voltage_V", "Max_IO_V")
+CARD_FIELDS = ("Slots_per_Card", "Channels_per_Card", "Max_Rate_Mbps", "Ch_Max_Current_A", "Ch_Max_Voltage_V", "Max_IO_V",
+               "IO_V_Min", "Gang_Max_Channels")
+INT_FIELDS = ("Slots_per_Card", "Channels_per_Card", "Gang_Max_Channels")
 FRONTEND_DIST = os.path.join(ROOT, "frontend", "dist")
 
 DATA_CATEGORIES = {
