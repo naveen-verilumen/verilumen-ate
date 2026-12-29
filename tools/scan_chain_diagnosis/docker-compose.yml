@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  diagnosis-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: scan_chain_diagnosis_api
+    # Host networking keeps the server on 127.0.0.1 (Linux Docker).
+    network_mode: host
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped

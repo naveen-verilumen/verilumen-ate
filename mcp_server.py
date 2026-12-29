@@ -109,6 +109,7 @@ SERVICE_PORTS: Dict[str, int] = {
     "load_board": 8010,
     "dc_parametric": 8011,
     "mbist_optimizer": 8012,
+    "scan_chain_diagnosis": 8013,
 }
 AGENTS: tuple[str, ...] = tuple(SERVICE_REGISTRY.keys())
 # These additional services provide health endpoints but no run_analysis handler.
@@ -118,6 +119,7 @@ HEALTH_REGISTRY = {
     "load_board": ("http://127.0.0.1:8010", "/health"),
     "dc_parametric": ("http://127.0.0.1:8011", "/health"),
     "mbist_optimizer": ("http://127.0.0.1:8012", "/health"),
+    "scan_chain_diagnosis": ("http://127.0.0.1:8013", "/health"),
 }
 HEALTH_CACHE_TTL_SEC = 15.0
 

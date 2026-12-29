@@ -1,4 +1,4 @@
-import { CircuitBoard, Gauge, Sliders, Search, ListOrdered, Activity, Cpu, RotateCcw, FileCode, Clock, Timer, TrendingUp, type LucideIcon } from "lucide-react";
+import { CircuitBoard, Gauge, Sliders, Search, ListOrdered, Activity, Cpu, RotateCcw, FileCode, Clock, Timer, TrendingUp, ScanLine, type LucideIcon } from "lucide-react";
 import type { AgentEmbedKey } from "./agentEmbedUrls";
 
 type SuiteTool = {
@@ -63,6 +63,11 @@ export const suiteTools: Record<AgentEmbedKey, SuiteTool> = {
     name: "MBIST Optimizer", icon: Timer,
     query: "Explain power-aware MBIST memory scheduling and compare CP-SAT against heuristic makespan results",
     secondary: { label: "Cycle Power", query: "Summarize cycle-level power analysis, supply headroom, and active March operations for this schedule" },
+  },
+  scan_chain_diagnosis: {
+    name: "Scan Chain Diagnosis", icon: ScanLine,
+    query: "Summarize failing scan chains, suspected failing cells, chain breaks, and root-cause diagnosis findings",
+    secondary: { label: "Shift vs Capture", query: "Compare shift vs capture failure modes and physical parameter correlations across failing chains" },
   },
 };
 

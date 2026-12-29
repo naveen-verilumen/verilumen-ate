@@ -1,0 +1,101 @@
+@import "@verilumen/ui/tailwind.css";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--panel);
+  --color-border: var(--line);
+  --color-primary: var(--cyan);
+  --color-danger: var(--red);
+  --color-success: var(--green);
+  --color-warning: var(--amber);
+  --color-violet-200: #c3e6fa;
+  --color-violet-300: #a3d8f7;
+  --color-violet-400: #86ccf4;
+  --color-violet-500: var(--cyan);
+  --color-violet-600: #3f9fd6;
+  --color-violet-700: #2c7dab;
+  --radius-glass: 20px;
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 12px 40px rgba(107, 193, 242, 0.18);
+}
+
+:root {
+  --card: var(--panel);
+  --border: var(--line);
+  --primary: var(--cyan);
+  --danger: var(--red);
+  --success: var(--green);
+  --warning: var(--amber);
+}
+
+@layer base {
+  *, ::after, ::before { border-color: var(--color-border); }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(107, 193, 242, 0.18), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 90% 0%, rgba(110, 231, 168, 0.08), transparent 50%),
+    linear-gradient(180deg, #05080e 0%, #08101a 100%);
+  background-attachment: fixed;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a2433;
+  border-radius: 8px;
+}
+
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(12, 18, 27, 0.92) 0%,
+    rgba(12, 18, 27, 0.78) 100%
+  );
+  border: 1px solid rgba(26, 36, 51, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(14px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(107, 193, 242, 0.18);
+  border-color: rgba(107, 193, 242, 0.45);
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(107, 193, 242, 0.55), transparent 40%, rgba(26, 36, 51, 0.8));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}

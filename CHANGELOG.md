@@ -9,6 +9,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- **Scan Chain Diagnosis Agent (`tools/scan_chain_diagnosis`, `:8013` / dev `:5182`)**:
+  - Added enterprise scan chain diagnosis agent (Tessent/compact log ingestion, STIL topology mapping, vectorized cell localization, root-cause ML classification, break detection, and diagnosis-only `GET /api/tto/optimization` for `scan_atpg` / `B05`).
+  - Wired monorepo shims (`@verilumen/ui`, `mount_spa`) and registered in `docs/sdlc/port-registry.md`, `unified_backend.py`, `run_suite.py`, `ate_backend.py`, `mcp_server.py`, `mcp_router.py`, `agentEmbedUrls.ts`, `suiteTools.ts`, and `packages/verilumen_copilot/tto_demo.json`.
 - **DC Parametric (B04) TTO-Block Agent (`tools/dc_parametric`, `:8011` / dev `:5181`)**:
   - Added 3-stage ML pipeline (XGBoost slow-settle gate, RandomForest settling residual, LogisticRegression + Ridge ground-bounce monitor) reducing B04 test time from 310 ms to 59 ms (251 ms saved, 80.97% reduction, 0 escapes).
   - Registered in `docs/sdlc/port-registry.md`, `unified_backend.py`, `run_suite.py`, `ate_backend.py`, `mcp_server.py`, `mcp_router.py`, `agentEmbedUrls.ts`, `suiteTools.ts`, and `testTimeData.ts` (B04 savings & click-to-navigate).

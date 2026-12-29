@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/.env.local
+frontend/.env*.local
+
+# Python API caches / tests
+.pytest_cache/
+.coverage
+htmlcov/
+
+
+# Vite, secrets, databases
+frontend/dist/
+.env
+.env.local
+mcp_config.json
+.verilumen/
+*.db*
+
+# Large or generated data
+data/logs/
+data/logs.zip
+data/cache/
+data/models/*_backup_*
+output/run_logs/
+_dash*.json
