@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+- Updated Load Board Configurator to the latest version (pin setup, card catalog, file import).
+
 ---
 
 ## [1.1.7] - 2026-12-21

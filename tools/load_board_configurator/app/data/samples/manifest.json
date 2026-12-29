@@ -1,0 +1,68 @@
+[
+  {
+    "id": "demo_soc_a",
+    "file": "demo_soc_a.xlsx",
+    "name": "DEMO-SOC-A",
+    "device": "DEMO-SOC-A",
+    "device_class": "System-on-chip",
+    "description": "The project's demo device",
+    "tag": "valid",
+    "pins": 110,
+    "provenance": "project demo data"
+  },
+  {
+    "id": "small_no_ddr",
+    "file": "small_no_ddr.xlsx",
+    "name": "SMALL-SOC-B",
+    "device": "SMALL-SOC-B",
+    "device_class": "Small SoC",
+    "description": "Small device with no DDR",
+    "tag": "no DDR",
+    "pins": 58,
+    "provenance": "synthetic (C)"
+  },
+  {
+    "id": "defects",
+    "file": "defects.xlsx",
+    "name": "DEFECT-EXAMPLE",
+    "device": "DEFECT-EXAMPLE",
+    "device_class": "Validation example",
+    "description": "Four deliberate mistakes",
+    "tag": "rejection demo",
+    "pins": 58,
+    "provenance": "synthetic (C)"
+  },
+  {
+    "id": "auto_mcu",
+    "file": "auto_mcu.xlsx",
+    "name": "AUTO-MCU-C",
+    "device": "AUTO-MCU-C",
+    "device_class": "Automotive MCU",
+    "description": "Slow digital, serial buses and analog",
+    "tag": "slow digital",
+    "pins": 101,
+    "provenance": "synthetic (C)"
+  },
+  {
+    "id": "pmic",
+    "file": "pmic.xlsx",
+    "name": "PMIC-D",
+    "device": "PMIC-D",
+    "device_class": "Power / mixed-signal IC",
+    "description": "Many analog pins and high-current rails",
+    "tag": "analog heavy",
+    "pins": 59,
+    "provenance": "synthetic (C)"
+  },
+  {
+    "id": "ai_accel",
+    "file": "ai_accel.xlsx",
+    "name": "AI-ACCEL-E",
+    "device": "AI-ACCEL-E",
+    "device_class": "AI/HPC accelerator",
+    "description": "LPDDR5 and PCIe Gen5: shows where the assumed cards run out",
+    "tag": "stress test",
+    "pins": 309,
+    "provenance": "synthetic (C)"
+  }
+]

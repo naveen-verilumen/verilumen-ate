@@ -12,13 +12,18 @@ import math, os, json, tempfile, importlib
 import numpy as np
 import pandas as pd
 
+try:                                                   # M2 / M3 modules (work as app.engine.* and as bare imports)
+    from app.engine import rules, ganging
+except ImportError:                                    # pragma: no cover
+    import rules, ganging
+
 DIGITAL = {"DIG_IN", "DIG_OUT", "DIG_IO", "CLK", "DIFF_P", "DIFF_N"}
 ANALOG = {"ANALOG_IN", "ANALOG_OUT"}
 VALID_TYPES = DIGITAL | ANALOG | {"UTILITY"}
 GROUP_BY_PREFIX = {"DDR": "DDR", "SERDES": "SERDES", "SCAN": "SCAN", "GPIO": "GPIO", "SPI": "SPI", "I2C": "I2C",
                    "REFCLK": "REFCLK", "ADC": "ADC", "DAC": "DAC", "T": "JTAG", "UTIL": "UTILITY"}
 DEFAULT_CFG = dict(total_slots=32, utility_total=32, handler_sites=8, hc_threshold_a=1.0, gang_headroom_min=0.2,
-                   inventory=None, rate_margin=0.9, util_warn=0.85)
+                   inventory=None, rate_margin=0.9, util_warn=0.85, card_strategy="cheapest_first", gang_rank="legacy")
 
 
 # ------------------------------------------------------------------ loading
@@ -134,28 +139,27 @@ def pin_summary(df):
 
 
 # ------------------------------------------------------------------ Modules 2/3/5/7: planner
-def _pin_chain(pin, spec):
-    t, r, v = pin["Pin_Type"], pin["Data_Rate_Mbps"], pin["Voltage_V"]
-    if t == "ANALOG_IN":
-        types = list(spec.index[spec.Resource_Class == "ANALOG_IN"])
-    elif t == "ANALOG_OUT":
-        types = list(spec.index[spec.Resource_Class == "ANALOG_OUT"])
-    else:
-        d = spec[spec.Resource_Class == "DIGITAL"].sort_values("Max_Rate_Mbps")
-        d = d[d.Max_Rate_Mbps >= (0 if pd.isna(r) else r)]
-        if not pd.isna(v):
-            d = d[d.Max_IO_V >= v]
-        types = list(d.index)
-    return types
+def _pin_chain(pin, spec, card_strategy="cheapest_first"):
+    """Card types a pin may use, in trial order (M2: rate AND voltage range, see rules.py)."""
+    return rules.pin_chain(pin, spec, card_strategy)
 
 
 def plan(pins, rails, spec, cfg, n):
     """Pack n sites onto cards.  Returns dict with mapping, cards, shortages, feasibility."""
     inv = cfg.get("inventory")
+    cstrat = rules.check_strategy(cfg.get("card_strategy", "cheapest_first"))
+    grank = ganging.check_rank(cfg.get("gang_rank", "legacy"))
     order = list(spec.index)
     P = pins.to_dict("records")
     prow = {p["Pin_Name"]: p for p in P}
     units, seq = [], 0
+    _cache = {}
+
+    def _memo(kind, p, *extra):
+        k = (kind, p["Pin_Type"], None if pd.isna(p["Data_Rate_Mbps"]) else p["Data_Rate_Mbps"], None if pd.isna(p["Voltage_V"]) else p["Voltage_V"]) + extra
+        if k not in _cache:
+            _cache[k] = _pin_chain(p, spec, cstrat) if kind == "chain" else rules.reason_for(extra[0], p, spec)
+        return _cache[k]
     util_per_site = sum(1 for p in P if p["Pin_Type"] == "UTILITY")
     for s in range(1, n + 1):
         site, done = f"S{s}", set()
@@ -167,49 +171,53 @@ def plan(pins, rails, spec, cfg, n):
             if p["Pin_Type"] in ("DIFF_P", "DIFF_N") and isinstance(p["Diff_Partner"], str) and p["Diff_Partner"] in prow:
                 names = [nm, p["Diff_Partner"]] if p["Pin_Type"] == "DIFF_P" else [p["Diff_Partner"], nm]
             for x in names: done.add(x)
-            types = _pin_chain(p, spec)
+            types = _memo("chain", p)
             units.append(dict(kind="pin", site=site, names=names, chain=[(t, len(names)) for t in types], idx=seq,
                               label=(types[0] if types else "UNSUPPORTED rate/voltage"), group=p["Group_Port"],
-                              rate=p["Data_Rate_Mbps"], need=len(names))); seq += 1
-    dps = spec[spec.Resource_Class == "DPS"].sort_values("Ch_Max_Current_A")
+                              rate=p["Data_Rate_Mbps"], need=len(names), pin=p)); seq += 1
     for s in range(1, n + 1):
         for r in rails.itertuples():
-            cand = []
-            for t in dps.index:
-                if r.Voltage_V <= dps.loc[t, "Ch_Max_Voltage_V"]:
-                    size = math.ceil(r.Max_Current_A / dps.loc[t, "Ch_Max_Current_A"] - 1e-9)
-                    if size <= dps.loc[t, "Channels_per_Card"]:
-                        cand.append((t, size))
-            if r.Max_Current_A >= cfg["hc_threshold_a"]:
-                cand = cand[::-1]
-            units.append(dict(kind="rail", site=f"S{s}", names=[r.Rail_Name], chain=cand, idx=seq,
+            cand, rejected = ganging.rail_candidates(r.Voltage_V, r.Max_Current_A, spec, cfg["hc_threshold_a"], grank)
+            units.append(dict(kind="rail", site=f"S{s}", names=[r.Rail_Name], chain=cand, idx=seq, rejected=rejected,
                               label=(cand[0][0] if cand else "UNSUPPORTED rail V/I"), group="POWER", rate=np.nan,
                               need=cand[0][1] if cand else 0, rail=r)); seq += 1
     units.sort(key=lambda u: (len(u["chain"]), u["idx"]))
     cards = {t: [] for t in order}
-    short, rows, rrows = {}, [], []
+    short, rows, rrows, why, rnotes = {}, [], [], [], []
+
+    def has_spare(t, size):
+        return any(spec.loc[t, "Channels_per_Card"] - c["used"] >= size for c in cards[t]) or (inv is not None and len(cards[t]) < inv.get(t, 0))
     for u in units:
         placed = False
-        for t, size in u["chain"]:
+        chain = u["chain"]
+        if u["kind"] == "pin":
+            chain = rules.order_chain(chain, cstrat, lambda x: has_spare(x[0], x[1]))
+        skipped = []
+        for t, size in chain:
             cap = int(spec.loc[t, "Channels_per_Card"])
             c = next((c for c in cards[t] if cap - c["used"] >= size), None)
             if c is None and (inv is None or len(cards[t]) < inv.get(t, 0)):
                 c = dict(name=f"{t}_{len(cards[t]) + 1}", type=t, used=0, cap=cap)
                 cards[t].append(c)
             if c is None:
+                skipped.append(t)
                 continue
             first = c["used"] + 1
             c["used"] += size
             if u["kind"] == "pin":
+                why_code = _memo("reason", u["pin"], t)
                 for k, nm in enumerate(u["names"]):
                     pr = prow[nm]
                     rows.append(dict(Site=u["site"], Pin_Name=nm, Pin_Type=pr["Pin_Type"], Group_Port=pr["Group_Port"], Card=c["name"],
                                      Channel=first + k, Data_Rate_Mbps=pr["Data_Rate_Mbps"], Status="MAPPED"))
+                    why.append(dict(Site=u["site"], Pin_Name=nm, Reason=why_code))
             else:
                 r = u["rail"]; chI = spec.loc[t, "Ch_Max_Current_A"]
                 rrows.append(dict(Site=u["site"], Rail=r.Rail_Name, Card=c["name"], Headroom=round(size * chI / r.Max_Current_A - 1, 4),
                                   Voltage_V=r.Voltage_V, Current_A=r.Max_Current_A, Gang_Channels=size,
                                   Gang_Capacity_A=round(size * chI, 3), First_Channel=first))
+                sel, rej = ganging.explain(t, u["chain"], u["rejected"], skipped)
+                rnotes.append(dict(Site=u["site"], Rail=r.Rail_Name, Card_Type=t, Selection=sel, Rejected_Candidates=rej))
             placed = True
             break
         if not placed:
@@ -220,9 +228,12 @@ def plan(pins, rails, spec, cfg, n):
                 for nm in u["names"]:
                     rows.append(dict(Site=u["site"], Pin_Name=nm, Pin_Type=prow[nm]["Pin_Type"], Group_Port=prow[nm]["Group_Port"], Card="",
                                      Channel=None, Data_Rate_Mbps=prow[nm]["Data_Rate_Mbps"], Status=f"UNMAPPED - no {lab} channel"))
+                    why.append(dict(Site=u["site"], Pin_Name=nm, Reason="UNMAPPED"))
             else:
                 rrows.append(dict(Site=u["site"], Rail=u["rail"].Rail_Name, Card="", Headroom=None, Voltage_V=u["rail"].Voltage_V,
                                   Current_A=u["rail"].Max_Current_A, Gang_Channels=None, Gang_Capacity_A=None, First_Channel=None))
+                sel, rej = ganging.explain(None, u["chain"], u["rejected"], skipped)
+                rnotes.append(dict(Site=u["site"], Rail=u["rail"].Rail_Name, Card_Type="", Selection=sel, Rejected_Candidates=rej))
     # physical card list (fixed mode: all installed cards occupy slots)
     phys = {t: list(cards[t]) for t in order}
     if inv is not None:
@@ -253,9 +264,24 @@ def plan(pins, rails, spec, cfg, n):
     umap = [dict(Site=f"S{s}", Pin_Name=p["Pin_Name"], Utility_Line=(s - 1) * util_per_site + k + 1)
             for s in range(1, n + 1) for k, p in enumerate([q for q in P if q["Pin_Type"] == "UTILITY"])]
     limiting = [k for k in short] + ([] if slots_ok else ["Tester slots"]) + ([] if util_ok else ["Utility lines"])
-    return dict(n=n, feasible=not reasons, reasons=reasons, limiting=limiting, pinmap=pd.DataFrame(rows), railmap=pd.DataFrame(rrows),
+    return dict(n=n, feasible=not reasons, reasons=reasons, limiting=limiting, pinmap=pd.DataFrame(rows), railmap=pd.DataFrame(rrows, columns=None if rrows else ["Site", "Rail", "Card", "Headroom", "Voltage_V", "Current_A", "Gang_Channels", "Gang_Capacity_A", "First_Channel"]),
                 cards=pd.DataFrame(crow), slots_used=slots_used, slots_total=cfg["total_slots"], utility_used=util_need,
-                utility_total=cfg["utility_total"], utilmap=pd.DataFrame(umap), short=short)
+                utility_total=cfg["utility_total"], utilmap=pd.DataFrame(umap), short=short,
+                pin_reasons=pd.DataFrame(why, columns=["Site", "Pin_Name", "Reason"]),
+                rail_notes=pd.DataFrame(rnotes, columns=["Site", "Rail", "Card_Type", "Selection", "Rejected_Candidates"]),
+                card_strategy=cstrat, gang_rank=grank)
+
+
+def pinmap_explained(pl):
+    """Pin_Map with the M2 Reason column (kept apart in plan() so the core tables stay identical to the prototype)."""
+    pm, r = pl["pinmap"], pl.get("pin_reasons")
+    return pm if r is None or not len(pm) else pm.merge(r, on=["Site", "Pin_Name"], how="left")
+
+
+def railmap_explained(pl):
+    """Power_Allocation with the M3 columns Card_Type, Selection, Rejected_Candidates."""
+    rm, r = pl["railmap"], pl.get("rail_notes")
+    return rm if r is None or not len(rm) else rm.merge(r, on=["Site", "Rail"], how="left")
 
 
 def sweep(pins, rails, spec, cfg, n_max=None):
@@ -316,6 +342,9 @@ def verify_plan(pl, pins, rails, spec, cfg):
         if spec.loc[t, "Resource_Class"] == "DIGITAL":
             bad = g[g.Data_Rate_Mbps > spec.loc[t, "Max_Rate_Mbps"]]
             if len(bad): v.append(f"{card}: {len(bad)} pins faster than card max rate")
+            volts = g.Pin_Name.map(pins.drop_duplicates("Pin_Name").set_index("Pin_Name")["Voltage_V"]).astype(float)
+            outside = volts[(volts > spec.loc[t, "Max_IO_V"]) | (volts < rules.io_lo(spec, t))]
+            if len(outside): v.append(f"{card}: {len(outside)} pins outside the card I/O voltage range")
     pr = pins.set_index("Pin_Name")
     for (site, card), g in mapped.groupby(["Site", "Card"]):
         for r in g.itertuples():
@@ -324,6 +353,10 @@ def verify_plan(pl, pins, rails, spec, cfg):
                 m = mapped[(mapped.Site == site) & (mapped.Pin_Name == n)]
                 if len(m) != 1 or m.iloc[0].Card != r.Card or abs(int(m.iloc[0].Channel) - int(r.Channel)) != 1:
                     v.append(f"differential pair {r.Pin_Name}/{n} broken at {site}")
+    rs = pl.get("pin_reasons")
+    if rs is not None and len(mapped):
+        m = mapped.merge(rs, on=["Site", "Pin_Name"], how="left")
+        if m.Reason.isna().any() or (m.Reason == "").any(): v.append("placement without a reason code")
     if pl["feasible"]:
         want = len(pins[pins.Pin_Type != "UTILITY"]) * pl["n"]
         if len(mapped) != want: v.append(f"mapped {len(mapped)} pins, expected {want}")
@@ -389,6 +422,13 @@ def risk_list(res):
             add("High", f"{r.Rail} exceeds DPS capacity", f"{r.Min_Headroom:.0%}", ">= 0%", "Gang cannot deliver the rail current.", "Add channels to the gang or use higher-current DPS.")
         elif r.Min_Headroom < cfg["gang_headroom_min"]:
             add("Medium", f"{r.Rail} DPS gang headroom", f"{r.Min_Headroom:.0%}", f">= {cfg['gang_headroom_min']:.0%}", "Low spare current on ganged DPS channels.", "Add one channel to the gang or use a higher-current DPS.")
+    if "Card_Max_Current_A" in spec.columns and len(pl["railmap"]):          # M3 gang stress: per-card supply limit
+        rmx = pl["railmap"][pl["railmap"].Card != ""]
+        cty = dict(zip(pl["cards"].Card, pl["cards"].Card_Type))
+        for card, g in rmx.groupby("Card"):
+            lim = spec.loc[cty[card], "Card_Max_Current_A"]
+            if not pd.isna(lim) and g.Current_A.sum() > lim:
+                add("High", f"{card} exceeds the card supply limit", f"{g.Current_A.sum():.1f} A", f"{lim:g} A", "Rails on this DPS card together need more current than the card can deliver.", "Spread the rails over more cards or use a higher-current card.")
     spec_rate = pl["pinmap"][pl["pinmap"].Status == "MAPPED"]
     ctype = dict(zip(pl["cards"].Card, pl["cards"].Card_Type))
     if len(spec_rate):
@@ -535,8 +575,8 @@ def build_report(res, path):
     summ.append(("Data note", "Card capacities are ENGINEERING ASSUMPTIONS (see Assumptions sheet); not V93000 manufacturer specs."))
     sheets = {"Summary": pd.DataFrame(summ, columns=["Item", "Value"]), "Pin_Issues": res["issues"]}
     if pl is not None:
-        sheets.update({"Site_Sweep": res["sweep"], "Utilisation": res["util"], "Pin_Map": pl["pinmap"], "Card_Allocation": pl["cards"],
-                       "Power_Allocation": pl["railmap"], "Power_Summary": res["power"], "Utility_Map": pl["utilmap"]})
+        sheets.update({"Site_Sweep": res["sweep"], "Utilisation": res["util"], "Pin_Map": pinmap_explained(pl), "Card_Allocation": pl["cards"],
+                       "Power_Allocation": railmap_explained(pl), "Power_Summary": res["power"], "Utility_Map": pl["utilmap"]})
         if res.get("socket"): sheets["Socket_Check"] = res["socket"][0]
     sheets["Risks"] = pd.DataFrame(res["risks"])
     if a:

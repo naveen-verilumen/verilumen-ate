@@ -13,6 +13,8 @@ Last updated: 2026-12-10
 | M1 | M1.5 editable assumptions | DONE after the test run passes - app/engine/assumptions.py |
 | M2 | Pin-list analyser | NEXT |
 
+| Plan M1 / M2 / M3 | catalog, digital card rules, DPS ganging | DONE - see docs/modules/README_M1_M2_M3.md |
+
 Environment: Python 3.13.18, pytest 9.2.0 (Colab). Node version: <fill in>.
 
 Open items

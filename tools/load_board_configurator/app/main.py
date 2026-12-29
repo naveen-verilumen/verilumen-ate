@@ -4,11 +4,11 @@ from typing import Optional
 
 from fastapi import FastAPI, File, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from starlette.background import BackgroundTask
 
 from app import config, service
-from app.schemas import AnalyzeRequest
+from app.schemas import AnalyzeRequest, RailsRequest, RemapRequest
 from app.service import ApiError
 
 app = FastAPI(title="Load Board Configurator", version="0.9.0")
@@ -28,7 +28,7 @@ async def security_headers(request: Request, call_next):
 
 @app.exception_handler(ApiError)
 async def api_error(_, e: ApiError):
-    return JSONResponse({"detail": e.msg}, status_code=e.status)
+    return JSONResponse({"detail": e.msg, **e.extra}, status_code=e.status)
 
 
 @app.exception_handler(Exception)
@@ -56,14 +56,54 @@ def tto():
 
 
 @app.get("/api/config/defaults")
-def config_defaults():
-    return service.defaults()
+def config_defaults(profile: str = Query("default", max_length=40, pattern=r"^[A-Za-z0-9_\-]+$")):
+    return service.defaults(profile)
+
+
+@app.get("/api/catalog")
+def catalog(profile: Optional[str] = Query(None, max_length=40, pattern=r"^[A-Za-z0-9_\-]+$")):
+    """M1: the card-spec catalog (cards, per-field sources, confidence) of one profile."""
+    return service.get_catalog(profile)
+
+
+@app.post("/api/catalog/validate")
+async def catalog_validate(file: UploadFile = File(...)):
+    """M1: check an edited catalog .xlsx. 422 names the sheet, row and field of each problem."""
+    data = await file.read(config.MAX_UPLOAD_BYTES + 1)
+    return service.validate_catalog(file.filename, data)
 
 
 @app.post("/api/pinlist/validate")
-async def pinlist_validate(file: UploadFile = File(...)):
+async def pinlist_validate(file: UploadFile = File(...), strict: bool = False):
     data = await file.read(config.MAX_UPLOAD_BYTES + 1)
-    return service.validate_upload(file.filename, data)
+    return service.validate_upload(file.filename, data, strict=strict)
+
+
+@app.post("/api/pinlist/{pinlist_id}/mapping")
+def pinlist_mapping(pinlist_id: str, req: RemapRequest):
+    return service.remap_upload(_check_id(pinlist_id), req.mapping, req.sheet)
+
+
+@app.post("/api/pinlist/{pinlist_id}/rails")
+def pinlist_rails(pinlist_id: str, req: RailsRequest):
+    return service.set_rails(_check_id(pinlist_id), req.rails, req.use_demo)
+
+
+@app.get("/api/samples")
+def samples():
+    return service.samples()
+
+
+@app.post("/api/samples/{sample_id}/load")
+def sample_load(sample_id: str):
+    return service.load_sample(sample_id)
+
+
+@app.get("/api/template.csv")
+def template():
+    rows = ("Pin_Name,Pin_Type,Group_Port,Data_Rate_Mbps,Voltage_V,Diff_Partner\n"
+            "GPIO0,DIG_IO,GPIO,100,1.8,\nPCIE_TX0_P,DIFF_P,PCIE,8000,0.8,PCIE_TX0_N\nPCIE_TX0_N,DIFF_N,PCIE,8000,0.8,PCIE_TX0_P\n")
+    return Response(rows, media_type="text/csv", headers={"Content-Disposition": 'attachment; filename="pinlist_template.csv"'})
 
 
 @app.post("/api/analyze")
