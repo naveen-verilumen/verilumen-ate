@@ -1,0 +1,28 @@
+@import "@verilumen/ui/tailwind.css";
+
+@theme inline {
+  --color-dark-bg: #05080e;
+  --color-dark-card: #0c121b;
+  --color-dark-hover: #101826;
+  --color-dark-border: #1a2433;
+  --color-dark-muted: #8b9bb0;
+  --color-dark-text: #eef3f8;
+  --color-brand-blue: #3b6ea8;
+  --color-brand-cyan: #6bc1f2;
+  --color-brand-accent: #6bc1f2;
+  --color-status-pass: #6ee7a8;
+  --color-status-warning: #f2b155;
+  --color-status-fail: #f0667a;
+  --color-status-info: #6bc1f2;
+}
+
+@layer base {
+  body {
+    color: var(--text);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "tnum";
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

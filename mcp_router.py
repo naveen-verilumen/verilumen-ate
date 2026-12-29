@@ -17,6 +17,7 @@ OLLAMA_URL = "http://127.0.0.1:11434"
 MODEL = "qwen2.5:1.5b"
 
 DOMAINS = {
+    "dc_parametric": r"dc[ -]?parametric|b04|voh|vol|ldo|ground bounce|slow[- ]?settle",
     "load_board": r"load[ -]?board",
     "stil_prioritization": r"stil (?:file )?prioriti[sz]ation|log analy[sz]er\s*[-:]?\s*production",
     "shmoo": r"shmoo|shmoo_ml|mbist|m-bist|fmax|vdd|vmin|voltage|frequency|boundary",

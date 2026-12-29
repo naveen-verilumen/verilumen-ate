@@ -8,6 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **DC Parametric (B04) TTO-Block Agent (`tools/dc_parametric`, `:8011` / dev `:5181`)**:
+  - Added 3-stage ML pipeline (XGBoost slow-settle gate, RandomForest settling residual, LogisticRegression + Ridge ground-bounce monitor) reducing B04 test time from 310 ms to 59 ms (251 ms saved, 80.97% reduction, 0 escapes).
+  - Registered in `docs/sdlc/port-registry.md`, `unified_backend.py`, `run_suite.py`, `ate_backend.py`, `mcp_server.py`, `mcp_router.py`, `agentEmbedUrls.ts`, `suiteTools.ts`, and `testTimeData.ts` (B04 savings & click-to-navigate).
 - Updated Load Board Configurator to the latest version (pin setup, card catalog, file import).
 
 ---

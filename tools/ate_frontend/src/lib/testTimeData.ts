@@ -955,8 +955,13 @@ export const TEST_BLOCKS: TestBlockDefinition[] = [
     flowOrder: 4,
     instrumentHeader: "PPMU and device power supplies",
     baselineMs: 310,
-    nominalSavedMs: 0,
+    nominalSavedMs: 251,
     correlatedAgents: [
+      {
+        id: "dc_parametric",
+        name: "DC Parametric (B04)",
+        parameter: "VOH, VOL, LDO settling & ground bounce",
+      },
       {
         id: "dtl",
         name: "Dynamic Test Limits",
@@ -967,9 +972,9 @@ export const TEST_BLOCKS: TestBlockDefinition[] = [
     parameterDefinition:
       "DC parametric measurements evaluating probe contact resistance, metal interconnect resistivity, input/output buffer voltage levels (Voh, Vol), and drive impedance.",
     optimizationMechanism:
-      "Maintained as an essential electrical health check. DTL tracks resistance drift using GRU models to detect probe card wear and contamination without skipping the baseline measurement.",
+      "3-stage ML pipeline (XGBoost slow-settle gate, RandomForest settling residual, LogisticRegression + Ridge ground-bounce monitor) trims settling waits and parallelizes endpoint loads from 310 ms to 59 ms (251 ms saved, 80.97% reduction, 0 test escapes). DTL tracks resistance drift separately.",
     evidence:
-      "tools/dtl/src/dtl_agent/config/constants.py (PARAMETRIC_EXPECTED_LIMITS: T_CONTACT_R, T_INTERCONNECT_R, T_ON_R). Baseline retained (0 ms saved).",
+      "tools/dc_parametric/artifacts/metrics.json (B04 3-stage pipeline: 310 ms → 59 ms, 251 ms saved, 418 tester hrs/yr at 48M units, 8 sites, 0 escapes); tools/dtl/src/dtl_agent/config/constants.py.",
     canPrune: false,
     isHardwareReference: false,
     candidateAction: "Candidate",
@@ -1074,10 +1079,10 @@ export const TEST_BLOCKS: TestBlockDefinition[] = [
       },
     ],
     optimizerRecommendation: {
-      title: "Parametric Limit Dynamic Guardbanding",
-      timeDelta: "0 ms",
+      title: "Adaptive B04 Settling & Concurrent Loads",
+      timeDelta: "-251 ms",
       riskDelta: "0.0 DPM",
-      description: "DTL applies GRU limit tracking to predict contact wear before false fails occur.",
+      description: "3-stage ML pipeline cuts B04 DC parametric time from 310 ms to 59 ms with 0 escapes across 561 test dice.",
     },
     setupDetails: {
       instrument: "PPMU and device power supplies",
@@ -1087,10 +1092,10 @@ export const TEST_BLOCKS: TestBlockDefinition[] = [
     },
     throughputImpact: {
       annualTesterHours: "517 tester hours a year at 48M units",
-      selectionSaving: "No saving (essential electrical health check)",
+      selectionSaving: "418 tester hours/year saved (251 ms/die at 80.97% reduction)",
       measureRatio: "Measure is 83% of block time",
     },
-    calcSavedMs: () => 0,
+    calcSavedMs: () => 251,
   },
   {
     id: "iddq",

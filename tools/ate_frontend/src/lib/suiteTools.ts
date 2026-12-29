@@ -1,4 +1,4 @@
-import { CircuitBoard, Sliders, Search, ListOrdered, Activity, Cpu, RotateCcw, FileCode, Clock, TrendingUp, type LucideIcon } from "lucide-react";
+import { CircuitBoard, Gauge, Sliders, Search, ListOrdered, Activity, Cpu, RotateCcw, FileCode, Clock, TrendingUp, type LucideIcon } from "lucide-react";
 import type { AgentEmbedKey } from "./agentEmbedUrls";
 
 type SuiteTool = {
@@ -9,6 +9,10 @@ type SuiteTool = {
 };
 
 export const suiteTools: Record<AgentEmbedKey, SuiteTool> = {
+  dc_parametric: {
+    name: "DC Parametric (B04)", icon: Gauge,
+    query: "Summarize B04 DC parametric settling optimization, ground bounce risk, and saved test time",
+  },
   load_board: {
     name: "Load Board Configurator", icon: CircuitBoard,
     query: "Summarize V93000 load board slot utilization, pin compatibility, and multi-site risks",
