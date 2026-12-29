@@ -10,7 +10,13 @@ from fastapi.testclient import TestClient
 
 from app.core import spa
 from app.core.config import PROJECT_ROOT
-from app.core.service import AGENT_ID, CSP, HOST, load_service_config
+from app.core.service import (
+    AGENT_ID,
+    CSP,
+    HOST,
+    is_allowed_cors_origin,
+    load_service_config,
+)
 from app.main import app, create_app
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
@@ -24,15 +30,19 @@ def suite_client():
         yield client
 
 
+def _has_exact_origin(origins: tuple[str, ...], candidate: str) -> bool:
+    return is_allowed_cors_origin(candidate, origins)
+
+
 def test_standalone_defaults():
     config = load_service_config({})
     assert HOST == "127.0.0.1"
     assert not config.suite_mode
     assert config.launch_port() == 8088
     assert config.vite_port == 5188
-    assert "http://127.0.0.1:3000" in config.cors_origins
-    assert "http://localhost:5188" in config.cors_origins
-    assert "http://localhost:5173" not in config.cors_origins
+    assert _has_exact_origin(config.cors_origins, "http://127.0.0.1:3000")
+    assert _has_exact_origin(config.cors_origins, "http://localhost:5188")
+    assert not _has_exact_origin(config.cors_origins, "http://localhost:5173")
 
 
 def test_suite_mode_defaults_to_assigned_port():
@@ -41,8 +51,8 @@ def test_suite_mode_defaults_to_assigned_port():
     assert config.port == 8012
     assert config.launch_port() == 8012
     assert config.vite_port is None
-    assert "http://127.0.0.1:3000" in config.cors_origins
-    assert "http://localhost:3000" in config.cors_origins
+    assert _has_exact_origin(config.cors_origins, "http://127.0.0.1:3000")
+    assert _has_exact_origin(config.cors_origins, "http://localhost:3000")
     override = load_service_config({"VERILUMEN_UNIFIED": "1", "MBIST_PORT": "18088"})
     assert override.port == 18088
     assert override.launch_port() == 18088
@@ -56,10 +66,59 @@ def test_invalid_port_is_rejected(value):
 
 
 def test_extra_cors_origins():
-    config = load_service_config({"VERILUMEN_CORS_ORIGINS": "https://ate.example.com"})
-    assert "https://ate.example.com" in config.cors_origins
-    for bad in ("*", "https://*.example.com", "null", "https://example.com/path"):
-        with pytest.raises(ValueError):
+    config = load_service_config(
+        {
+            "VERILUMEN_CORS_ORIGINS": (
+                "https://ate.example.com,"
+                "HTTPS://UPPER.Example.COM:443,"
+                "http://plain.example.com:80,"
+                "https://ate.example.com:8443,"
+                "http://[::1]:3000"
+            )
+        }
+    )
+    assert _has_exact_origin(config.cors_origins, "https://ate.example.com")
+    assert _has_exact_origin(config.cors_origins, "https://upper.example.com")
+    assert _has_exact_origin(config.cors_origins, "http://plain.example.com")
+    assert _has_exact_origin(config.cors_origins, "https://ate.example.com:8443")
+    assert _has_exact_origin(config.cors_origins, "http://[::1]:3000")
+    assert any(origin == "https://ate.example.com" for origin in config.cors_origins)
+    assert any(origin == "https://upper.example.com" for origin in config.cors_origins)
+    assert any(origin == "http://plain.example.com" for origin in config.cors_origins)
+
+    invalid_origins = (
+        "*",
+        "https://*.example.com",
+        "null",
+        "https://example.com/path",
+        "https://ate.example.com/",
+        "https://ate.example.com?q=1",
+        "https://ate.example.com?",
+        "https://ate.example.com#frag",
+        "https://ate.example.com#",
+        "https://user:pass@ate.example.com",
+        "https://user@ate.example.com",
+        "https://:secret@ate.example.com",
+        "https://ate.example.com:0",
+        "https://ate.example.com:65536",
+        "https://ate.example.com:abc",
+        "https://ate.example.com:-1",
+        "https://ate.example.com:",
+        "ftp://ate.example.com",
+        "ws://ate.example.com",
+        "javascript:alert(1)",
+        "file:///etc/passwd",
+        "https://",
+        "https://:8443",
+        "https://.ate.example.com",
+        "https://ate..example.com",
+        "https://ate.example.com.",
+        "https://ate_example.com",
+        "https://127.0.0.999",
+        "ate.example.com",
+    )
+    for bad in invalid_origins:
+        with pytest.raises(ValueError, match="VERILUMEN_CORS_ORIGINS"):
             load_service_config({"VERILUMEN_CORS_ORIGINS": bad})
 
 
@@ -72,12 +131,33 @@ def test_health_and_security_headers():
 
 
 def test_cors_allows_only_listed_origins():
-    client = TestClient(app)
-    allowed = client.get("/health", headers={"Origin": "http://127.0.0.1:3000"})
-    assert allowed.headers["access-control-allow-origin"] == "http://127.0.0.1:3000"
-    for origin in ("http://localhost:5173", "https://evil.example.com"):
+    config = load_service_config(
+        {"VERILUMEN_CORS_ORIGINS": "HTTPS://ATE.Example.COM:443,https://ate.example.com:8443"}
+    )
+    client = TestClient(create_app(config))
+    for origin in ("http://127.0.0.1:3000", "https://ate.example.com", "https://ate.example.com:8443"):
+        allowed = client.get("/health", headers={"Origin": origin})
+        assert allowed.headers["access-control-allow-origin"] == origin
+        assert is_allowed_cors_origin(origin, config.cors_origins) is True
+
+    spoofed_or_disallowed = (
+        "http://localhost:5173",
+        "https://evil.example.com",
+        "https://ate.example.com.attacker.com",
+        "https://attacker-ate.example.com",
+        "http://ate.example.com",
+        "https://ate.example.com:9443",
+        "https://user:pass@ate.example.com",
+        "https://:secret@ate.example.com",
+        "https://ate.example.com/path",
+        "https://ate.example.com:abc",
+        "ftp://ate.example.com",
+        "null",
+    )
+    for origin in spoofed_or_disallowed:
         denied = client.get("/health", headers={"Origin": origin})
         assert "access-control-allow-origin" not in denied.headers
+        assert is_allowed_cors_origin(origin, config.cors_origins) is False
 
 
 def test_suite_mode_serves_scoped_features(suite_client):
