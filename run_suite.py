@@ -25,7 +25,7 @@ _cleaned = False
 
 SUITE_LOGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".suite_logs")
 os.makedirs(SUITE_LOGS, exist_ok=True)
-SERVICE_PORTS = [3000, 8000, 8001, 8002, 8003, 8004, 8005, 8006, 8007, 8008, 8009, 8010, 8011]
+SERVICE_PORTS = [3000, 8000, 8001, 8002, 8003, 8004, 8005, 8006, 8007, 8008, 8009, 8010, 8011, 8012]
 
 
 def _npm_cmd() -> str:
@@ -206,6 +206,7 @@ def main():
     stil_prio_dir = os.path.join(root, "tools", "stil_prioritization")
     lbc_dir = os.path.join(root, "tools", "load_board_configurator")
     dc_dir = os.path.join(root, "tools", "dc_parametric")
+    mbist_dir = os.path.join(root, "tools", "MBIST-OPTIMIZER")
 
     if unified:
         # Fresh clones don't track dist/ (gitignored); build any missing agent SPA once.
@@ -219,6 +220,7 @@ def main():
             (os.path.join(stil_prio_dir, "frontend"), os.path.join(stil_prio_dir, "frontend"), os.path.join(stil_prio_dir, "frontend", "dist", "index.html"), "stil_prioritization"),
             (os.path.join(lbc_dir, "frontend"), os.path.join(lbc_dir, "frontend"), os.path.join(lbc_dir, "frontend", "dist", "index.html"), "load_board_configurator"),
             (os.path.join(dc_dir, "frontend"), os.path.join(dc_dir, "frontend"), os.path.join(dc_dir, "frontend", "dist", "index.html"), "dc_parametric"),
+            (os.path.join(mbist_dir, "frontend"), os.path.join(mbist_dir, "frontend"), os.path.join(mbist_dir, "frontend", "dist", "index.html"), "mbist_optimizer"),
         ]
         for build_cwd, install_cwd, dist_index, label in spa_targets:
             if os.path.isdir(build_cwd) and not os.path.isfile(dist_index):
@@ -230,7 +232,7 @@ def main():
                 subprocess.run([npm, "run", "build"], cwd=build_cwd, check=False)
 
         print("\n[unified] Starting unified_backend on http://127.0.0.1:8000")
-        print("          (companions: :8001 :8002 :8003 :8004 :8005 :8006 :8007 :8008 :8009 :8010 :8011)")
+        print("          (companions: :8001 :8002 :8003 :8004 :8005 :8006 :8007 :8008 :8009 :8010 :8011 :8012)")
         try:
             _popen(
                 [
@@ -283,6 +285,7 @@ def main():
             f.write("NEXT_PUBLIC_KPI_STIL_PRIORITIZATION_URL=http://127.0.0.1:8009\n")
             f.write("NEXT_PUBLIC_KPI_LOAD_BOARD_URL=http://127.0.0.1:8010\n")
             f.write("NEXT_PUBLIC_KPI_DC_PARAMETRIC_URL=http://127.0.0.1:8011\n")
+            f.write("NEXT_PUBLIC_KPI_MBIST_OPTIMIZER_URL=http://127.0.0.1:8012\n")
             f.write("NEXT_PUBLIC_OFFLINE=1\n")
 
         if not unified:
@@ -499,6 +502,30 @@ def main():
                     )
                 except Exception as e:
                     print(f"Failed to start DC Parametric Frontend: {e}")
+
+        mbist_backend_dir = os.path.join(mbist_dir, "backend")
+        if os.path.isfile(os.path.join(mbist_backend_dir, "app", "main.py")):
+            print("[18] Starting MBIST Optimizer on http://127.0.0.1:8012 ...")
+            try:
+                mbist_venv_py = os.path.join(
+                    mbist_backend_dir, ".venv", "Scripts" if os.name == "nt" else "bin", "python.exe" if os.name == "nt" else "python"
+                )
+                mbist_py = mbist_venv_py if os.path.isfile(mbist_venv_py) else sys.executable
+                mbist_env = {
+                    **service_env,
+                    "MBIST_SUITE_MODE": "1",
+                    "MBIST_PORT": "8012",
+                    "PYTHONPATH": mbist_backend_dir + os.pathsep + os.path.join(root, "packages"),
+                }
+                _popen(
+                    [mbist_py, "-m", "uvicorn", "app.main:app",
+                     "--host", "127.0.0.1", "--port", "8012"],
+                    cwd=mbist_backend_dir,
+                    env=mbist_env,
+                    name="mbist_optimizer",
+                )
+            except Exception as e:
+                print(f"Failed to start MBIST Optimizer: {e}")
     else:
         print("[unified-ui] Skipping Vite :5173–5181 — agent SPAs served from FastAPI dist")
 
@@ -517,6 +544,7 @@ def main():
         wait_for_port(8009, timeout=20)
         wait_for_port(8010, timeout=20)
         wait_for_port(8011, timeout=20)
+        wait_for_port(8012, timeout=20)
     else:
         wait_for_port(5174, timeout=15)
         wait_for_port(5175, timeout=15)
@@ -535,6 +563,7 @@ def main():
         wait_for_port(5180, timeout=15)
         wait_for_port(8011, timeout=20)
         wait_for_port(5181, timeout=15)
+        wait_for_port(8012, timeout=20)
 
     print("\nOpening the central dashboard (agents open in-app from KPI cards):")
     print("  -> http://127.0.0.1:3000")

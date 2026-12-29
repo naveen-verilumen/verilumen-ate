@@ -23,6 +23,7 @@ Any PR adding a new service or port **must** register it here and update [`run_s
 | **8009** | STIL File Prioritization | FastAPI (`tools/stil_prioritization/src/dashboard_api/app.py`) | `/health` | `127.0.0.1` | Serves built STIL Prioritization Vite SPA (`frontend/dist`) |
 | **8010** | Load Board Configurator | FastAPI (`tools/load_board_configurator/app/main.py`) | `/health` | `127.0.0.1` | Serves built Load Board Configurator Vite SPA (`frontend/dist`) |
 | **8011** | DC Parametric (B04) TTO Agent | FastAPI (`tools/dc_parametric/app.py`) | `/health` | `127.0.0.1` | Serves built DC Parametric Vite SPA (`frontend/dist`) |
+| **8012** | MBIST Optimizer | FastAPI (`tools/MBIST-OPTIMIZER/backend/app/main.py`) | `/health` | `127.0.0.1` | Serves built MBIST Optimizer Vite SPA (`frontend/dist`) |
 
 ---
 

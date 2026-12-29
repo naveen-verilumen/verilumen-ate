@@ -1,0 +1,58 @@
+{
+  "seed_mode": "manual",
+  "seeds": [
+    7
+  ],
+  "seed_count": 1,
+  "seed_changed_during_run": false,
+  "convergence_guaranteed": false,
+  "generalization_guaranteed": false,
+  "time_limit_mode": null,
+  "time_limit_s": null,
+  "automatic_time_limit_s": null,
+  "time_limit_reason": null,
+  "memory_count": null,
+  "optimal_setting_claimed": false,
+  "solver_status": null,
+  "optimality": null,
+  "optimality_proven": false,
+  "configuration_version": "v2",
+  "configuration_path": "C:\\Users\\Keerthan\\OneDrive\\Desktop\\MBIST TTO\\MBIST-OPTIMIZER\\config\\technique1_training_v2.json",
+  "configuration_sha256": "835a290074a4ac852c2a2b365c368c9bb363f4061ae31f16a6e7ee5576c3c272",
+  "scenario_id": "experimental_power_and_controller",
+  "reward_version": "A_close_duration",
+  "hyperparameters": {
+    "seeds": [
+      7
+    ],
+    "updates": 1,
+    "episodes_per_update": 1,
+    "learning_rate": 0.0003,
+    "clip_eps": 0.2,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "entropy_coef": 0.01,
+    "value_coef": 0.5,
+    "ppo_epochs": 2,
+    "max_grad_norm": 0.5,
+    "knn_k": 8,
+    "hidden_dim": 64,
+    "embed_dim": 32,
+    "categorical_embed": 8,
+    "reward_version": "A_close_duration",
+    "evaluation_rollouts": 100,
+    "evaluation_rollout_seed_start": 40000,
+    "evaluation_methods": [
+      "greedy",
+      "sampled",
+      "best_of_10",
+      "best_of_50",
+      "best_of_100",
+      "first_fit_decreasing",
+      "longest_processing_time"
+    ],
+    "checkpoint_output_directory": "ppo_v2",
+    "evaluate_during_training": false
+  },
+  "note": "Automatic mode uses this fixed seed list for the whole run. Five seeds do not guarantee convergence or generalization."
+}

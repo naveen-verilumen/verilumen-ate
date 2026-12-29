@@ -1,0 +1,35 @@
+{"event": "started", "config": {"seeds": [7, 11, 19, 42, 123], "updates": 4, "episodes_per_update": 2, "learning_rate": 0.0003, "clip_eps": 0.2, "gamma": 0.99, "gae_lambda": 0.95, "entropy_coef": 0.01, "value_coef": 0.5, "ppo_epochs": 2, "max_grad_norm": 0.5, "knn_k": 8, "hidden_dim": 64, "embed_dim": 32, "categorical_embed": 8}}
+{"elapsed_s": 0.1, "http": 200, "state": "running", "seed": null, "episode": null, "message": "PPO training is running on the synthetic inventory. A finished run is not production evidence."}
+{"elapsed_s": 20.1, "http": 200, "state": "running", "seed": 7, "episode": 1, "message": "Training seed 7, episode 1. This run is not production evidence."}
+{"elapsed_s": 40.1, "http": 200, "state": "running", "seed": 7, "episode": 0, "message": "Training seed 7, episode 0. This run is not production evidence."}
+{"elapsed_s": 60.1, "http": 200, "state": "running", "seed": 7, "episode": 1, "message": "Training seed 7, episode 1. This run is not production evidence."}
+{"elapsed_s": 80.2, "http": 200, "state": "running", "seed": 7, "episode": 1, "message": "Training seed 7, episode 1. This run is not production evidence."}
+{"elapsed_s": 100.2, "http": 200, "state": "running", "seed": 7, "episode": 0, "message": "Training seed 7, episode 0. This run is not production evidence."}
+{"elapsed_s": 120.2, "http": 200, "state": "running", "seed": 7, "episode": 1, "message": "Training seed 7, episode 1. This run is not production evidence."}
+{"elapsed_s": 140.2, "http": 200, "state": "running", "seed": 11, "episode": 1, "message": "Training seed 11, episode 1. This run is not production evidence."}
+{"elapsed_s": 160.3, "http": 200, "state": "running", "seed": 11, "episode": 1, "message": "Training seed 11, episode 1. This run is not production evidence."}
+{"elapsed_s": 180.3, "http": 200, "state": "running", "seed": 11, "episode": 1, "message": "Training seed 11, episode 1. This run is not production evidence."}
+{"elapsed_s": 200.3, "http": 200, "state": "running", "seed": 11, "episode": 0, "message": "Training seed 11, episode 0. This run is not production evidence."}
+{"elapsed_s": 220.3, "http": 200, "state": "running", "seed": 11, "episode": 1, "message": "Training seed 11, episode 1. This run is not production evidence."}
+{"elapsed_s": 240.3, "http": 200, "state": "running", "seed": 11, "episode": 1, "message": "Training seed 11, episode 1. This run is not production evidence."}
+{"elapsed_s": 260.3, "http": 200, "state": "running", "seed": 11, "episode": 1, "message": "Training seed 11, episode 1. This run is not production evidence."}
+{"elapsed_s": 280.4, "http": 200, "state": "running", "seed": 19, "episode": 1, "message": "Training seed 19, episode 1. This run is not production evidence."}
+{"elapsed_s": 300.4, "http": 200, "state": "running", "seed": 19, "episode": 0, "message": "Training seed 19, episode 0. This run is not production evidence."}
+{"elapsed_s": 320.4, "http": 200, "state": "running", "seed": 19, "episode": 1, "message": "Training seed 19, episode 1. This run is not production evidence."}
+{"elapsed_s": 340.4, "http": 200, "state": "running", "seed": 19, "episode": 1, "message": "Training seed 19, episode 1. This run is not production evidence."}
+{"elapsed_s": 360.4, "http": 200, "state": "running", "seed": 19, "episode": 0, "message": "Training seed 19, episode 0. This run is not production evidence."}
+{"elapsed_s": 380.5, "http": 200, "state": "running", "seed": 19, "episode": 1, "message": "Training seed 19, episode 1. This run is not production evidence."}
+{"elapsed_s": 400.5, "http": 200, "state": "running", "seed": 42, "episode": 1, "message": "Training seed 42, episode 1. This run is not production evidence."}
+{"elapsed_s": 420.5, "http": 200, "state": "running", "seed": 42, "episode": 1, "message": "Training seed 42, episode 1. This run is not production evidence."}
+{"elapsed_s": 440.5, "http": 200, "state": "running", "seed": 42, "episode": 1, "message": "Training seed 42, episode 1. This run is not production evidence."}
+{"elapsed_s": 460.6, "http": 200, "state": "running", "seed": 42, "episode": 0, "message": "Training seed 42, episode 0. This run is not production evidence."}
+{"elapsed_s": 480.6, "http": 200, "state": "running", "seed": 42, "episode": 1, "message": "Training seed 42, episode 1. This run is not production evidence."}
+{"elapsed_s": 500.6, "http": 200, "state": "running", "seed": 42, "episode": 1, "message": "Training seed 42, episode 1. This run is not production evidence."}
+{"elapsed_s": 520.6, "http": 200, "state": "running", "seed": 42, "episode": 1, "message": "Training seed 42, episode 1. This run is not production evidence."}
+{"elapsed_s": 540.6, "http": 200, "state": "running", "seed": 123, "episode": 1, "message": "Training seed 123, episode 1. This run is not production evidence."}
+{"elapsed_s": 560.7, "http": 200, "state": "running", "seed": 123, "episode": 1, "message": "Training seed 123, episode 1. This run is not production evidence."}
+{"elapsed_s": 580.7, "http": 200, "state": "running", "seed": 123, "episode": 1, "message": "Training seed 123, episode 1. This run is not production evidence."}
+{"elapsed_s": 600.7, "http": 200, "state": "running", "seed": 123, "episode": 1, "message": "Training seed 123, episode 1. This run is not production evidence."}
+{"elapsed_s": 620.7, "http": 200, "state": "running", "seed": 123, "episode": 1, "message": "Training seed 123, episode 1. This run is not production evidence."}
+{"elapsed_s": 640.7, "http": 200, "state": "running", "seed": 123, "episode": 1, "message": "Training seed 123, episode 1. This run is not production evidence."}
+{"elapsed_s": 660.7, "http": 200, "state": "completed", "seed": null, "episode": null, "message": "Training completed on the synthetic inventory used for scheduling. That does not prove production generalization. Saved mbist_scheduler_v1 with status experimental. It was not activated. Promote it explicitly if you want inference to use it."}

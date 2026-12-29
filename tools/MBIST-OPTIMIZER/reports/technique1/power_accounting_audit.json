@@ -1,0 +1,5530 @@
+{
+  "nominal_unconstrained": {
+    "global_cap_mw": 80.0,
+    "domain_caps_mw": {
+      "VDD_CORE": 50.0,
+      "VDD_AON": 25.0,
+      "VDD_IO_ANA": 35.0
+    },
+    "algorithms": {
+      "serial": {
+        "feasibility_status": "FEASIBLE",
+        "solver_status": "NOT_APPLICABLE",
+        "session_count": 24,
+        "total_makespan_ms": 46.85824,
+        "reported_peak_power_mw": 4.5,
+        "sessions": [
+          {
+            "session_index": 1,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_ADC_FIFO0"
+            ],
+            "total_power_mw": 2.2,
+            "sum_mem_powers": 2.2,
+            "sum_dom_powers": 2.2,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2
+            },
+            "global_headroom_mw": 77.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 2,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_ADC_FIFO1"
+            ],
+            "total_power_mw": 2.2,
+            "sum_mem_powers": 2.2,
+            "sum_dom_powers": 2.2,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2
+            },
+            "global_headroom_mw": 77.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 3,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_ADC_FIFO2"
+            ],
+            "total_power_mw": 2.2,
+            "sum_mem_powers": 2.2,
+            "sum_dom_powers": 2.2,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2
+            },
+            "global_headroom_mw": 77.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 4,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_ADC_FIFO3"
+            ],
+            "total_power_mw": 2.2,
+            "sum_mem_powers": 2.2,
+            "sum_dom_powers": 2.2,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2
+            },
+            "global_headroom_mw": 77.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 5,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_COMM_BUF0"
+            ],
+            "total_power_mw": 1.5,
+            "sum_mem_powers": 1.5,
+            "sum_dom_powers": 1.5,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 78.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 6,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_COMM_BUF1"
+            ],
+            "total_power_mw": 1.5,
+            "sum_mem_powers": 1.5,
+            "sum_dom_powers": 1.5,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 78.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 7,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_COMM_BUF2"
+            ],
+            "total_power_mw": 1.5,
+            "sum_mem_powers": 1.5,
+            "sum_dom_powers": 1.5,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 78.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 8,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_COMM_BUF3"
+            ],
+            "total_power_mw": 1.5,
+            "sum_mem_powers": 1.5,
+            "sum_dom_powers": 1.5,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 78.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 9,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SEQ_P0"
+            ],
+            "total_power_mw": 1.8,
+            "sum_mem_powers": 1.8,
+            "sum_dom_powers": 1.8,
+            "domain_power_mw": {
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 78.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 10,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SEQ_P1"
+            ],
+            "total_power_mw": 1.8,
+            "sum_mem_powers": 1.8,
+            "sum_dom_powers": 1.8,
+            "domain_power_mw": {
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 78.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 11,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SEQ_P2"
+            ],
+            "total_power_mw": 1.8,
+            "sum_mem_powers": 1.8,
+            "sum_dom_powers": 1.8,
+            "domain_power_mw": {
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 78.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 12,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SEQ_P3"
+            ],
+            "total_power_mw": 1.8,
+            "sum_mem_powers": 1.8,
+            "sum_dom_powers": 1.8,
+            "domain_power_mw": {
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 78.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 13,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B0"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 75.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 14,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B1"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 75.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 15,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B2"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 75.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 16,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B3"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 75.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 17,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B4"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 75.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 18,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B5"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 75.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 19,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B6"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 75.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 20,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B7"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 75.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 21,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF0"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 78.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 22,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF1"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 78.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 23,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF2"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 78.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 24,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF3"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 78.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          }
+        ],
+        "actual_calculated_peak_power_mw": 4.5,
+        "peak_matches_max_session": true
+      },
+      "first_fit": {
+        "feasibility_status": "FEASIBLE",
+        "solver_status": "NOT_APPLICABLE",
+        "session_count": 8,
+        "total_makespan_ms": 18.0224,
+        "reported_peak_power_mw": 13.0,
+        "sessions": [
+          {
+            "session_index": 1,
+            "memory_count": 4,
+            "memory_ids": [
+              "MEM_ADC_FIFO0",
+              "MEM_SEQ_P0",
+              "MEM_SRAM_B0",
+              "MEM_SRAM_B4"
+            ],
+            "total_power_mw": 13.0,
+            "sum_mem_powers": 13.0,
+            "sum_dom_powers": 13.0,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 67.0,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 2,
+            "memory_count": 4,
+            "memory_ids": [
+              "MEM_ADC_FIFO1",
+              "MEM_SEQ_P1",
+              "MEM_SRAM_B1",
+              "MEM_SRAM_B5"
+            ],
+            "total_power_mw": 13.0,
+            "sum_mem_powers": 13.0,
+            "sum_dom_powers": 13.0,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 67.0,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 3,
+            "memory_count": 4,
+            "memory_ids": [
+              "MEM_ADC_FIFO2",
+              "MEM_SEQ_P2",
+              "MEM_SRAM_B2",
+              "MEM_SRAM_B6"
+            ],
+            "total_power_mw": 13.0,
+            "sum_mem_powers": 13.0,
+            "sum_dom_powers": 13.0,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 67.0,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 4,
+            "memory_count": 4,
+            "memory_ids": [
+              "MEM_ADC_FIFO3",
+              "MEM_SEQ_P3",
+              "MEM_SRAM_B3",
+              "MEM_SRAM_B7"
+            ],
+            "total_power_mw": 13.0,
+            "sum_mem_powers": 13.0,
+            "sum_dom_powers": 13.0,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 67.0,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 5,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_COMM_BUF0",
+              "MEM_TRIM_RF0"
+            ],
+            "total_power_mw": 2.7,
+            "sum_mem_powers": 2.7,
+            "sum_dom_powers": 2.7,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 77.3,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 6,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_COMM_BUF1",
+              "MEM_TRIM_RF1"
+            ],
+            "total_power_mw": 2.7,
+            "sum_mem_powers": 2.7,
+            "sum_dom_powers": 2.7,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 77.3,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 7,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_COMM_BUF2",
+              "MEM_TRIM_RF2"
+            ],
+            "total_power_mw": 2.7,
+            "sum_mem_powers": 2.7,
+            "sum_dom_powers": 2.7,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 77.3,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 8,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_COMM_BUF3",
+              "MEM_TRIM_RF3"
+            ],
+            "total_power_mw": 2.7,
+            "sum_mem_powers": 2.7,
+            "sum_dom_powers": 2.7,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 77.3,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          }
+        ],
+        "actual_calculated_peak_power_mw": 13.0,
+        "peak_matches_max_session": true
+      },
+      "first_fit_decreasing": {
+        "feasibility_status": "FEASIBLE",
+        "solver_status": "NOT_APPLICABLE",
+        "session_count": 8,
+        "total_makespan_ms": 18.0224,
+        "reported_peak_power_mw": 13.0,
+        "sessions": [
+          {
+            "session_index": 1,
+            "memory_count": 4,
+            "memory_ids": [
+              "MEM_SRAM_B0",
+              "MEM_SRAM_B4",
+              "MEM_ADC_FIFO0",
+              "MEM_SEQ_P0"
+            ],
+            "total_power_mw": 13.0,
+            "sum_mem_powers": 13.0,
+            "sum_dom_powers": 13.0,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 67.0,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 2,
+            "memory_count": 4,
+            "memory_ids": [
+              "MEM_SRAM_B1",
+              "MEM_SRAM_B5",
+              "MEM_ADC_FIFO1",
+              "MEM_SEQ_P1"
+            ],
+            "total_power_mw": 13.0,
+            "sum_mem_powers": 13.0,
+            "sum_dom_powers": 13.0,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 67.0,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 3,
+            "memory_count": 4,
+            "memory_ids": [
+              "MEM_SRAM_B2",
+              "MEM_SRAM_B6",
+              "MEM_ADC_FIFO2",
+              "MEM_SEQ_P2"
+            ],
+            "total_power_mw": 13.0,
+            "sum_mem_powers": 13.0,
+            "sum_dom_powers": 13.0,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 67.0,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 4,
+            "memory_count": 4,
+            "memory_ids": [
+              "MEM_SRAM_B3",
+              "MEM_SRAM_B7",
+              "MEM_ADC_FIFO3",
+              "MEM_SEQ_P3"
+            ],
+            "total_power_mw": 13.0,
+            "sum_mem_powers": 13.0,
+            "sum_dom_powers": 13.0,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 67.0,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 5,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_COMM_BUF0",
+              "MEM_TRIM_RF0"
+            ],
+            "total_power_mw": 2.7,
+            "sum_mem_powers": 2.7,
+            "sum_dom_powers": 2.7,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 77.3,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 6,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_COMM_BUF1",
+              "MEM_TRIM_RF1"
+            ],
+            "total_power_mw": 2.7,
+            "sum_mem_powers": 2.7,
+            "sum_dom_powers": 2.7,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 77.3,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 7,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_COMM_BUF2",
+              "MEM_TRIM_RF2"
+            ],
+            "total_power_mw": 2.7,
+            "sum_mem_powers": 2.7,
+            "sum_dom_powers": 2.7,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 77.3,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 8,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_COMM_BUF3",
+              "MEM_TRIM_RF3"
+            ],
+            "total_power_mw": 2.7,
+            "sum_mem_powers": 2.7,
+            "sum_dom_powers": 2.7,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 77.3,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          }
+        ],
+        "actual_calculated_peak_power_mw": 13.0,
+        "peak_matches_max_session": true
+      },
+      "longest_processing_time": {
+        "feasibility_status": "FEASIBLE",
+        "solver_status": "NOT_APPLICABLE",
+        "session_count": 8,
+        "total_makespan_ms": 18.0224,
+        "reported_peak_power_mw": 12.4,
+        "sessions": [
+          {
+            "session_index": 1,
+            "memory_count": 4,
+            "memory_ids": [
+              "MEM_SRAM_B0",
+              "MEM_SRAM_B4",
+              "MEM_ADC_FIFO0",
+              "MEM_TRIM_RF0"
+            ],
+            "total_power_mw": 12.4,
+            "sum_mem_powers": 12.4,
+            "sum_dom_powers": 12.4,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 67.6,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 2,
+            "memory_count": 4,
+            "memory_ids": [
+              "MEM_SRAM_B1",
+              "MEM_SRAM_B5",
+              "MEM_ADC_FIFO1",
+              "MEM_TRIM_RF1"
+            ],
+            "total_power_mw": 12.4,
+            "sum_mem_powers": 12.4,
+            "sum_dom_powers": 12.4,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 67.6,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 3,
+            "memory_count": 4,
+            "memory_ids": [
+              "MEM_SRAM_B2",
+              "MEM_SRAM_B6",
+              "MEM_ADC_FIFO2",
+              "MEM_TRIM_RF2"
+            ],
+            "total_power_mw": 12.4,
+            "sum_mem_powers": 12.4,
+            "sum_dom_powers": 12.4,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 67.6,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 4,
+            "memory_count": 4,
+            "memory_ids": [
+              "MEM_SRAM_B3",
+              "MEM_SRAM_B7",
+              "MEM_ADC_FIFO3",
+              "MEM_TRIM_RF3"
+            ],
+            "total_power_mw": 12.4,
+            "sum_mem_powers": 12.4,
+            "sum_dom_powers": 12.4,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 67.6,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 5,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_COMM_BUF0",
+              "MEM_SEQ_P0"
+            ],
+            "total_power_mw": 3.3,
+            "sum_mem_powers": 3.3,
+            "sum_dom_powers": 3.3,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 76.7,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 6,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_COMM_BUF1",
+              "MEM_SEQ_P1"
+            ],
+            "total_power_mw": 3.3,
+            "sum_mem_powers": 3.3,
+            "sum_dom_powers": 3.3,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 76.7,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 7,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_COMM_BUF2",
+              "MEM_SEQ_P2"
+            ],
+            "total_power_mw": 3.3,
+            "sum_mem_powers": 3.3,
+            "sum_dom_powers": 3.3,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 76.7,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 8,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_COMM_BUF3",
+              "MEM_SEQ_P3"
+            ],
+            "total_power_mw": 3.3,
+            "sum_mem_powers": 3.3,
+            "sum_dom_powers": 3.3,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 76.7,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          }
+        ],
+        "actual_calculated_peak_power_mw": 12.4,
+        "peak_matches_max_session": true
+      },
+      "cpsat": {
+        "feasibility_status": "OPTIMAL",
+        "solver_status": "OPTIMAL",
+        "session_count": 8,
+        "total_makespan_ms": 18.0224,
+        "reported_peak_power_mw": 13.0,
+        "sessions": [
+          {
+            "session_index": 1,
+            "memory_count": 4,
+            "memory_ids": [
+              "MEM_ADC_FIFO0",
+              "MEM_SEQ_P1",
+              "MEM_SRAM_B3",
+              "MEM_SRAM_B6"
+            ],
+            "total_power_mw": 13.0,
+            "sum_mem_powers": 13.0,
+            "sum_dom_powers": 13.0,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 67.0,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 2,
+            "memory_count": 4,
+            "memory_ids": [
+              "MEM_ADC_FIFO3",
+              "MEM_SRAM_B2",
+              "MEM_SRAM_B7",
+              "MEM_TRIM_RF2"
+            ],
+            "total_power_mw": 12.4,
+            "sum_mem_powers": 12.4,
+            "sum_dom_powers": 12.4,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 67.6,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 3,
+            "memory_count": 4,
+            "memory_ids": [
+              "MEM_ADC_FIFO2",
+              "MEM_SEQ_P2",
+              "MEM_SRAM_B1",
+              "MEM_SRAM_B5"
+            ],
+            "total_power_mw": 13.0,
+            "sum_mem_powers": 13.0,
+            "sum_dom_powers": 13.0,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 67.0,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 4,
+            "memory_count": 4,
+            "memory_ids": [
+              "MEM_ADC_FIFO1",
+              "MEM_SRAM_B0",
+              "MEM_SRAM_B4",
+              "MEM_TRIM_RF0"
+            ],
+            "total_power_mw": 12.4,
+            "sum_mem_powers": 12.4,
+            "sum_dom_powers": 12.4,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 67.6,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 5,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_COMM_BUF3",
+              "MEM_SEQ_P0"
+            ],
+            "total_power_mw": 3.3,
+            "sum_mem_powers": 3.3,
+            "sum_dom_powers": 3.3,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 76.7,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 6,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_COMM_BUF2",
+              "MEM_SEQ_P3"
+            ],
+            "total_power_mw": 3.3,
+            "sum_mem_powers": 3.3,
+            "sum_dom_powers": 3.3,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 76.7,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 7,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_COMM_BUF0",
+              "MEM_TRIM_RF3"
+            ],
+            "total_power_mw": 2.7,
+            "sum_mem_powers": 2.7,
+            "sum_dom_powers": 2.7,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 77.3,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 8,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_COMM_BUF1",
+              "MEM_TRIM_RF1"
+            ],
+            "total_power_mw": 2.7,
+            "sum_mem_powers": 2.7,
+            "sum_dom_powers": 2.7,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 77.3,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          }
+        ],
+        "actual_calculated_peak_power_mw": 13.0,
+        "peak_matches_max_session": true
+      }
+    }
+  },
+  "sensitivity_moderate": {
+    "global_cap_mw": 11.0,
+    "domain_caps_mw": {
+      "VDD_CORE": 50.0,
+      "VDD_AON": 25.0,
+      "VDD_IO_ANA": 35.0
+    },
+    "algorithms": {
+      "serial": {
+        "feasibility_status": "FEASIBLE",
+        "solver_status": "NOT_APPLICABLE",
+        "session_count": 24,
+        "total_makespan_ms": 46.85824,
+        "reported_peak_power_mw": 4.5,
+        "sessions": [
+          {
+            "session_index": 1,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_ADC_FIFO0"
+            ],
+            "total_power_mw": 2.2,
+            "sum_mem_powers": 2.2,
+            "sum_dom_powers": 2.2,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2
+            },
+            "global_headroom_mw": 8.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 2,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_ADC_FIFO1"
+            ],
+            "total_power_mw": 2.2,
+            "sum_mem_powers": 2.2,
+            "sum_dom_powers": 2.2,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2
+            },
+            "global_headroom_mw": 8.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 3,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_ADC_FIFO2"
+            ],
+            "total_power_mw": 2.2,
+            "sum_mem_powers": 2.2,
+            "sum_dom_powers": 2.2,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2
+            },
+            "global_headroom_mw": 8.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 4,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_ADC_FIFO3"
+            ],
+            "total_power_mw": 2.2,
+            "sum_mem_powers": 2.2,
+            "sum_dom_powers": 2.2,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2
+            },
+            "global_headroom_mw": 8.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 5,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_COMM_BUF0"
+            ],
+            "total_power_mw": 1.5,
+            "sum_mem_powers": 1.5,
+            "sum_dom_powers": 1.5,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 9.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 6,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_COMM_BUF1"
+            ],
+            "total_power_mw": 1.5,
+            "sum_mem_powers": 1.5,
+            "sum_dom_powers": 1.5,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 9.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 7,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_COMM_BUF2"
+            ],
+            "total_power_mw": 1.5,
+            "sum_mem_powers": 1.5,
+            "sum_dom_powers": 1.5,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 9.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 8,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_COMM_BUF3"
+            ],
+            "total_power_mw": 1.5,
+            "sum_mem_powers": 1.5,
+            "sum_dom_powers": 1.5,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 9.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 9,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SEQ_P0"
+            ],
+            "total_power_mw": 1.8,
+            "sum_mem_powers": 1.8,
+            "sum_dom_powers": 1.8,
+            "domain_power_mw": {
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 9.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 10,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SEQ_P1"
+            ],
+            "total_power_mw": 1.8,
+            "sum_mem_powers": 1.8,
+            "sum_dom_powers": 1.8,
+            "domain_power_mw": {
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 9.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 11,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SEQ_P2"
+            ],
+            "total_power_mw": 1.8,
+            "sum_mem_powers": 1.8,
+            "sum_dom_powers": 1.8,
+            "domain_power_mw": {
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 9.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 12,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SEQ_P3"
+            ],
+            "total_power_mw": 1.8,
+            "sum_mem_powers": 1.8,
+            "sum_dom_powers": 1.8,
+            "domain_power_mw": {
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 9.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 13,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B0"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 6.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 14,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B1"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 6.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 15,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B2"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 6.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 16,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B3"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 6.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 17,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B4"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 6.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 18,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B5"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 6.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 19,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B6"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 6.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 20,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B7"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 6.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 21,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF0"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 9.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 22,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF1"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 9.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 23,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF2"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 9.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 24,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF3"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 9.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          }
+        ],
+        "actual_calculated_peak_power_mw": 4.5,
+        "peak_matches_max_session": true
+      },
+      "first_fit": {
+        "feasibility_status": "FEASIBLE",
+        "solver_status": "NOT_APPLICABLE",
+        "session_count": 8,
+        "total_makespan_ms": 28.83584,
+        "reported_peak_power_mw": 8.5,
+        "sessions": [
+          {
+            "session_index": 1,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_ADC_FIFO0",
+              "MEM_SEQ_P0",
+              "MEM_SRAM_B0"
+            ],
+            "total_power_mw": 8.5,
+            "sum_mem_powers": 8.5,
+            "sum_dom_powers": 8.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 2.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 2,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_ADC_FIFO1",
+              "MEM_SEQ_P1",
+              "MEM_SRAM_B1"
+            ],
+            "total_power_mw": 8.5,
+            "sum_mem_powers": 8.5,
+            "sum_dom_powers": 8.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 2.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 3,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_ADC_FIFO2",
+              "MEM_SEQ_P2",
+              "MEM_SRAM_B2"
+            ],
+            "total_power_mw": 8.5,
+            "sum_mem_powers": 8.5,
+            "sum_dom_powers": 8.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 2.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 4,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_ADC_FIFO3",
+              "MEM_SEQ_P3",
+              "MEM_SRAM_B3"
+            ],
+            "total_power_mw": 8.5,
+            "sum_mem_powers": 8.5,
+            "sum_dom_powers": 8.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 2.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 5,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF0",
+              "MEM_SRAM_B4",
+              "MEM_TRIM_RF0"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 3.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 6,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF1",
+              "MEM_SRAM_B5",
+              "MEM_TRIM_RF1"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 3.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 7,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF2",
+              "MEM_SRAM_B6",
+              "MEM_TRIM_RF2"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 3.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 8,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF3",
+              "MEM_SRAM_B7",
+              "MEM_TRIM_RF3"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 3.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          }
+        ],
+        "actual_calculated_peak_power_mw": 8.5,
+        "peak_matches_max_session": true
+      },
+      "first_fit_decreasing": {
+        "feasibility_status": "FEASIBLE",
+        "solver_status": "NOT_APPLICABLE",
+        "session_count": 12,
+        "total_makespan_ms": 27.0336,
+        "reported_peak_power_mw": 10.8,
+        "sessions": [
+          {
+            "session_index": 1,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B0",
+              "MEM_SRAM_B4",
+              "MEM_SEQ_P0"
+            ],
+            "total_power_mw": 10.8,
+            "sum_mem_powers": 10.8,
+            "sum_dom_powers": 10.8,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 0.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 2,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B1",
+              "MEM_SRAM_B5",
+              "MEM_SEQ_P1"
+            ],
+            "total_power_mw": 10.8,
+            "sum_mem_powers": 10.8,
+            "sum_dom_powers": 10.8,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 0.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 3,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B2",
+              "MEM_SRAM_B6",
+              "MEM_SEQ_P2"
+            ],
+            "total_power_mw": 10.8,
+            "sum_mem_powers": 10.8,
+            "sum_dom_powers": 10.8,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 0.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 4,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B3",
+              "MEM_SRAM_B7",
+              "MEM_SEQ_P3"
+            ],
+            "total_power_mw": 10.8,
+            "sum_mem_powers": 10.8,
+            "sum_dom_powers": 10.8,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 0.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 5,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_ADC_FIFO0",
+              "MEM_TRIM_RF0"
+            ],
+            "total_power_mw": 3.4,
+            "sum_mem_powers": 3.4,
+            "sum_dom_powers": 3.4,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 7.6,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 6,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_ADC_FIFO1",
+              "MEM_TRIM_RF1"
+            ],
+            "total_power_mw": 3.4,
+            "sum_mem_powers": 3.4,
+            "sum_dom_powers": 3.4,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 7.6,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 7,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_ADC_FIFO2",
+              "MEM_TRIM_RF2"
+            ],
+            "total_power_mw": 3.4,
+            "sum_mem_powers": 3.4,
+            "sum_dom_powers": 3.4,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 7.6,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 8,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_ADC_FIFO3",
+              "MEM_TRIM_RF3"
+            ],
+            "total_power_mw": 3.4,
+            "sum_mem_powers": 3.4,
+            "sum_dom_powers": 3.4,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 7.6,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 9,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_COMM_BUF0"
+            ],
+            "total_power_mw": 1.5,
+            "sum_mem_powers": 1.5,
+            "sum_dom_powers": 1.5,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 9.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 10,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_COMM_BUF1"
+            ],
+            "total_power_mw": 1.5,
+            "sum_mem_powers": 1.5,
+            "sum_dom_powers": 1.5,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 9.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 11,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_COMM_BUF2"
+            ],
+            "total_power_mw": 1.5,
+            "sum_mem_powers": 1.5,
+            "sum_dom_powers": 1.5,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 9.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 12,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_COMM_BUF3"
+            ],
+            "total_power_mw": 1.5,
+            "sum_mem_powers": 1.5,
+            "sum_dom_powers": 1.5,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 9.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          }
+        ],
+        "actual_calculated_peak_power_mw": 10.8,
+        "peak_matches_max_session": true
+      },
+      "longest_processing_time": {
+        "feasibility_status": "FEASIBLE",
+        "solver_status": "NOT_APPLICABLE",
+        "session_count": 12,
+        "total_makespan_ms": 25.23136,
+        "reported_peak_power_mw": 10.5,
+        "sessions": [
+          {
+            "session_index": 1,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B0",
+              "MEM_SRAM_B4",
+              "MEM_COMM_BUF0"
+            ],
+            "total_power_mw": 10.5,
+            "sum_mem_powers": 10.5,
+            "sum_dom_powers": 10.5,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 0.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 2,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B1",
+              "MEM_SRAM_B5",
+              "MEM_COMM_BUF1"
+            ],
+            "total_power_mw": 10.5,
+            "sum_mem_powers": 10.5,
+            "sum_dom_powers": 10.5,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 0.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 3,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B2",
+              "MEM_SRAM_B6",
+              "MEM_COMM_BUF2"
+            ],
+            "total_power_mw": 10.5,
+            "sum_mem_powers": 10.5,
+            "sum_dom_powers": 10.5,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 0.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 4,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B3",
+              "MEM_SRAM_B7",
+              "MEM_COMM_BUF3"
+            ],
+            "total_power_mw": 10.5,
+            "sum_mem_powers": 10.5,
+            "sum_dom_powers": 10.5,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 0.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 5,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_ADC_FIFO0",
+              "MEM_SEQ_P0"
+            ],
+            "total_power_mw": 4.0,
+            "sum_mem_powers": 4.0,
+            "sum_dom_powers": 4.0,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 7.0,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 6,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_ADC_FIFO1",
+              "MEM_SEQ_P1"
+            ],
+            "total_power_mw": 4.0,
+            "sum_mem_powers": 4.0,
+            "sum_dom_powers": 4.0,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 7.0,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 7,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_ADC_FIFO2",
+              "MEM_SEQ_P2"
+            ],
+            "total_power_mw": 4.0,
+            "sum_mem_powers": 4.0,
+            "sum_dom_powers": 4.0,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 7.0,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 8,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_ADC_FIFO3",
+              "MEM_SEQ_P3"
+            ],
+            "total_power_mw": 4.0,
+            "sum_mem_powers": 4.0,
+            "sum_dom_powers": 4.0,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 7.0,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 9,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF0"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 9.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 10,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF1"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 9.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 11,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF2"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 9.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 12,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF3"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 9.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          }
+        ],
+        "actual_calculated_peak_power_mw": 10.5,
+        "peak_matches_max_session": true
+      },
+      "cpsat": {
+        "feasibility_status": "OPTIMAL",
+        "solver_status": "OPTIMAL",
+        "session_count": 10,
+        "total_makespan_ms": 24.33024,
+        "reported_peak_power_mw": 10.5,
+        "sessions": [
+          {
+            "session_index": 1,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF3",
+              "MEM_SRAM_B1",
+              "MEM_SRAM_B6"
+            ],
+            "total_power_mw": 10.5,
+            "sum_mem_powers": 10.5,
+            "sum_dom_powers": 10.5,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 0.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 2,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_ADC_FIFO1",
+              "MEM_SRAM_B5",
+              "MEM_TRIM_RF2"
+            ],
+            "total_power_mw": 7.9,
+            "sum_mem_powers": 7.9,
+            "sum_dom_powers": 7.9,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 3.1,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 3,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF0",
+              "MEM_SRAM_B2",
+              "MEM_SRAM_B4"
+            ],
+            "total_power_mw": 10.5,
+            "sum_mem_powers": 10.5,
+            "sum_dom_powers": 10.5,
+            "domain_power_mw": {
+              "VDD_CORE": 9.0,
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 0.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 41.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 4,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_ADC_FIFO2",
+              "MEM_SEQ_P2",
+              "MEM_SRAM_B3"
+            ],
+            "total_power_mw": 8.5,
+            "sum_mem_powers": 8.5,
+            "sum_dom_powers": 8.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 2.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 5,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_ADC_FIFO3",
+              "MEM_SEQ_P0",
+              "MEM_SRAM_B7"
+            ],
+            "total_power_mw": 8.5,
+            "sum_mem_powers": 8.5,
+            "sum_dom_powers": 8.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 2.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 6,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_ADC_FIFO0",
+              "MEM_SEQ_P1",
+              "MEM_SRAM_B0"
+            ],
+            "total_power_mw": 8.5,
+            "sum_mem_powers": 8.5,
+            "sum_dom_powers": 8.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 2.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 7,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_COMM_BUF1",
+              "MEM_SEQ_P3"
+            ],
+            "total_power_mw": 3.3,
+            "sum_mem_powers": 3.3,
+            "sum_dom_powers": 3.3,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 7.7,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 8,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_COMM_BUF2",
+              "MEM_TRIM_RF1"
+            ],
+            "total_power_mw": 2.7,
+            "sum_mem_powers": 2.7,
+            "sum_dom_powers": 2.7,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 8.3,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 9,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF3"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 9.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 10,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF0"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 9.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          }
+        ],
+        "actual_calculated_peak_power_mw": 10.5,
+        "peak_matches_max_session": true
+      }
+    }
+  },
+  "sensitivity_strict": {
+    "global_cap_mw": 8.0,
+    "domain_caps_mw": {
+      "VDD_CORE": 50.0,
+      "VDD_AON": 25.0,
+      "VDD_IO_ANA": 35.0
+    },
+    "algorithms": {
+      "serial": {
+        "feasibility_status": "FEASIBLE",
+        "solver_status": "NOT_APPLICABLE",
+        "session_count": 24,
+        "total_makespan_ms": 46.85824,
+        "reported_peak_power_mw": 4.5,
+        "sessions": [
+          {
+            "session_index": 1,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_ADC_FIFO0"
+            ],
+            "total_power_mw": 2.2,
+            "sum_mem_powers": 2.2,
+            "sum_dom_powers": 2.2,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2
+            },
+            "global_headroom_mw": 5.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 2,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_ADC_FIFO1"
+            ],
+            "total_power_mw": 2.2,
+            "sum_mem_powers": 2.2,
+            "sum_dom_powers": 2.2,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2
+            },
+            "global_headroom_mw": 5.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 3,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_ADC_FIFO2"
+            ],
+            "total_power_mw": 2.2,
+            "sum_mem_powers": 2.2,
+            "sum_dom_powers": 2.2,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2
+            },
+            "global_headroom_mw": 5.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 4,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_ADC_FIFO3"
+            ],
+            "total_power_mw": 2.2,
+            "sum_mem_powers": 2.2,
+            "sum_dom_powers": 2.2,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2
+            },
+            "global_headroom_mw": 5.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 5,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_COMM_BUF0"
+            ],
+            "total_power_mw": 1.5,
+            "sum_mem_powers": 1.5,
+            "sum_dom_powers": 1.5,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 6.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 6,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_COMM_BUF1"
+            ],
+            "total_power_mw": 1.5,
+            "sum_mem_powers": 1.5,
+            "sum_dom_powers": 1.5,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 6.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 7,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_COMM_BUF2"
+            ],
+            "total_power_mw": 1.5,
+            "sum_mem_powers": 1.5,
+            "sum_dom_powers": 1.5,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 6.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 8,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_COMM_BUF3"
+            ],
+            "total_power_mw": 1.5,
+            "sum_mem_powers": 1.5,
+            "sum_dom_powers": 1.5,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 6.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 9,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SEQ_P0"
+            ],
+            "total_power_mw": 1.8,
+            "sum_mem_powers": 1.8,
+            "sum_dom_powers": 1.8,
+            "domain_power_mw": {
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 6.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 10,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SEQ_P1"
+            ],
+            "total_power_mw": 1.8,
+            "sum_mem_powers": 1.8,
+            "sum_dom_powers": 1.8,
+            "domain_power_mw": {
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 6.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 11,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SEQ_P2"
+            ],
+            "total_power_mw": 1.8,
+            "sum_mem_powers": 1.8,
+            "sum_dom_powers": 1.8,
+            "domain_power_mw": {
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 6.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 12,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SEQ_P3"
+            ],
+            "total_power_mw": 1.8,
+            "sum_mem_powers": 1.8,
+            "sum_dom_powers": 1.8,
+            "domain_power_mw": {
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 6.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 13,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B0"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 3.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 14,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B1"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 3.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 15,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B2"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 3.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 16,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B3"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 3.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 17,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B4"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 3.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 18,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B5"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 3.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 19,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B6"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 3.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 20,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B7"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 3.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 21,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF0"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 6.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 22,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF1"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 6.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 23,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF2"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 6.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 24,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF3"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 6.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          }
+        ],
+        "actual_calculated_peak_power_mw": 4.5,
+        "peak_matches_max_session": true
+      },
+      "first_fit": {
+        "feasibility_status": "FEASIBLE",
+        "solver_status": "NOT_APPLICABLE",
+        "session_count": 12,
+        "total_makespan_ms": 37.84704,
+        "reported_peak_power_mw": 7.2,
+        "sessions": [
+          {
+            "session_index": 1,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_ADC_FIFO0",
+              "MEM_SEQ_P0"
+            ],
+            "total_power_mw": 4.0,
+            "sum_mem_powers": 4.0,
+            "sum_dom_powers": 4.0,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 4.0,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 2,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_ADC_FIFO1",
+              "MEM_SEQ_P1"
+            ],
+            "total_power_mw": 4.0,
+            "sum_mem_powers": 4.0,
+            "sum_dom_powers": 4.0,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 4.0,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 3,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_ADC_FIFO2",
+              "MEM_SEQ_P2"
+            ],
+            "total_power_mw": 4.0,
+            "sum_mem_powers": 4.0,
+            "sum_dom_powers": 4.0,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 4.0,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 4,
+            "memory_count": 2,
+            "memory_ids": [
+              "MEM_ADC_FIFO3",
+              "MEM_SEQ_P3"
+            ],
+            "total_power_mw": 4.0,
+            "sum_mem_powers": 4.0,
+            "sum_dom_powers": 4.0,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 4.0,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 50.0,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 5,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF0",
+              "MEM_SRAM_B0",
+              "MEM_TRIM_RF0"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 0.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 6,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF1",
+              "MEM_SRAM_B1",
+              "MEM_TRIM_RF1"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 0.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 7,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF2",
+              "MEM_SRAM_B2",
+              "MEM_TRIM_RF2"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 0.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 8,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF3",
+              "MEM_SRAM_B3",
+              "MEM_TRIM_RF3"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 0.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 9,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B4"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 3.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 10,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B5"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 3.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 11,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B6"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 3.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 12,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B7"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 3.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 25.0,
+              "VDD_IO_ANA": 35.0
+            },
+            "reconciled": true
+          }
+        ],
+        "actual_calculated_peak_power_mw": 7.2,
+        "peak_matches_max_session": true
+      },
+      "first_fit_decreasing": {
+        "feasibility_status": "FEASIBLE",
+        "solver_status": "NOT_APPLICABLE",
+        "session_count": 8,
+        "total_makespan_ms": 28.83584,
+        "reported_peak_power_mw": 7.9,
+        "sessions": [
+          {
+            "session_index": 1,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B0",
+              "MEM_ADC_FIFO0",
+              "MEM_TRIM_RF0"
+            ],
+            "total_power_mw": 7.9,
+            "sum_mem_powers": 7.9,
+            "sum_dom_powers": 7.9,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 0.1,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 2,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B1",
+              "MEM_ADC_FIFO1",
+              "MEM_TRIM_RF1"
+            ],
+            "total_power_mw": 7.9,
+            "sum_mem_powers": 7.9,
+            "sum_dom_powers": 7.9,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 0.1,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 3,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B2",
+              "MEM_ADC_FIFO2",
+              "MEM_TRIM_RF2"
+            ],
+            "total_power_mw": 7.9,
+            "sum_mem_powers": 7.9,
+            "sum_dom_powers": 7.9,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 0.1,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 4,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B3",
+              "MEM_ADC_FIFO3",
+              "MEM_TRIM_RF3"
+            ],
+            "total_power_mw": 7.9,
+            "sum_mem_powers": 7.9,
+            "sum_dom_powers": 7.9,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 0.1,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 5,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B4",
+              "MEM_SEQ_P0",
+              "MEM_COMM_BUF0"
+            ],
+            "total_power_mw": 7.8,
+            "sum_mem_powers": 7.8,
+            "sum_dom_powers": 7.8,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 0.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 6,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B5",
+              "MEM_SEQ_P1",
+              "MEM_COMM_BUF1"
+            ],
+            "total_power_mw": 7.8,
+            "sum_mem_powers": 7.8,
+            "sum_dom_powers": 7.8,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 0.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 7,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B6",
+              "MEM_SEQ_P2",
+              "MEM_COMM_BUF2"
+            ],
+            "total_power_mw": 7.8,
+            "sum_mem_powers": 7.8,
+            "sum_dom_powers": 7.8,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 0.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 8,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B7",
+              "MEM_SEQ_P3",
+              "MEM_COMM_BUF3"
+            ],
+            "total_power_mw": 7.8,
+            "sum_mem_powers": 7.8,
+            "sum_dom_powers": 7.8,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 0.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          }
+        ],
+        "actual_calculated_peak_power_mw": 7.9,
+        "peak_matches_max_session": true
+      },
+      "longest_processing_time": {
+        "feasibility_status": "FEASIBLE",
+        "solver_status": "NOT_APPLICABLE",
+        "session_count": 8,
+        "total_makespan_ms": 28.83584,
+        "reported_peak_power_mw": 7.9,
+        "sessions": [
+          {
+            "session_index": 1,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B0",
+              "MEM_ADC_FIFO0",
+              "MEM_TRIM_RF0"
+            ],
+            "total_power_mw": 7.9,
+            "sum_mem_powers": 7.9,
+            "sum_dom_powers": 7.9,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 0.1,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 2,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B1",
+              "MEM_ADC_FIFO1",
+              "MEM_TRIM_RF1"
+            ],
+            "total_power_mw": 7.9,
+            "sum_mem_powers": 7.9,
+            "sum_dom_powers": 7.9,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 0.1,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 3,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B2",
+              "MEM_ADC_FIFO2",
+              "MEM_TRIM_RF2"
+            ],
+            "total_power_mw": 7.9,
+            "sum_mem_powers": 7.9,
+            "sum_dom_powers": 7.9,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 0.1,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 4,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B3",
+              "MEM_ADC_FIFO3",
+              "MEM_TRIM_RF3"
+            ],
+            "total_power_mw": 7.9,
+            "sum_mem_powers": 7.9,
+            "sum_dom_powers": 7.9,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 0.1,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 5,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B4",
+              "MEM_COMM_BUF0",
+              "MEM_SEQ_P0"
+            ],
+            "total_power_mw": 7.8,
+            "sum_mem_powers": 7.8,
+            "sum_dom_powers": 7.8,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 0.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 6,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B5",
+              "MEM_COMM_BUF1",
+              "MEM_SEQ_P1"
+            ],
+            "total_power_mw": 7.8,
+            "sum_mem_powers": 7.8,
+            "sum_dom_powers": 7.8,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 0.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 7,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B6",
+              "MEM_COMM_BUF2",
+              "MEM_SEQ_P2"
+            ],
+            "total_power_mw": 7.8,
+            "sum_mem_powers": 7.8,
+            "sum_dom_powers": 7.8,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 0.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 8,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B7",
+              "MEM_COMM_BUF3",
+              "MEM_SEQ_P3"
+            ],
+            "total_power_mw": 7.8,
+            "sum_mem_powers": 7.8,
+            "sum_dom_powers": 7.8,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 0.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          }
+        ],
+        "actual_calculated_peak_power_mw": 7.9,
+        "peak_matches_max_session": true
+      },
+      "cpsat": {
+        "feasibility_status": "OPTIMAL",
+        "solver_status": "OPTIMAL",
+        "session_count": 8,
+        "total_makespan_ms": 28.83584,
+        "reported_peak_power_mw": 7.9,
+        "sessions": [
+          {
+            "session_index": 1,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_ADC_FIFO1",
+              "MEM_SRAM_B7",
+              "MEM_TRIM_RF2"
+            ],
+            "total_power_mw": 7.9,
+            "sum_mem_powers": 7.9,
+            "sum_dom_powers": 7.9,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 0.1,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 2,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_ADC_FIFO2",
+              "MEM_SRAM_B2",
+              "MEM_TRIM_RF1"
+            ],
+            "total_power_mw": 7.9,
+            "sum_mem_powers": 7.9,
+            "sum_dom_powers": 7.9,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 0.1,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 3,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_ADC_FIFO3",
+              "MEM_SRAM_B6",
+              "MEM_TRIM_RF0"
+            ],
+            "total_power_mw": 7.9,
+            "sum_mem_powers": 7.9,
+            "sum_dom_powers": 7.9,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 0.1,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 4,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF1",
+              "MEM_SEQ_P3",
+              "MEM_SRAM_B0"
+            ],
+            "total_power_mw": 7.8,
+            "sum_mem_powers": 7.8,
+            "sum_dom_powers": 7.8,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 0.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 5,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_ADC_FIFO0",
+              "MEM_SRAM_B1",
+              "MEM_TRIM_RF3"
+            ],
+            "total_power_mw": 7.9,
+            "sum_mem_powers": 7.9,
+            "sum_dom_powers": 7.9,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 0.1,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.8,
+              "VDD_IO_ANA": 32.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 6,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF0",
+              "MEM_SEQ_P2",
+              "MEM_SRAM_B3"
+            ],
+            "total_power_mw": 7.8,
+            "sum_mem_powers": 7.8,
+            "sum_dom_powers": 7.8,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 0.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 7,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF2",
+              "MEM_SEQ_P1",
+              "MEM_SRAM_B5"
+            ],
+            "total_power_mw": 7.8,
+            "sum_mem_powers": 7.8,
+            "sum_dom_powers": 7.8,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 0.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 8,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF3",
+              "MEM_SEQ_P0",
+              "MEM_SRAM_B4"
+            ],
+            "total_power_mw": 7.8,
+            "sum_mem_powers": 7.8,
+            "sum_dom_powers": 7.8,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 0.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 45.5,
+              "VDD_AON": 23.2,
+              "VDD_IO_ANA": 33.5
+            },
+            "reconciled": true
+          }
+        ],
+        "actual_calculated_peak_power_mw": 7.9,
+        "peak_matches_max_session": true
+      }
+    }
+  },
+  "core_throttled_5mw": {
+    "global_cap_mw": 80.0,
+    "domain_caps_mw": {
+      "VDD_CORE": 5.0,
+      "VDD_AON": 2.5,
+      "VDD_IO_ANA": 3.0
+    },
+    "algorithms": {
+      "serial": {
+        "feasibility_status": "FEASIBLE",
+        "solver_status": "NOT_APPLICABLE",
+        "session_count": 24,
+        "total_makespan_ms": 46.85824,
+        "reported_peak_power_mw": 4.5,
+        "sessions": [
+          {
+            "session_index": 1,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_ADC_FIFO0"
+            ],
+            "total_power_mw": 2.2,
+            "sum_mem_powers": 2.2,
+            "sum_dom_powers": 2.2,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2
+            },
+            "global_headroom_mw": 77.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 5.0,
+              "VDD_AON": 2.5,
+              "VDD_IO_ANA": 0.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 2,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_ADC_FIFO1"
+            ],
+            "total_power_mw": 2.2,
+            "sum_mem_powers": 2.2,
+            "sum_dom_powers": 2.2,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2
+            },
+            "global_headroom_mw": 77.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 5.0,
+              "VDD_AON": 2.5,
+              "VDD_IO_ANA": 0.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 3,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_ADC_FIFO2"
+            ],
+            "total_power_mw": 2.2,
+            "sum_mem_powers": 2.2,
+            "sum_dom_powers": 2.2,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2
+            },
+            "global_headroom_mw": 77.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 5.0,
+              "VDD_AON": 2.5,
+              "VDD_IO_ANA": 0.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 4,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_ADC_FIFO3"
+            ],
+            "total_power_mw": 2.2,
+            "sum_mem_powers": 2.2,
+            "sum_dom_powers": 2.2,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 2.2
+            },
+            "global_headroom_mw": 77.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 5.0,
+              "VDD_AON": 2.5,
+              "VDD_IO_ANA": 0.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 5,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_COMM_BUF0"
+            ],
+            "total_power_mw": 1.5,
+            "sum_mem_powers": 1.5,
+            "sum_dom_powers": 1.5,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 78.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 5.0,
+              "VDD_AON": 2.5,
+              "VDD_IO_ANA": 1.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 6,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_COMM_BUF1"
+            ],
+            "total_power_mw": 1.5,
+            "sum_mem_powers": 1.5,
+            "sum_dom_powers": 1.5,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 78.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 5.0,
+              "VDD_AON": 2.5,
+              "VDD_IO_ANA": 1.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 7,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_COMM_BUF2"
+            ],
+            "total_power_mw": 1.5,
+            "sum_mem_powers": 1.5,
+            "sum_dom_powers": 1.5,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 78.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 5.0,
+              "VDD_AON": 2.5,
+              "VDD_IO_ANA": 1.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 8,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_COMM_BUF3"
+            ],
+            "total_power_mw": 1.5,
+            "sum_mem_powers": 1.5,
+            "sum_dom_powers": 1.5,
+            "domain_power_mw": {
+              "VDD_IO_ANA": 1.5
+            },
+            "global_headroom_mw": 78.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 5.0,
+              "VDD_AON": 2.5,
+              "VDD_IO_ANA": 1.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 9,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SEQ_P0"
+            ],
+            "total_power_mw": 1.8,
+            "sum_mem_powers": 1.8,
+            "sum_dom_powers": 1.8,
+            "domain_power_mw": {
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 78.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 5.0,
+              "VDD_AON": 0.7,
+              "VDD_IO_ANA": 3.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 10,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SEQ_P1"
+            ],
+            "total_power_mw": 1.8,
+            "sum_mem_powers": 1.8,
+            "sum_dom_powers": 1.8,
+            "domain_power_mw": {
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 78.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 5.0,
+              "VDD_AON": 0.7,
+              "VDD_IO_ANA": 3.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 11,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SEQ_P2"
+            ],
+            "total_power_mw": 1.8,
+            "sum_mem_powers": 1.8,
+            "sum_dom_powers": 1.8,
+            "domain_power_mw": {
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 78.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 5.0,
+              "VDD_AON": 0.7,
+              "VDD_IO_ANA": 3.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 12,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SEQ_P3"
+            ],
+            "total_power_mw": 1.8,
+            "sum_mem_powers": 1.8,
+            "sum_dom_powers": 1.8,
+            "domain_power_mw": {
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 78.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 5.0,
+              "VDD_AON": 0.7,
+              "VDD_IO_ANA": 3.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 13,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B0"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 75.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 2.5,
+              "VDD_IO_ANA": 3.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 14,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B1"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 75.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 2.5,
+              "VDD_IO_ANA": 3.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 15,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B2"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 75.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 2.5,
+              "VDD_IO_ANA": 3.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 16,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B3"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 75.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 2.5,
+              "VDD_IO_ANA": 3.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 17,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B4"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 75.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 2.5,
+              "VDD_IO_ANA": 3.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 18,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B5"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 75.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 2.5,
+              "VDD_IO_ANA": 3.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 19,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B6"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 75.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 2.5,
+              "VDD_IO_ANA": 3.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 20,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_SRAM_B7"
+            ],
+            "total_power_mw": 4.5,
+            "sum_mem_powers": 4.5,
+            "sum_dom_powers": 4.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5
+            },
+            "global_headroom_mw": 75.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 2.5,
+              "VDD_IO_ANA": 3.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 21,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF0"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 78.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 5.0,
+              "VDD_AON": 1.3,
+              "VDD_IO_ANA": 3.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 22,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF1"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 78.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 5.0,
+              "VDD_AON": 1.3,
+              "VDD_IO_ANA": 3.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 23,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF2"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 78.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 5.0,
+              "VDD_AON": 1.3,
+              "VDD_IO_ANA": 3.0
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 24,
+            "memory_count": 1,
+            "memory_ids": [
+              "MEM_TRIM_RF3"
+            ],
+            "total_power_mw": 1.2,
+            "sum_mem_powers": 1.2,
+            "sum_dom_powers": 1.2,
+            "domain_power_mw": {
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 78.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 5.0,
+              "VDD_AON": 1.3,
+              "VDD_IO_ANA": 3.0
+            },
+            "reconciled": true
+          }
+        ],
+        "actual_calculated_peak_power_mw": 4.5,
+        "peak_matches_max_session": true
+      },
+      "first_fit": {
+        "feasibility_status": "FEASIBLE",
+        "solver_status": "NOT_APPLICABLE",
+        "session_count": 8,
+        "total_makespan_ms": 28.83584,
+        "reported_peak_power_mw": 8.5,
+        "sessions": [
+          {
+            "session_index": 1,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_ADC_FIFO0",
+              "MEM_SEQ_P0",
+              "MEM_SRAM_B0"
+            ],
+            "total_power_mw": 8.5,
+            "sum_mem_powers": 8.5,
+            "sum_dom_powers": 8.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 71.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 0.7,
+              "VDD_IO_ANA": 0.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 2,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_ADC_FIFO1",
+              "MEM_SEQ_P1",
+              "MEM_SRAM_B1"
+            ],
+            "total_power_mw": 8.5,
+            "sum_mem_powers": 8.5,
+            "sum_dom_powers": 8.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 71.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 0.7,
+              "VDD_IO_ANA": 0.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 3,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_ADC_FIFO2",
+              "MEM_SEQ_P2",
+              "MEM_SRAM_B2"
+            ],
+            "total_power_mw": 8.5,
+            "sum_mem_powers": 8.5,
+            "sum_dom_powers": 8.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 71.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 0.7,
+              "VDD_IO_ANA": 0.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 4,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_ADC_FIFO3",
+              "MEM_SEQ_P3",
+              "MEM_SRAM_B3"
+            ],
+            "total_power_mw": 8.5,
+            "sum_mem_powers": 8.5,
+            "sum_dom_powers": 8.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 71.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 0.7,
+              "VDD_IO_ANA": 0.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 5,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF0",
+              "MEM_SRAM_B4",
+              "MEM_TRIM_RF0"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 72.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 1.3,
+              "VDD_IO_ANA": 1.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 6,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF1",
+              "MEM_SRAM_B5",
+              "MEM_TRIM_RF1"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 72.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 1.3,
+              "VDD_IO_ANA": 1.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 7,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF2",
+              "MEM_SRAM_B6",
+              "MEM_TRIM_RF2"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 72.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 1.3,
+              "VDD_IO_ANA": 1.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 8,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF3",
+              "MEM_SRAM_B7",
+              "MEM_TRIM_RF3"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 72.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 1.3,
+              "VDD_IO_ANA": 1.5
+            },
+            "reconciled": true
+          }
+        ],
+        "actual_calculated_peak_power_mw": 8.5,
+        "peak_matches_max_session": true
+      },
+      "first_fit_decreasing": {
+        "feasibility_status": "FEASIBLE",
+        "solver_status": "NOT_APPLICABLE",
+        "session_count": 8,
+        "total_makespan_ms": 28.83584,
+        "reported_peak_power_mw": 8.5,
+        "sessions": [
+          {
+            "session_index": 1,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B0",
+              "MEM_ADC_FIFO0",
+              "MEM_SEQ_P0"
+            ],
+            "total_power_mw": 8.5,
+            "sum_mem_powers": 8.5,
+            "sum_dom_powers": 8.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 71.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 0.7,
+              "VDD_IO_ANA": 0.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 2,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B1",
+              "MEM_ADC_FIFO1",
+              "MEM_SEQ_P1"
+            ],
+            "total_power_mw": 8.5,
+            "sum_mem_powers": 8.5,
+            "sum_dom_powers": 8.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 71.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 0.7,
+              "VDD_IO_ANA": 0.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 3,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B2",
+              "MEM_ADC_FIFO2",
+              "MEM_SEQ_P2"
+            ],
+            "total_power_mw": 8.5,
+            "sum_mem_powers": 8.5,
+            "sum_dom_powers": 8.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 71.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 0.7,
+              "VDD_IO_ANA": 0.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 4,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B3",
+              "MEM_ADC_FIFO3",
+              "MEM_SEQ_P3"
+            ],
+            "total_power_mw": 8.5,
+            "sum_mem_powers": 8.5,
+            "sum_dom_powers": 8.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 71.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 0.7,
+              "VDD_IO_ANA": 0.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 5,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B4",
+              "MEM_COMM_BUF0",
+              "MEM_TRIM_RF0"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 72.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 1.3,
+              "VDD_IO_ANA": 1.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 6,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B5",
+              "MEM_COMM_BUF1",
+              "MEM_TRIM_RF1"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 72.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 1.3,
+              "VDD_IO_ANA": 1.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 7,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B6",
+              "MEM_COMM_BUF2",
+              "MEM_TRIM_RF2"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 72.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 1.3,
+              "VDD_IO_ANA": 1.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 8,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B7",
+              "MEM_COMM_BUF3",
+              "MEM_TRIM_RF3"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 72.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 1.3,
+              "VDD_IO_ANA": 1.5
+            },
+            "reconciled": true
+          }
+        ],
+        "actual_calculated_peak_power_mw": 8.5,
+        "peak_matches_max_session": true
+      },
+      "longest_processing_time": {
+        "feasibility_status": "FEASIBLE",
+        "solver_status": "NOT_APPLICABLE",
+        "session_count": 8,
+        "total_makespan_ms": 28.83584,
+        "reported_peak_power_mw": 8.5,
+        "sessions": [
+          {
+            "session_index": 1,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B0",
+              "MEM_ADC_FIFO0",
+              "MEM_SEQ_P0"
+            ],
+            "total_power_mw": 8.5,
+            "sum_mem_powers": 8.5,
+            "sum_dom_powers": 8.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 71.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 0.7,
+              "VDD_IO_ANA": 0.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 2,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B1",
+              "MEM_ADC_FIFO1",
+              "MEM_SEQ_P1"
+            ],
+            "total_power_mw": 8.5,
+            "sum_mem_powers": 8.5,
+            "sum_dom_powers": 8.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 71.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 0.7,
+              "VDD_IO_ANA": 0.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 3,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B2",
+              "MEM_ADC_FIFO2",
+              "MEM_SEQ_P2"
+            ],
+            "total_power_mw": 8.5,
+            "sum_mem_powers": 8.5,
+            "sum_dom_powers": 8.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 71.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 0.7,
+              "VDD_IO_ANA": 0.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 4,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B3",
+              "MEM_ADC_FIFO3",
+              "MEM_SEQ_P3"
+            ],
+            "total_power_mw": 8.5,
+            "sum_mem_powers": 8.5,
+            "sum_dom_powers": 8.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 71.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 0.7,
+              "VDD_IO_ANA": 0.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 5,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B4",
+              "MEM_COMM_BUF0",
+              "MEM_TRIM_RF0"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 72.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 1.3,
+              "VDD_IO_ANA": 1.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 6,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B5",
+              "MEM_COMM_BUF1",
+              "MEM_TRIM_RF1"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 72.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 1.3,
+              "VDD_IO_ANA": 1.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 7,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B6",
+              "MEM_COMM_BUF2",
+              "MEM_TRIM_RF2"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 72.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 1.3,
+              "VDD_IO_ANA": 1.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 8,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_SRAM_B7",
+              "MEM_COMM_BUF3",
+              "MEM_TRIM_RF3"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 72.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 1.3,
+              "VDD_IO_ANA": 1.5
+            },
+            "reconciled": true
+          }
+        ],
+        "actual_calculated_peak_power_mw": 8.5,
+        "peak_matches_max_session": true
+      },
+      "cpsat": {
+        "feasibility_status": "OPTIMAL",
+        "solver_status": "OPTIMAL",
+        "session_count": 8,
+        "total_makespan_ms": 28.83584,
+        "reported_peak_power_mw": 8.5,
+        "sessions": [
+          {
+            "session_index": 1,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF3",
+              "MEM_SEQ_P1",
+              "MEM_SRAM_B7"
+            ],
+            "total_power_mw": 7.8,
+            "sum_mem_powers": 7.8,
+            "sum_dom_powers": 7.8,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 72.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 0.7,
+              "VDD_IO_ANA": 1.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 2,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_ADC_FIFO2",
+              "MEM_SRAM_B5",
+              "MEM_TRIM_RF0"
+            ],
+            "total_power_mw": 7.9,
+            "sum_mem_powers": 7.9,
+            "sum_dom_powers": 7.9,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 72.1,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 1.3,
+              "VDD_IO_ANA": 0.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 3,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF2",
+              "MEM_SEQ_P2",
+              "MEM_SRAM_B6"
+            ],
+            "total_power_mw": 7.8,
+            "sum_mem_powers": 7.8,
+            "sum_dom_powers": 7.8,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 72.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 0.7,
+              "VDD_IO_ANA": 1.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 4,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF1",
+              "MEM_SEQ_P0",
+              "MEM_SRAM_B3"
+            ],
+            "total_power_mw": 7.8,
+            "sum_mem_powers": 7.8,
+            "sum_dom_powers": 7.8,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 72.2,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 0.7,
+              "VDD_IO_ANA": 1.5
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 5,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_ADC_FIFO0",
+              "MEM_SEQ_P3",
+              "MEM_SRAM_B2"
+            ],
+            "total_power_mw": 8.5,
+            "sum_mem_powers": 8.5,
+            "sum_dom_powers": 8.5,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.8
+            },
+            "global_headroom_mw": 71.5,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 0.7,
+              "VDD_IO_ANA": 0.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 6,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_ADC_FIFO3",
+              "MEM_SRAM_B1",
+              "MEM_TRIM_RF3"
+            ],
+            "total_power_mw": 7.9,
+            "sum_mem_powers": 7.9,
+            "sum_dom_powers": 7.9,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 72.1,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 1.3,
+              "VDD_IO_ANA": 0.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 7,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_ADC_FIFO1",
+              "MEM_SRAM_B0",
+              "MEM_TRIM_RF2"
+            ],
+            "total_power_mw": 7.9,
+            "sum_mem_powers": 7.9,
+            "sum_dom_powers": 7.9,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 2.2,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 72.1,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 1.3,
+              "VDD_IO_ANA": 0.8
+            },
+            "reconciled": true
+          },
+          {
+            "session_index": 8,
+            "memory_count": 3,
+            "memory_ids": [
+              "MEM_COMM_BUF0",
+              "MEM_SRAM_B4",
+              "MEM_TRIM_RF1"
+            ],
+            "total_power_mw": 7.2,
+            "sum_mem_powers": 7.2,
+            "sum_dom_powers": 7.2,
+            "domain_power_mw": {
+              "VDD_CORE": 4.5,
+              "VDD_IO_ANA": 1.5,
+              "VDD_AON": 1.2
+            },
+            "global_headroom_mw": 72.8,
+            "domain_headrooms_mw": {
+              "VDD_CORE": 0.5,
+              "VDD_AON": 1.3,
+              "VDD_IO_ANA": 1.5
+            },
+            "reconciled": true
+          }
+        ],
+        "actual_calculated_peak_power_mw": 8.5,
+        "peak_matches_max_session": true
+      }
+    }
+  },
+  "core_throttled_4mw": {
+    "global_cap_mw": 80.0,
+    "domain_caps_mw": {
+      "VDD_CORE": 4.0,
+      "VDD_AON": 2.5,
+      "VDD_IO_ANA": 3.0
+    },
+    "algorithms": {
+      "serial": {
+        "feasibility_status": "INFEASIBLE",
+        "solver_status": "NOT_APPLICABLE",
+        "session_count": 0,
+        "total_makespan_ms": 0.0,
+        "reported_peak_power_mw": 0.0,
+        "sessions": []
+      },
+      "first_fit": {
+        "feasibility_status": "INFEASIBLE",
+        "solver_status": "NOT_APPLICABLE",
+        "session_count": 0,
+        "total_makespan_ms": 0.0,
+        "reported_peak_power_mw": 0.0,
+        "sessions": []
+      },
+      "first_fit_decreasing": {
+        "feasibility_status": "INFEASIBLE",
+        "solver_status": "NOT_APPLICABLE",
+        "session_count": 0,
+        "total_makespan_ms": 0.0,
+        "reported_peak_power_mw": 0.0,
+        "sessions": []
+      },
+      "longest_processing_time": {
+        "feasibility_status": "INFEASIBLE",
+        "solver_status": "NOT_APPLICABLE",
+        "session_count": 0,
+        "total_makespan_ms": 0.0,
+        "reported_peak_power_mw": 0.0,
+        "sessions": []
+      },
+      "cpsat": {
+        "feasibility_status": "INFEASIBLE",
+        "solver_status": "INFEASIBLE",
+        "session_count": 0,
+        "total_makespan_ms": 0.0,
+        "reported_peak_power_mw": 0.0,
+        "sessions": []
+      }
+    }
+  }
+}

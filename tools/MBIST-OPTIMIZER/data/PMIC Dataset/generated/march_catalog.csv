@@ -1,0 +1,5 @@
+algorithm_id,algorithm_name,complexity,ops_per_address,algorithm_sequence,qualification_status,timing_model_eligibility,simulator_support,description
+MATS_PLUS,MATS+,5N,5,"{w0}; {r0, w1}; {r1, w0}",QUALIFIED_BASELINE,ELIGIBLE_MATS_PLUS,SUPPORTED_BY_SEQUENCE,Shortest baseline March test detecting stuck-at faults and transition faults.
+MARCH_C_MINUS,March C-,10N,10,"{w0}; {r0, w1}; {r1, w0}; {r0, w1}; {r1, w0}; {r0}",QUALIFIED_BASELINE,ELIGIBLE_MARCH_CM,SUPPORTED_BY_SEQUENCE,"Standard industrial March algorithm detecting SAF, TF, AF, and idempotent CF."
+MARCH_SS,March SS,22N,22,"{w0}; {r0, r0, w0, r0, w1}; {r1, r1, w1, r1, w0}; {r0, r0, w0, r0, w1}; {r1, r1, w1, r1, w0}; {r0}",QUALIFIED_BASELINE,ELIGIBLE_MARCH_SS,SUPPORTED_BY_SEQUENCE,Approved PMIC baseline algorithm with full coverage of simple dynamic and static faults.
+MARCH_LR,March LR,14N,14,"{w0}; {r0, w1}; {r1, w0, r0, w1}; {r1, w0}; {r0, w1, r1, w0}; {r0}",PROVISIONAL_UNQUALIFIED,PROVISIONAL_UNQUALIFIED_MARCH_LR,SUPPORTED_BY_SEQUENCE,Provisional candidate from workbook narrative notes. Excluded from qualified production selection.

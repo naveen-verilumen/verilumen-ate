@@ -1,0 +1,11 @@
+# Keep byte-for-byte contents of files whose SHA-256 digests are verified at runtime or in tests.
+/data/** -text
+/config/** -text
+/reports/** -text
+/artifacts/** -text
+/backend/models/** -text
+/backend/tests/fixtures/** -text
+/backend/app/techniques/scheduling/pmic_engine.py -text
+*.pdf binary
+*.png binary
+*.ico binary

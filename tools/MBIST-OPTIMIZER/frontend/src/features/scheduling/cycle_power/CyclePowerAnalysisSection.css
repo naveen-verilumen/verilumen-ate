@@ -1,0 +1,41 @@
+.cycle-power-section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+
+.cycle-power-banner {
+  background: var(--subpanel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--changed);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+}
+
+.cycle-power-kpi {
+  background: var(--subpanel-alt);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.75rem 0.9rem;
+}
+
+.cycle-power-chart-card {
+  background: var(--subpanel);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.9rem;
+}
+
+.cycle-power-interval-row {
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.cycle-power-interval-row:hover {
+  background: var(--highlight);
+}
+
+.cycle-power-interval-row--selected {
+  background: var(--cyan-dim);
+}

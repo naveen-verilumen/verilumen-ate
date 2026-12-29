@@ -1,0 +1,26 @@
+{
+  "seed": 7,
+  "scenario_id": "shipped_default",
+  "checkpoint": "ppo_shipped_default_seed7.pt",
+  "history": [
+    {
+      "seed": 7,
+      "update": 0,
+      "episode": 0,
+      "reward": 0.018952,
+      "makespan_us": 2440.54,
+      "makespan_ms": 2.441,
+      "sessions": 7,
+      "feasible": true,
+      "feasibility_status": "assignment_complete_power_not_validated",
+      "constraint_violations": 0,
+      "duplicate_memory_count": 0,
+      "unscheduled_memory_count": 0,
+      "power_validation": "not_validated",
+      "production_generalization_claimed": false
+    }
+  ],
+  "seed_changed_during_run": false,
+  "production_generalization_claimed": false,
+  "convergence_guaranteed": false
+}

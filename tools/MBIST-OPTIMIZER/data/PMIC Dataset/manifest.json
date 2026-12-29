@@ -1,0 +1,283 @@
+{
+  "dataset_name": "PMIC MBIST 3000-Die Mid-range Dataset",
+  "dataset_version": "1.0.0-generated-v1.2",
+  "manifest_status": "GENERATION_AND_VALIDATION_COMPLETED",
+  "generation_completed": true,
+  "generator_version": "pmic_generator.py-v1.0",
+  "random_seed": 42,
+  "generated_at": "2026-11-16T13:33:49Z",
+  "validation_status": "PASSED_100_PERCENT",
+  "provenance_disclosure": "Source workbook is synthetic (calibrated to PMIC-7A ATE demo values). Memory architecture and fault scenarios are documented synthetic engineering models. Zero physical silicon measurement claims are made.",
+  "data_semantics_rules": {
+    "original_die_level_mbist_fails": {
+      "count": 21,
+      "memory_instance_assignment": "UNAVAILABLE_DO_NOT_ASSIGN",
+      "repair_eligibility": "UNAVAILABLE_DO_NOT_INFER",
+      "policy": "Preserve exactly at die level. Do not assign to memory IDs, do not assume Core SRAM, do not infer from bitcell sensitivity."
+    },
+    "baseline_memory_test_records": {
+      "target_file": "generated/memory_test_results.csv",
+      "expected_rows": 72000,
+      "nature": "NOMINAL_FAULT_FREE_MODEL_SIMULATION",
+      "pass_fail_status": "PASS_NOMINAL_MODEL"
+    },
+    "synthetic_fault_experiments": {
+      "target_file": "generated/synthetic_fault_experiments.csv",
+      "nature": "INDEPENDENT_SYNTHETIC_EXPERIMENT",
+      "isolation_policy": "STRICTLY_SEGREGATED_FROM_ORIGINAL_DIE_LABELS",
+      "primary_key": [
+        "experiment_id",
+        "scenario_id",
+        "die_id",
+        "memory_id",
+        "fault_id"
+      ]
+    },
+    "synthetic_repair_experiments": {
+      "target_file": "generated/synthetic_repair_experiments.csv",
+      "nature": "INDEPENDENT_SYNTHETIC_BIRA_BISR_EVALUATION",
+      "isolation_policy": "NO_REPAIR_SUCCESS_ASSIGNED_TO_ORIGINAL_DIES",
+      "primary_key": [
+        "experiment_id",
+        "scenario_id",
+        "memory_id",
+        "fault_id",
+        "injected_fault_row",
+        "injected_fault_col"
+      ]
+    },
+    "synthetic_augmented_failure_scenarios": {
+      "target_catalog": "generated/augmented/PMIC_SYNTHETIC_SCENARIO_CATALOG.csv",
+      "combined_dataset": "generated/augmented/augmented_die_scenarios.csv",
+      "expected_scenarios": 260,
+      "expected_positive_scenarios": 210,
+      "positives_per_lot": 42,
+      "nature": "CONTROLLED_SYNTHETIC_AUGMENTATION_V1.0",
+      "isolation_policy": "SEPARATE_STORAGE_PRESERVES_ORIGINAL_DIES_STRICT_GROUP_BY_DIE_SPLIT"
+    }
+  },
+  "source_workbook": {
+    "filename": "MAIN 3000 Dies data.xlsx",
+    "worksheet": "Datalog Mid-range",
+    "sha256": "59d8a5c94bd0d8b18d06bb4a38d73043d6807fd26c0a4aa457817b6dcec770a7",
+    "source_row_count": 3000,
+    "unique_die_count": 3000,
+    "lot_count": 5,
+    "wafer_count": 30,
+    "extracted_source_snapshot": "source/die_master_source.csv",
+    "extracted_snapshot_sha256": "53d960c4b2739d139989732e35aee2b4d45908c458aeaf781cd6a82ddee1c887"
+  },
+  "architecture_specification": {
+    "version": "PMIC-7A-SYNTH-V1.2",
+    "specification_file": "architecture/memory_architecture_specification.md",
+    "config_file": "config/pmic_memory_architecture.json",
+    "memory_instance_count": 24,
+    "controller_count": 4,
+    "power_domain_count": 3,
+    "total_memory_power_mw": 62.8,
+    "max_concurrent_power_mw": 13.0,
+    "theoretical_serial_makespan_ms": 46.85824,
+    "theoretical_parallel_makespan_ms": 14.41792,
+    "ate_timing_reconciliation": {
+      "status": "ILLUSTRATIVE_SCENARIO_ONLY_NOT_SILICON_MEASURED",
+      "setup_load_ms": 60.0,
+      "march_parallel_ms": 14.41792,
+      "retention_pause_ms": 300.0,
+      "misr_readout_residual_ms": 185.58208,
+      "settling_time_ms": 80.0,
+      "total_reconciled_ms": 640.0,
+      "residual_note": "The 185.58208 ms component is a calculated mathematical residual, not an independently measured tester duration."
+    }
+  },
+  "qualification_taxonomy": {
+    "dimension_1_simulator_primitive_support": [
+      "SUPPORTED_BY_SEQUENCE",
+      "PARTIALLY_SUPPORTED",
+      "NOT_SUPPORTED_BY_SEQUENCE",
+      "UNKNOWN"
+    ],
+    "dimension_2_memory_configuration_compatibility": [
+      "COMPATIBLE_1BIT_1PORT",
+      "INCOMPATIBLE_MULTIBIT_WORD",
+      "INCOMPATIBLE_MULTIPORT"
+    ],
+    "dimension_3_timing_model_eligibility": [
+      "ELIGIBLE_MARCH_SS",
+      "ELIGIBLE_MARCH_CM",
+      "ELIGIBLE_MATS_PLUS",
+      "PROVISIONAL_UNQUALIFIED_MARCH_LR"
+    ],
+    "dimension_4_physical_silicon_qualification": [
+      "UNVERIFIED_SYNTHETIC_MODEL",
+      "NOT_SILICON_MEASURED"
+    ]
+  },
+  "generated_tables": {
+    "die_master.csv": {
+      "relative_path": "generated/die_master.csv",
+      "sha256": "53d960c4b2739d139989732e35aee2b4d45908c458aeaf781cd6a82ddee1c887",
+      "row_count": 3000,
+      "size_bytes": 426224,
+      "layer": "Layer 1: Original Observed Die-Level Data",
+      "primary_key": "Die ID",
+      "status": "GENERATED_VERIFIED"
+    },
+    "memory_catalog.csv": {
+      "relative_path": "generated/memory_catalog.csv",
+      "sha256": "97f1e840ed515ff6bdf1b34ff38f179cae8053f02bee823849f2065a9d420d63",
+      "row_count": 24,
+      "size_bytes": 3227,
+      "layer": "Layer 2: Baseline Modeled Architecture",
+      "primary_key": "memory_id",
+      "status": "GENERATED_VERIFIED"
+    },
+    "controller_map.csv": {
+      "relative_path": "generated/controller_map.csv",
+      "sha256": "9e6e0d5b398e3530dcffbadaf0648c28613768201a137162bca623ee032de716",
+      "row_count": 24,
+      "size_bytes": 2966,
+      "layer": "Layer 2: Baseline Modeled Architecture",
+      "primary_key": "memory_id",
+      "status": "GENERATED_VERIFIED"
+    },
+    "power_profiles.csv": {
+      "relative_path": "generated/power_profiles.csv",
+      "sha256": "abf6553f042d231931713486e1d1c47b1b388c388fa92fead55435c693ff7f42",
+      "row_count": 24,
+      "size_bytes": 1773,
+      "layer": "Layer 2: Baseline Modeled Architecture",
+      "primary_key": "memory_id",
+      "status": "GENERATED_VERIFIED"
+    },
+    "die_memory_map.csv": {
+      "relative_path": "generated/die_memory_map.csv",
+      "sha256": "5ee00b204e489cd3cb85e10a7f8b2bedb56516b915f815da8062fb4a27abe121",
+      "row_count": 72000,
+      "size_bytes": 4920069,
+      "layer": "Layer 2: Relational Mapping (3000 x 24)",
+      "primary_key": [
+        "die_id",
+        "memory_id"
+      ],
+      "status": "GENERATED_VERIFIED"
+    },
+    "march_catalog.csv": {
+      "relative_path": "generated/march_catalog.csv",
+      "sha256": "0eb2a97a97b0537d087e9c4d42722709f588609c69328fb2d122a2f811fce9db",
+      "row_count": 4,
+      "size_bytes": 1109,
+      "layer": "Layer 2: Test Catalog",
+      "primary_key": "algorithm_id",
+      "status": "GENERATED_VERIFIED"
+    },
+    "fault_catalog.csv": {
+      "relative_path": "generated/fault_catalog.csv",
+      "sha256": "933b174205b5295c793d0af0335073ef8db0b8f23744b279a7bfc0c79d49c2e3",
+      "row_count": 40,
+      "size_bytes": 11894,
+      "layer": "Layer 2: Fault Catalog",
+      "primary_key": "fault_id",
+      "status": "GENERATED_VERIFIED"
+    },
+    "memory_test_results.csv": {
+      "relative_path": "generated/memory_test_results.csv",
+      "sha256": "1523dc11dbe4d5e694f7345879d68e80664b770ea88b1ab80af0f4a0c5a8b294",
+      "row_count": 72000,
+      "size_bytes": 8892172,
+      "layer": "Layer 2: Nominal Fault-Free Model Simulation",
+      "primary_key": [
+        "die_id",
+        "memory_id"
+      ],
+      "status": "GENERATED_VERIFIED"
+    },
+    "synthetic_fault_experiments.csv": {
+      "relative_path": "generated/synthetic_fault_experiments.csv",
+      "sha256": "db772328e6fb666d0fbbd10ecdd3c566f8daffb508a662841a9c52e5b6d69221",
+      "row_count": 120,
+      "size_bytes": 29931,
+      "layer": "Layer 3: Independent Controlled Fault Injections",
+      "primary_key": [
+        "experiment_id",
+        "scenario_id",
+        "die_id",
+        "memory_id",
+        "fault_id"
+      ],
+      "status": "GENERATED_VERIFIED"
+    },
+    "die_risk_features.csv": {
+      "relative_path": "generated/die_risk_features.csv",
+      "sha256": "7a63b88a0e8d88ffef9c0e4291b9531d07229dfa42af0dfb90bd9a0daff9fd9e",
+      "row_count": 3000,
+      "size_bytes": 408897,
+      "layer": "Layer 1: Pre-MBIST Leakage-Safe Features",
+      "primary_key": "die_id",
+      "status": "GENERATED_VERIFIED"
+    },
+    "repair_resources.csv": {
+      "relative_path": "generated/repair_resources.csv",
+      "sha256": "f02897b6ed85c5f65fa1985de8ca3c9eb13cf05e16dc74a3ebac92433040b903",
+      "row_count": 8,
+      "size_bytes": 1073,
+      "layer": "Layer 2: Repair Redundancy Architecture",
+      "primary_key": "memory_id",
+      "status": "GENERATED_VERIFIED"
+    },
+    "synthetic_repair_experiments.csv": {
+      "relative_path": "generated/synthetic_repair_experiments.csv",
+      "sha256": "534fe41529e3c90584f1f7499829ec2320e2bfa07fafc8f9b4811aaf89f5a5f3",
+      "row_count": 40,
+      "size_bytes": 6947,
+      "layer": "Layer 4: Independent Synthetic Repair Simulations",
+      "primary_key": "experiment_id",
+      "status": "GENERATED_VERIFIED"
+    },
+    "optimization_results.csv": {
+      "relative_path": "generated/optimization_results.csv",
+      "sha256": "41c8ad66059429ca5faa7b3eb5ac80592f81ffb29cd67b52dff7c2b7657fd8c7",
+      "row_count": 3000,
+      "size_bytes": 519309,
+      "layer": "Summary: Multi-Technique Schema Ready",
+      "primary_key": "die_id",
+      "status": "GENERATED_VERIFIED"
+    },
+    "PMIC_SYNTHETIC_SCENARIO_CATALOG.csv": {
+      "relative_path": "generated/augmented/PMIC_SYNTHETIC_SCENARIO_CATALOG.csv",
+      "sha256": "0439d835184c3452b4bda226560c6c5c6c11288825980de792badf4ed51efea7",
+      "row_count": 260,
+      "size_bytes": 100642,
+      "layer": "Layer 3-AUG: Master Synthetic Scenario Catalog",
+      "primary_key": "scenario_id",
+      "status": "GENERATED_VERIFIED"
+    },
+    "augmented_simulator_validated.csv": {
+      "relative_path": "generated/augmented/augmented_simulator_validated.csv",
+      "sha256": "0aecf844d3db1b935dc7e040d7628ab5278aed7836d4f0ebd9c44fcb02f6104c",
+      "row_count": 104,
+      "size_bytes": 39571,
+      "layer": "Layer 3-AUG: Simulator-Supported Injections",
+      "primary_key": "scenario_id",
+      "status": "GENERATED_VERIFIED"
+    },
+    "augmented_experimental_scenarios.csv": {
+      "relative_path": "generated/augmented/augmented_experimental_scenarios.csv",
+      "sha256": "6ca2e4188807d2af73caafb200d61d612e08deecc853a70efd05d31a0d548cca",
+      "row_count": 156,
+      "size_bytes": 61527,
+      "layer": "Layer 3-AUG: Experimental & Multi-Port Scenarios",
+      "primary_key": "scenario_id",
+      "status": "GENERATED_VERIFIED"
+    },
+    "augmented_die_scenarios.csv": {
+      "relative_path": "generated/augmented/augmented_die_scenarios.csv",
+      "sha256": "003bc56fef87196ffed9d7d67b7394d563347969ad13ed2036359790219c3d6e",
+      "row_count": 3260,
+      "size_bytes": 658273,
+      "layer": "Layer 3-AUG: Combined ML-Ready Die Scenarios",
+      "primary_key": "die_id",
+      "status": "GENERATED_VERIFIED"
+    }
+  },
+  "augmentation_status": "TASK_5_AUGMENTATION_GENERATED_AND_VALIDATED"
+}

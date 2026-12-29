@@ -1,0 +1,468 @@
+{
+  "schema_version": 1,
+  "project": "MBIST-OPTIMIZER",
+  "generated_at": "2026-12-29T07:17:33+00:00",
+  "hash_algorithm": "sha256",
+  "counts": {
+    "pt": 33,
+    "joblib": 0,
+    "parquet": 0
+  },
+  "notes": "Binary artifacts are restored from a local bundle. This scoped package keeps Technique 1 scheduler checkpoints only.",
+  "artifacts": [
+    {
+      "path": "backend/models/checkpoints/mbist_scheduler_v1/gnn_weights.pt",
+      "kind": "pt",
+      "size_bytes": 112906,
+      "sha256": "eb7cc39862a8412c9e886f01cd4c57e6991487b5ab4ef826313369920dfbcbf3",
+      "purpose": "Technique 1 versioned scheduler checkpoint used by the model registry and saved-model inference.",
+      "consumers": [
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "optional",
+      "present_in_project": true
+    },
+    {
+      "path": "backend/models/checkpoints/mbist_scheduler_v1/pointer_weights.pt",
+      "kind": "pt",
+      "size_bytes": 7145,
+      "sha256": "2f7c2f3bb64c7437f02a858a4f8524387fbaa540e26edc5cd9df63ea8e63a4d9",
+      "purpose": "Technique 1 versioned scheduler checkpoint used by the model registry and saved-model inference.",
+      "consumers": [
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "optional",
+      "present_in_project": true
+    },
+    {
+      "path": "backend/models/checkpoints/mbist_scheduler_v1/ppo_policy.pt",
+      "kind": "pt",
+      "size_bytes": 20475,
+      "sha256": "ac463fc9d57667c04ad2c8f943952230c6d7627c349397d5d647a638a9cdb16f",
+      "purpose": "Technique 1 versioned scheduler checkpoint used by the model registry and saved-model inference.",
+      "consumers": [
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "optional",
+      "present_in_project": true
+    },
+    {
+      "path": "backend/models/checkpoints/mbist_scheduler_v1/seeds/seed_11/gnn_weights.pt",
+      "kind": "pt",
+      "size_bytes": 112906,
+      "sha256": "b27dfa59ba0c917587769d23594df90e6c17985280c7a73ab1783cd6b11f8777",
+      "purpose": "Technique 1 versioned scheduler checkpoint used by the model registry and saved-model inference.",
+      "consumers": [
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "optional",
+      "present_in_project": true
+    },
+    {
+      "path": "backend/models/checkpoints/mbist_scheduler_v1/seeds/seed_11/pointer_weights.pt",
+      "kind": "pt",
+      "size_bytes": 7145,
+      "sha256": "318b0c53cb162363f6d77a3aabda360979937681bb0274360f3e82e81041c36c",
+      "purpose": "Technique 1 versioned scheduler checkpoint used by the model registry and saved-model inference.",
+      "consumers": [
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "optional",
+      "present_in_project": true
+    },
+    {
+      "path": "backend/models/checkpoints/mbist_scheduler_v1/seeds/seed_11/ppo_policy.pt",
+      "kind": "pt",
+      "size_bytes": 20475,
+      "sha256": "3582f71c5432ec6478de4344f0ce39d37a994f045dfea0c5ec8a3f5e8c1706cb",
+      "purpose": "Technique 1 versioned scheduler checkpoint used by the model registry and saved-model inference.",
+      "consumers": [
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "optional",
+      "present_in_project": true
+    },
+    {
+      "path": "backend/models/checkpoints/mbist_scheduler_v1/seeds/seed_123/gnn_weights.pt",
+      "kind": "pt",
+      "size_bytes": 112906,
+      "sha256": "eb7cc39862a8412c9e886f01cd4c57e6991487b5ab4ef826313369920dfbcbf3",
+      "purpose": "Technique 1 versioned scheduler checkpoint used by the model registry and saved-model inference.",
+      "consumers": [
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "optional",
+      "present_in_project": true
+    },
+    {
+      "path": "backend/models/checkpoints/mbist_scheduler_v1/seeds/seed_123/pointer_weights.pt",
+      "kind": "pt",
+      "size_bytes": 7145,
+      "sha256": "2f7c2f3bb64c7437f02a858a4f8524387fbaa540e26edc5cd9df63ea8e63a4d9",
+      "purpose": "Technique 1 versioned scheduler checkpoint used by the model registry and saved-model inference.",
+      "consumers": [
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "optional",
+      "present_in_project": true
+    },
+    {
+      "path": "backend/models/checkpoints/mbist_scheduler_v1/seeds/seed_123/ppo_policy.pt",
+      "kind": "pt",
+      "size_bytes": 20475,
+      "sha256": "ac463fc9d57667c04ad2c8f943952230c6d7627c349397d5d647a638a9cdb16f",
+      "purpose": "Technique 1 versioned scheduler checkpoint used by the model registry and saved-model inference.",
+      "consumers": [
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "optional",
+      "present_in_project": true
+    },
+    {
+      "path": "backend/models/checkpoints/mbist_scheduler_v1/seeds/seed_19/gnn_weights.pt",
+      "kind": "pt",
+      "size_bytes": 112906,
+      "sha256": "79e93d05a7b4b989188226edf01e18f297aecb7acf03b6f5f3cc1754f8010d2f",
+      "purpose": "Technique 1 versioned scheduler checkpoint used by the model registry and saved-model inference.",
+      "consumers": [
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "optional",
+      "present_in_project": true
+    },
+    {
+      "path": "backend/models/checkpoints/mbist_scheduler_v1/seeds/seed_19/pointer_weights.pt",
+      "kind": "pt",
+      "size_bytes": 7145,
+      "sha256": "b257583708aeacdf53825956f83065612f976232134d941afbfec8b8912aa25f",
+      "purpose": "Technique 1 versioned scheduler checkpoint used by the model registry and saved-model inference.",
+      "consumers": [
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "optional",
+      "present_in_project": true
+    },
+    {
+      "path": "backend/models/checkpoints/mbist_scheduler_v1/seeds/seed_19/ppo_policy.pt",
+      "kind": "pt",
+      "size_bytes": 20475,
+      "sha256": "a61d2c8f5aa00a283b32ba9d1ca98ba2a2a812b80d32104f57ba4ed75b97e970",
+      "purpose": "Technique 1 versioned scheduler checkpoint used by the model registry and saved-model inference.",
+      "consumers": [
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "optional",
+      "present_in_project": true
+    },
+    {
+      "path": "backend/models/checkpoints/mbist_scheduler_v1/seeds/seed_42/gnn_weights.pt",
+      "kind": "pt",
+      "size_bytes": 112906,
+      "sha256": "0e6acaa5da1198b60681d11a04e2b99d5c763a9de39934571ea610d160a817b6",
+      "purpose": "Technique 1 versioned scheduler checkpoint used by the model registry and saved-model inference.",
+      "consumers": [
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "optional",
+      "present_in_project": true
+    },
+    {
+      "path": "backend/models/checkpoints/mbist_scheduler_v1/seeds/seed_42/pointer_weights.pt",
+      "kind": "pt",
+      "size_bytes": 7145,
+      "sha256": "a6c35242e2a7913884275bff64dc23aff9153f1e0fd15374c6fe3918f82905b8",
+      "purpose": "Technique 1 versioned scheduler checkpoint used by the model registry and saved-model inference.",
+      "consumers": [
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "optional",
+      "present_in_project": true
+    },
+    {
+      "path": "backend/models/checkpoints/mbist_scheduler_v1/seeds/seed_42/ppo_policy.pt",
+      "kind": "pt",
+      "size_bytes": 20475,
+      "sha256": "87bb6e52d6b198288ca5b7ba8aefffd69fba92917c5a405a0f3e7600a102f674",
+      "purpose": "Technique 1 versioned scheduler checkpoint used by the model registry and saved-model inference.",
+      "consumers": [
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "optional",
+      "present_in_project": true
+    },
+    {
+      "path": "backend/models/checkpoints/mbist_scheduler_v1/seeds/seed_7/gnn_weights.pt",
+      "kind": "pt",
+      "size_bytes": 112906,
+      "sha256": "1c66c5838d57096e7cab6aab2944803bad941c6285972f4cf6b79137720f49d4",
+      "purpose": "Technique 1 versioned scheduler checkpoint used by the model registry and saved-model inference.",
+      "consumers": [
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "optional",
+      "present_in_project": true
+    },
+    {
+      "path": "backend/models/checkpoints/mbist_scheduler_v1/seeds/seed_7/pointer_weights.pt",
+      "kind": "pt",
+      "size_bytes": 7145,
+      "sha256": "aee93f1277a1272e71ba8043d960932e596e16d0ab83ba4c704c154e4361f9db",
+      "purpose": "Technique 1 versioned scheduler checkpoint used by the model registry and saved-model inference.",
+      "consumers": [
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "optional",
+      "present_in_project": true
+    },
+    {
+      "path": "backend/models/checkpoints/mbist_scheduler_v1/seeds/seed_7/ppo_policy.pt",
+      "kind": "pt",
+      "size_bytes": 20475,
+      "sha256": "160e137aa9883d7d9934099bd8360ce674ef9c7c8edb3376356e6ae744507b89",
+      "purpose": "Technique 1 versioned scheduler checkpoint used by the model registry and saved-model inference.",
+      "consumers": [
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "optional",
+      "present_in_project": true
+    },
+    {
+      "path": "reports/technique1/ppo_configured_seed11.pt",
+      "kind": "pt",
+      "size_bytes": 138793,
+      "sha256": "8d70b600086f6861bb59ffc6903aa8bd2184b4451b7fa330b96e4e8baacb2865",
+      "purpose": "Technique 1 PPO V1 per-seed policy checkpoint loaded by PPO schedule and seed evaluation.",
+      "consumers": [
+        "backend/app/techniques/scheduling/engine.py",
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_scheduling_engine.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "mandatory",
+      "present_in_project": true
+    },
+    {
+      "path": "reports/technique1/ppo_configured_seed19.pt",
+      "kind": "pt",
+      "size_bytes": 138793,
+      "sha256": "cca4df6b6236ebe92073c3417c8ae3ec4fdbf9eef2fb3c2c0912a9262a187655",
+      "purpose": "Technique 1 PPO V1 per-seed policy checkpoint loaded by PPO schedule and seed evaluation.",
+      "consumers": [
+        "backend/app/techniques/scheduling/engine.py",
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_scheduling_engine.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "mandatory",
+      "present_in_project": true
+    },
+    {
+      "path": "reports/technique1/ppo_configured_seed7.pt",
+      "kind": "pt",
+      "size_bytes": 138765,
+      "sha256": "0d7c7e8b3f49f4299dd1889d05611bf291ffff2ab3cb1c4a68a7c7051cfdeec6",
+      "purpose": "Technique 1 PPO V1 per-seed policy checkpoint loaded by PPO schedule and seed evaluation.",
+      "consumers": [
+        "backend/app/techniques/scheduling/engine.py",
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_scheduling_engine.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "mandatory",
+      "present_in_project": true
+    },
+    {
+      "path": "reports/technique1/ppo_experimental_power_and_controller_seed11.pt",
+      "kind": "pt",
+      "size_bytes": 139565,
+      "sha256": "99b9f87d43f2dfa1fdf5063732b5d498c643fce74f0077513e4e2be2a9795e8f",
+      "purpose": "Technique 1 PPO V1 per-seed policy checkpoint loaded by PPO schedule and seed evaluation.",
+      "consumers": [
+        "backend/app/techniques/scheduling/engine.py",
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_scheduling_engine.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "mandatory",
+      "present_in_project": true
+    },
+    {
+      "path": "reports/technique1/ppo_experimental_power_and_controller_seed123.pt",
+      "kind": "pt",
+      "size_bytes": 139593,
+      "sha256": "e26c3c99f4199f650e7fe9c23f34334f5fa1740245fd76288d048c8c757903c8",
+      "purpose": "Technique 1 PPO V1 per-seed policy checkpoint loaded by PPO schedule and seed evaluation.",
+      "consumers": [
+        "backend/app/techniques/scheduling/engine.py",
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_scheduling_engine.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "mandatory",
+      "present_in_project": true
+    },
+    {
+      "path": "reports/technique1/ppo_experimental_power_and_controller_seed19.pt",
+      "kind": "pt",
+      "size_bytes": 139565,
+      "sha256": "84ef523be9b8ad52644447ac4144a6ed1cd063cf956fc27e032bea2defd14e6d",
+      "purpose": "Technique 1 PPO V1 per-seed policy checkpoint loaded by PPO schedule and seed evaluation.",
+      "consumers": [
+        "backend/app/techniques/scheduling/engine.py",
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_scheduling_engine.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "mandatory",
+      "present_in_project": true
+    },
+    {
+      "path": "reports/technique1/ppo_experimental_power_and_controller_seed42.pt",
+      "kind": "pt",
+      "size_bytes": 139565,
+      "sha256": "8d68e1cd73da9c74be12f9a9e3f9921333d7245d25d11e7f9421f734864e9e5b",
+      "purpose": "Technique 1 PPO V1 per-seed policy checkpoint loaded by PPO schedule and seed evaluation.",
+      "consumers": [
+        "backend/app/techniques/scheduling/engine.py",
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_scheduling_engine.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "mandatory",
+      "present_in_project": true
+    },
+    {
+      "path": "reports/technique1/ppo_experimental_power_and_controller_seed7.pt",
+      "kind": "pt",
+      "size_bytes": 139537,
+      "sha256": "af7479f6e8aa0ec6569e430c8eb3b77f8c5d886ea421a72206484edd3b9e15be",
+      "purpose": "Technique 1 PPO V1 per-seed policy checkpoint loaded by PPO schedule and seed evaluation.",
+      "consumers": [
+        "backend/app/techniques/scheduling/engine.py",
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_scheduling_engine.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "mandatory",
+      "present_in_project": true
+    },
+    {
+      "path": "reports/technique1/ppo_explicit_march_pointer_experiment/explicit_march_pointer/policy_seed7.pt",
+      "kind": "pt",
+      "size_bytes": 143729,
+      "sha256": "97d55b888d0f93d42bee39e16ae690f50e00526e6fc7e52e2191a1db75db8268",
+      "purpose": "Frozen PPO V2 explicit-March pointer checkpoint. Inference refuses a SHA256 mismatch.",
+      "consumers": [
+        "backend/app/techniques/scheduling/ppo_v2_inference.py",
+        "backend/tests/test_ppo_v2_dashboard_inference.py"
+      ],
+      "status": "mandatory",
+      "present_in_project": true
+    },
+    {
+      "path": "reports/technique1/ppo_shipped_default_seed11.pt",
+      "kind": "pt",
+      "size_bytes": 138997,
+      "sha256": "1bbf1ba638e202ed7b2e3420291ae538223e1e46d04631c660491895fcb924ec",
+      "purpose": "Technique 1 PPO V1 per-seed policy checkpoint loaded by PPO schedule and seed evaluation.",
+      "consumers": [
+        "backend/app/techniques/scheduling/engine.py",
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_scheduling_engine.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "mandatory",
+      "present_in_project": true
+    },
+    {
+      "path": "reports/technique1/ppo_shipped_default_seed123.pt",
+      "kind": "pt",
+      "size_bytes": 139025,
+      "sha256": "c469234813741a6947417dbbdba37815cf9829e7694fdee8c0f7d710a0be9973",
+      "purpose": "Technique 1 PPO V1 per-seed policy checkpoint loaded by PPO schedule and seed evaluation.",
+      "consumers": [
+        "backend/app/techniques/scheduling/engine.py",
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_scheduling_engine.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "mandatory",
+      "present_in_project": true
+    },
+    {
+      "path": "reports/technique1/ppo_shipped_default_seed19.pt",
+      "kind": "pt",
+      "size_bytes": 138997,
+      "sha256": "7c44ce1ff3764d3f01d1ee6bbc06c025d94b0b6d4467bbe60e98e3e231ff26b9",
+      "purpose": "Technique 1 PPO V1 per-seed policy checkpoint loaded by PPO schedule and seed evaluation.",
+      "consumers": [
+        "backend/app/techniques/scheduling/engine.py",
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_scheduling_engine.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "mandatory",
+      "present_in_project": true
+    },
+    {
+      "path": "reports/technique1/ppo_shipped_default_seed42.pt",
+      "kind": "pt",
+      "size_bytes": 138997,
+      "sha256": "f3342df45f5e060c77fed4d6b7a8164726be0e693b022591405e3eb6e9f12c62",
+      "purpose": "Technique 1 PPO V1 per-seed policy checkpoint loaded by PPO schedule and seed evaluation.",
+      "consumers": [
+        "backend/app/techniques/scheduling/engine.py",
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_scheduling_engine.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "mandatory",
+      "present_in_project": true
+    },
+    {
+      "path": "reports/technique1/ppo_shipped_default_seed7.pt",
+      "kind": "pt",
+      "size_bytes": 138969,
+      "sha256": "43cfa937c2d0f1340b741b26edd8843eeb6c6c8541ca0dd8e173bf40afbf237d",
+      "purpose": "Technique 1 PPO V1 per-seed policy checkpoint loaded by PPO schedule and seed evaluation.",
+      "consumers": [
+        "backend/app/techniques/scheduling/engine.py",
+        "backend/app/techniques/scheduling/model_store.py",
+        "backend/tests/test_scheduling_engine.py",
+        "backend/tests/test_model_registry.py"
+      ],
+      "status": "mandatory",
+      "present_in_project": true
+    },
+    {
+      "path": "reports/technique1/ppo_v2/ppo_experimental_power_and_controller_seed7.pt",
+      "kind": "pt",
+      "size_bytes": 139985,
+      "sha256": "678dec013a2ad62266122accb9dcfc180808c7f28b597d4b4c3a259e60de5b29",
+      "purpose": "Pinned PPO V2 critic-state checkpoint used only by critic-state tests.",
+      "consumers": [
+        "backend/tests/test_ppo_critic_state.py"
+      ],
+      "status": "test-only",
+      "present_in_project": true
+    }
+  ]
+}
