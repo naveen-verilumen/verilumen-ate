@@ -17,20 +17,19 @@ import {
 import {
   FLOW_ORDER_BLOCKS,
   type TestBlockDefinition,
+  NET_MS,
 } from "@/lib/testTimeData";
 
 interface BlockDetailModalProps {
   blockId: string | null;
   onClose: () => void;
   onSelectBlock: (blockId: string) => void;
-  escapeRiskBudget?: number;
 }
 
 export function BlockDetailModal({
   blockId,
   onClose,
   onSelectBlock,
-  escapeRiskBudget = 0.05,
 }: BlockDetailModalProps) {
   // Find current block
   const currentBlockIndex = useMemo(() => {
@@ -81,15 +80,15 @@ export function BlockDetailModal({
   };
 
   // Dynamic calculations based on current risk budget
-  const savedMs = block.calcSavedMs(escapeRiskBudget);
+  const savedMs = block.nominalSavedMs;
   const remainingMs = Math.max(0, block.baselineMs - savedMs);
-  const dieSharePct = ((block.baselineMs / 2660) * 100).toFixed(1);
+  const dieSharePct = ((remainingMs / NET_MS) * 100).toFixed(1);
 
-  // Position timeline calculations (total sequence = 2,660 ms)
-  const posStartPct = Math.min(100, Math.max(0, (block.flowPosition.startMs / 2660) * 100));
+  // Position timeline calculations (total sequence = {NET_MS.toLocaleString("en-US")} ms)
+  const posStartPct = Math.min(100, Math.max(0, (block.flowPosition.startMs / NET_MS) * 100));
   const posWidthPct = Math.min(
     100 - posStartPct,
-    Math.max(2, ((block.flowPosition.endMs - block.flowPosition.startMs) / 2660) * 100)
+    Math.max(2, ((block.flowPosition.endMs - block.flowPosition.startMs) / NET_MS) * 100)
   );
 
   return (
@@ -209,7 +208,7 @@ export function BlockDetailModal({
                 {dieSharePct}%
               </div>
               <div className="mt-1 text-[11px] text-slate-500 font-mono">
-                of 2,660 ms per die
+                of {NET_MS.toLocaleString("en-US")} ms per die
               </div>
             </div>
 
@@ -342,6 +341,7 @@ export function BlockDetailModal({
                 Continue on fail: every die runs every sub-test. Fails by tester site:
               </div>
               <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
+                {!block.failsBySite.length && <span className="col-span-full text-xs text-slate-400">Site totals unavailable. The source counts do not reconcile.</span>}
                 {block.failsBySite.map((count, idx) => {
                   const siteNum = idx + 1;
                   const isOutlier = siteNum === 6 && block.id === "continuity" && count > 50;
@@ -392,7 +392,7 @@ export function BlockDetailModal({
 
             <p className="mt-2 text-xs text-slate-400 font-mono">
               Starts at <strong className="text-white">{block.flowPosition.startMs} ms</strong> and
-              ends at <strong className="text-white">{block.flowPosition.endMs} ms</strong> of 2,660 ms.
+              ends at <strong className="text-white">{block.flowPosition.endMs} ms</strong> of {NET_MS.toLocaleString("en-US")} ms.
               Runs after <span className="text-[var(--cyan,#6bc1f2)]">{block.flowPosition.runsAfter}</span>,
               before <span className="text-[var(--cyan,#6bc1f2)]">{block.flowPosition.runsBefore}</span>.
             </p>

@@ -153,8 +153,10 @@ def _start_all_companions() -> None:
     global _specs_registry
     py = sys.executable
     node_exe = shutil.which("node") or "node"
+    bind_host = os.environ.get("VERILUMEN_BIND_HOST", "127.0.0.1").strip() or "127.0.0.1"
     base_env = os.environ.copy()
     base_env["VERILUMEN_UNIFIED"] = "1"
+    base_env["HOST"] = bind_host
 
     specs = [
         (
@@ -169,7 +171,7 @@ def _start_all_companions() -> None:
             8001,
             [
                 py, "-m", "uvicorn", "dtl_agent.api.app:create_app", "--factory",
-                "--host", "127.0.0.1", "--port", "8001",
+                "--host", bind_host, "--port", "8001",
             ],
             ROOT / "tools" / "dtl",
             {**base_env, "PYTHONPATH": str(ROOT / "tools" / "dtl" / "src") + os.pathsep + str(ROOT / "packages")},
@@ -179,7 +181,7 @@ def _start_all_companions() -> None:
             8002,
             [
                 py, "-m", "uvicorn", "retest_ai.api.main:app",
-                "--host", "127.0.0.1", "--port", "8002",
+                "--host", bind_host, "--port", "8002",
             ],
             ROOT / "tools" / "retest_reduction",
             {**base_env, "PYTHONPATH": str(ROOT / "tools" / "retest_reduction") + os.pathsep + str(ROOT / "packages")},
@@ -189,7 +191,7 @@ def _start_all_companions() -> None:
             8003,
             [
                 py, "-m", "uvicorn", "yield_improvement.api.app:create_app", "--factory",
-                "--host", "127.0.0.1", "--port", "8003",
+                "--host", bind_host, "--port", "8003",
             ],
             ROOT / "Yeild-Adivisor" / "Yeild-Adivisor-main",
             {
@@ -204,7 +206,7 @@ def _start_all_companions() -> None:
             8004,
             [
                 py, "-m", "uvicorn", "api.app:create_app", "--factory",
-                "--host", "127.0.0.1", "--port", "8004",
+                "--host", bind_host, "--port", "8004",
             ],
             ROOT / "log analyzer" / "log analyzer" / "adaptive_scan_agent",
             {
@@ -221,7 +223,7 @@ def _start_all_companions() -> None:
             8005,
             [
                 py, "-m", "uvicorn", "api.main:app",
-                "--host", "127.0.0.1", "--port", "8005",
+                "--host", bind_host, "--port", "8005",
             ],
             ROOT / "tools" / "ra_advisor",
             {**base_env, "PYTHONPATH": str(ROOT / "tools" / "ra_advisor")},
@@ -242,7 +244,7 @@ def _start_all_companions() -> None:
             8008,
             [
                 py, "-m", "uvicorn", "server.app:app",
-                "--host", "127.0.0.1", "--port", "8008",
+                "--host", bind_host, "--port", "8008",
             ],
             ROOT / "tools" / "test_time_opt",
             {
@@ -260,7 +262,7 @@ def _start_all_companions() -> None:
             8009,
             [
                 py, "-m", "uvicorn", "dashboard_api.app:app",
-                "--host", "127.0.0.1", "--port", "8009",
+                "--host", bind_host, "--port", "8009",
             ],
             stil_prio_dir,
             {
@@ -277,7 +279,7 @@ def _start_all_companions() -> None:
             8010,
             [
                 py, "-m", "uvicorn", "app.main:app",
-                "--host", "127.0.0.1", "--port", "8010",
+                "--host", bind_host, "--port", "8010",
             ],
             lbc_dir,
             {
@@ -431,4 +433,5 @@ if __name__ == "__main__":
     import uvicorn
 
     os.environ.setdefault("VERILUMEN_UNIFIED", "1")
-    uvicorn.run("unified_backend:app", host="127.0.0.1", port=8000, reload=False)
+    _bind_host = os.environ.get("VERILUMEN_BIND_HOST", "127.0.0.1").strip() or "127.0.0.1"
+    uvicorn.run("unified_backend:app", host=_bind_host, port=8000, reload=False)

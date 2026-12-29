@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Monitor, Moon, Sun, Settings, Cpu, Palette } from "lucide-react";
+import { Monitor, Moon, Sun, Settings, Cpu, Palette, Database } from "lucide-react";
 import { askCopilot, type ModelConfig } from "@/lib/copilot";
+import type { AgentEmbedKey } from "@/lib/agentEmbedUrls";
+import { RecordedRuns } from "@/components/testtime/RecordedRuns";
 
 export type Appearance = "light" | "dark" | "system";
 type Props = {
@@ -9,12 +11,14 @@ type Props = {
   onAppearance: (next: Appearance) => void;
   model: ModelConfig;
   onModel: (config: ModelConfig) => void;
+  onNavigate?: (id: AgentEmbedKey) => void;
 };
 
 const pages = [
   ["General", Settings],
   ["Appearance", Palette],
   ["MCP Config", Cpu],
+  ["Database & Runs", Database],
 ] as const;
 
 const modes = [
@@ -23,7 +27,7 @@ const modes = [
   ["system", Monitor, "System"],
 ] as const;
 
-export function SettingsPage({ appearance, onAppearance, model, onModel }: Props) {
+export function SettingsPage({ appearance, onAppearance, model, onModel, onNavigate }: Props) {
   const [page, setPage] = useState<typeof pages[number][0]>("General");
   return (
     <div className="h-full overflow-auto">
@@ -39,6 +43,11 @@ export function SettingsPage({ appearance, onAppearance, model, onModel }: Props
           </nav>
           <section className="settings-panel space-y-5">
             <h2 className="text-lg font-semibold">{page}</h2>
+            {page === "General" && (
+              <p className="text-sm text-[var(--muted)]">
+                Verilumen ATE unified suite configuration. Use Appearance, MCP Config (automatic local Ollama discovery or OpenAI), or Database &amp; Runs to inspect recorded evidence.
+              </p>
+            )}
             {page === "Appearance" && (
               <div className="flex flex-wrap gap-3">
                 {modes.map(([id, Icon, label]) => (
@@ -49,6 +58,9 @@ export function SettingsPage({ appearance, onAppearance, model, onModel }: Props
               </div>
             )}
             {page === "MCP Config" && <ModelSettings model={model} onModel={onModel} />}
+            {page === "Database & Runs" && (
+              <RecordedRuns onNavigate={onNavigate ?? ((id) => { location.hash = id; })} />
+            )}
           </section>
         </div>
       </div>
@@ -58,6 +70,9 @@ export function SettingsPage({ appearance, onAppearance, model, onModel }: Props
 
 function ModelSettings({ model, onModel }: Pick<Props, "model" | "onModel">) {
   const [provider, setProvider] = useState(model.provider);
+  const [localModelChoice, setLocalModelChoice] = useState(
+    model.provider === "local" ? (model.model ?? "") : ""
+  );
   const [name, setName] = useState(model.provider === "openai" ? model.model : "gpt-4.1-mini");
   const [key, setKey] = useState("");
   const [message, setMessage] = useState("");
@@ -66,11 +81,18 @@ function ModelSettings({ model, onModel }: Pick<Props, "model" | "onModel">) {
   useEffect(() => () => request.current?.abort(), []);
 
   const local = useQuery({
-    queryKey: ["mcp", "local-model"],
+    queryKey: ["mcp", "local-model", localModelChoice],
     queryFn: async ({ signal }) => {
-      const res = await fetch("/api/mcp/local-model", { cache: "no-store", signal });
+      const qs = localModelChoice ? "?model=" + encodeURIComponent(localModelChoice) : "";
+      const res = await fetch("/api/mcp/local-model" + qs, { cache: "no-store", signal });
       if (!res.ok) throw new Error("MCP unavailable");
-      return await res.json() as { model: string; online: boolean; installed: boolean; ready: boolean };
+      return await res.json() as {
+        model: string;
+        models?: string[];
+        online: boolean;
+        installed: boolean;
+        ready: boolean;
+      };
     },
     refetchInterval: 30000,
     retry: false,
@@ -101,16 +123,23 @@ function ModelSettings({ model, onModel }: Pick<Props, "model" | "onModel">) {
     }
   }
 
+  const discoveredModels = local.data?.models ?? [];
+
   return (
     <>
-      <p>Copilot is using {model.provider === "local" ? "local Ollama" : "OpenAI · " + model.model}.</p>
+      <p>
+        Copilot is using{" "}
+        {model.provider === "local"
+          ? `local Ollama${model.model ? " (" + model.model + ")" : local.data?.model ? " (" + local.data.model + ")" : ""}`
+          : "OpenAI · " + model.model}.
+      </p>
       <div className="flex flex-wrap gap-2">
         <button className="suite-action" aria-pressed={provider === "local"} disabled={checking}
           onClick={() => {
             setProvider("local");
             setKey("");
             setMessage("");
-            onModel({ provider: "local" });
+            onModel({ provider: "local", model: localModelChoice || undefined });
           }}>Local LLM</button>
         <button className="suite-action" aria-pressed={provider === "openai"} disabled={checking}
           onClick={() => { setProvider("openai"); setMessage(""); }}>Online API</button>
@@ -118,14 +147,34 @@ function ModelSettings({ model, onModel }: Pick<Props, "model" | "onModel">) {
       {provider === "local" ? (
         <>
           <p role="status">
-            {local.isPending ? "Checking Ollama…" : local.isError ? "MCP backend unavailable."
-              : !local.data.online ? "Ollama is offline. The suite will retry automatically."
-              : !local.data.installed ? "Missing model. Run ollama pull " + local.data.model
-              : "Ollama is reachable. " + local.data.model + " is installed."}
+            {local.isPending ? "Starting / checking Ollama…" : local.isError ? "MCP backend unavailable."
+              : !local.data.online ? "Ollama is offline. Automatic startup will retry."
+              : !local.data.installed ? "No Ollama model found. Install one with `ollama pull " + local.data.model + "`"
+              : `Ollama is online and ready (${local.data.model}${discoveredModels.length > 1 ? `, ${discoveredModels.length} models discovered` : ""}).`}
           </p>
+          {discoveredModels.length > 0 && (
+            <label className="grid gap-1.5 text-sm">
+              Discovered local models
+              <select
+                className="vl-field max-w-xs"
+                value={localModelChoice}
+                disabled={checking}
+                onChange={(e) => {
+                  const chosen = e.target.value;
+                  setLocalModelChoice(chosen);
+                  onModel({ provider: "local", model: chosen || undefined });
+                }}
+              >
+                <option value="">Auto ({local.data?.model})</option>
+                {discoveredModels.map((m) => (
+                  <option key={m} value={m}>{m}</option>
+                ))}
+              </select>
+            </label>
+          )}
           <div className="flex flex-wrap gap-2">
-            <button className="suite-action" disabled={local.isFetching || checking} onClick={() => void local.refetch()}>Refresh status</button>
-            <button className="suite-action accent" disabled={checking} onClick={() => void test({ provider: "local" })}>Test local model</button>
+            <button className="suite-action" disabled={local.isFetching || checking} onClick={() => void local.refetch()}>Refresh &amp; discover</button>
+            <button className="suite-action accent" disabled={checking} onClick={() => void test({ provider: "local", model: localModelChoice || undefined })}>Test local model</button>
           </div>
         </>
       ) : (

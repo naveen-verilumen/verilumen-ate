@@ -3,7 +3,7 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AGENT_ID = "load_board_configurator"
-HOST = "127.0.0.1"                                   # never 0.0.0.0
+HOST = os.environ.get("HOST", "127.0.0.1").strip() or "127.0.0.1"
 PORT = int(os.environ.get("LBC_PORT", "8010"))
 DATA_DIR = os.environ.get("LBC_DATA_DIR", os.path.join(ROOT, "app", "data"))
 DATASET_XLSX = os.path.join(DATA_DIR, "Tester_Dataset.xlsx")

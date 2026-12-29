@@ -18,6 +18,16 @@ def create_app() -> FastAPI:
         description="Read-only presentation of existing analysis. Production action is FORBIDDEN.",
         version="0.1.0",
     )
+
+    from pathlib import Path as _SuitePath
+    import sys as _suite_sys
+
+    _packages = _SuitePath(__file__).resolve().parents[5] / "packages"
+    if (_packages / "verilumen_db" / "capture.py").is_file():
+        if str(_packages) not in _suite_sys.path:
+            _suite_sys.path.insert(0, str(_packages))
+        from verilumen_db.capture import Capture
+        app.add_middleware(Capture, agent="yield")
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[

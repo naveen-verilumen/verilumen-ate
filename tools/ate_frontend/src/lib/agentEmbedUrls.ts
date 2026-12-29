@@ -6,23 +6,31 @@
  * :517x processes.
  */
 
-const loop = (port: number, path = "") =>
-  `http://127.0.0.1:${port}${path.startsWith("/") || path === "" ? path : `/${path}`}`;
+const useProxy = process.env.NEXT_PUBLIC_EMBED_MODE === "proxy";
+const proxyBase = (process.env.NEXT_PUBLIC_AGENT_BASE_PATH || "/agents").replace(/\/$/, "");
+
+const target = (key: string, port: number, path = "") => {
+  const clean = path.startsWith("/") || path === "" ? path : `/${path}`;
+  if (useProxy) {
+    return `${proxyBase}/${key}${clean || "/"}`;
+  }
+  return `http://127.0.0.1:${port}${clean}`;
+};
 
 export const AGENT_EMBED_URLS = {
-  dtl: loop(8001, "/three-month"),
-  log_analyzer: loop(8004),
-  shmoo: loop(8006),
-  ra_advisor: loop(8005),
-  retest: loop(8002),
-  stil: loop(8007),
-  stil_prioritization: loop(8009),
-  load_board: loop(8010),
-  dc_parametric: loop(8011),
-  mbist_optimizer: loop(8012),
+  dtl: target("dtl", 8001, "/three-month"),
+  log_analyzer: target("log_analyzer", 8004),
+  shmoo: target("shmoo", 8006),
+  ra_advisor: target("ra_advisor", 8005),
+  retest: target("retest", 8002),
+  stil: target("stil", 8007),
+  stil_prioritization: target("stil_prioritization", 8009),
+  load_board: target("load_board", 8010),
+  dc_parametric: target("dc_parametric", 8011),
+  mbist_optimizer: target("mbist_optimizer", 8012),
   /** FastAPI serves the built client (and /api) on 8008 */
-  test_time: loop(8008),
-  yield: loop(8003),
+  test_time: target("test_time", 8008),
+  yield: target("yield", 8003),
 } as const;
 
 export type AgentEmbedKey = keyof typeof AGENT_EMBED_URLS;

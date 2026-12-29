@@ -19,10 +19,14 @@ function PreserveSearchRedirect({ to }: { to: string }) {
 }
 
 export default function App() {
+  const routerBase =
+    typeof window !== "undefined" && window.location.pathname.startsWith("/agents/dtl")
+      ? "/agents/dtl"
+      : undefined;
   return (
     <ThemeProvider>
       <AppProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={routerBase}>
           <Routes>
             <Route element={<DashboardLayout />}>
               <Route index element={<PreserveSearchRedirect to="/three-month" />} />

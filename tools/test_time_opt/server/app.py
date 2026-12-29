@@ -103,6 +103,16 @@ def _ensure_verilumen_packages() -> None:
 
 app = FastAPI(title="ATE Test Time & Vector Memory Optimizer API", version="2.0.0")
 
+from pathlib import Path as _SuitePath
+import sys as _suite_sys
+
+_packages = _SuitePath(__file__).resolve().parents[3] / "packages"
+if (_packages / "verilumen_db" / "capture.py").is_file():
+    if str(_packages) not in _suite_sys.path:
+        _suite_sys.path.insert(0, str(_packages))
+    from verilumen_db.capture import Capture
+    app.add_middleware(Capture, agent="test_time")
+
 _ALLOWED_ORIGINS = [
     "http://127.0.0.1:3000",
     "http://localhost:3000",

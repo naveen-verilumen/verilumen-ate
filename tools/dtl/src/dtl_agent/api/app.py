@@ -67,6 +67,16 @@ def create_app(settings: ServiceSettings | None = None) -> FastAPI:
         lifespan=lifespan,
     )
 
+    from pathlib import Path as _SuitePath
+    import sys as _suite_sys
+
+    _packages = _SuitePath(__file__).resolve().parents[5] / "packages"
+    if (_packages / "verilumen_db" / "capture.py").is_file():
+        if str(_packages) not in _suite_sys.path:
+            _suite_sys.path.insert(0, str(_packages))
+        from verilumen_db.capture import Capture
+        app.add_middleware(Capture, agent="dtl")
+
     app.state.settings = state["settings"]
     app.state.project_root = state["project_root"]
     app.state.recommendation_config = state["recommendation_config"]

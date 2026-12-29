@@ -13,16 +13,16 @@ export function HeaderStats({ data }: { data: HeaderStatsType | null }) {
         fallback="—"
       />
       <Stat
-        label="Test Time Saved (24h)"
-        numeric={data != null ? Math.round(data.test_time_saved_hours) : undefined}
-        digits={0}
+        label="Measured savings imported (24h)"
+        numeric={data?.test_time_saved_hours ?? undefined}
+        digits={6}
         suffix=" hrs"
         color="var(--green)"
         fallback="—"
       />
       <Stat
         label="Overall Yield"
-        numeric={data?.overall_yield_pct}
+        numeric={data?.overall_yield_pct ?? undefined}
         digits={1}
         suffix="%"
         color="var(--cyan)"

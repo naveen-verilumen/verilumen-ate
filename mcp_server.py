@@ -34,7 +34,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
     handlers=[logging.StreamHandler(sys.stderr)],
-    force=True,
+    force=__name__ == "__main__",
 )
 logging.captureWarnings(True)
 logger = logging.getLogger("verilumen.mcp")
@@ -108,6 +108,7 @@ SERVICE_PORTS: Dict[str, int] = {
     "stil_prioritization": 8009,
     "load_board": 8010,
     "dc_parametric": 8011,
+    "mbist_optimizer": 8012,
 }
 AGENTS: tuple[str, ...] = tuple(SERVICE_REGISTRY.keys())
 # These additional services provide health endpoints but no run_analysis handler.
@@ -116,6 +117,7 @@ HEALTH_REGISTRY = {
     "stil_prioritization": ("http://127.0.0.1:8009", "/health"),
     "load_board": ("http://127.0.0.1:8010", "/health"),
     "dc_parametric": ("http://127.0.0.1:8011", "/health"),
+    "mbist_optimizer": ("http://127.0.0.1:8012", "/health"),
 }
 HEALTH_CACHE_TTL_SEC = 15.0
 
@@ -145,7 +147,6 @@ _health_lock: Optional[asyncio.Lock] = None
 _health_lock_loop: Optional[int] = None
 
 _latest_results: Dict[str, Dict[str, Any]] = {}
-_wafer_summaries: Dict[str, Dict[str, Any]] = {}
 
 _SUBSCRIPTION_BUS = InMemorySubscriptionBus()
 _LEGACY_SUBSCRIPTIONS: Dict[Any, set[str]] = {}
@@ -179,7 +180,7 @@ def _shmoo_headers() -> Dict[str, str]:
         key = get_shmoo_api_key(create_if_missing=True)
         return {"X-API-Key": key}
     except Exception as exc:
-        logger.warning("Unable to resolve SHMOO_API_KEY: %s", exc)
+        logger.warning("Shmoo credential unavailable")
         return {}
 
 
@@ -220,6 +221,8 @@ JOB_MANAGER = JobManager(
 
 @asynccontextmanager
 async def _lifespan(_server: FastMCP) -> AsyncIterator[None]:
+    from verilumen_db import init_db
+    await init_db()
     logger.info("Initializing Verilumen ATE MCP Server (FastMCP 4.1.8)")
     try:
         yield
@@ -236,13 +239,14 @@ mcp = FastMCP(
     version="2.0.0",
     lifespan=_lifespan,
     instructions=(
-        "You have access to 8 ATE semiconductor validation engines via 9 consolidated MCP tools:\n"
+        "You have access to the ATE agents and their stored data:\n"
+        "- ate_catalog, ate_agent_results, ate_test_time: read stored inputs, outputs and paired times.\n"
         "- `suite_health`: Cached health check across the suite.\n"
         "- `list_context`: Discover lots, wafers, dies, datasets, STIL files, RA archetypes, and scan pattern catalogs.\n"
         "- `run_analysis`: Run single-agent analysis (shmoo, test_time, dtl, retest, stil, yield_advisor, log_analyzer, ra_advisor).\n"
         "- `get_results`: Read latest telemetry, DTL measurements, wafer maps, failing dies, or job snapshots.\n"
         "- `explain_retest_decision`: Predict RETEST vs SKIP with TreeSHAP attribution.\n"
-        "- `full_wafer_analysis`: Parallel 8-agent wafer triangulation.\n"
+        "- `full_wafer_analysis`: Retrieve saved runs matching the wafer and lot.\n"
         "- `generate_shmoo_report`: Create PDF characterization report.\n"
         "- `start_long_job` / `get_job_status`: Non-blocking Yield retraining & STIL parsing with progress notifications.\n"
         "Always ground engineering answers in structured tool/resource envelopes; never invent silicon numbers."
@@ -371,17 +375,16 @@ async def _run_shmoo(p: RunAnalysisParams, _ctx: Any) -> AgentAnalysisEnvelope:
         meta = raw.get("meta", {})
         opt = raw.get("optimizations", {})
         op_pt = opt.get("operating_point", {})
-        v_rec = p.vdd if p.vdd is not None else res.get("recommended_vdd", op_pt.get("recommended_vdd", 0.98))
-        f_rec = p.freq_ghz if p.freq_ghz is not None else res.get("recommended_freq", op_pt.get("recommended_freq", 1.49))
-        v_margin = res.get("voltage_margin_v", 0.275)
-        f_margin = res.get("freq_margin_ghz", 0.202)
-        cpk_v = res.get("cpk_vmin", 1.45)
-        cpk_f = res.get("cpk_fmax", 1.52)
-        pattern_type = res.get("shmoo_plot_type", "Normal Shmoo")
-        cv_acc = res.get("cv_accuracy", 0.964)
-        summary = (
-            f"Shmoo ML ({pattern_type}, CV={cv_acc*100:.1f}%): setpoint {v_rec}V @ {f_rec}GHz, "
-            f"margins +{v_margin}V / +{f_margin}GHz, Cpk(Vmin)={cpk_v}, Cpk(Fmax)={cpk_f}."
+        v_rec = res.get("recommended_vdd", op_pt.get("recommended_vdd"))
+        f_rec = res.get("recommended_freq", op_pt.get("recommended_freq"))
+        v_margin = res.get("voltage_margin_v")
+        f_margin = res.get("freq_margin_ghz")
+        cpk_v = res.get("cpk_vmin")
+        cpk_f = res.get("cpk_fmax")
+        pattern_type = res.get("shmoo_plot_type")
+        cv_acc = res.get("cv_accuracy")
+        summary = f"Shmoo demo session {raw['session_id']}. " + ", ".join(
+            f"{key}={v}" for key, v in res.items() if type(v) in (float, int)
         )
         payload = {
             "session_id": raw.get("session_id"),
@@ -392,12 +395,12 @@ async def _run_shmoo(p: RunAnalysisParams, _ctx: Any) -> AgentAnalysisEnvelope:
             "recommended_freq": f_rec,
             "voltage_margin_v": v_margin,
             "freq_margin_ghz": f_margin,
-            "boundary_slope": res.get("boundary_slope", 1.25),
-            "boundary_intercept": res.get("boundary_intercept", 0.35),
-            "boundary_r2": res.get("boundary_r2", 0.92),
+            "boundary_slope": res.get("boundary_slope"),
+            "boundary_intercept": res.get("boundary_intercept"),
+            "boundary_r2": res.get("boundary_r2"),
             "cpk_vmin": cpk_v,
             "cpk_fmax": cpk_f,
-            "total_points": meta.get("total_points", 500),
+            "total_points": meta.get("total_points", meta.get("n_points")),
             "plot_url": f"{_base_url('shmoo')}{raw.get('plot_url', '')}",
             "summary": summary,
         }
@@ -412,17 +415,10 @@ async def _run_shmoo(p: RunAnalysisParams, _ctx: Any) -> AgentAnalysisEnvelope:
             summary=summary,
         )
     except Exception as exc:
-        logger.warning("Shmoo live request failed, using fallback: %s", exc)
-        summary = "Shmoo ML fallback: Normal Shmoo nominal setpoint 0.98V @ 1.49GHz, Cpk(Vmin)=1.45."
+        logger.warning("Agent result unavailable (%s)", type(exc).__name__)
         return AgentAnalysisEnvelope(
-            agent="shmoo",
-            action="demo",
-            status="fallback",
-            source="fallback",
-            resource_uri="ate://results/shmoo/latest",
-            metrics={"recommended_vdd": 0.98, "recommended_freq": 1.49, "cpk_vmin": 1.45},
-            data={"error": str(exc), "recommended_vdd": 0.98, "recommended_freq": 1.49, "cpk_vmin": 1.45},
-            summary=summary,
+            agent='shmoo', action='demo', status="error", source="live",
+            resource_uri='ate://results/shmoo/latest', summary="No verified agent result available.",
         )
 
 
@@ -433,7 +429,7 @@ async def _run_test_time(p: RunAnalysisParams, _ctx: Any) -> AgentAnalysisEnvelo
             r = await client.get(f"{_base_url('test_time')}/api/demo/logs")
             r.raise_for_status()
             files = r.json().get("files", [])
-            summary = f"Test Time Opt scanned {len(files)} ATE fail logs; failure vectors retained in compressed set."
+            summary = f"Test Time Opt scanned {len(files)} ATE fail logs."
             return AgentAnalysisEnvelope(
                 agent="test_time",
                 action="fail_logs",
@@ -445,15 +441,10 @@ async def _run_test_time(p: RunAnalysisParams, _ctx: Any) -> AgentAnalysisEnvelo
                 summary=summary,
             )
         except Exception as exc:
-            summary = "Test Time fail-log fallback: 25 lot logs analyzed; scan timing margins dominate."
+            logger.warning("Agent result unavailable (%s)", type(exc).__name__)
             return AgentAnalysisEnvelope(
-                agent="test_time",
-                action="fail_logs",
-                status="fallback",
-                source="fallback",
-                resource_uri="ate://results/test_time/latest",
-                data={"total_log_files": 25, "error": str(exc)},
-                summary=summary,
+                agent='test_time', action='fail_logs', status="error", source="live",
+                resource_uri='ate://results/test_time/latest', summary="No verified agent result available.",
             )
 
     try:
@@ -472,12 +463,12 @@ async def _run_test_time(p: RunAnalysisParams, _ctx: Any) -> AgentAnalysisEnvelo
                     break
 
         done = last_done or {}
-        total_n = done.get("total_n", 1000)
-        selected_n = done.get("selected_n", 272)
-        saved_pct = done.get("saved_pct", 72.8)
-        saved_mb = done.get("saved_mb", 13.34)
-        full_ms = done.get("full_ms", 124.5)
-        lstm_ms = done.get("lstm_ms", 33.8)
+        total_n = done["total_n"]
+        selected_n = done["selected_n"]
+        saved_pct = done["saved_pct"]
+        saved_mb = done["saved_mb"]
+        full_ms = done["full_ms"]
+        lstm_ms = done["lstm_ms"]
         saved_ms = round(full_ms - lstm_ms, 2)
         summary = (
             f"Vector Memory compressed {total_n} STIL patterns to {selected_n} ({saved_pct}% reduction, "
@@ -504,21 +495,15 @@ async def _run_test_time(p: RunAnalysisParams, _ctx: Any) -> AgentAnalysisEnvelo
                 "original_test_time_ms": full_ms,
                 "optimized_test_time_ms": lstm_ms,
                 "time_saved_ms": saved_ms,
-                "reason": done.get("reason", "Diversity saturation reached"),
+                "reason": done.get("reason"),
             },
             summary=summary,
         )
     except Exception as exc:
-        summary = "Vector Memory fallback: 1000 -> 272 patterns (72.8% saved, 13.34 MB RAM, 90.7ms/die saved)."
+        logger.warning("Agent result unavailable (%s)", type(exc).__name__)
         return AgentAnalysisEnvelope(
-            agent="test_time",
-            action="demo",
-            status="fallback",
-            source="fallback",
-            resource_uri="ate://results/test_time/latest",
-            metrics={"compression_pct": 72.8, "ram_saved_mb": 13.34, "time_saved_ms": 90.7},
-            data={"total_patterns": 1000, "selected_patterns": 272, "error": str(exc)},
-            summary=summary,
+            agent='test_time', action='demo', status="error", source="live",
+            resource_uri='ate://results/test_time/latest', summary="No verified agent result available.",
         )
 
 
@@ -529,27 +514,21 @@ async def _run_dtl(p: RunAnalysisParams, _ctx: Any) -> AgentAnalysisEnvelope:
             r = await client.get(f"{_base_url('dtl')}/api/v1/analysis/three-month")
             r.raise_for_status()
             bundle = r.json()
-            summary = "DTL 3-month temporal analysis: Cpk improved 1.18 -> 1.54 across 6 parameters, -42.1% false fails ($384k/yr savings)."
+            summary = "DTL three-month analysis retrieved from the agent."
             return AgentAnalysisEnvelope(
                 agent="dtl",
                 action="three_month",
                 status="ok",
                 source="live",
                 resource_uri="ate://results/dtl/latest",
-                metrics={"false_failure_reduction_pct": 42.1, "annual_savings_usd": 384000},
-                data={"bundle": bundle, "cpk_trend": {"january": 1.18, "february": 1.36, "march": 1.54}},
+                data={"bundle": bundle},
                 summary=summary,
             )
         except Exception as exc:
-            summary = "DTL 3-month fallback: Cpk 1.18 -> 1.54, 42.1% false-failure reduction."
+            logger.warning("Agent result unavailable (%s)", type(exc).__name__)
             return AgentAnalysisEnvelope(
-                agent="dtl",
-                action="three_month",
-                status="fallback",
-                source="fallback",
-                resource_uri="ate://results/dtl/latest",
-                data={"error": str(exc), "false_failure_reduction_pct": 42.1},
-                summary=summary,
+                agent='dtl', action='three_month', status="error", source="live",
+                resource_uri='ate://results/dtl/latest', summary="No verified agent result available.",
             )
 
     lot = p.lot_id or "LOT-2024-001"
@@ -566,25 +545,15 @@ async def _run_dtl(p: RunAnalysisParams, _ctx: Any) -> AgentAnalysisEnvelope:
             status="ok",
             source="live",
             resource_uri="ate://results/dtl/latest",
-            metrics={"recommendations_count": len(recs)},
+            metrics={"recommendations_count": len(recs) if "recommendations" in data else None},
             data={"lot_id": lot, "die_id": die, "recommendations": recs, "request_id": raw.get("request_id")},
             summary=summary,
         )
     except Exception as exc:
-        recs = [
-            {"parameter": "IDDQ_nom", "decision": "TIGHTEN", "recommended_limit": 1.42, "baseline": 1.50, "cpk_delta": "+0.22"},
-            {"parameter": "Freq_max", "decision": "RELAX", "recommended_limit": 2.18, "baseline": 2.25, "yield_impact": "+0.45%"},
-        ]
-        summary = f"DTL fallback ({lot}/{die}): tighten IDDQ_nom -> 1.42mA (+0.22 Cpk), relax Freq_max -> 2.18GHz (+0.45% yield)."
+        logger.warning("Agent result unavailable (%s)", type(exc).__name__)
         return AgentAnalysisEnvelope(
-            agent="dtl",
-            action="recommendations",
-            status="fallback",
-            source="fallback",
-            resource_uri="ate://results/dtl/latest",
-            metrics={"recommendations_count": len(recs)},
-            data={"lot_id": lot, "die_id": die, "recommendations": recs, "error": str(exc)},
-            summary=summary,
+            agent='dtl', action='recommendations', status="error", source="live",
+            resource_uri='ate://results/dtl/latest', summary="No verified agent result available.",
         )
 
 
@@ -597,29 +566,23 @@ async def _run_retest(p: RunAnalysisParams, _ctx: Any) -> AgentAnalysisEnvelope:
             data = r.json()
             kpis = data.get("kpis", {})
             cost_info = data.get("cost_impact", {})
-            savings = cost_info.get("savings_usd", cost_info.get("cost_saved_usd", 45200.0))
-            summary = f"Retest AI Month-12 audit: accuracy={kpis.get('accuracy', 0.942)*100:.1f}%, savings=${savings:,.2f} (@${p.cost_per_hour:.0f}/hr)."
+            savings = cost_info.get("savings_usd", cost_info.get("cost_saved_usd"))
+            summary = f"Retest Month-12 audit. Stored metrics {kpis}. Cost impact {cost_info}."
             return AgentAnalysisEnvelope(
                 agent="retest",
                 action="batch",
                 status="ok",
                 source="live",
                 resource_uri="ate://results/retest/latest",
-                metrics={"total_savings_usd": savings, "accuracy": kpis.get("accuracy", 0.942)},
+                metrics={"total_savings_usd": savings, "accuracy": kpis.get("accuracy")},
                 data={"kpis": kpis, "cost_impact": cost_info, "total_savings_usd": savings},
                 summary=summary,
             )
         except Exception as exc:
-            summary = "Retest AI batch fallback: 22.4% retest reduction, 74.2% useless retests suppressed, $45,200 saved."
+            logger.warning("Agent result unavailable (%s)", type(exc).__name__)
             return AgentAnalysisEnvelope(
-                agent="retest",
-                action="batch",
-                status="fallback",
-                source="fallback",
-                resource_uri="ate://results/retest/latest",
-                metrics={"total_savings_usd": 45200.0},
-                data={"total_savings_usd": 45200.0, "unnecessary_retests_suppressed_pct": 74.2, "error": str(exc)},
-                summary=summary,
+                agent='retest', action='batch', status="error", source="live",
+                resource_uri='ate://results/retest/latest', summary="No verified agent result available.",
             )
 
     exp = await _explain_retest_impl(
@@ -690,15 +653,10 @@ async def _run_stil(p: RunAnalysisParams, ctx: Any) -> AgentAnalysisEnvelope:
                 summary=summary,
             )
         except Exception as exc:
-            summary = f"STIL {p.action} fallback: +14.2% timing margin gain via CUDA GBC clock deskewing."
+            logger.warning("Agent result unavailable (%s)", type(exc).__name__)
             return AgentAnalysisEnvelope(
-                agent="stil",
-                action=p.action,
-                status="fallback",
-                source="fallback",
-                resource_uri="ate://results/stil/latest",
-                data={"timing_margin_gain_pct": 14.2, "error": str(exc)},
-                summary=summary,
+                agent='stil', action=p.action, status="error", source="live",
+                resource_uri='ate://results/stil/latest', summary="No verified agent result available.",
             )
 
     # Default synchronous quick analyze (for small files or immediate inspection)
@@ -715,7 +673,7 @@ async def _run_stil(p: RunAnalysisParams, ctx: Any) -> AgentAnalysisEnvelope:
         data = r.json()
         summary = (
             f"STIL analyzed '{target}': signals={len(data.get('signals', []))}, "
-            f"clocks={len(data.get('clocks', []))}, setup_cycles={data.get('setup_cycles', 0)}."
+            f"clocks={len(data.get('clocks', []))}, setup_cycles={data.get('setup_cycles')}."
         )
         return AgentAnalysisEnvelope(
             agent="stil",
@@ -727,15 +685,10 @@ async def _run_stil(p: RunAnalysisParams, ctx: Any) -> AgentAnalysisEnvelope:
             summary=summary,
         )
     except Exception as exc:
-        summary = "STIL analyze fallback: 48 ATE I/O channels, 8 scan chains, 100ns period."
+        logger.warning("Agent result unavailable (%s)", type(exc).__name__)
         return AgentAnalysisEnvelope(
-            agent="stil",
-            action="analyze",
-            status="fallback",
-            source="fallback",
-            resource_uri="ate://results/stil/latest",
-            data={"signals_count": 48, "scan_chains": 8, "period_ns": 100.0, "error": str(exc)},
-            summary=summary,
+            agent='stil', action='analyze', status="error", source="live",
+            resource_uri='ate://results/stil/latest', summary="No verified agent result available.",
         )
 
 
@@ -782,33 +735,29 @@ async def _run_yield_advisor(p: RunAnalysisParams, ctx: Any) -> AgentAnalysisEnv
         data = r.json()
         recs = data.get("recommendations", [])
         fpy_block = data.get("fpy_summary") or ((data.get("report") or {}).get("fpy_summary") or {})
-        fpy = data.get("fpy") or fpy_block.get("fpy_pct") or fpy_block.get("overall_fpy_pct") or 92.4
-        if isinstance(fpy, float) and fpy <= 1.0:
-            fpy = round(fpy * 100.0, 2)
-        summary = (
-            f"Yield Advisor '{target}' ({subpath}): FPY={fpy}%, {len(recs)} recommendations generated."
-        )
+        fpy = fpy_block.get("fpy_pct", fpy_block.get("overall_fpy_pct"))
+        if fpy is None and isinstance(data.get("fpy"), (int, float)):
+            fpy = data["fpy"] * 100 if data["fpy"] <= 1 else data["fpy"]
+        summary = f"Yield Advisor {target} ({subpath})"
+        if fpy is not None:
+            summary += f" · FPY {fpy}%"
+        if "recommendations" in data:
+            summary += f" · {len(recs)} recommendations"
         return AgentAnalysisEnvelope(
             agent="yield_advisor",
             action=subpath,
             status="ok",
             source="live",
             resource_uri="ate://results/yield_advisor/latest",
-            metrics={"fpy_pct": fpy, "recommendations_count": len(recs)},
+            metrics={"fpy_pct": fpy, "recommendations_count": len(recs) if "recommendations" in data else None},
             data=data,
             summary=summary,
         )
     except Exception as exc:
-        summary = f"Yield Advisor fallback for '{target}': 94.2% yield (92.4% FPY), +2.7% projected recovery via thermal soak & IDDQ pad guardbands."
+        logger.warning("Agent result unavailable (%s)", type(exc).__name__)
         return AgentAnalysisEnvelope(
-            agent="yield_advisor",
-            action=subpath,
-            status="fallback",
-            source="fallback",
-            resource_uri="ate://results/yield_advisor/latest",
-            metrics={"overall_yield_pct": 94.2, "fpy_pct": 92.4, "projected_gain_pct": 2.7},
-            data={"dataset_id": target, "error": str(exc)},
-            summary=summary,
+            agent='yield_advisor', action=subpath, status="error", source="live",
+            resource_uri='ate://results/yield_advisor/latest', summary="No verified agent result available.",
         )
 
 
@@ -831,15 +780,10 @@ async def _run_log_analyzer(p: RunAnalysisParams, _ctx: Any) -> AgentAnalysisEnv
                 summary=summary,
             )
         except Exception as exc:
-            summary = "Log Analyzer evaluation fallback: ML adaptive policy prioritizes early structured scan failures across 200 patterns."
+            logger.warning("Agent result unavailable (%s)", type(exc).__name__)
             return AgentAnalysisEnvelope(
-                agent="log_analyzer",
-                action="evaluation",
-                status="fallback",
-                source="fallback",
-                resource_uri="ate://results/log_analyzer/latest",
-                data={"error": str(exc)},
-                summary=summary,
+                agent='log_analyzer', action='evaluation', status="error", source="live",
+                resource_uri='ate://results/log_analyzer/latest', summary="No verified agent result available.",
             )
 
     try:
@@ -866,15 +810,10 @@ async def _run_log_analyzer(p: RunAnalysisParams, _ctx: Any) -> AgentAnalysisEnv
             summary=summary,
         )
     except Exception as exc:
-        summary = f"Log Analyzer fallback ({lot_id}): 200 scan patterns tracked across 9 lots; top triggers P38, P45, P141."
+        logger.warning("Agent result unavailable (%s)", type(exc).__name__)
         return AgentAnalysisEnvelope(
-            agent="log_analyzer",
-            action="session",
-            status="fallback",
-            source="fallback",
-            resource_uri="ate://results/log_analyzer/latest",
-            data={"lot_id": lot_id, "pattern_count": 200, "error": str(exc)},
-            summary=summary,
+            agent='log_analyzer', action='session', status="error", source="live",
+            resource_uri='ate://results/log_analyzer/latest', summary="No verified agent result available.",
         )
 
 
@@ -905,12 +844,12 @@ async def _run_ra_advisor(p: RunAnalysisParams, _ctx: Any) -> AgentAnalysisEnvel
             r_pred.raise_for_status()
             pred = r_pred.json()
             algo = pred.get("final_used_algorithm") or pred.get("ml_recommendation") or "row"
-            conf = float(pred.get("confidence", 0.0)) * 100.0
+            conf = float(pred['confidence']) * 100.0
             feasible = bool(pred.get("is_feasible", True))
             summary = (
                 f"RA Advisor ({sim_data.get('archetype', p.archetype)}): "
                 f"recommended='{algo}' ({conf:.1f}% confidence, feasible={feasible}, "
-                f"saved={pred.get('time_saved_ms', 0.0):.1f}ms)."
+                f"saved={pred['time_saved_ms']:.1f}ms)."
             )
             return AgentAnalysisEnvelope(
                 agent="ra_advisor",
@@ -930,18 +869,10 @@ async def _run_ra_advisor(p: RunAnalysisParams, _ctx: Any) -> AgentAnalysisEnvel
                 summary=summary,
             )
         except Exception as exc:
-            summary = (
-                f"RA Advisor fallback ({p.archetype}): constrained BISR recommends 'row' "
-                "within 4 spare rows / 4 spare cols / 1 spare block."
-            )
+            logger.warning("Agent result unavailable (%s)", type(exc).__name__)
             return AgentAnalysisEnvelope(
-                agent="ra_advisor",
-                action=action,
-                status="fallback",
-                source="fallback",
-                resource_uri="ate://results/ra_advisor/latest",
-                data={"archetype": p.archetype, "error": str(exc)},
-                summary=summary,
+                agent='ra_advisor', action=action, status="error", source="live",
+                resource_uri='ate://results/ra_advisor/latest', summary="No verified agent result available.",
             )
 
     try:
@@ -955,8 +886,8 @@ async def _run_ra_advisor(p: RunAnalysisParams, _ctx: Any) -> AgentAnalysisEnvel
         summary = (
             f"RA Advisor evaluated {sess.get('dies_processed', p.num_dies)} dies: "
             f"top1={sess.get('top1_accuracy_percent', 'N/A')}, "
-            f"cycles_avoided={sess.get('retest_cycles_avoided', 0)}, "
-            f"time_saved={sess.get('cumulative_time_saved_ms', 0.0):.1f}ms."
+            f"cycles_avoided={sess['retest_cycles_avoided']}, "
+            f"time_saved={sess['cumulative_time_saved_ms']:.1f}ms."
         )
         return AgentAnalysisEnvelope(
             agent="ra_advisor",
@@ -969,18 +900,10 @@ async def _run_ra_advisor(p: RunAnalysisParams, _ctx: Any) -> AgentAnalysisEnvel
             summary=summary,
         )
     except Exception as exc:
-        summary = (
-            f"RA Advisor fallback ({p.num_dies} dies): 90.9% optimal strategy match, "
-            "12 retest cycles avoided, 518.0ms saved."
-        )
+        logger.warning("Agent result unavailable (%s)", type(exc).__name__)
         return AgentAnalysisEnvelope(
-            agent="ra_advisor",
-            action="evaluate",
-            status="fallback",
-            source="fallback",
-            resource_uri="ate://results/ra_advisor/latest",
-            data={"num_dies": p.num_dies, "error": str(exc)},
-            summary=summary,
+            agent='ra_advisor', action='evaluate', status="error", source="live",
+            resource_uri='ate://results/ra_advisor/latest', summary="No verified agent result available.",
         )
 
 
@@ -1028,8 +951,8 @@ async def _explain_retest_impl(
         r.raise_for_status()
         data = r.json()
         pred = data.get("prediction", {})
-        rec: Literal["RETEST", "SKIP"] = "RETEST" if str(pred.get("recommendation", "SKIP")).upper() == "RETEST" else "SKIP"
-        prob = float(pred.get("probability_percent", 15.0))
+        rec = pred["recommendation"].upper()
+        prob = float(pred["probability_percent"])
         exp_block = data.get("explanation") or {}
         shap_raw: Dict[str, float] = {}
         contribs = exp_block.get("feature_contributions")
@@ -1066,27 +989,8 @@ async def _explain_retest_impl(
         )
         await _store_agent_result("retest", env.model_dump(mode="json"))
         return env
-    except Exception:
-        is_retest = voltage_v < 0.95 or temperature_c > 95.0
-        rec = "RETEST" if is_retest else "SKIP"
-        prob = 78.4 if is_retest else 12.8
-        shap_fb = {"Fail_Bin": -0.42, "First_Test_Time_sec": -0.28, "Voltage_V": -0.15, "Temperature_C": 0.08}
-        drivers = [RetestDriver(feature=k, shap_value=v) for k, v in shap_fb.items()]
-        summary = f"Retest AI fallback ({device_id}, Bin {fail_bin}): {rec} (P(benefit)={prob:.1f}%)."
-        env = RetestExplanationEnvelope(
-            device_id=device_id,
-            wafer_id=wafer_id,
-            fail_test=fail_test,
-            fail_bin=fail_bin,
-            recommendation=rec,
-            probability_percent=prob,
-            top_drivers=drivers,
-            shap_explanation=shap_fb,
-            source="fallback",
-            summary=summary,
-        )
-        await _store_agent_result("retest", env.model_dump(mode="json"))
-        return env
+    except Exception as exc:
+        raise RuntimeError("No verified agent result available") from exc
 
 
 async def _generate_shmoo_report_impl(
@@ -1125,35 +1029,68 @@ async def _generate_shmoo_report_impl(
             summary=summary,
         )
     except Exception as exc:
-        summary = f"Shmoo report fallback ({test_methodology}): service offline or unavailable ({exc})."
-        return ShmooReportEnvelope(
-            session_id=sid or "demo",
-            report_url="",
-            pattern_type="Normal Shmoo",
-            test_methodology=test_methodology,
-            source="fallback",
-            summary=summary,
-        )
+        raise RuntimeError("No verified agent result available") from exc
 
 
-async def _get_or_fetch_agent_payload(agent: str, params: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    """Return latest cached payload for `agent`, triggering analysis once if not yet cached."""
-    if agent in _latest_results and not params:
-        return _latest_results[agent]
-    p = RunAnalysisParams(**(params or {}))
-    runner = _AGENT_RUNNERS.get(agent)
-    if not runner:
-        return {"error": f"Unknown agent {agent}"}
-    env = await runner(p, None)
-    await _store_agent_result(agent, env.model_dump(mode="json"))
-    return _latest_results[agent]
+async def _get_or_fetch_agent_payload(agent: str) -> Dict[str, Any]:
+    """A latest read never launches an unrelated demo or fills gaps from memory."""
+    rows = (await ate_agent_results(agent))["runs"]
+    if not rows:
+        return {"source": "cached", "summary": f"No stored result for {agent}."}
+    row = rows[0]
+    return {**row, "source": "cached", "summary": f"{agent} · {row['origin']} · {row['action']} · {row['id']}"}
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Consolidated MCP Tools (9 Tools + Structured Pydantic Envelopes + Hints)
-# ─────────────────────────────────────────────────────────────────────────────
+if str(ROOT_DIR / "packages") not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR / "packages"))
+
+from verilumen_audit import audited
+
 
 @mcp.tool(annotations=_READ_ONLY)
+@audited
+async def ate_test_time(comparison_id: str | None = None, lot_id: str | None = None,
+                        wafer_id: str | None = None) -> dict:
+    """Fetch paired test durations and weighted savings for a single stored execution."""
+    from verilumen_db.timing import summary
+    return await summary(comparison_id, lot_id=lot_id, wafer_id=wafer_id)
+
+
+@mcp.tool(annotations=_READ_ONLY)
+@audited
+async def ate_agent_results(agent: str, run_id: str | None = None, lot_id: str | None = None,
+                            wafer_id: str | None = None) -> dict:
+    """Read recorded per-agent runs with linked inputs, outputs and source IDs."""
+    from verilumen_db.records import runs_for
+    canonical = "yield" if agent == "yield_advisor" else agent
+    return {"agent": canonical, "runs": await runs_for(canonical, lot_id, wafer_id, run_id=run_id)}
+
+
+@mcp.tool(annotations=_READ_ONLY)
+@audited
+async def ate_catalog(
+    agent: str | None = None,
+    offset: int = 0,
+    dataset_id: str | None = None,
+    filename: str | None = None,
+) -> dict:
+    """List registered agent datasets, execution counts, or inspect CSV/STIL/LOG file contents from the suite database."""
+    from verilumen_db.file_inspector import inspect_dataset
+    from verilumen_db.records import catalog_summary, datasets_for
+
+    canonical = "yield" if agent == "yield_advisor" else agent
+    if dataset_id or filename:
+        inspected = await inspect_dataset(dataset_id=dataset_id, filename=filename, agent=canonical)
+        if inspected is None:
+            return {"found": False, "error": "No matching file found in evidence catalog"}
+        return {"found": True, "file": inspected}
+    if agent is None:
+        return {"agents": await catalog_summary()}
+    return {"agent": canonical, "datasets": await datasets_for(canonical, max(0, offset))}
+
+
+@mcp.tool(annotations=_READ_ONLY)
+@audited
 async def suite_health(refresh: bool = False) -> SuiteHealthEnvelope:
     """
     Check all ten ATE services. Uses a 15-second TTL health cache by default;
@@ -1164,6 +1101,7 @@ async def suite_health(refresh: bool = False) -> SuiteHealthEnvelope:
 
 
 @mcp.tool(annotations=_READ_ONLY)
+@audited
 async def list_context(
     agent: Literal["all", "shmoo", "test_time", "dtl", "retest", "stil", "yield_advisor", "log_analyzer", "ra_advisor"] = "all",
     lot_id: str = "",
@@ -1252,6 +1190,7 @@ async def list_context(
 
 
 @mcp.tool(annotations=_COMPUTE_NON_IDEMPOTENT)
+@audited
 async def run_analysis(
     agent: AgentName,
     params: Optional[RunAnalysisParams] = None,
@@ -1272,13 +1211,11 @@ async def run_analysis(
     p = params or RunAnalysisParams()
     env = await _AGENT_RUNNERS[agent](p, ctx)
     await _store_agent_result(agent, env.model_dump(mode="json"))
-    if p.wafer_id and p.wafer_id in _wafer_summaries:
-        _wafer_summaries[p.wafer_id]["results"][agent] = env.model_dump(mode="json")
-        await _notify_resource_updated(f"ate://wafer/{p.wafer_id}/summary")
     return _envelope_result(env)  # type: ignore[return-value]
 
 
 @mcp.tool(annotations=_READ_ONLY)
+@audited
 async def get_results(
     agent: Optional[AgentName] = None,
     view: Literal[
@@ -1289,6 +1226,7 @@ async def get_results(
         "evaluation_curve",
         "model_justification",
         "job_status",
+        "file_content",
     ] = "latest",
     dataset_id: str = "",
     lot_id: str = "LOT-2024-001",
@@ -1306,8 +1244,31 @@ async def get_results(
       - `wafer_map` / `failing_dies`: Yield Advisor spatial die map or failing die coordinates
       - `evaluation_curve` / `model_justification`: Log Analyzer policy curve or pattern tree path
       - `job_status`: Snapshot of an async `run_id` background job
+      - `file_content`: Inspect parsed CSV columns/stats, STIL signals/clocks/patterns, or log failures for `dataset_id`
     """
     client = _get_http_client()
+    if view == "file_content":
+        from verilumen_db.file_inspector import inspect_dataset
+        canon = "yield" if agent == "yield_advisor" else agent
+        target_id = dataset_id.strip() or None
+        inspected = await inspect_dataset(
+            dataset_id=target_id,
+            filename=run_id.strip() or None,
+            agent=canon,
+        )
+        env = AgentResultsEnvelope(
+            agent=agent,
+            view="file_content",
+            source="cached",
+            resource_uri=f"ate://files/{target_id or 'lookup'}",
+            data=inspected or {"error": "No matching CSV, STIL, or log artifact found"},
+            summary=(
+                f"Inspected {inspected['source']} ({inspected['parsed'].get('format')})"
+                if inspected
+                else "No matching file found."
+            ),
+        )
+        return _envelope_result(env)  # type: ignore[return-value]
     if view == "job_status":
         job = JOB_MANAGER.get(run_id)
         if not job:
@@ -1344,13 +1305,11 @@ async def get_results(
                 source="live",
                 resource_uri="ate://results/dtl/latest",
                 data=data,
-                summary=f"DTL measurements for {lot_id}/{die_id} ({test_parameter}): Cpk={data.get('cpk', 1.48)}.",
+                summary=f"DTL measurements for {lot_id}/{die_id} ({test_parameter}): Cpk={data.get('cpk')}.",
             )
             return _envelope_result(env)  # type: ignore[return-value]
         except Exception as exc:
-            fb = {"lot_id": lot_id, "die_id": die_id, "parameter": test_parameter, "measured_value": 1.34, "cpk": 1.48, "unit": "mA", "error": str(exc)}
-            env = AgentResultsEnvelope(agent="dtl", view=view, source="fallback", resource_uri="ate://results/dtl/latest", data=fb, summary=f"DTL fallback ({test_parameter}): measured=1.34mA, Cpk=1.48.")
-            return _envelope_result(env)  # type: ignore[return-value]
+            raise RuntimeError("No verified agent result available") from exc
 
     if view in ("wafer_map", "failing_dies"):
         target_ds = await _resolve_yield_dataset_id(client, dataset_id)
@@ -1369,15 +1328,7 @@ async def get_results(
             )
             return _envelope_result(env)  # type: ignore[return-value]
         except Exception as exc:
-            env = AgentResultsEnvelope(
-                agent="yield_advisor",
-                view=view,
-                source="fallback",
-                resource_uri="ate://results/yield_advisor/latest",
-                data={"dataset_id": target_ds, "error": str(exc), "total_dies": 180, "pass_dies": 169},
-                summary=f"Yield Advisor {view} fallback for '{target_ds}': 169/180 dies pass (93.9%).",
-            )
-            return _envelope_result(env)  # type: ignore[return-value]
+            raise RuntimeError("No verified agent result available") from exc
 
     if view in ("evaluation_curve", "model_justification"):
         url = (
@@ -1400,15 +1351,7 @@ async def get_results(
             )
             return _envelope_result(env)  # type: ignore[return-value]
         except Exception as exc:
-            env = AgentResultsEnvelope(
-                agent="log_analyzer",
-                view=view,
-                source="fallback",
-                resource_uri="ate://results/log_analyzer/latest",
-                data={"pattern_id": pattern_id, "lot_id": lot_id, "error": str(exc)},
-                summary=f"Log Analyzer {view} fallback for P{pattern_id}.",
-            )
-            return _envelope_result(env)  # type: ignore[return-value]
+            raise RuntimeError("No verified agent result available") from exc
 
     # view == "latest"
     if agent:
@@ -1425,18 +1368,6 @@ async def get_results(
         return _envelope_result(env)  # type: ignore[return-value]
 
     wafer_uri = f"ate://wafer/{wafer_id}/summary"
-    if wafer_id in _wafer_summaries:
-        summary_data = _wafer_summaries[wafer_id]
-        env = AgentResultsEnvelope(
-            agent=None,
-            view="latest",
-            source="cached",
-            resource_uri=wafer_uri,
-            data=summary_data,
-            summary=str(summary_data.get("summary") or f"Cached wafer summary for {wafer_id}."),
-        )
-        return _envelope_result(env)  # type: ignore[return-value]
-
     full = await _run_full_wafer_analysis_impl(wafer_id=wafer_id, lot_id=lot_id, cost_per_hour=250.0, ctx=None)
     env = AgentResultsEnvelope(
         agent=None,
@@ -1450,6 +1381,7 @@ async def get_results(
 
 
 @mcp.tool(annotations=_READ_ONLY)
+@audited
 async def explain_retest_decision(
     fail_test: str = "MBIST_03",
     voltage_v: Annotated[float, Field(ge=0.4, le=2.5)] = 1.05,
@@ -1488,54 +1420,38 @@ async def _run_full_wafer_analysis_impl(
     cost_per_hour: float,
     ctx: Context | None,
 ) -> FullWaferAnalysisEnvelope:
-    if ctx is not None:
-        await ctx.report_progress(10.0, 100.0, f"Dispatching parallel 8-agent sweep for {wafer_id}/{lot_id}")
+    from verilumen_db.catalog import AGENTS as registered
+    from verilumen_db.records import runs_for
 
-    specs: List[tuple[str, RunAnalysisParams]] = [
-        ("shmoo", RunAnalysisParams(action="demo", wafer_id=wafer_id)),
-        ("test_time", RunAnalysisParams(action="demo")),
-        ("dtl", RunAnalysisParams(action="recommendations", lot_id=lot_id)),
-        ("retest", RunAnalysisParams(action="batch", cost_per_hour=cost_per_hour, wafer_id=wafer_id)),
-        ("stil", RunAnalysisParams(action="analyze")),
-        ("yield_advisor", RunAnalysisParams(action="recommendations")),
-        ("log_analyzer", RunAnalysisParams(action="evaluation", lot_id=lot_id)),
-        ("ra_advisor", RunAnalysisParams(action="evaluate", wafer_id=wafer_id)),
-    ]
-
-    envelopes = await asyncio.gather(
-        *[_AGENT_RUNNERS[ag](params, ctx) for ag, params in specs]
-    )
-
-    if ctx is not None:
-        await ctx.report_progress(85.0, 100.0, "Consolidating multi-agent telemetry & refreshing MCP resources")
-
-    results_map: Dict[str, Dict[str, Any]] = {}
-    summary_lines = [f"Full 8-Agent Wafer Triangulation ({wafer_id} / {lot_id}, @${cost_per_hour:.0f}/hr):"]
-    for (ag, _), env in zip(specs, envelopes):
-        dumped = env.model_dump(mode="json")
-        results_map[ag] = dumped
-        await _store_agent_result(ag, dumped)
-        summary_lines.append(f"- {ag}: {env.summary}")
+    results_map = {}
+    summary_lines = [f"Stored agent runs for {wafer_id} / {lot_id}"]
+    for agent in registered:
+        runs = await runs_for(agent, lot_id, wafer_id, limit=1)
+        if runs:
+            results_map[agent] = runs[0]
+            summary_lines.append(f"{agent} · {runs[0]['origin']} · {runs[0]['id']}")
+    if not results_map:
+        summary_lines.append("No matching runs recorded.")
 
     wafer_uri = f"ate://wafer/{wafer_id}/summary"
     full_env = FullWaferAnalysisEnvelope(
         wafer_id=wafer_id,
         lot_id=lot_id,
         cost_per_hour=cost_per_hour,
-        agents_completed=[ag for ag, _ in specs],
+        agents_completed=list(results_map),
         resource_uri=wafer_uri,
         results=results_map,
         summary="\n".join(summary_lines),
     )
-    _wafer_summaries[wafer_id] = full_env.model_dump(mode="json")
     await _notify_resource_updated(wafer_uri)
 
     if ctx is not None:
-        await ctx.report_progress(100.0, 100.0, f"Completed 8-agent triangulation for {wafer_id}")
+        await ctx.report_progress(100.0, 100.0, f"Read saved agent results for {wafer_id}")
     return full_env
 
 
-@mcp.tool(annotations=_COMPUTE_IDEMPOTENT)
+@mcp.tool(annotations=_READ_ONLY)
+@audited
 async def full_wafer_analysis(
     wafer_id: str = "WFR-9082",
     lot_id: str = "LOT-2024-001",
@@ -1543,9 +1459,7 @@ async def full_wafer_analysis(
     ctx: Context | None = None,
 ) -> FullWaferAnalysisEnvelope:
     """
-    Run parallel cross-domain wafer triangulation across all 8 ATE AI engines simultaneously
-    (Shmoo ML, Vector Memory, DTL, Retest AI, STIL Setup, Yield Advisor, Log Analyzer, RA Advisor),
-    refreshing both `ate://results/{agent}/latest` and `ate://wafer/{wafer_id}/summary`.
+    Read agent results stored for this wafer and lot. Only exact matches are included.
     """
     env = await _run_full_wafer_analysis_impl(
         wafer_id=wafer_id,
@@ -1557,6 +1471,7 @@ async def full_wafer_analysis(
 
 
 @mcp.tool(annotations=_COMPUTE_NON_IDEMPOTENT)
+@audited
 async def generate_shmoo_report(
     session_id: str = "",
     text_mode: Literal["template", "llm"] = "template",
@@ -1571,6 +1486,7 @@ async def generate_shmoo_report(
 
 
 @mcp.tool(annotations=_COMPUTE_NON_IDEMPOTENT)
+@audited
 async def start_long_job(
     job_type: Literal["yield_retrain", "stil_parse"],
     target: str = "",
@@ -1594,6 +1510,7 @@ async def start_long_job(
 
 
 @mcp.tool(annotations=_READ_ONLY)
+@audited
 async def get_job_status(run_id: str) -> JobStatusEnvelope:
     """
     Retrieve real-time progress (0-100%), current phase, logs, and final result payload
@@ -1651,8 +1568,6 @@ for _agent_key in AGENTS:
 @mcp.resource("ate://wafer/{wafer_id}/summary", mime_type="application/json")
 async def read_wafer_summary_resource(wafer_id: str) -> str:
     """Consolidated cross-agent wafer summary envelope for `{wafer_id}`."""
-    if wafer_id in _wafer_summaries:
-        return json.dumps(_wafer_summaries[wafer_id], indent=2, default=str)
     env = await _run_full_wafer_analysis_impl(
         wafer_id=wafer_id,
         lot_id="LOT-2024-001",

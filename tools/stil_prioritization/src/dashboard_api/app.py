@@ -41,6 +41,16 @@ def create_app(dataset_root: Path | None = None) -> FastAPI:
     default_dataset = Path(__file__).resolve().parents[2] / "dataset"
     root = dataset_root or (default_dataset if default_dataset.is_dir() else Path("dataset"))
     app = FastAPI(title="STIL File Prioritization API", version="1.0.0")
+
+    from pathlib import Path as _SuitePath
+    import sys as _suite_sys
+
+    _packages = _SuitePath(__file__).resolve().parents[4] / "packages"
+    if (_packages / "verilumen_db" / "capture.py").is_file():
+        if str(_packages) not in _suite_sys.path:
+            _suite_sys.path.insert(0, str(_packages))
+        from verilumen_db.capture import Capture
+        app.add_middleware(Capture, agent="stil_prioritization")
     extra_origins = [
         o.strip() for o in os.getenv("VERILUMEN_CORS_ORIGINS", "").split(",") if o.strip()
     ]
@@ -313,4 +323,5 @@ if __name__ == "__main__":
     raw_port = os.getenv("STIL_PRIORITIZATION_PORT")
     if not raw_port or not raw_port.isdigit() or not (1024 <= int(raw_port) <= 65535):
         raise RuntimeError("STIL_PRIORITIZATION_PORT must be set to a valid port (1024-65535)")
-    uvicorn.run(app, host="127.0.0.1", port=int(raw_port))
+    _host = os.getenv("HOST", "127.0.0.1").strip() or "127.0.0.1"
+    uvicorn.run(app, host=_host, port=int(raw_port))

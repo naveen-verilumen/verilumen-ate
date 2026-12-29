@@ -7,13 +7,14 @@ import {
   Send,
   Bot,
   User,
-  Terminal,
+  Paperclip,
+  FileText,
   RotateCcw,
   Maximize2,
   Minimize2,
 } from "lucide-react";
 
-import { askCopilot, type ModelConfig } from "@/lib/copilot";
+import { askCopilot, setDatasetId, uploadCopilotFile, type ModelConfig } from "@/lib/copilot";
 import { suiteTools } from "@/lib/suiteTools";
 
 interface Message {
@@ -35,17 +36,17 @@ const INITIAL_MESSAGES: Message[] = [
 ];
 
 const SUGGESTED_PROMPTS = [
-  { label: "Shmoo Parameters & Analysis", query: "what are the parameters used to generate the shmoo plot and how the analysis is done here" },
-  { label: "Full Wafer Audit", query: "Audit current wafer across all models and summarize the findings" },
-  { label: "Why Retest SKIP?", query: "Why did Retest recommend SKIP? Show failure drivers" },
+  { label: "Vmin or Fmax?", query: "why the Vmin is 1.45GHz" },
+  { label: "TTO Blocks & Savings", query: "Summarize the TTO Test time by block savings and which block failed on Lot P72439" },
+  { label: "Fmax Search & Shmoo", query: "How much test time does Fmax search save and what are the Shmoo results?" },
+  { label: "Why Continuity Failed?", query: "Why is Continuity failing in the test block flow and what agents investigate it?" },
+  { label: "Why Retest SKIP?", query: "Compare the latest yield and retest results and explain when retest is skipped" },
+  { label: "DTL & Func @Vmax", query: "Explain DTL dynamic limits and why Func @Vmax, IDDQ, and Leakage were pruned" },
+  { label: "Interpret STIL File", query: "Interpret Production_SCAN_stuck_at_1000pat.stil signals, timing, and setup structure" },
+  { label: "Interpret Shmoo CSV", query: "Analyze Normal_Shmoo_Dataset_500.csv columns and pass/fail voltage range" },
+  { label: "Log inventory", query: "How many input files are stored for Log Analyzer?" },
   { label: "Vector Savings", query: "How much test time did STIL vector compression save?" },
-  { label: "DTL Guardbands", query: "Recommend dynamic test limits for the current wafer lot" },
-  { label: "STIL Timing & Clocks", query: "Optimize STIL timing setup and minimize clock skew with CUDA GBC" },
-  { label: "Yield Recovery & Pareto", query: "Audit First Pass Yield and failure bin Pareto distribution" },
-  { label: "RA Repair Strategy", query: "Explain RA Advisor repair strategy for the current fail bitmap" },
-  { label: suiteTools.log_analyzer.name, query: suiteTools.log_analyzer.query },
-  { label: suiteTools.stil_prioritization.name, query: suiteTools.stil_prioritization.query },
-  { label: suiteTools.load_board.name, query: suiteTools.load_board.query },
+  { label: "Stored DB Files", query: "How many datasets and saved runs are loaded for each agent?" },
 ];
 
 function FormattedMarkdown({ content }: { content: string }) {
@@ -203,6 +204,9 @@ export function AICopilotDrawer({ mode = "drawer", model = { provider: "local" }
   const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);
   const [inputValue, setInputValue] = useState("");
   const [loading, setLoading] = useState(false);
+  const [attachedFile, setAttachedFile] = useState<{ id: string; name: string; kind: string } | null>(null);
+  const [uploadingFile, setUploadingFile] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -216,6 +220,11 @@ export function AICopilotDrawer({ mode = "drawer", model = { provider: "local" }
     }
   }, [messages, isOpen]);
 
+  useEffect(() => {
+    setDatasetId(attachedFile?.id);
+    return () => setDatasetId(undefined);
+  }, [attachedFile]);
+
   const lastPrompt = useRef<typeof prompt>(null);
   useEffect(() => {
     if (!prompt || lastPrompt.current === prompt || loading) return;
@@ -223,9 +232,40 @@ export function AICopilotDrawer({ mode = "drawer", model = { provider: "local" }
     void handleSend(prompt.query);
   }, [prompt, loading]);
 
+  const handleFileAttach = async (file: File) => {
+    if (!file || uploadingFile || loading) return;
+    setUploadingFile(true);
+    try {
+      const saved = await uploadCopilotFile(file);
+      setDatasetId(saved.dataset_id);
+      setAttachedFile({ id: saved.dataset_id, name: saved.filename, kind: saved.kind });
+      const autoQuery = `Summarize the attached ATE file`;
+      await handleSend(autoQuery);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Could not upload file.";
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: Date.now().toString(),
+          sender: "assistant",
+          text: msg,
+          timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        },
+      ]);
+    } finally {
+      setUploadingFile(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  };
+
   const handleSend = async (textToSend?: string) => {
     const query = (textToSend || inputValue).trim();
     if (!query || loading) return;
+
+    const historySnapshot = messages
+      .filter((m) => m.id !== "welcome-1")
+      .slice(-6)
+      .map((m) => ({ sender: m.sender, text: m.text }));
 
     const userMsg: Message = {
       id: Date.now().toString(),
@@ -239,7 +279,7 @@ export function AICopilotDrawer({ mode = "drawer", model = { provider: "local" }
     setLoading(true);
 
     try {
-      const data = await askCopilot(query, model);
+      const data = await askCopilot(query, model, undefined, historySnapshot);
 
       const assistantMsg: Message = {
         id: (Date.now() + 1).toString(),
@@ -370,20 +410,55 @@ export function AICopilotDrawer({ mode = "drawer", model = { provider: "local" }
         </div>
 
         {/* Input Box */}
-        <div className="shrink-0 border-t border-[var(--line,#1e293b)] p-4 bg-[var(--panel-2,#08101a)]">
+        <div className="shrink-0 border-t border-[var(--line,#1e293b)] p-4 bg-[var(--panel-2,#08101a)] space-y-2">
+          {attachedFile && (
+            <div className="flex items-center justify-between rounded-lg border border-cyan-800/40 bg-cyan-950/30 px-2.5 py-1 text-xs text-cyan-200">
+              <span className="flex items-center gap-1.5 truncate">
+                <FileText className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">{attachedFile.name}</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setAttachedFile(null)}
+                className="ml-2 text-slate-400 hover:text-white"
+                title="Detach file"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".csv,.stil,.log,.wgl"
+            className="sr-only"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) void handleFileAttach(f);
+            }}
+          />
           <form
             onSubmit={(e) => {
               e.preventDefault();
               handleSend();
             }}
-            className="flex items-center gap-2.5 rounded-xl border border-[var(--line,#1e293b)] bg-[var(--panel,#0c121b)] px-3.5 py-2 focus-within:border-cyan-500/50 transition-colors"
+            className="flex items-center gap-2 rounded-xl border border-[var(--line,#1e293b)] bg-[var(--panel,#0c121b)] px-3 py-2 focus-within:border-cyan-500/50 transition-colors"
           >
+            <button
+              type="button"
+              disabled={loading || uploadingFile}
+              onClick={() => fileInputRef.current?.click()}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-cyan-300 disabled:opacity-30 transition-colors"
+              title="Attach CSV, STIL, or Log file"
+            >
+              <Paperclip className="h-4 w-4" />
+            </button>
             <input
               type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               maxLength={1500}
-              placeholder="Ask about Shmoo, STIL vectors, Cpk limits, RA repair, or Retest..."
+              placeholder="Ask about TTO blocks, Vmin/Fmax, Cpk, or attach CSV/STIL/log..."
               className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none"
               disabled={loading}
             />
@@ -539,11 +614,20 @@ export function AICopilotDrawer({ mode = "drawer", model = { provider: "local" }
               }}
               className="flex items-center gap-2 rounded-xl border border-[var(--line,#1e293b)] bg-[rgba(18,28,48,0.6)] px-3 py-2 focus-within:border-cyan-500/50 focus-within:ring-1 focus-within:ring-cyan-500/30 transition-all"
             >
+              <button
+                type="button"
+                disabled={loading || uploadingFile}
+                onClick={() => fileInputRef.current?.click()}
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-cyan-300 disabled:opacity-30 transition-colors"
+                title="Attach CSV, STIL, or Log file"
+              >
+                <Paperclip className="h-3.5 w-3.5" />
+              </button>
               <input
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Ask about Shmoo, STIL vectors, Cpk limits, or Retest..."
+                placeholder="Ask about TTO blocks, Vmin/Fmax, or attach CSV/STIL/log..."
                 className="min-w-0 flex-1 bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none"
                 disabled={loading}
               />

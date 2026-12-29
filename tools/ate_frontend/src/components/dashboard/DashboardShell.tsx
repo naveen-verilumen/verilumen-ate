@@ -13,10 +13,8 @@ import { suiteTools, toolKeys, isTool } from "@/lib/suiteTools";
 import { SettingsPage, type Appearance } from "./SettingsPage";
 import type { ModelConfig } from "@/lib/copilot";
 import { Sparkles, Menu, X, ArrowLeft, Timer, Sun, Moon, Settings } from "lucide-react";
-import { useQuery } from "@tanstack/react-query";
 import { useDashboardData } from "@/hooks/useDashboardData";
 import { useWaferRealtime } from "@/hooks/useWaferRealtime";
-import { fetchWafer } from "@/services/api";
 import { useOpsStore } from "@/stores/opsStore";
 import versionData from "@/version.json";
 
@@ -130,13 +128,6 @@ export function DashboardShell() {
   const waferId = selectedWaferId || summary?.active_wafer?.wafer_id || null;
   useWaferRealtime(waferId, true);
 
-  const waferQuery = useQuery({
-    queryKey: ["wafer", waferId, "detail"],
-    queryFn: () => fetchWafer(waferId!),
-    enabled: Boolean(waferId),
-    staleTime: 8_000,
-  });
-
   if (isLoading && !summary) {
     return (
       <div className="mx-auto max-w-[1400px] px-7 pb-[90px] pt-[30px]">
@@ -156,7 +147,6 @@ export function DashboardShell() {
     );
   }
 
-  const wafer = waferQuery.data ?? summary?.active_wafer ?? null;
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden">
@@ -199,7 +189,7 @@ export function DashboardShell() {
           </div>
         </div>
         {activeTab === "settings" && (
-          <SettingsPage appearance={appearance} onAppearance={chooseAppearance} model={model} onModel={setModel} />
+          <SettingsPage appearance={appearance} onAppearance={chooseAppearance} model={model} onModel={setModel} onNavigate={navigate} />
         )}
         {isTool(activeTab) && (
           <iframe
@@ -256,7 +246,6 @@ export function DashboardShell() {
         <section role="dialog" aria-label="AI Copilot" className="suite-cockpit">
           <aside className="min-h-0 overflow-auto">
             <MultiAgentTelemetryCockpit
-              activeWaferId={wafer?.wafer_id ?? "WFR-9082"}
               onInvestigate={triggerCopilot}
               onNavigate={navigate}
             />

@@ -1,0 +1,56 @@
+# Git & IDE metadata
+.git
+.githooks
+.github
+.pytest_cache
+.suite_logs
+.logs
+.vscode
+.cursor
+.verilumen
+
+# Local secrets & SQLite databases
+**/.env
+**/.env.local
+**/.env.*.local
+.env.docker
+mcp_config.json
+*.db
+*.db-wal
+*.db-shm
+backups/
+
+# Python caches & virtualenvs
+**/__pycache__
+**/*.py[cod]
+**/*$py.class
+venv/
+env/
+.venv/
+
+# Node dependencies & local build artifacts (rebuilt cleanly in multi-stage builds)
+**/node_modules
+**/.next
+**/.next-dev
+**/dist
+**/build
+
+# Desktop packaging & staging artifacts
+desktop/dist/
+desktop/stage/
+desktop/runtimes/
+*.exe
+*.spec
+
+# Large raw archives & multi-GB raw log lots (keep demo_datasets/dtl/*.zip and metadata JSONs!)
+log analyzer.zip
+still.zip
+Yeild-Adivisor.zip
+log analyzer/log analyzer/new logs 1k/LOT_*/
+log analyzer/log analyzer/logs_by_sv/
+
+# Runtime generated uploads/reports (persisted via Docker volumes instead)
+tools/shmoo_ml/uploads/*.csv
+tools/shmoo_ml/uploads/*.png
+tools/shmoo_ml/reports/*.pdf
+tools/shmoo_ml/reports/*.png

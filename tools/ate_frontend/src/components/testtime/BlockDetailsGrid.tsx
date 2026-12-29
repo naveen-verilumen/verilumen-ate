@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import {
   FLOW_ORDER_BLOCKS,
   type TestBlockDefinition,
+  NET_MS,
 } from "@/lib/testTimeData";
 import { CheckCircle2, AlertTriangle, MinusCircle, Layers } from "lucide-react";
 
@@ -13,14 +14,12 @@ interface BlockDetailsGridProps {
   onOpenBlock: (blockId: string) => void;
   onSelectBlock: (blockId: string) => void;
   selectedBlockId?: string | null;
-  escapeRiskBudget?: number;
 }
 
 export function BlockDetailsGrid({
   onOpenBlock,
   onSelectBlock,
   selectedBlockId,
-  escapeRiskBudget = 0.05,
 }: BlockDetailsGridProps) {
   return (
     <div className="vl-surface-deep rounded-2xl border border-[var(--line,#1a2433)] p-5 sm:p-6 bg-[var(--panel,#0c121b)] shadow-xl">
@@ -33,7 +32,7 @@ export function BlockDetailsGrid({
             <span>Block details</span>
           </h3>
           <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">
-            12 blocks in flow order. 2,660 ms per die with the current selection. Double-click a block to see its sub-tests, where its time goes and what the optimizer would change.
+            12 blocks in flow order. {NET_MS.toLocaleString("en-US")} ms per die with the current selection. Double-click a block to see its sub-tests, where its time goes and what the optimizer would change.
           </p>
         </div>
 
@@ -66,11 +65,11 @@ export function BlockDetailsGrid({
           const isNotRun = block.status === "not_run";
 
           // Dynamic calculation based on current budget
-          const savedMs = block.calcSavedMs(escapeRiskBudget);
+          const savedMs = block.nominalSavedMs;
           const remainingMs = Math.max(0, block.baselineMs - savedMs);
           const dieSharePct = isNotRun
             ? "0.0"
-            : ((remainingMs / 2660) * 100).toFixed(1);
+            : ((remainingMs / NET_MS) * 100).toFixed(1);
 
           // Bar segments: remaining active % and removed % relative to baseline
           const remainingPct =

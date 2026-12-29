@@ -1,0 +1,1608 @@
+[
+  {
+    "id": "mbist",
+    "label": "MBIST",
+    "flowCode": "B06",
+    "flowOrder": 6,
+    "instrumentHeader": "On-chip MBIST controller over JTAG",
+    "baselineMs": 640,
+    "nominalSavedMs": 0,
+    "correlatedAgents": [
+      {
+        "id": "ra_advisor",
+        "name": "RA Advisor",
+        "parameter": "Fail Bitmap Geometry & BIRA Allocation"
+      },
+      {
+        "id": "shmoo",
+        "name": "M-BIST Shmoo",
+        "parameter": "Memory Voltage / Frequency Shmoo"
+      },
+      {
+        "id": "mbist_optimizer",
+        "name": "MBIST Optimizer",
+        "parameter": "Power-Aware Memory Scheduling & Cycle Power"
+      }
+    ],
+    "primaryParameter": "SRAM Array March C- Vectors & Redundancy Allocation",
+    "parameterDefinition": "March-algorithm tests on 8 SRAM banks, run by the on-chip controller and read out over JTAG. Fail data feeds memory repair.",
+    "canPrune": true,
+    "isHardwareReference": false,
+    "candidateAction": "Candidate",
+    "status": "pass",
+    "lotTested": 15673,
+    "lotPass": 15574,
+    "lotFail": 99,
+    "lotFailRate": "0.63%",
+    "lotExpectedFail": 112,
+    "lotFailLimit": 144,
+    "failsCaught12M": 8560,
+    "failsCaughtPct": "per 1.2M units · 0.71%",
+    "caughtOnlyHere": 8420,
+    "caughtOnlyHerePct": "98% of this block's fails",
+    "subTestsLot": [
+      {
+        "name": "Banks 0-1, March C-",
+        "tested": 15673,
+        "pass": 15632,
+        "fail": 41,
+        "expected": 44.5,
+        "limit": 65,
+        "result": "Pass"
+      },
+      {
+        "name": "Banks 2-7, March C-",
+        "tested": 15673,
+        "pass": 15618,
+        "fail": 55,
+        "expected": 60.6,
+        "limit": 88,
+        "result": "Pass"
+      },
+      {
+        "name": "Data retention pause",
+        "tested": 15673,
+        "pass": 15670,
+        "fail": 3,
+        "expected": 3.7,
+        "limit": 9,
+        "result": "Pass"
+      },
+      {
+        "name": "Result shift-out",
+        "tested": 15673,
+        "pass": 15673,
+        "fail": 0,
+        "expected": 0,
+        "limit": 2,
+        "result": "Pass"
+      }
+    ],
+    "failsBySite": [],
+    "flowPosition": {
+      "startMs": 789,
+      "endMs": 1429,
+      "runsAfter": "Scan ATPG",
+      "runsBefore": "Func @Vmin"
+    },
+    "timeBreakdown": {
+      "setupMs": 32,
+      "setupPct": 5,
+      "settleMs": 19,
+      "settlePct": 3,
+      "measureMs": 544,
+      "measurePct": 85,
+      "transferMs": 32,
+      "transferPct": 5,
+      "computeMs": 13,
+      "computePct": 2
+    },
+    "subTestsConfig": [
+      {
+        "subId": "6.1",
+        "name": "Banks 0-1, March C-",
+        "conditions": "2 x 256 KB, 10N algorithm",
+        "timeMs": 160,
+        "afterMs": "-",
+        "fails12M": 3410,
+        "onlyHere": 3410,
+        "status": "Keep"
+      },
+      {
+        "subId": "6.2",
+        "name": "Banks 2-7, March C-",
+        "conditions": "6 x 128 KB, 10N algorithm",
+        "timeMs": 420,
+        "afterMs": "-",
+        "fails12M": 4870,
+        "onlyHere": 4850,
+        "status": "Candidate"
+      },
+      {
+        "subId": "6.3",
+        "name": "Data retention pause",
+        "conditions": "2 pauses of 20 ms, then read back",
+        "timeMs": 40,
+        "afterMs": "-",
+        "fails12M": 280,
+        "onlyHere": 160,
+        "status": "Keep"
+      },
+      {
+        "subId": "6.4",
+        "name": "Result shift-out",
+        "conditions": "Pass/fail and repair signature over JTAG",
+        "timeMs": 20,
+        "afterMs": "-",
+        "fails12M": 0,
+        "onlyHere": 0,
+        "status": "Keep"
+      }
+    ],
+    "optimizerRecommendation": {
+      "title": "MBIST March C- → March LR on banks 2-7",
+      "timeDelta": "-250 ms",
+      "riskDelta": "+3.0 DPM",
+      "description": "Banks 2-7 had no coupling faults in 9 months. 3 tests: Banks 2-7, March C-."
+    },
+    "setupDetails": {
+      "instrument": "On-chip MBIST controller over JTAG",
+      "limits": "0 unrepairable fails after repair analysis",
+      "onFail": "Continue, to collect repair data",
+      "parallelSites": 8
+    },
+    "throughputImpact": {
+      "annualTesterHours": "1,067 tester hours a year at 48M units",
+      "selectionSaving": "No saving from the current selection",
+      "measureRatio": "Measure is 85% of block time; the rest is overhead"
+    }
+  },
+  {
+    "id": "scan_atpg",
+    "label": "Scan ATPG",
+    "flowCode": "B05",
+    "flowOrder": 5,
+    "instrumentHeader": "Digital channels, 32 compressed scan chains",
+    "baselineMs": 520,
+    "nominalSavedMs": 0,
+    "correlatedAgents": [
+      {
+        "id": "test_time",
+        "name": "Vector Memory",
+        "parameter": "Vector Compression & VRAM Depth"
+      },
+      {
+        "id": "log_analyzer",
+        "name": "Log Analyzer - Engineering",
+        "parameter": "Adaptive Pattern Ranking & Early Abort"
+      }
+    ],
+    "primaryParameter": "Stuck-At & Transition Delay Scan Vectors (STIL)",
+    "parameterDefinition": "Serial scan chain shifting and broadside launch-off-capture clock pulses targeting stuck-at, transition delay, and cell-aware faults across internal digital flip-flops.",
+    "canPrune": true,
+    "isHardwareReference": false,
+    "candidateAction": "Candidate",
+    "status": "pass",
+    "lotTested": 15808,
+    "lotPass": 15673,
+    "lotFail": 135,
+    "lotFailRate": "0.85%",
+    "lotExpectedFail": 137,
+    "lotFailLimit": 172,
+    "failsCaught12M": 10440,
+    "failsCaughtPct": "per 1.2M units · 0.87%",
+    "caughtOnlyHere": 9810,
+    "caughtOnlyHerePct": "94% of this block's fails",
+    "subTestsLot": [
+      {
+        "name": "Stuck-at critical patterns",
+        "tested": 15808,
+        "pass": 15720,
+        "fail": 88,
+        "expected": 85,
+        "limit": 110,
+        "result": "Pass"
+      },
+      {
+        "name": "Transition delay vectors",
+        "tested": 15808,
+        "pass": 15770,
+        "fail": 38,
+        "expected": 41.2,
+        "limit": 58,
+        "result": "Pass"
+      },
+      {
+        "name": "Cell-aware faults",
+        "tested": 15808,
+        "pass": 15800,
+        "fail": 8,
+        "expected": 9.1,
+        "limit": 18,
+        "result": "Pass"
+      },
+      {
+        "name": "Chain shift margin",
+        "tested": 15808,
+        "pass": 15807,
+        "fail": 1,
+        "expected": 1.7,
+        "limit": 5,
+        "result": "Pass"
+      }
+    ],
+    "failsBySite": [
+      18,
+      17,
+      16,
+      17,
+      18,
+      16,
+      17,
+      16
+    ],
+    "flowPosition": {
+      "startMs": 269,
+      "endMs": 789,
+      "runsAfter": "DC parametric",
+      "runsBefore": "MBIST"
+    },
+    "timeBreakdown": {
+      "setupMs": 26,
+      "setupPct": 5,
+      "settleMs": 10,
+      "settlePct": 2,
+      "measureMs": 442,
+      "measurePct": 85,
+      "transferMs": 31,
+      "transferPct": 6,
+      "computeMs": 11,
+      "computePct": 2
+    },
+    "subTestsConfig": [
+      {
+        "subId": "5.1",
+        "name": "Stuck-at fault patterns",
+        "conditions": "Top 50 high-coverage vectors",
+        "timeMs": 210,
+        "afterMs": "-",
+        "fails12M": 6800,
+        "onlyHere": 6200,
+        "status": "Keep"
+      },
+      {
+        "subId": "5.2",
+        "name": "Transition delay vectors",
+        "conditions": "Launch-on-capture 250 MHz",
+        "timeMs": 180,
+        "afterMs": "-",
+        "fails12M": 2950,
+        "onlyHere": 2840,
+        "status": "Candidate"
+      },
+      {
+        "subId": "5.3",
+        "name": "Cell-aware vectors",
+        "conditions": "Bridge & open defect models",
+        "timeMs": 90,
+        "afterMs": "-",
+        "fails12M": 610,
+        "onlyHere": 480,
+        "status": "Candidate"
+      },
+      {
+        "subId": "5.4",
+        "name": "Chain integrity verify",
+        "conditions": "Shift frequency sweep 50 MHz",
+        "timeMs": 40,
+        "afterMs": "-",
+        "fails12M": 80,
+        "onlyHere": 40,
+        "status": "Keep"
+      }
+    ],
+    "optimizerRecommendation": {
+      "title": "Vector Compression on Transition Delay",
+      "timeDelta": "-206 ms",
+      "riskDelta": "+1.2 DPM",
+      "description": "Compress redundant scan shift padding vectors and rank patterns by defect probability."
+    },
+    "setupDetails": {
+      "instrument": "Digital channels, 32 compressed scan chains",
+      "limits": "0 failing compare pins allowed",
+      "onFail": "Stop-on-First-Fail early abort",
+      "parallelSites": 8
+    },
+    "throughputImpact": {
+      "annualTesterHours": "867 tester hours a year at 48M units",
+      "selectionSaving": "All scan patterns retained in this example",
+      "measureRatio": "Measure is 85% of block time"
+    }
+  },
+  {
+    "id": "fmax_search",
+    "label": "Fmax search",
+    "flowCode": "B12",
+    "flowOrder": 12,
+    "instrumentHeader": "Digital channels, programmable clock",
+    "baselineMs": 470,
+    "nominalSavedMs": 300,
+    "correlatedAgents": [
+      {
+        "id": "shmoo",
+        "name": "M-BIST Shmoo",
+        "parameter": "Voltage and frequency limits"
+      }
+    ],
+    "primaryParameter": "Maximum Operating Frequency (Fmax) vs VDD",
+    "parameterDefinition": "Dynamic frequency stepping across supply voltage points to extract the device speed-limiting corner, maximum operating frequency (Fmax), and setup timing margin.",
+    "canPrune": true,
+    "isHardwareReference": false,
+    "candidateAction": "Optimized",
+    "status": "pass",
+    "lotTested": 15587,
+    "lotPass": 15561,
+    "lotFail": 26,
+    "lotFailRate": "0.17%",
+    "lotExpectedFail": 28,
+    "lotFailLimit": 43,
+    "failsCaught12M": 2120,
+    "failsCaughtPct": "per 1.2M units · 0.18%",
+    "caughtOnlyHere": 2040,
+    "caughtOnlyHerePct": "96% of this block's fails",
+    "subTestsLot": [
+      {
+        "name": "boundary frequency search",
+        "tested": 15587,
+        "pass": 15568,
+        "fail": 19,
+        "expected": 20.5,
+        "limit": 32,
+        "result": "Pass"
+      },
+      {
+        "name": "Voltage-frequency speedpath corner",
+        "tested": 15587,
+        "pass": 15582,
+        "fail": 5,
+        "expected": 5.8,
+        "limit": 12,
+        "result": "Pass"
+      },
+      {
+        "name": "Turbo mode clock margin",
+        "tested": 15587,
+        "pass": 15585,
+        "fail": 2,
+        "expected": 2.1,
+        "limit": 6,
+        "result": "Pass"
+      }
+    ],
+    "failsBySite": [
+      4,
+      3,
+      3,
+      3,
+      4,
+      3,
+      3,
+      3
+    ],
+    "flowPosition": {
+      "startMs": 2169,
+      "endMs": 2339,
+      "runsAfter": "Trim / fuse",
+      "runsBefore": "End of Test Program"
+    },
+    "timeBreakdown": {
+      "setupMs": 24,
+      "setupPct": 5,
+      "settleMs": 14,
+      "settlePct": 3,
+      "measureMs": 400,
+      "measurePct": 85,
+      "transferMs": 23,
+      "transferPct": 5,
+      "computeMs": 9,
+      "computePct": 2
+    },
+    "subTestsConfig": [
+      {
+        "subId": "12.1",
+        "name": "Operating boundary tracking",
+        "conditions": "Adaptive frequency search along slope",
+        "timeMs": 170,
+        "afterMs": 170,
+        "fails12M": 1750,
+        "onlyHere": 1690,
+        "status": "Optimized"
+      },
+      {
+        "subId": "12.2",
+        "name": "Exhaustive internal 2D grid stepping",
+        "conditions": "Full voltage x frequency matrix (pruned)",
+        "timeMs": 300,
+        "afterMs": 0,
+        "fails12M": 370,
+        "onlyHere": 0,
+        "status": "Optimized"
+      }
+    ],
+    "optimizerRecommendation": {
+      "title": "Boundary Extraction Applied",
+      "timeDelta": "-300 ms",
+      "riskDelta": "0.0 DPM",
+      "description": "The demo keeps the voltage and frequency boundary search and omits the inner grid sweep."
+    },
+    "setupDetails": {
+      "instrument": "Digital channels, programmable clock",
+      "limits": "Fmax >= 2.40 GHz at Vnom",
+      "onFail": "Bin down to lower speed grade",
+      "parallelSites": 8
+    },
+    "throughputImpact": {
+      "annualTesterHours": "500 tester hours a year at 48M units",
+      "selectionSaving": "-300 ms saved per die",
+      "measureRatio": "Reduced from 470 ms to 170 ms"
+    }
+  },
+  {
+    "id": "adc_linearity",
+    "label": "ADC linearity",
+    "flowCode": "B10",
+    "flowOrder": 10,
+    "instrumentHeader": "Precision waveform source and capture memory",
+    "baselineMs": 410,
+    "nominalSavedMs": 290,
+    "correlatedAgents": [],
+    "primaryParameter": "Integral & Differential Non-Linearity (INL / DNL)",
+    "parameterDefinition": "Mixed-signal precision analog-to-digital converter linearity characterization measuring code transitions, step width, and missing codes via ramp or sine wave histogramming.",
+    "canPrune": true,
+    "isHardwareReference": true,
+    "candidateAction": "Optimized",
+    "status": "pass",
+    "lotTested": 15591,
+    "lotPass": 15560,
+    "lotFail": 31,
+    "lotFailRate": "0.20%",
+    "lotExpectedFail": 28,
+    "lotFailLimit": 44,
+    "failsCaught12M": 2180,
+    "failsCaughtPct": "per 1.2M units · 0.18%",
+    "caughtOnlyHere": 2100,
+    "caughtOnlyHerePct": "96% of this block's fails",
+    "subTestsLot": [
+      {
+        "name": "INL ramp histogram test",
+        "tested": 15591,
+        "pass": 15571,
+        "fail": 20,
+        "expected": 18.2,
+        "limit": 30,
+        "result": "Pass"
+      },
+      {
+        "name": "DNL step transition test",
+        "tested": 15591,
+        "pass": 15583,
+        "fail": 8,
+        "expected": 7.5,
+        "limit": 15,
+        "result": "Pass"
+      },
+      {
+        "name": "Offset & gain error",
+        "tested": 15591,
+        "pass": 15589,
+        "fail": 2,
+        "expected": 1.8,
+        "limit": 6,
+        "result": "Pass"
+      },
+      {
+        "name": "Missing code verification",
+        "tested": 15591,
+        "pass": 15590,
+        "fail": 1,
+        "expected": 0.5,
+        "limit": 3,
+        "result": "Pass"
+      }
+    ],
+    "failsBySite": [
+      4,
+      4,
+      4,
+      3,
+      4,
+      4,
+      4,
+      4
+    ],
+    "flowPosition": {
+      "startMs": 1899,
+      "endMs": 2019,
+      "runsAfter": "PLL lock",
+      "runsBefore": "Trim / fuse"
+    },
+    "timeBreakdown": {
+      "setupMs": 20,
+      "setupPct": 5,
+      "settleMs": 12,
+      "settlePct": 3,
+      "measureMs": 349,
+      "measurePct": 85,
+      "transferMs": 21,
+      "transferPct": 5,
+      "computeMs": 8,
+      "computePct": 2
+    },
+    "subTestsConfig": [
+      {
+        "subId": "10.1",
+        "name": "Coarse histogram sub-sampling",
+        "conditions": "Sparse code stepping with polynomial interpolation",
+        "timeMs": 120,
+        "afterMs": 120,
+        "fails12M": 1950,
+        "onlyHere": 1910,
+        "status": "Optimized"
+      },
+      {
+        "subId": "10.2",
+        "name": "Full 16-bit code stepping (dense)",
+        "conditions": "Exhaustive 65,536 code histogram (pruned)",
+        "timeMs": 290,
+        "afterMs": 0,
+        "fails12M": 230,
+        "onlyHere": 0,
+        "status": "Optimized"
+      }
+    ],
+    "optimizerRecommendation": {
+      "title": "Dense Code Stepping → Sparse Interpolation",
+      "timeDelta": "-290 ms",
+      "riskDelta": "+0.5 DPM",
+      "description": "Sparse code stepping reconstructs transfer function without loss of INL/DNL defect detection."
+    },
+    "setupDetails": {
+      "instrument": "Precision waveform source and capture memory",
+      "limits": "INL <= 1.5 LSB, DNL <= 0.9 LSB",
+      "onFail": "Reject die",
+      "parallelSites": 8
+    },
+    "throughputImpact": {
+      "annualTesterHours": "483 tester hours a year at 48M units",
+      "selectionSaving": "-290 ms saved per die",
+      "measureRatio": "Reduced from 410 ms to 120 ms"
+    }
+  },
+  {
+    "id": "func_vmin",
+    "label": "Func @Vmin",
+    "flowCode": "B07",
+    "flowOrder": 7,
+    "instrumentHeader": "Digital channels, supply at VDD -10%",
+    "baselineMs": 380,
+    "nominalSavedMs": 0,
+    "correlatedAgents": [
+      {
+        "id": "dtl",
+        "name": "Dynamic Test Limits",
+        "parameter": "T_VMIN Lower Voltage Guardband"
+      },
+      {
+        "id": "shmoo",
+        "name": "M-BIST Shmoo",
+        "parameter": "Vmin Threshold Verification"
+      }
+    ],
+    "primaryParameter": "Functional Pattern Execution at Minimum VDD (0.85V)",
+    "parameterDefinition": "Executes critical functional workloads at the minimum rated supply voltage corner to verify digital timing closure, cell retention, and hold margins under worst-case low voltage drop.",
+    "canPrune": false,
+    "isHardwareReference": false,
+    "candidateAction": "Keep",
+    "status": "pass",
+    "lotTested": 15673,
+    "lotPass": 15605,
+    "lotFail": 68,
+    "lotFailRate": "0.43%",
+    "lotExpectedFail": 59,
+    "lotFailLimit": 81,
+    "failsCaught12M": 4520,
+    "failsCaughtPct": "per 1.2M units · 0.38%",
+    "caughtOnlyHere": 4310,
+    "caughtOnlyHerePct": "95% of this block's fails",
+    "subTestsLot": [
+      {
+        "name": "Critical path speed test",
+        "tested": 15673,
+        "pass": 15635,
+        "fail": 38,
+        "expected": 32.5,
+        "limit": 48,
+        "result": "Pass"
+      },
+      {
+        "name": "Instruction cache access",
+        "tested": 15673,
+        "pass": 15655,
+        "fail": 18,
+        "expected": 15.2,
+        "limit": 24,
+        "result": "Pass"
+      },
+      {
+        "name": "Register file read/write",
+        "tested": 15673,
+        "pass": 15664,
+        "fail": 9,
+        "expected": 8.1,
+        "limit": 15,
+        "result": "Pass"
+      },
+      {
+        "name": "ALU logic timing",
+        "tested": 15673,
+        "pass": 15670,
+        "fail": 3,
+        "expected": 3.2,
+        "limit": 8,
+        "result": "Pass"
+      }
+    ],
+    "failsBySite": [
+      9,
+      9,
+      8,
+      8,
+      9,
+      9,
+      8,
+      8
+    ],
+    "flowPosition": {
+      "startMs": 1429,
+      "endMs": 1809,
+      "runsAfter": "MBIST",
+      "runsBefore": "PLL lock"
+    },
+    "timeBreakdown": {
+      "setupMs": 19,
+      "setupPct": 5,
+      "settleMs": 11,
+      "settlePct": 3,
+      "measureMs": 323,
+      "measurePct": 85,
+      "transferMs": 19,
+      "transferPct": 5,
+      "computeMs": 8,
+      "computePct": 2
+    },
+    "subTestsConfig": [
+      {
+        "subId": "7.1",
+        "name": "Core pipeline at 0.85V",
+        "conditions": "VDD -10% minimum operating point",
+        "timeMs": 180,
+        "afterMs": 180,
+        "fails12M": 2750,
+        "onlyHere": 2610,
+        "status": "Keep"
+      },
+      {
+        "subId": "7.2",
+        "name": "Low-voltage memory retention",
+        "conditions": "Static sleep mode retention",
+        "timeMs": 110,
+        "afterMs": 110,
+        "fails12M": 1250,
+        "onlyHere": 1210,
+        "status": "Keep"
+      },
+      {
+        "subId": "7.3",
+        "name": "I/O interface minimum drive",
+        "conditions": "PAD voltage drop under low supply",
+        "timeMs": 90,
+        "afterMs": 90,
+        "fails12M": 520,
+        "onlyHere": 490,
+        "status": "Keep"
+      }
+    ],
+    "optimizerRecommendation": {
+      "title": "Safety Baseline Retained",
+      "timeDelta": "0 ms",
+      "riskDelta": "0.0 DPM",
+      "description": "Minimum operating voltage verification is critical to guarantee specification compliance."
+    },
+    "setupDetails": {
+      "instrument": "Digital channels, supply at VDD -10%",
+      "limits": "Pass all functional test vectors",
+      "onFail": "Reject die",
+      "parallelSites": 8
+    },
+    "throughputImpact": {
+      "annualTesterHours": "633 tester hours a year at 48M units",
+      "selectionSaving": "No saving (mandatory safety test)",
+      "measureRatio": "Measure is 85% of block time"
+    }
+  },
+  {
+    "id": "func_vmax",
+    "label": "Func @Vmax",
+    "flowCode": "B08",
+    "flowOrder": 8,
+    "instrumentHeader": "Digital channels, supply at VDD +15%",
+    "baselineMs": 360,
+    "nominalSavedMs": 360,
+    "correlatedAgents": [
+      {
+        "id": "dtl",
+        "name": "Dynamic Test Limits",
+        "parameter": "COND_HOT_HIGHV High-Voltage Pruning"
+      }
+    ],
+    "primaryParameter": "Functional Pattern Execution at Maximum VDD (1.15V)",
+    "parameterDefinition": "Stress functional verification executed at elevated supply voltage and elevated temperature (COND_HOT_HIGHV) to screen race conditions and dielectric breakdown.",
+    "canPrune": true,
+    "isHardwareReference": false,
+    "candidateAction": "Optimized",
+    "status": "not_run",
+    "lotTested": 0,
+    "lotPass": 0,
+    "lotFail": 0,
+    "lotFailRate": "-",
+    "lotExpectedFail": 0,
+    "lotFailLimit": 0,
+    "failsCaught12M": 1080,
+    "failsCaughtPct": "per 1.2M units · 0.09%",
+    "caughtOnlyHere": 0,
+    "caughtOnlyHerePct": "0% unique (redundant with Vmin + IDDQ)",
+    "subTestsLot": [],
+    "failsBySite": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "flowPosition": {
+      "startMs": 1809,
+      "endMs": 1809,
+      "runsAfter": "Func @Vmin",
+      "runsBefore": "PLL lock"
+    },
+    "timeBreakdown": {
+      "setupMs": 18,
+      "setupPct": 5,
+      "settleMs": 11,
+      "settlePct": 3,
+      "measureMs": 306,
+      "measurePct": 85,
+      "transferMs": 18,
+      "transferPct": 5,
+      "computeMs": 7,
+      "computePct": 2
+    },
+    "subTestsConfig": [
+      {
+        "subId": "8.1",
+        "name": "Hot high-voltage condition (COND_HOT_HIGHV)",
+        "conditions": "VDD +15% at 85C (skipped via DTL M2)",
+        "timeMs": 360,
+        "afterMs": 0,
+        "fails12M": 1080,
+        "onlyHere": 0,
+        "status": "Optimized"
+      }
+    ],
+    "optimizerRecommendation": {
+      "title": "Condition Removed by Selection",
+      "timeDelta": "-360 ms",
+      "riskDelta": "+0.1 DPM",
+      "description": "DTL counterfactual condition pruning proves high-voltage defects are 100% screened by nominal Vmin + IDDQ."
+    },
+    "setupDetails": {
+      "instrument": "Digital channels, supply at VDD +15%",
+      "limits": "Pass all functional test vectors",
+      "onFail": "Reject die",
+      "parallelSites": 8
+    },
+    "throughputImpact": {
+      "annualTesterHours": "600 tester hours a year recovered at 48M units",
+      "selectionSaving": "-360 ms saved per die (100% pruned)",
+      "measureRatio": "100% removed by optimizer"
+    }
+  },
+  {
+    "id": "dc_parametric",
+    "label": "DC parametric",
+    "flowCode": "B04",
+    "flowOrder": 4,
+    "instrumentHeader": "PPMU and device power supplies",
+    "baselineMs": 310,
+    "nominalSavedMs": 251,
+    "correlatedAgents": [
+      {
+        "id": "dc_parametric",
+        "name": "DC Parametric (B04)",
+        "parameter": "VOH, VOL, LDO settling & ground bounce"
+      },
+      {
+        "id": "dtl",
+        "name": "Dynamic Test Limits",
+        "parameter": "T_CONTACT_R, T_INTERCONNECT_R, T_ON_R"
+      }
+    ],
+    "primaryParameter": "Contact, Interconnect & Channel On-Resistance",
+    "parameterDefinition": "DC parametric measurements evaluating probe contact resistance, metal interconnect resistivity, input/output buffer voltage levels (Voh, Vol), and drive impedance.",
+    "canPrune": false,
+    "isHardwareReference": false,
+    "candidateAction": "Candidate",
+    "status": "pass",
+    "lotTested": 15808,
+    "lotPass": 15772,
+    "lotFail": 36,
+    "lotFailRate": "0.23%",
+    "lotExpectedFail": 38,
+    "lotFailLimit": 57,
+    "failsCaught12M": 2910,
+    "failsCaughtPct": "per 1.2M units · 0.24%",
+    "caughtOnlyHere": 2840,
+    "caughtOnlyHerePct": "98% of this block's fails",
+    "subTestsLot": [
+      {
+        "name": "Contact resistance (T_CONTACT_R)",
+        "tested": 15808,
+        "pass": 15788,
+        "fail": 20,
+        "expected": 22,
+        "limit": 35,
+        "result": "Pass"
+      },
+      {
+        "name": "Interconnect resistance (T_INTERCONNECT_R)",
+        "tested": 15808,
+        "pass": 15798,
+        "fail": 10,
+        "expected": 10.5,
+        "limit": 20,
+        "result": "Pass"
+      },
+      {
+        "name": "Output buffer Voh/Vol",
+        "tested": 15808,
+        "pass": 15804,
+        "fail": 4,
+        "expected": 3.8,
+        "limit": 10,
+        "result": "Pass"
+      },
+      {
+        "name": "Input pin drive impedance",
+        "tested": 15808,
+        "pass": 15806,
+        "fail": 2,
+        "expected": 1.7,
+        "limit": 6,
+        "result": "Pass"
+      }
+    ],
+    "failsBySite": [
+      5,
+      4,
+      5,
+      4,
+      5,
+      4,
+      5,
+      4
+    ],
+    "flowPosition": {
+      "startMs": 210,
+      "endMs": 269,
+      "runsAfter": "IDDQ",
+      "runsBefore": "Scan ATPG"
+    },
+    "timeBreakdown": {
+      "setupMs": 16,
+      "setupPct": 5,
+      "settleMs": 12,
+      "settlePct": 4,
+      "measureMs": 257,
+      "measurePct": 83,
+      "transferMs": 16,
+      "transferPct": 5,
+      "computeMs": 9,
+      "computePct": 3
+    },
+    "subTestsConfig": [
+      {
+        "subId": "4.1",
+        "name": "Contact resistance PPMU",
+        "conditions": "Force 10mA, measure Vdrop",
+        "timeMs": 110,
+        "afterMs": "Not allocated",
+        "fails12M": 1450,
+        "onlyHere": 1420,
+        "status": "Keep"
+      },
+      {
+        "subId": "4.2",
+        "name": "Interconnect resistance",
+        "conditions": "Four-wire Kelvin measurement",
+        "timeMs": 100,
+        "afterMs": "Not allocated",
+        "fails12M": 920,
+        "onlyHere": 890,
+        "status": "Candidate"
+      },
+      {
+        "subId": "4.3",
+        "name": "Voh / Vol voltage levels",
+        "conditions": "I/O pad threshold verify",
+        "timeMs": 100,
+        "afterMs": "Not allocated",
+        "fails12M": 540,
+        "onlyHere": 530,
+        "status": "Keep"
+      }
+    ],
+    "optimizerRecommendation": {
+      "title": "Adaptive B04 Settling & Concurrent Loads",
+      "timeDelta": "-251 ms",
+      "riskDelta": "0 observed escapes in the benchmark",
+      "description": "Bundled DC Parametric benchmark reports 310 ms to 59 ms (80.97% reduction), with zero observed escapes across 561 test dice. DTL tracks resistance drift independently. Per-subtest optimized timings for this demo lot are not available."
+    },
+    "setupDetails": {
+      "instrument": "PPMU and device power supplies",
+      "limits": "Rcontact <= 5.0 ohm, Rinterconnect <= 15.0 ohm",
+      "onFail": "Flag contact issue, retest if socket",
+      "parallelSites": 8
+    },
+    "throughputImpact": {
+      "annualTesterHours": "517 tester hours a year at 48M units",
+      "selectionSaving": "418 tester hours/year in the bundled benchmark (48M units, 8 sites); estimate only",
+      "measureRatio": "Measure is 83% of block time"
+    }
+  },
+  {
+    "id": "iddq",
+    "label": "IDDQ",
+    "flowCode": "B03",
+    "flowOrder": 3,
+    "instrumentHeader": "DPS current meter, 1 uA resolution",
+    "baselineMs": 260,
+    "nominalSavedMs": 140,
+    "correlatedAgents": [
+      {
+        "id": "dtl",
+        "name": "Dynamic Test Limits",
+        "parameter": "T_IDDQ Quiescent Current Limits"
+      }
+    ],
+    "primaryParameter": "Quiescent Supply Current Across Multi-State Vectors",
+    "parameterDefinition": "Steady-state quiescent power supply current measurements taken after clock transitions to detect bridging faults, gate-oxide defects, and short circuits.",
+    "canPrune": true,
+    "isHardwareReference": false,
+    "candidateAction": "Optimized",
+    "status": "pass",
+    "lotTested": 15808,
+    "lotPass": 15772,
+    "lotFail": 36,
+    "lotFailRate": "0.23%",
+    "lotExpectedFail": 30,
+    "lotFailLimit": 47,
+    "failsCaught12M": 4570,
+    "failsCaughtPct": "per 1.2M units · 0.38%",
+    "caughtOnlyHere": 4210,
+    "caughtOnlyHerePct": "92% of this block's fails",
+    "subTestsLot": [
+      {
+        "name": "Nominal IDDQ vector set",
+        "tested": 15808,
+        "pass": 15780,
+        "fail": 28,
+        "expected": 24,
+        "limit": 38,
+        "result": "Pass"
+      },
+      {
+        "name": "High-voltage stress state",
+        "tested": 15808,
+        "pass": 15802,
+        "fail": 6,
+        "expected": 4.8,
+        "limit": 12,
+        "result": "Pass"
+      },
+      {
+        "name": "Clock gating quiescent current",
+        "tested": 15808,
+        "pass": 15806,
+        "fail": 2,
+        "expected": 1.2,
+        "limit": 5,
+        "result": "Pass"
+      }
+    ],
+    "failsBySite": [
+      5,
+      4,
+      5,
+      4,
+      5,
+      4,
+      5,
+      4
+    ],
+    "flowPosition": {
+      "startMs": 90,
+      "endMs": 210,
+      "runsAfter": "Leakage",
+      "runsBefore": "DC parametric"
+    },
+    "timeBreakdown": {
+      "setupMs": 13,
+      "setupPct": 5,
+      "settleMs": 18,
+      "settlePct": 7,
+      "measureMs": 208,
+      "measurePct": 80,
+      "transferMs": 13,
+      "transferPct": 5,
+      "computeMs": 8,
+      "computePct": 3
+    },
+    "subTestsConfig": [
+      {
+        "subId": "3.1",
+        "name": "Nominal IDDQ states (10 vectors)",
+        "conditions": "Current meter 20ms integration",
+        "timeMs": 120,
+        "afterMs": 120,
+        "fails12M": 4210,
+        "onlyHere": 4210,
+        "status": "Optimized"
+      },
+      {
+        "subId": "3.2",
+        "name": "Secondary stress states (10 vectors)",
+        "conditions": "High-voltage corner (pruned)",
+        "timeMs": 140,
+        "afterMs": 0,
+        "fails12M": 360,
+        "onlyHere": 0,
+        "status": "Optimized"
+      }
+    ],
+    "optimizerRecommendation": {
+      "title": "Prune Secondary IDDQ Vectors",
+      "timeDelta": "-140 ms",
+      "riskDelta": "+0.2 DPM",
+      "description": "Nominal IDDQ margin provides 99.8% confidence; secondary stress states redundant."
+    },
+    "setupDetails": {
+      "instrument": "DPS current meter, 1 uA resolution",
+      "limits": "Iddq <= 50.0 uA",
+      "onFail": "Reject die",
+      "parallelSites": 8
+    },
+    "throughputImpact": {
+      "annualTesterHours": "233 tester hours a year at 48M units",
+      "selectionSaving": "-140 ms saved per die",
+      "measureRatio": "Reduced from 260 ms to 120 ms"
+    }
+  },
+  {
+    "id": "trim_fuse",
+    "label": "Trim / fuse",
+    "flowCode": "B11",
+    "flowOrder": 11,
+    "instrumentHeader": "PPMU and fuse programming supply",
+    "baselineMs": 150,
+    "nominalSavedMs": 0,
+    "correlatedAgents": [],
+    "primaryParameter": "On-Chip Reference Trim & Laser/Electrical eFuse Burn",
+    "parameterDefinition": "Hardware calibration of internal bandgap voltage references, RC oscillators, thermal sensors, and permanent eFuse state burning for chip identification.",
+    "canPrune": false,
+    "isHardwareReference": true,
+    "candidateAction": "Candidate",
+    "status": "pass",
+    "lotTested": 15587,
+    "lotPass": 15583,
+    "lotFail": 4,
+    "lotFailRate": "0.03%",
+    "lotExpectedFail": 5,
+    "lotFailLimit": 11,
+    "failsCaught12M": 362,
+    "failsCaughtPct": "per 1.2M units · 0.03%",
+    "caughtOnlyHere": 350,
+    "caughtOnlyHerePct": "97% of this block's fails",
+    "subTestsLot": [
+      {
+        "name": "Bandgap reference voltage trim",
+        "tested": 15587,
+        "pass": 15585,
+        "fail": 2,
+        "expected": 2.5,
+        "limit": 6,
+        "result": "Pass"
+      },
+      {
+        "name": "Oscillator frequency calibration",
+        "tested": 15587,
+        "pass": 15586,
+        "fail": 1,
+        "expected": 1.5,
+        "limit": 5,
+        "result": "Pass"
+      },
+      {
+        "name": "eFuse bit burning verification",
+        "tested": 15587,
+        "pass": 15586,
+        "fail": 1,
+        "expected": 0.8,
+        "limit": 3,
+        "result": "Pass"
+      },
+      {
+        "name": "Thermal sensor offset verify",
+        "tested": 15587,
+        "pass": 15587,
+        "fail": 0,
+        "expected": 0.2,
+        "limit": 2,
+        "result": "Pass"
+      }
+    ],
+    "failsBySite": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "flowPosition": {
+      "startMs": 2019,
+      "endMs": 2169,
+      "runsAfter": "ADC linearity",
+      "runsBefore": "Fmax search"
+    },
+    "timeBreakdown": {
+      "setupMs": 15,
+      "setupPct": 10,
+      "settleMs": 20,
+      "settlePct": 13,
+      "measureMs": 95,
+      "measurePct": 63,
+      "transferMs": 15,
+      "transferPct": 10,
+      "computeMs": 5,
+      "computePct": 4
+    },
+    "subTestsConfig": [
+      {
+        "subId": "11.1",
+        "name": "Bandgap trim code determination",
+        "conditions": "Iterative DAC voltage trim",
+        "timeMs": 60,
+        "afterMs": 60,
+        "fails12M": 190,
+        "onlyHere": 190,
+        "status": "Keep"
+      },
+      {
+        "subId": "11.2",
+        "name": "eFuse programming & verify",
+        "conditions": "High-voltage burn pulses",
+        "timeMs": 90,
+        "afterMs": 90,
+        "fails12M": 172,
+        "onlyHere": 160,
+        "status": "Keep"
+      }
+    ],
+    "optimizerRecommendation": {
+      "title": "Hardware Programming Unchanged",
+      "timeDelta": "0 ms",
+      "riskDelta": "0.0 DPM",
+      "description": "Non-volatile eFuse physical programming requires uncompromised programming energy."
+    },
+    "setupDetails": {
+      "instrument": "PPMU and fuse programming supply",
+      "limits": "Trimmed Vref within +/- 0.5%",
+      "onFail": "Reject die",
+      "parallelSites": 8
+    },
+    "throughputImpact": {
+      "annualTesterHours": "250 tester hours a year at 48M units",
+      "selectionSaving": "0 ms (hardware programming step)",
+      "measureRatio": "Measure is 63% of block time"
+    }
+  },
+  {
+    "id": "leakage",
+    "label": "Leakage",
+    "flowCode": "B02",
+    "flowOrder": 2,
+    "instrumentHeader": "PPMU per-pin, ganged mode available",
+    "baselineMs": 118,
+    "nominalSavedMs": 70,
+    "correlatedAgents": [
+      {
+        "id": "dtl",
+        "name": "Dynamic Test Limits",
+        "parameter": "T_SUPPLY_CURRENT Dynamic Guardbanding"
+      },
+      {
+        "id": "retest",
+        "name": "Retest Reduction",
+        "parameter": "Persistent Leakage Fail Suppression"
+      }
+    ],
+    "primaryParameter": "I/O Pin & Core Standby Leakage Current",
+    "parameterDefinition": "Measures standby leakage currents across digital and analog I/O pads under nominal and elevated temperature conditions to ensure sub-threshold leakage compliance.",
+    "canPrune": true,
+    "isHardwareReference": false,
+    "candidateAction": "Candidate",
+    "status": "pass",
+    "lotTested": 15808,
+    "lotPass": 15783,
+    "lotFail": 25,
+    "lotFailRate": "0.16%",
+    "lotExpectedFail": 27,
+    "lotFailLimit": 42,
+    "failsCaught12M": 2040,
+    "failsCaughtPct": "per 1.2M units · 0.17%",
+    "caughtOnlyHere": 1980,
+    "caughtOnlyHerePct": "97% of this block's fails",
+    "subTestsLot": [
+      {
+        "name": "Standby Iddq core leakage",
+        "tested": 15808,
+        "pass": 15792,
+        "fail": 16,
+        "expected": 17.5,
+        "limit": 28,
+        "result": "Pass"
+      },
+      {
+        "name": "I/O pin tri-state leakage",
+        "tested": 15808,
+        "pass": 15801,
+        "fail": 7,
+        "expected": 7.2,
+        "limit": 14,
+        "result": "Pass"
+      },
+      {
+        "name": "Elevated temperature leakage",
+        "tested": 15808,
+        "pass": 15806,
+        "fail": 2,
+        "expected": 2.3,
+        "limit": 6,
+        "result": "Pass"
+      }
+    ],
+    "failsBySite": [
+      4,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "flowPosition": {
+      "startMs": 42,
+      "endMs": 90,
+      "runsAfter": "Continuity",
+      "runsBefore": "IDDQ"
+    },
+    "timeBreakdown": {
+      "setupMs": 10,
+      "setupPct": 8,
+      "settleMs": 15,
+      "settlePct": 13,
+      "measureMs": 80,
+      "measurePct": 68,
+      "transferMs": 9,
+      "transferPct": 8,
+      "computeMs": 4,
+      "computePct": 3
+    },
+    "subTestsConfig": [
+      {
+        "subId": "2.1",
+        "name": "Nominal core standby leakage",
+        "conditions": "Room temperature 25C PPMU",
+        "timeMs": 48,
+        "afterMs": 48,
+        "fails12M": 1720,
+        "onlyHere": 1720,
+        "status": "Keep"
+      },
+      {
+        "subId": "2.2",
+        "name": "Elevated temp leakage corner",
+        "conditions": "Hot soak corner (pruned)",
+        "timeMs": 70,
+        "afterMs": 0,
+        "fails12M": 320,
+        "onlyHere": 0,
+        "status": "Optimized"
+      }
+    ],
+    "optimizerRecommendation": {
+      "title": "Prune Hot Leakage Corner",
+      "timeDelta": "-70 ms",
+      "riskDelta": "+0.1 DPM",
+      "description": "Room-temperature leakage margin reliably predicts elevated temperature performance."
+    },
+    "setupDetails": {
+      "instrument": "PPMU per-pin, ganged mode available",
+      "limits": "Ileak <= 10.0 uA",
+      "onFail": "Reject die",
+      "parallelSites": 8
+    },
+    "throughputImpact": {
+      "annualTesterHours": "117 tester hours a year at 48M units",
+      "selectionSaving": "-70 ms saved per die",
+      "measureRatio": "Reduced from 118 ms to 48 ms"
+    }
+  },
+  {
+    "id": "pll_lock",
+    "label": "PLL lock",
+    "flowCode": "B09",
+    "flowOrder": 9,
+    "instrumentHeader": "Time-interval analyzer",
+    "baselineMs": 90,
+    "nominalSavedMs": 0,
+    "correlatedAgents": [
+      {
+        "id": "stil",
+        "name": "STIL Setup",
+        "parameter": "Clock Waveform Stabilization"
+      }
+    ],
+    "primaryParameter": "Phase-Locked Loop Lock Time & Clock Jitter Stabilization",
+    "parameterDefinition": "Analog frequency synthesis lock test ensuring the internal voltage-controlled oscillator (VCO) achieves phase lock to the reference clock within specified microsecond limits.",
+    "canPrune": false,
+    "isHardwareReference": true,
+    "candidateAction": "Candidate",
+    "status": "pass",
+    "lotTested": 15605,
+    "lotPass": 15591,
+    "lotFail": 14,
+    "lotFailRate": "0.09%",
+    "lotExpectedFail": 16,
+    "lotFailLimit": 28,
+    "failsCaught12M": 1230,
+    "failsCaughtPct": "per 1.2M units · 0.10%",
+    "caughtOnlyHere": 1190,
+    "caughtOnlyHerePct": "97% of this block's fails",
+    "subTestsLot": [
+      {
+        "name": "VCO free-run center frequency",
+        "tested": 15605,
+        "pass": 15597,
+        "fail": 8,
+        "expected": 9.2,
+        "limit": 16,
+        "result": "Pass"
+      },
+      {
+        "name": "Lock acquisition time (<50 us)",
+        "tested": 15605,
+        "pass": 15600,
+        "fail": 5,
+        "expected": 5.1,
+        "limit": 11,
+        "result": "Pass"
+      },
+      {
+        "name": "Phase jitter at 2.4 GHz",
+        "tested": 15605,
+        "pass": 15604,
+        "fail": 1,
+        "expected": 1.7,
+        "limit": 5,
+        "result": "Pass"
+      }
+    ],
+    "failsBySite": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      1
+    ],
+    "flowPosition": {
+      "startMs": 1809,
+      "endMs": 1899,
+      "runsAfter": "Func @Vmin",
+      "runsBefore": "ADC linearity"
+    },
+    "timeBreakdown": {
+      "setupMs": 10,
+      "setupPct": 11,
+      "settleMs": 45,
+      "settlePct": 50,
+      "measureMs": 25,
+      "measurePct": 28,
+      "transferMs": 7,
+      "transferPct": 8,
+      "computeMs": 3,
+      "computePct": 3
+    },
+    "subTestsConfig": [
+      {
+        "subId": "9.1",
+        "name": "VCO frequency locking",
+        "conditions": "Phase detector settling window",
+        "timeMs": 50,
+        "afterMs": 50,
+        "fails12M": 780,
+        "onlyHere": 760,
+        "status": "Keep"
+      },
+      {
+        "subId": "9.2",
+        "name": "Clock jitter verification",
+        "conditions": "Cycle-to-cycle jitter histogram",
+        "timeMs": 40,
+        "afterMs": 40,
+        "fails12M": 450,
+        "onlyHere": 430,
+        "status": "Keep"
+      }
+    ],
+    "optimizerRecommendation": {
+      "title": "Physical VCO Settling Retained",
+      "timeDelta": "0 ms",
+      "riskDelta": "0.0 DPM",
+      "description": "PLL analog settling requires fixed hardware time before stable clock distribution."
+    },
+    "setupDetails": {
+      "instrument": "Time-interval analyzer",
+      "limits": "Lock time <= 50.0 us, Jitter <= 8.0 ps RMS",
+      "onFail": "Reject die",
+      "parallelSites": 8
+    },
+    "throughputImpact": {
+      "annualTesterHours": "150 tester hours a year at 48M units",
+      "selectionSaving": "0 ms (physical analog requirement)",
+      "measureRatio": "Settle is 50% of block time"
+    }
+  },
+  {
+    "id": "continuity",
+    "label": "Continuity",
+    "flowCode": "B01",
+    "flowOrder": 1,
+    "instrumentHeader": "PPMU, 64-pin IO parallel",
+    "baselineMs": 42,
+    "nominalSavedMs": 0,
+    "correlatedAgents": [],
+    "primaryParameter": "Tester Pin Electronics Diode Clamp Continuity",
+    "parameterDefinition": "Initial open/short test forcing low current through protection diodes on every signal and power pin to confirm physical electrical probe-to-pad contact before applying full VDD.",
+    "canPrune": false,
+    "isHardwareReference": true,
+    "candidateAction": "Keep",
+    "status": "fail",
+    "lotTested": 16000,
+    "lotPass": 15808,
+    "lotFail": 192,
+    "lotFailRate": "1.20%",
+    "lotExpectedFail": 71,
+    "lotFailLimit": 97,
+    "failsCaught12M": 5370,
+    "failsCaughtPct": "per 1.2M units · 0.45%",
+    "caughtOnlyHere": 5370,
+    "caughtOnlyHerePct": "100% of this block's fails",
+    "subTestsLot": [
+      {
+        "name": "VDD diode clamp open test",
+        "tested": 16000,
+        "pass": 15877,
+        "fail": 123,
+        "expected": 53,
+        "limit": 72,
+        "result": "Fail"
+      },
+      {
+        "name": "VSS ground return continuity",
+        "tested": 16000,
+        "pass": 15951,
+        "fail": 49,
+        "expected": 14.5,
+        "limit": 22,
+        "result": "Fail"
+      },
+      {
+        "name": "Signal pin diode clamp test",
+        "tested": 16000,
+        "pass": 15980,
+        "fail": 20,
+        "expected": 3.5,
+        "limit": 8,
+        "result": "Fail"
+      }
+    ],
+    "failsBySite": [],
+    "flowPosition": {
+      "startMs": 0,
+      "endMs": 42,
+      "runsAfter": "Start of Test Program",
+      "runsBefore": "Leakage"
+    },
+    "timeBreakdown": {
+      "setupMs": 4,
+      "setupPct": 10,
+      "settleMs": 6,
+      "settlePct": 14,
+      "measureMs": 26,
+      "measurePct": 62,
+      "transferMs": 4,
+      "transferPct": 10,
+      "computeMs": 2,
+      "computePct": 4
+    },
+    "subTestsConfig": [
+      {
+        "subId": "1.1",
+        "name": "PPMU contact clamp -100uA",
+        "conditions": "Parallel 64-pin diode clamp verify",
+        "timeMs": 25,
+        "afterMs": 25,
+        "fails12M": 3820,
+        "onlyHere": 3820,
+        "status": "Keep"
+      },
+      {
+        "subId": "1.2",
+        "name": "Short circuit detection +100uA",
+        "conditions": "Parallel ground return continuity",
+        "timeMs": 17,
+        "afterMs": 17,
+        "fails12M": 1550,
+        "onlyHere": 1550,
+        "status": "Keep"
+      }
+    ],
+    "optimizerRecommendation": {
+      "title": "Tester Channel Protection Non-Prunable",
+      "timeDelta": "0 ms",
+      "riskDelta": "0.0 DPM",
+      "description": "Must execute before power supplies turn on to protect probe needles and tester channels."
+    },
+    "setupDetails": {
+      "instrument": "PPMU, 64-pin IO parallel",
+      "limits": "-0.8V <= Vclamp <= -0.2V",
+      "onFail": "Flag contact issue, abort if open",
+      "parallelSites": 8
+    },
+    "throughputImpact": {
+      "annualTesterHours": "70 tester hours a year at 48M units",
+      "selectionSaving": "0 ms (mandatory tester safety)",
+      "measureRatio": "Measure is 62% of block time"
+    }
+  }
+]

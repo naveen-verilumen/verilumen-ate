@@ -18,6 +18,16 @@ app = FastAPI(
     version="1.0.0"
 )
 
+from pathlib import Path as _SuitePath
+import sys as _suite_sys
+
+_packages = _SuitePath(__file__).resolve().parents[3] / "packages"
+if (_packages / "verilumen_db" / "capture.py").is_file():
+    if str(_packages) not in _suite_sys.path:
+        _suite_sys.path.insert(0, str(_packages))
+    from verilumen_db.capture import Capture
+    app.add_middleware(Capture, agent="ra_advisor")
+
 # Restrict CORS to local dashboard and dev server origins (extend via VERILUMEN_CORS_ORIGINS)
 _RA_ORIGINS = [
     "http://127.0.0.1:3000",
@@ -53,12 +63,20 @@ model = RAAdvisorModel()
 dss: Optional[DecisionSupportSystem] = None
 
 @app.on_event("startup")
-def startup_event():
+async def startup_event():
     """Initializes and trains the ML classifier on startup."""
     global dss, model
     generator = DatasetGenerator(rows=16, cols=32, feasibility_engine=feasibility_engine)
     dataset_df = generator.generate_dataset(num_samples=1500)
     train_metrics = model.train(dataset_df)
+    if (_packages / "verilumen_db" / "capture.py").is_file():
+        from verilumen_db import init_db
+        from verilumen_db.records import save_bytes, record
+        await init_db()
+        data_id = await save_bytes("ra_advisor", "training.csv",
+                                   dataset_df.to_csv(index=False).encode(), "demo")
+        await record("ra_advisor", "train", {"rows": 16, "cols": 32, "samples": len(dataset_df)},
+                     {"val_accuracy": float(train_metrics["val_accuracy"])}, "demo", [data_id])
     dss = DecisionSupportSystem(model=model, feasibility_engine=feasibility_engine)
     print(f"[RA Advisor Startup] Model trained successfully! Val Accuracy: {train_metrics['val_accuracy']:.2%}")
 
@@ -171,6 +189,8 @@ def evaluate_session(req: EvaluateSessionRequest):
             "optimal": proc_res["optimal_algorithm"],
             "is_feasible": proc_res["is_feasible"],
             "matches_optimal": proc_res["matches_optimal"],
+            "legacy_time_ms": proc_res["legacy_time_ms"],
+            "ai_time_ms": proc_res["ai_time_ms"],
             "time_saved_ms": proc_res["time_saved_ms"]
         })
 
