@@ -25,7 +25,7 @@ _cleaned = False
 
 SUITE_LOGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".suite_logs")
 os.makedirs(SUITE_LOGS, exist_ok=True)
-SERVICE_PORTS = [3000, 8000, 8001, 8002, 8003, 8004, 8005, 8006, 8007, 8008, 8009, 8010, 8011, 8012]
+SERVICE_PORTS = [3000, 8000, 8001, 8002, 8003, 8004, 8005, 8006, 8007, 8008, 8009, 8010, 8011, 8012, 8013]
 
 
 def _npm_cmd() -> str:
@@ -211,6 +211,7 @@ def main():
     lbc_dir = os.path.join(root, "tools", "load_board_configurator")
     dc_dir = os.path.join(root, "tools", "dc_parametric")
     mbist_dir = os.path.join(root, "tools", "MBIST-OPTIMIZER")
+    scd_dir = os.path.join(root, "tools", "scan_chain_diagnosis")
 
     if unified:
         # Fresh clones don't track dist/ (gitignored); build any missing agent SPA once.
@@ -225,6 +226,7 @@ def main():
             (os.path.join(lbc_dir, "frontend"), os.path.join(lbc_dir, "frontend"), os.path.join(lbc_dir, "frontend", "dist", "index.html"), "load_board_configurator"),
             (os.path.join(dc_dir, "frontend"), os.path.join(dc_dir, "frontend"), os.path.join(dc_dir, "frontend", "dist", "index.html"), "dc_parametric"),
             (os.path.join(mbist_dir, "frontend"), os.path.join(mbist_dir, "frontend"), os.path.join(mbist_dir, "frontend", "dist", "index.html"), "mbist_optimizer"),
+            (os.path.join(scd_dir, "frontend"), os.path.join(scd_dir, "frontend"), os.path.join(scd_dir, "frontend", "dist", "index.html"), "scan_chain_diagnosis"),
         ]
         for build_cwd, install_cwd, dist_index, label in spa_targets:
             if os.path.isdir(build_cwd) and not os.path.isfile(dist_index):
@@ -236,7 +238,7 @@ def main():
                 subprocess.run([npm, "run", "build"], cwd=build_cwd, check=False)
 
         print("\n[unified] Starting unified_backend on http://127.0.0.1:8000")
-        print("          (companions: :8001 :8002 :8003 :8004 :8005 :8006 :8007 :8008 :8009 :8010 :8011 :8012)")
+        print("          (companions: :8001 :8002 :8003 :8004 :8005 :8006 :8007 :8008 :8009 :8010 :8011 :8012 :8013)")
         try:
             _popen(
                 [
@@ -290,6 +292,7 @@ def main():
             f.write("NEXT_PUBLIC_KPI_LOAD_BOARD_URL=http://127.0.0.1:8010\n")
             f.write("NEXT_PUBLIC_KPI_DC_PARAMETRIC_URL=http://127.0.0.1:8011\n")
             f.write("NEXT_PUBLIC_KPI_MBIST_OPTIMIZER_URL=http://127.0.0.1:8012\n")
+            f.write("NEXT_PUBLIC_KPI_SCAN_CHAIN_DIAGNOSIS_URL=http://127.0.0.1:8013\n")
             f.write("NEXT_PUBLIC_OFFLINE=1\n")
 
         if not unified:
@@ -534,8 +537,40 @@ def main():
                 )
             except Exception as e:
                 print(f"Failed to start MBIST Optimizer: {e}")
+
+        if os.path.isfile(os.path.join(scd_dir, "api", "main.py")):
+            print("[19] Starting Scan Chain Diagnosis Backend on http://127.0.0.1:8013 ...")
+            try:
+                scd_env = {
+                    **service_env,
+                    "SCDA_PORT": "8013",
+                    "PYTHONPATH": scd_dir + os.pathsep + os.path.join(scd_dir, "src") + os.pathsep + os.path.join(root, "packages"),
+                }
+                _popen(
+                    [sys.executable, "-m", "uvicorn", "api.main:app",
+                     "--host", "127.0.0.1", "--port", "8013"],
+                    cwd=scd_dir,
+                    env=scd_env,
+                    name="scan_chain_diagnosis",
+                )
+            except Exception as e:
+                print(f"Failed to start Scan Chain Diagnosis Backend: {e}")
+
+            scd_fe_dir = os.path.join(scd_dir, "frontend")
+            if os.path.isdir(scd_fe_dir):
+                print("[20] Starting Scan Chain Diagnosis React UI on http://127.0.0.1:5182 ...")
+                try:
+                    if not os.path.exists(os.path.join(scd_fe_dir, "node_modules")):
+                        print("Installing node_modules for Scan Chain Diagnosis frontend...")
+                        subprocess.run([npm, "install"], cwd=scd_fe_dir, check=False)
+                    _popen(
+                        [npm, "run", "dev", "--", "--port", "5182", "--host", "127.0.0.1"],
+                        cwd=scd_fe_dir,
+                    )
+                except Exception as e:
+                    print(f"Failed to start Scan Chain Diagnosis Frontend: {e}")
     else:
-        print("[unified-ui] Skipping Vite :5173–5181 — agent SPAs served from FastAPI dist")
+        print("[unified-ui] Skipping Vite :5173–5182 — agent SPAs served from FastAPI dist")
 
     print("\nWarming up servers and checking ports...")
     wait_for_port(8000, timeout=30 if unified else 15)
@@ -553,6 +588,7 @@ def main():
         wait_for_port(8010, timeout=20)
         wait_for_port(8011, timeout=20)
         wait_for_port(8012, timeout=20)
+        wait_for_port(8013, timeout=20)
     else:
         wait_for_port(5174, timeout=15)
         wait_for_port(5175, timeout=15)
@@ -572,6 +608,8 @@ def main():
         wait_for_port(8011, timeout=20)
         wait_for_port(5181, timeout=15)
         wait_for_port(8012, timeout=20)
+        wait_for_port(8013, timeout=20)
+        wait_for_port(5182, timeout=15)
 
     print("\nOpening the central dashboard (agents open in-app from KPI cards):")
     print("  -> http://127.0.0.1:3000")

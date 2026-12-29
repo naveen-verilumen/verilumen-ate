@@ -175,6 +175,11 @@
         "id": "log_analyzer",
         "name": "Log Analyzer - Engineering",
         "parameter": "Adaptive Pattern Ranking & Early Abort"
+      },
+      {
+        "id": "scan_chain_diagnosis",
+        "name": "Scan Chain Diagnosis",
+        "parameter": "Scan Chain Break & Cell Root-Cause Diagnosis"
       }
     ],
     "primaryParameter": "Stuck-At & Transition Delay Scan Vectors (STIL)",

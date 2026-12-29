@@ -24,6 +24,7 @@ Any PR adding a new service or port **must** register it here and update [`run_s
 | **8010** | Load Board Configurator | FastAPI (`tools/load_board_configurator/app/main.py`) | `/health` | `127.0.0.1` | Serves built Load Board Configurator Vite SPA (`frontend/dist`) |
 | **8011** | DC Parametric (B04) TTO Agent | FastAPI (`tools/dc_parametric/app.py`) | `/health` | `127.0.0.1` | Serves built DC Parametric Vite SPA (`frontend/dist`) |
 | **8012** | MBIST Optimizer | FastAPI (`tools/MBIST-OPTIMIZER/backend/app/main.py`) | `/health` | `127.0.0.1` | Serves built MBIST Optimizer Vite SPA (`frontend/dist`) |
+| **8013** | Scan Chain Diagnosis Agent | FastAPI (`tools/scan_chain_diagnosis/api/main.py`) | `/health` | `127.0.0.1` | Serves built Scan Chain Diagnosis Vite SPA (`frontend/dist`); TTO block `scan_atpg` (`B05`) |
 
 ---
 
@@ -42,6 +43,7 @@ Only started when running standalone hot-reload Vite dev servers during UI devel
 | **5179** *(reserved)* | STIL File Prioritization (`tools/stil_prioritization/frontend`) | Hot-reload dev server (`vite.config.ts` port `5179`) |
 | **5180** *(reserved)* | Load Board Configurator (`tools/load_board_configurator/frontend`) | Hot-reload dev server (`vite.config.ts` port `5180`) |
 | **5181** *(reserved)* | DC Parametric (`tools/dc_parametric/frontend`) | Hot-reload dev server (`vite.config.ts` port `5181`) |
+| **5182** *(reserved)* | Scan Chain Diagnosis (`tools/scan_chain_diagnosis/frontend`) | Hot-reload dev server (`vite.config.ts` port `5182`) |
 | **3001** | Legacy Express bridge (`tools/retest_reduction/server/index.js`) | Optional Retest Express proxy; binds `127.0.0.1` |
 
 ---

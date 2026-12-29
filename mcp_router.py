@@ -48,6 +48,7 @@ PREFERRED_MODELS = (
 DOMAINS = {
     "dc_parametric": r"dc[ -]?parametric|b04|voh|vol|ldo|ground bounce|slow[- ]?settle",
     "mbist_optimizer": r"mbist[ -]?optimizer|memory scheduling|cycle[ -]level power|cycle power",
+    "scan_chain_diagnosis": r"scan[ -]?chain[ -]?diagnosis|scda|failing scan chains?|scan chain breaks?|suspected failing cells?",
     "load_board": r"load[ -]?board|socket|pinmap|pin[ -]?list|v93000|93k|continuity",
     "stil_prioritization": r"stil (?:file )?prioriti[sz]ation|log analy[sz]er\s*[-:]?\s*production",
     "shmoo": r"shmoo|shmoo_ml|mbist|m-bist|fmax|vdd|vmin|voltage|frequency|boundary|speedpath",
