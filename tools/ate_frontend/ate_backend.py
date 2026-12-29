@@ -165,6 +165,8 @@ _DEFAULT_CORS_ORIGINS = [
     "http://localhost:8009",
     "http://127.0.0.1:8010",
     "http://localhost:8010",
+    "http://127.0.0.1:8011",
+    "http://localhost:8011",
     "app://.",
 ]
 _EXTRA_CORS_ORIGINS = [
@@ -705,6 +707,7 @@ LOG_ANALYZER_URL = "http://127.0.0.1:8004"
 RA_ADVISOR_URL = "http://127.0.0.1:8005"
 STIL_PRIORITIZATION_URL = "http://127.0.0.1:8009"
 LOAD_BOARD_URL = "http://127.0.0.1:8010"
+DC_PARAMETRIC_URL = "http://127.0.0.1:8011"
 
 import time as _time
 _MCP_HTTP_CLIENT: Optional[httpx.AsyncClient] = None
@@ -823,7 +826,7 @@ async def get_mcp_status(refresh: bool = False):
             return False
 
     # Prefer /api/health (or /health) — never /api/index (HTML) for liveness.
-    shmoo_ok, tt_ok, dtl_ok, retest_ok, stil_ok, yield_ok, log_ok, ra_ok, stil_prio_ok, lbc_ok = await asyncio.gather(
+    shmoo_ok, tt_ok, dtl_ok, retest_ok, stil_ok, yield_ok, log_ok, ra_ok, stil_prio_ok, lbc_ok, dc_ok = await asyncio.gather(
         check(SHMOO_URL, "/api/health"),
         check(TEST_TIME_URL, "/api/health"),
         check(DTL_URL, "/api/v1/health"),
@@ -834,9 +837,11 @@ async def get_mcp_status(refresh: bool = False):
         check(RA_ADVISOR_URL, "/health"),
         check(STIL_PRIORITIZATION_URL, "/health"),
         check(LOAD_BOARD_URL, "/health"),
+        check(DC_PARAMETRIC_URL, "/health"),
     )
 
     services_payload = {
+        "dc_parametric": {"name": "DC Parametric (B04)", "port": 8011, "online": dc_ok},
         "dtl": {"name": "Dynamic Test Limits", "port": 8001, "online": dtl_ok},
         "load_board": {"name": "Load Board Configurator", "port": 8010, "online": lbc_ok},
         "log_analyzer": {"name": "Log Analyzer - Engineering", "port": 8004, "online": log_ok},

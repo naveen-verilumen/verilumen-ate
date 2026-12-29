@@ -18,18 +18,18 @@ export default defineConfig({
   },
   server: {
     host: "127.0.0.1",
-    port: 5179,
+    port: 5181,
     strictPort: true,
     fs: {
       allow: [__dirname, verilumenUi],
     },
     proxy: {
       "/api": {
-        target: "http://127.0.0.1:8009",
+        target: "http://127.0.0.1:8011",
         changeOrigin: true,
       },
       "/health": {
-        target: "http://127.0.0.1:8009",
+        target: "http://127.0.0.1:8011",
         changeOrigin: true,
       },
     },

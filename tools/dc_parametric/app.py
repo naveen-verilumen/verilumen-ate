@@ -268,5 +268,5 @@ elif (_dist_dir / "index.html").is_file():
 
 
 if __name__ == "__main__":
-    port = int(os.environ.get("DC_PARAMETRIC_PORT", "8009"))
+    port = int(os.environ.get("DC_PARAMETRIC_PORT", "8011"))
     uvicorn.run(app, host="127.0.0.1", port=port)
