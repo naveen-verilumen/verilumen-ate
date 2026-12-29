@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -211,9 +211,11 @@ export function PMICAnalytics({
   const [hasOptimized, setHasOptimized] = useState<boolean>(false);
   const [showCharts, setShowCharts] = useState<boolean>(false);
   const [scheduleRunId, setScheduleRunId] = useState<number>(0);
+  const hasUserEditedSuppliesRef = useRef<boolean>(false);
 
   useEffect(() => {
     const controller = new AbortController();
+    hasUserEditedSuppliesRef.current = false;
     // Clear stale supply inputs and results whenever the active dataset/profile changes
     setSupplyInputs({});
     setSupplyErrors({});
@@ -243,11 +245,16 @@ export function PMICAnalytics({
       });
     fetchDiscoveredSupplies(architectureVersion, datasetVersion, controller.signal)
       .then((list) => {
+        if (controller.signal.aborted) return;
         setDiscoveredSupplies(list);
-        setSupplyInputs(getDefaultSupplyInputsForDataset(architectureVersion, list));
+        setSupplyInputs((prev) =>
+          hasUserEditedSuppliesRef.current
+            ? prev
+            : getDefaultSupplyInputsForDataset(architectureVersion, list),
+        );
       })
       .catch((err: unknown) => {
-        if (err instanceof DOMException && err.name === "AbortError") return;
+        if (controller.signal.aborted || (err instanceof DOMException && err.name === "AbortError")) return;
         setDiscoveredSupplies([]);
         setSupplyLoadError(
           err instanceof Error ? err.message : "Unable to load power supply list from memory profiles.",
@@ -549,6 +556,7 @@ export function PMICAnalytics({
               supplyErrors={supplyErrors}
               powerLimitMode={powerLimitMode}
               onChangeLimit={(supplyId, value) => {
+                hasUserEditedSuppliesRef.current = true;
                 setSupplyInputs((prev) => ({ ...prev, [supplyId]: value }));
                 setSupplyErrors((prev) => {
                   if (!prev[supplyId]) return prev;
@@ -558,6 +566,7 @@ export function PMICAnalytics({
                 });
               }}
               onClearAll={() => {
+                hasUserEditedSuppliesRef.current = true;
                 setSupplyInputs({});
                 setSupplyErrors({});
               }}

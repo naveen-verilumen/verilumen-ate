@@ -78,44 +78,58 @@ export function SupplyPowerLimitsInput({
                     {sup.memoryCount} mem{sup.controllers.length > 0 ? ` • ${sup.controllers.join(", ")}` : ""}
                   </span>
                 </label>
-                <div className="relative flex items-center">
-                  <input
-                    id={`supply-limit-${sup.supplyId}`}
-                    data-testid={`supply-limit-input-${sup.supplyId}`}
-                    type="number"
-                    step="0.01"
-                    min="0.01"
-                    placeholder="Uncapped"
-                    value={supplyInputs[sup.supplyId] ?? ""}
-                    onChange={(e) => onChangeLimit(sup.supplyId, e.target.value)}
-                    className="w-full rounded border border-line bg-slate-950 px-2.5 py-1.5 pr-10 font-mono text-xs text-white placeholder:text-slate-500 focus:border-accent focus:outline-none"
-                  />
-                  <span className="pointer-events-none absolute right-2.5 text-[11px] text-slate-400">
-                    mW
+                <div className="space-y-1">
+                  <span className="block text-[10px] uppercase tracking-wider text-slate-400">
+                    Configured Limit
                   </span>
+                  <div className="relative flex items-center">
+                    <input
+                      id={`supply-limit-${sup.supplyId}`}
+                      data-testid={`supply-limit-input-${sup.supplyId}`}
+                      type="number"
+                      step="0.01"
+                      min="0.01"
+                      placeholder="Uncapped"
+                      value={supplyInputs[sup.supplyId] ?? ""}
+                      onChange={(e) => onChangeLimit(sup.supplyId, e.target.value)}
+                      className="w-full rounded border border-line bg-slate-950 px-2.5 py-1.5 pr-10 font-mono text-xs text-white placeholder:text-slate-500 focus:border-accent focus:outline-none"
+                    />
+                    <span className="pointer-events-none absolute right-2.5 text-[11px] text-slate-400">
+                      mW
+                    </span>
+                  </div>
                 </div>
                 {sup.presetLimitsMw.length > 0 ? (
-                  <div className="flex flex-wrap gap-1 pt-0.5">
-                    {sup.presetLimitsMw.slice(0, 1).map((preset) => {
-                      const raw = (supplyInputs[sup.supplyId] ?? "").trim();
-                      const isActive = raw !== "" && Math.abs(Number(raw) - preset) < 1e-6;
-                      return (
-                        <button
-                          key={preset}
-                          type="button"
-                          data-testid={`supply-preset-${sup.supplyId}-${preset}`}
-                          aria-pressed={isActive}
-                          onClick={() => onChangeLimit(sup.supplyId, String(preset))}
-                          className={`rounded border px-1.5 py-0.5 font-mono text-[10px] transition-colors ${
-                            isActive
-                              ? "border-accent bg-accent/20 text-accent font-semibold"
-                              : "border-line/80 bg-slate-950/70 text-slate-300 hover:border-slate-500 hover:text-white"
-                          }`}
-                        >
-                          {preset} mW
-                        </button>
-                      );
-                    })}
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
+                    <span
+                      className="text-[10px] text-slate-400"
+                      title="Calculated dataset peak total demand (active + all supply leakage across assigned controllers). Click the chip to apply it as the configured limit."
+                    >
+                      Modeled Peak Demand (Total):
+                    </span>
+                    <div className="flex flex-wrap gap-1">
+                      {sup.presetLimitsMw.slice(0, 1).map((preset) => {
+                        const raw = (supplyInputs[sup.supplyId] ?? "").trim();
+                        const isActive = raw !== "" && Math.abs(Number(raw) - preset) < 1e-6;
+                        return (
+                          <button
+                            key={preset}
+                            type="button"
+                            data-testid={`supply-preset-${sup.supplyId}-${preset}`}
+                            aria-pressed={isActive}
+                            title={`Apply modeled peak demand (${preset} mW) as configured limit for ${sup.supplyId}`}
+                            onClick={() => onChangeLimit(sup.supplyId, String(preset))}
+                            className={`rounded border px-1.5 py-0.5 font-mono text-[10px] transition-colors ${
+                              isActive
+                                ? "border-accent bg-accent/20 text-accent font-semibold"
+                                : "border-line/80 bg-slate-950/70 text-slate-300 hover:border-slate-500 hover:text-white"
+                            }`}
+                          >
+                            {preset} mW
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 ) : null}
                 {err ? (

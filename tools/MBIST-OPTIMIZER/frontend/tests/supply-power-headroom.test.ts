@@ -163,4 +163,32 @@ test("supply power headroom", () => {
   };
   const negRows = buildSupplyHeadroomRows(discovered, negSchedule, { VDD_AON: 1.89 }, "total");
   assert.equal(negRows[0].remainingHeadroomMw, -0.1);
+
+  // 6. Configured supply limits remain separate from modeled peak demand across hydration/refresh
+  const pmicAonPreset = computeSupplyPresetLimits([
+    { active: [1.8, 0.9, 1.8, 0.9], leakage: [0.05, 0.05, 0.05, 0.09] },
+  ]);
+  const pmicIoPreset = computeSupplyPresetLimits([
+    { active: [2.2, 1.5, 2.2, 1.5], leakage: [0.04, 0.04, 0.04, 0.06] },
+  ]);
+  assert.deepEqual(pmicAonPreset, [1.99]);
+  assert.deepEqual(pmicIoPreset, [2.34]);
+
+  const refreshedDefaults = getDefaultSupplyInputsForDataset("PMIC-7A-SYNTH-V1.2", discovered);
+  assert.deepEqual(refreshedDefaults, { VDD_AON: "2.0", VDD_CORE: "10.0", VDD_IO_ANA: "2.5" });
+  const editedValidation = parseAndValidateSupplyPowerLimits("", {
+    ...refreshedDefaults,
+    VDD_CORE: "8.75",
+  });
+  assert.deepEqual(editedValidation.supplyCapsMw, {
+    VDD_AON: 2.0,
+    VDD_CORE: 8.75,
+    VDD_IO_ANA: 2.5,
+  });
+  // Re-reading defaults simulates clean page reload without mutating preset arrays
+  assert.deepEqual(getDefaultSupplyInputsForDataset("PMIC-7A-SYNTH-V1.2", discovered), {
+    VDD_AON: "2.0",
+    VDD_CORE: "10.0",
+    VDD_IO_ANA: "2.5",
+  });
 });

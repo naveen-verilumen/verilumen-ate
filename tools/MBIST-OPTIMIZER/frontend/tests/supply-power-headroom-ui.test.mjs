@@ -32,15 +32,49 @@ const harnessModule = `
     { controller_id: { value: "CTRL_NEW_1" }, power_domain_id: { value: "PD_N1" } },
   ];
   const pmicMemories = [
-    { controller_id: { value: "CTRL_SEQ_0" }, power_domain_id: { value: "VDD_AON" } },
-    { controller_id: { value: "CTRL_SRAM_0" }, power_domain_id: { value: "VDD_CORE" } },
-    { controller_id: { value: "CTRL_SRAM_1" }, power_domain_id: { value: "VDD_CORE" } },
-    { controller_id: { value: "CTRL_ANA_0" }, power_domain_id: { value: "VDD_IO_ANA" } },
+    { memory_id: { value: "PMIC_AON_0" }, controller_id: { value: "CTRL_SEQ_0" }, power_domain_id: { value: "VDD_AON" } },
+    { memory_id: { value: "PMIC_AON_1" }, controller_id: { value: "CTRL_SEQ_0" }, power_domain_id: { value: "VDD_AON" } },
+    { memory_id: { value: "PMIC_CORE_0" }, controller_id: { value: "CTRL_SRAM_0" }, power_domain_id: { value: "VDD_CORE" } },
+    { memory_id: { value: "PMIC_CORE_1" }, controller_id: { value: "CTRL_SRAM_1" }, power_domain_id: { value: "VDD_CORE" } },
+    { memory_id: { value: "PMIC_CORE_2" }, controller_id: { value: "CTRL_SRAM_0" }, power_domain_id: { value: "VDD_CORE" } },
+    { memory_id: { value: "PMIC_CORE_3" }, controller_id: { value: "CTRL_SRAM_1" }, power_domain_id: { value: "VDD_CORE" } },
+    { memory_id: { value: "PMIC_IO_0" }, controller_id: { value: "CTRL_ANA_0" }, power_domain_id: { value: "VDD_IO_ANA" } },
+    { memory_id: { value: "PMIC_IO_1" }, controller_id: { value: "CTRL_ANA_0" }, power_domain_id: { value: "VDD_IO_ANA" } },
   ];
 
   window.fetch = async (url, init) => {
     const u = String(url);
     if (u.includes("/api/memory-profiles/") && u.includes("/memories/")) {
+      if (u.includes("PMIC_AON_0")) {
+        return new Response(JSON.stringify({
+          power_profiles: [{ active_power: { value: 1.8 }, leakage_power: { value: 0.05 } }],
+        }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }
+      if (u.includes("PMIC_AON_1")) {
+        return new Response(JSON.stringify({
+          power_profiles: [{ active_power: { value: 0.9 }, leakage_power: { value: 0.19 } }],
+        }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }
+      if (u.includes("PMIC_CORE_0") || u.includes("PMIC_CORE_1")) {
+        return new Response(JSON.stringify({
+          power_profiles: [{ active_power: { value: 4.5 }, leakage_power: { value: 0.15 } }],
+        }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }
+      if (u.includes("PMIC_CORE_2") || u.includes("PMIC_CORE_3")) {
+        return new Response(JSON.stringify({
+          power_profiles: [{ active_power: { value: 3.0 }, leakage_power: { value: 0.15 } }],
+        }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }
+      if (u.includes("PMIC_IO_0")) {
+        return new Response(JSON.stringify({
+          power_profiles: [{ active_power: { value: 2.2 }, leakage_power: { value: 0.04 } }],
+        }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }
+      if (u.includes("PMIC_IO_1")) {
+        return new Response(JSON.stringify({
+          power_profiles: [{ active_power: { value: 1.5 }, leakage_power: { value: 0.14 } }],
+        }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }
       return new Response(JSON.stringify({
         power_profiles: [{ active_power: { value: u.includes("MEM_X") ? 4.5 : 1.5 }, leakage_power: { value: 0.05 } }],
       }), { status: 200, headers: { "Content-Type": "application/json" } });
@@ -163,7 +197,11 @@ const harnessModule = `
   window.__renderDataset = (architectureVersion, datasetVersion) => {
     root.render(React.createElement(PMICAnalytics, { architectureVersion, datasetVersion }));
   };
-  window.__renderDataset("SOC-ALT-V2", "2.0.0");
+  const params = new URLSearchParams(window.location.search);
+  window.__renderDataset(
+    params.get("arch") || "SOC-ALT-V2",
+    params.get("ds") || "2.0.0",
+  );
 `;
 
 test("PMICAnalytics dynamic supplies, validation, Active/Total modes, headroom table, and dataset switching", async () => {
@@ -309,12 +347,27 @@ test("PMICAnalytics dynamic supplies, validation, Active/Total modes, headroom t
     assert.equal(secondProfReq, "/api/memory-profiles/SOC-NEW-V3/3.0.0/memories");
     assert.equal(await page.$eval('[data-testid="supply-limit-input-PD_N0"]', (el) => el.value), "");
 
-    // 7. Switching to PMIC-7A-SYNTH-V1.2 prepopulates default supply limits and keeps them editable
-    await page.evaluate(() => { window.__renderDataset("PMIC-7A-SYNTH-V1.2", "1.0.0-generated-v1.2"); });
+    // 7. Switching to PMIC-7A-SYNTH-V1.2 prepopulates default supply limits, displays modeled demand separately, and handles page reload cleanly
+    await page.goto(`${baseUrl}/__supply-headroom.html?arch=PMIC-7A-SYNTH-V1.2&ds=1.0.0-generated-v1.2`, {
+      waitUntil: "networkidle0",
+    });
     await page.waitForSelector('[data-testid="supply-limit-input-VDD_AON"]');
+    await page.waitForSelector('[data-testid="supply-preset-VDD_AON-1.99"]');
+    await page.waitForSelector('[data-testid="supply-preset-VDD_CORE-9.3"]');
+    await page.waitForSelector('[data-testid="supply-preset-VDD_IO_ANA-2.34"]');
+
+    const supplySectionText = await page.$eval('[data-testid="supply-power-limits-section"]', (el) => el.textContent ?? "");
+    assert.match(supplySectionText, /Configured Limit/);
+    assert.match(supplySectionText, /Modeled Peak Demand \(Total\):/);
+    assert.match(supplySectionText, /1\.99 mW/);
+    assert.match(supplySectionText, /9\.3 mW/);
+    assert.match(supplySectionText, /2\.34 mW/);
+
     assert.equal(await page.$eval('[data-testid="supply-limit-input-VDD_AON"]', (el) => el.value), "2.0");
     assert.equal(await page.$eval('[data-testid="supply-limit-input-VDD_CORE"]', (el) => el.value), "10.0");
     assert.equal(await page.$eval('[data-testid="supply-limit-input-VDD_IO_ANA"]', (el) => el.value), "2.5");
+    assert.equal(await page.$eval('[data-testid="supply-preset-VDD_CORE-9.3"]', (el) => el.getAttribute("aria-pressed")), "false");
+
     await page.focus('[data-testid="supply-limit-input-VDD_CORE"]');
     await page.keyboard.down("Control");
     await page.keyboard.press("a");
@@ -322,6 +375,22 @@ test("PMICAnalytics dynamic supplies, validation, Active/Total modes, headroom t
     await page.keyboard.press("Backspace");
     await page.type('[data-testid="supply-limit-input-VDD_CORE"]', "6.5");
     assert.equal(await page.$eval('[data-testid="supply-limit-input-VDD_CORE"]', (el) => el.value), "6.5");
+    // Modeled demand remains unchanged and unhighlighted after editing configured limit
+    assert.equal(await page.$eval('[data-testid="supply-preset-VDD_CORE-9.3"]', (el) => el.textContent?.trim()), "9.3 mW");
+    assert.equal(await page.$eval('[data-testid="supply-preset-VDD_CORE-9.3"]', (el) => el.getAttribute("aria-pressed")), "false");
+
+    // Clicking modeled peak demand chip populates the configured limit cleanly
+    await page.click('[data-testid="supply-preset-VDD_CORE-9.3"]');
+    assert.equal(await page.$eval('[data-testid="supply-limit-input-VDD_CORE"]', (el) => el.value), "9.3");
+    assert.equal(await page.$eval('[data-testid="supply-preset-VDD_CORE-9.3"]', (el) => el.getAttribute("aria-pressed")), "true");
+
+    // Full page reload re-hydrates defaults cleanly from API without stale values
+    await page.reload({ waitUntil: "networkidle0" });
+    await page.waitForSelector('[data-testid="supply-preset-VDD_CORE-9.3"]');
+    assert.equal(await page.$eval('[data-testid="supply-limit-input-VDD_AON"]', (el) => el.value), "2.0");
+    assert.equal(await page.$eval('[data-testid="supply-limit-input-VDD_CORE"]', (el) => el.value), "10.0");
+    assert.equal(await page.$eval('[data-testid="supply-limit-input-VDD_IO_ANA"]', (el) => el.value), "2.5");
+    assert.equal(await page.$eval('[data-testid="supply-preset-VDD_CORE-9.3"]', (el) => el.getAttribute("aria-pressed")), "false");
   } finally {
     if (browser) await browser.close();
     if (server) await server.close();
