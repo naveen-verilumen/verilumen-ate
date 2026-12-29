@@ -187,8 +187,12 @@ def main():
     except Exception as exc:
         print(f"[secrets] Warning initializing Credential Manager token: {exc}")
 
+    import secrets
+    hub_token = os.environ.get("VERILUMEN_AUTH_TOKEN", "").strip() or secrets.token_urlsafe(32)
     service_env = {
         **os.environ,
+        "VERILUMEN_AUTH_TOKEN": hub_token,
+        "VERILUMEN_AUDIT_DIR": str(SUITE_LOGS),
         **({"SHMOO_API_KEY": shmoo_api_key} if shmoo_api_key else {}),
         "VERILUMEN_UNIFIED": "1" if unified else "0",
     }
@@ -285,7 +289,11 @@ def main():
         if not unified:
             print("  -> Starting ATE Intelligence Local Backend on http://127.0.0.1:8000 ...")
             _popen([sys.executable, "ate_backend.py"], cwd=ate_frontend_dir, env=service_env, name="ate_backend")
-        _run_npm(["run", "dev"], cwd=ate_frontend_dir, name="frontend")
+        next_dev_dir = os.path.join(ate_frontend_dir, ".next-dev")
+        if os.path.isdir(next_dev_dir):
+            shutil.rmtree(next_dev_dir, ignore_errors=True)
+        _run_npm(["run", "dev", "--", "--hostname", "127.0.0.1"], cwd=ate_frontend_dir,
+                 env={**os.environ, "VERILUMEN_AUTH_TOKEN": hub_token}, name="frontend")
     except Exception as e:
         print(f"Failed to start ATE Frontend: {e}")
 

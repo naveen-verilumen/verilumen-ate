@@ -31,7 +31,7 @@ export function MCPStatusBadge({ onOpenChatWithQuery }: MCPStatusBadgeProps) {
     let mounted = true;
     const fetchStatus = async () => {
       try {
-        const res = await fetch("http://127.0.0.1:8000/api/mcp/status");
+        const res = await fetch("/api/mcp/status");
         if (!res.ok) throw new Error("status error");
         const data = await res.json();
         if (mounted) {

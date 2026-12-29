@@ -1,6 +1,7 @@
 from fastapi import FastAPI, File, Form, UploadFile, WebSocket, WebSocketDisconnect, Request, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response, JSONResponse
+from fastapi.exceptions import RequestValidationError
 from pydantic import BaseModel, ConfigDict, Field
 from collections import deque
 from threading import Lock
@@ -8,8 +9,6 @@ from typing import List, Optional, Dict, Any, Literal
 from pathlib import Path
 from contextlib import asynccontextmanager
 import asyncio
-import datetime
-import random
 import os
 import sys
 
@@ -22,6 +21,9 @@ if str(PACKAGES_DIR) not in sys.path:
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+import secrets
+import time as audit_clock
+from verilumen_audit import emit, snapshot
 from verilumen_db import (
     init_db,
     AsyncSessionLocal,
@@ -33,40 +35,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Telemetry Micro-Batched Write-Behind Worker
-# ─────────────────────────────────────────────────────────────────────────────
-TELEMETRY_QUEUE: asyncio.Queue = asyncio.Queue(maxsize=10000)
-
-
-async def telemetry_write_behind_worker():
-    """Drains telemetry events in non-blocking batches into the database."""
-    while True:
-        try:
-            batch = []
-            try:
-                first = await asyncio.wait_for(TELEMETRY_QUEUE.get(), timeout=1.0)
-                batch.append(first)
-                TELEMETRY_QUEUE.task_done()
-            except asyncio.TimeoutError:
-                continue
-
-            while len(batch) < 100 and not TELEMETRY_QUEUE.empty():
-                batch.append(TELEMETRY_QUEUE.get_nowait())
-                TELEMETRY_QUEUE.task_done()
-
-            if batch:
-                async with AsyncSessionLocal() as session:
-                    await crud.insert_event_batch(session, batch)
-        except asyncio.CancelledError:
-            break
-        except Exception as exc:
-            await asyncio.sleep(0.5)
-
-
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Initialize DB tables (SQLite WAL local / Postgres cloud via DATABASE_URL)
-    await init_db()
     # Idempotently seed baseline demo data if empty.
     # Set VERILUMEN_RESEED=1 to wipe+reseed seedable demo rows on startup (dev only).
     # Ephemeral mock: DATABASE_URL=sqlite+aiosqlite:///:memory:
@@ -79,7 +49,8 @@ async def lifespan(app: FastAPI):
             "Unset VERILUMEN_RESEED or explicitly set VERILUMEN_ALLOW_PROD_RESEED=1 only for a disposable staging DB."
         )
     if app_env in ("production", "prod") and not os.environ.get("VERILUMEN_AUTH_TOKEN", "").strip():
-        print("[security] WARNING: VERILUMEN_AUTH_TOKEN is empty while VERILUMEN_ENV=production!", flush=True)
+        raise RuntimeError("Configure VERILUMEN_AUTH_TOKEN before starting the production hub")
+    await init_db()
     async with AsyncSessionLocal() as session:
         if reseed:
             from sqlalchemy import delete
@@ -105,25 +76,33 @@ async def lifespan(app: FastAPI):
             await session.commit()
         await seed_database_if_empty(session)
 
-    # Start background write-behind worker for WebSocket telemetry
     from mcp_router import maintain_local_model
 
-    worker_task = asyncio.create_task(telemetry_write_behind_worker())
+    async def import_datasets():
+        import logging
+        from verilumen_db.catalog import sync
+        try:
+            await sync()
+        except Exception:
+            logging.getLogger("verilumen.ledger").error("Dataset import incomplete")
+
+    catalog_task = asyncio.create_task(import_datasets()) if app_env != "test" else None
     monitor = asyncio.create_task(maintain_local_model()) if app_env != "test" else None
     try:
         yield
     finally:
+        if catalog_task:
+            catalog_task.cancel()
+            await asyncio.gather(catalog_task, return_exceptions=True)
         if monitor:
             monitor.cancel()
             await asyncio.gather(monitor, return_exceptions=True)
-        worker_task.cancel()
-        try:
-            await worker_task
-        except asyncio.CancelledError:
-            pass
 
 
 app = FastAPI(title="ATE Intelligence Local Backend", version="2.0.0", lifespan=lifespan)
+from verilumen_db.api import router as evidence_router
+app.include_router(evidence_router)
+
 
 # CORS configuration (explicit local dashboard + Vite + Electron origins; extend via VERILUMEN_CORS_ORIGINS)
 _DEFAULT_CORS_ORIGINS = [
@@ -182,54 +161,39 @@ app.add_middleware(
 AUTH_TOKEN = os.environ.get("VERILUMEN_AUTH_TOKEN", "").strip()
 
 
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request: Request, exc: RequestValidationError):
+    # FastAPI defaults echo raw input, including private queries and credentials.
+    return JSONResponse({"detail": "Invalid request fields or format."}, status_code=422)
+
+
 @app.middleware("http")
 async def verify_auth_token(request: Request, call_next):
-    """
-    Blocks unauthorized cross-origin / DNS rebinding attacks on local ATE ports.
-    Permits internal requests from Next.js dashboard, valid X-Verilumen-Auth token, or health probes.
-    """
-    if request.method == "OPTIONS":
+    path = request.url.path
+    if request.method == "OPTIONS" or path in {"/health", "/api/health", "/ready", "/api/ready"}:
         return await call_next(request)
-
-    if AUTH_TOKEN:
-        path = request.url.path
-        if path not in ("/api/health", "/health") and path.startswith("/api"):
-            token = request.headers.get("X-Verilumen-Auth") or request.query_params.get("token")
-            if token != AUTH_TOKEN:
-                client_host = request.client.host if request.client else ""
-                origin = request.headers.get("origin", "")
-                referer = request.headers.get("referer", "")
-                is_internal = (
-                    client_host in ("127.0.0.1", "localhost", "::1", "testclient")
-                    or any(
-                        allowed in origin or allowed in referer
-                        for allowed in ("http://127.0.0.1:3000", "http://localhost:3000", "app://")
-                    )
-                )
-                if not is_internal:
-                    return JSONResponse(
-                        status_code=403,
-                        content={"error": "Unauthorized: Missing or invalid X-Verilumen-Auth token"},
-                    )
-    return await call_next(request)
+    started = audit_clock.monotonic()
+    provided = request.headers.getlist("x-verilumen-auth")
+    if not AUTH_TOKEN or len(provided) != 1 or not secrets.compare_digest(provided[0].encode(), AUTH_TOKEN.encode()):
+        emit("http", "authentication", "denied", started)
+        return JSONResponse({"error": "Dashboard authentication required"}, status_code=403)
+    response = await call_next(request)
+    if path.startswith(("/api/mcp/", "/api/evidence/", "/api/uploads", "/uploads")):
+        route = request.scope.get("route")
+        operation = getattr(route, "name", "unknown")
+        if operation == "mcp_tool_proxy":
+            name = request.path_params.get("tool_name")
+            operation = name if name in _HTTP_READS else "unknown_tool"
+        emit("http", operation, response.status_code, started)
+        response.headers["Cache-Control"] = "private, no-store"
+    return response
 
 
-# Static assets
-TINY_PNG = (
-    b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01"
-    b"\x08\x06\x00\x00\x00\x1f\x15\xc4\x89\x00\x00\x00\nIDATx\x9cc\x00\x01"
-    b"\x00\x00\x05\x00\x01\r\n-\xb4\x00\x00\x00\x00IEND\xaeB`\x82"
-)
-MINIMAL_PDF = (
-    b"%PDF-1.1\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n"
-    b"2 0 obj<</Type/Pages/Count 1/Kids[3 0 R]>>endobj\n"
-    b"3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents 4 0 R>>endobj\n"
-    b"4 0 obj<</Length 44>>stream\nBT /F1 18 Tf 72 720 Td (VERILUMEN Shmoo Report) Tj ET\n"
-    b"endstream\nendobj\nxref\n0 5\ntrailer<</Size 5/Root 1 0 R>>\nstartxref\n0\n%%EOF\n"
-)
+@app.get("/api/mcp/metrics")
+async def mcp_metrics():
+    return snapshot()
 
 
-# ─────────────────────────────────────────────────────────────────────────────
 # Core Routes
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -241,7 +205,7 @@ async def health(db: AsyncSession = Depends(get_db)):
         await db.execute(select(1))
     except Exception:
         db_ok = False
-    return {"status": "ok", "service": "ate_backend", "database": db_ok, "redis": True}
+    return {"status": "ok" if db_ok else "degraded", "service": "ate_backend", "database": db_ok}
 
 
 @app.get("/ready")
@@ -252,7 +216,7 @@ async def ready(db: AsyncSession = Depends(get_db)):
         await db.execute(select(1))
     except Exception:
         db_ok = False
-    return {"status": "ready", "database": db_ok, "redis": True, "websocket_clients": 1}
+    return JSONResponse({"status": "ready" if db_ok else "unavailable", "database": db_ok}, status_code=200 if db_ok else 503)
 
 
 class LoginRequest(BaseModel):
@@ -283,11 +247,12 @@ def resolve_role(username: str) -> str:
 @app.post("/auth/login")
 @app.post("/api/auth/login")
 async def login(req: LoginRequest, db: AsyncSession = Depends(get_db)):
-    role = resolve_role(req.username)
-    username = (req.username or "viewer").strip() or "viewer"
+    # This legacy local profile does not verify user identity. Never mint credentials.
+    role = "VIEWER"
+    username = "viewer"
     user = await crud.get_or_create_user(db, username, role)
     return {
-        "access_token": "local-verilumen-jwt-token",
+        "access_token": "",
         "token_type": "bearer",
         "role": user.role,
         "username": user.username,
@@ -497,99 +462,93 @@ async def rollback_limit(limit_id: str, db: AsyncSession = Depends(get_db)):
 @app.post("/uploads")
 @app.post("/api/uploads")
 async def uploads(file: UploadFile = File(...), kind: str = Form("auto"), db: AsyncSession = Depends(get_db)):
-    wafer = await crud.get_wafer(db, "WFR-9082")
-    return {
-        "status": "ok",
-        "kind": kind or "auto",
-        "filename": file.filename,
-        "wafer_id": wafer["wafer_id"] if wafer else "WFR-9082",
-        "dies": wafer["tested_dies"] if wafer else 180,
-        "yield_pct": wafer["yield_pct"] if wafer else 94.2,
-        "events_accepted": 4,
-        "lines": wafer["tested_dies"] if wafer else 180,
-    }
+    from fastapi import HTTPException
+    from verilumen_db.records import save_bytes
+    from verilumen_db.catalog import AGENTS, TYPES
+    from verilumen_db.ledger_models import Dataset, Artifact
+    ext = Path(file.filename or "").suffix.lower()
+    if kind == "auto":
+        kind = {".log": "log_analyzer", ".stil": "stil", ".wgl": "stil"}.get(ext, "copilot")
+    if kind not in (*AGENTS, "copilot") or ext not in TYPES:
+        raise HTTPException(422, "Select the agent and a supported dataset type")
+    data = await file.read(64 * 1024 * 1024 + 1)
+    if not data or len(data) > 64 * 1024 * 1024:
+        raise HTTPException(422, "Use a nonempty file up to 64 MiB")
+    try:
+        did = await save_bytes(kind, file.filename, data)
+    except ValueError:
+        raise HTTPException(422, "Invalid file name or format") from None
+    dataset = await db.get(Dataset, did)
+    artifact = await db.get(Artifact, dataset.sha256)
+    return {"status": "stored", "kind": kind, "dataset_id": did, "filename": file.filename,
+            "size_bytes": artifact.size_bytes, "sha256": dataset.sha256, "profile": artifact.profile}
 
 
-def _shmoo_payload(filename: str = "demo_shmoo.csv") -> Dict[str, Any]:
-    return {
-        "status": "ok",
-        "session_id": "SHMOO-LOCAL-01",
-        "filename": filename,
-        "meta": {
-            "n_points": 240,
-            "n_dies": 16,
-            "is_multi_die": True,
-            "die_id_cols": ["die_x", "die_y"],
-            "vdd_range": [0.72, 0.95],
-            "freq_range": [1.6, 2.4],
-            "pass_rate": 0.964,
-            "n_pass": 231,
-            "n_fail": 9,
-            "failure_codes": {"FREQ_MARGIN": 5, "VDD_MIN": 4},
-            "lot_id": "LOT-2026-A1",
-            "wafer_id": "WFR-9082",
-            "die_id": "DIE-07-08",
-            "temp_c": 25.0,
-        },
-        "results": {
-            "accuracy": 0.964,
-            "cv_accuracy": 0.951,
-            "cv_std": 0.012,
-            "boundary_slope": -3.2,
-            "boundary_intercept": 4.8,
-            "boundary_r2": 0.92,
-            "recommended_vdd": 0.82,
-            "recommended_freq": 2.1,
-            "voltage_margin_v": 0.06,
-            "freq_margin_ghz": 0.18,
-            "n_pass": 231,
-            "n_fail": 9,
-            "failure_code_dist": {"FREQ_MARGIN": 5, "VDD_MIN": 4},
-            "critical_fault_patterns": [{"pattern": "Vmin corner", "fail_count": 4, "fault_type": "voltage"}],
-            "timing_fail_patterns": [{"pattern": "Fmax edge", "fail_count": 5, "fault_type": "timing"}],
-        },
-        "plot_url": "/api/shmoo/plot/character",
-        "plot_urls": {
-            "character": "/api/shmoo/plot/character",
-            "yield": "/api/shmoo/plot/yield",
-            "debug": "/api/shmoo/plot/debug",
-        },
-    }
+async def _shmoo_call(method, path, **kwargs):
+    from fastapi import HTTPException
+    from verilumen_secrets import get_shmoo_api_key
+    headers = {"X-API-Key": get_shmoo_api_key(create_if_missing=True)}
+    try:
+        async with httpx.AsyncClient(timeout=120, trust_env=False) as client:
+            result = await client.request(method, f"{SHMOO_URL.rstrip('/')}/api/{path}",
+                                          headers=headers, **kwargs)
+        if result.status_code != 200:
+            raise HTTPException(404 if result.status_code == 404 else 502, "Shmoo analysis unavailable")
+        return result
+    except httpx.HTTPError:
+        raise HTTPException(503, "Shmoo agent unavailable") from None
+
+
+def _shmoo_view(payload):
+    payload["status"] = "ok"
+    url = f"/api/shmoo/plot/{payload['session_id']}"
+    payload["plot_url"] = url
+    payload["plot_urls"] = {"character": url}
+    return payload
 
 
 @app.post("/shmoo/upload")
 @app.post("/api/shmoo/upload")
-async def shmoo_upload(file: UploadFile = File(...), db: AsyncSession = Depends(get_db)):
-    payload = _shmoo_payload(file.filename or "upload.csv")
-    await crud.save_shmoo_session(db, payload)
-    return payload
+async def shmoo_upload(file: UploadFile = File(...)):
+    from fastapi import HTTPException
+    from verilumen_db.records import save_bytes, record
+    content = await file.read(64 * 1024 * 1024 + 1)
+    if len(content) > 64 * 1024 * 1024 or not content or not file.filename:
+        raise HTTPException(422, "Use a nonempty file up to 64 MiB")
+    key = await save_bytes("shmoo", file.filename, content)
+    result = await _shmoo_call("POST", "upload", files={"file": (file.filename, content)})
+    payload = result.json()
+    await record("shmoo", "/api/upload", {}, payload, "upload", [key])
+    return _shmoo_view(payload)
 
 
 @app.get("/shmoo/latest")
 @app.get("/api/shmoo/latest")
-async def shmoo_latest(db: AsyncSession = Depends(get_db)):
-    sess = await crud.get_latest_shmoo_session(db)
-    if sess:
-        return {
-            "status": "ok",
-            "session_id": sess.session_id,
-            "filename": "latest_characterization.csv",
-            "meta": sess.meta_info,
-            "results": sess.boundary_params,
-            "plot_url": "/api/shmoo/plot/character",
-            "plot_urls": {
-                "character": "/api/shmoo/plot/character",
-                "yield": "/api/shmoo/plot/yield",
-                "debug": "/api/shmoo/plot/debug",
-            },
-        }
-    return {**_shmoo_payload(), "status": "ok"}
+async def shmoo_latest():
+    import json
+    from verilumen_db.catalog import stream_file
+    from verilumen_db.records import runs_for
+    rows = await runs_for("shmoo", limit=1)
+    if not rows:
+        return {"status": "empty"}
+    key = next((f["id"] for f in rows[0]["files"] if f["role"] == "output"), None)
+    if not key:
+        return {"status": "empty"}
+    payload = json.loads(b"".join([buf async for buf in stream_file(key)]))
+    return _shmoo_view(payload)
 
 
 @app.get("/shmoo/plot/{name}")
 @app.get("/api/shmoo/plot/{name}")
-def shmoo_plot(name: str):
-    return Response(content=TINY_PNG, media_type="image/png")
+async def shmoo_plot(name: str):
+    from uuid import UUID
+    from fastapi import HTTPException
+    try:
+        sid = UUID(name)
+    except ValueError:
+        raise HTTPException(404, "Unknown Shmoo session") from None
+    result = await _shmoo_call("GET", f"plot/{sid}.png")
+    return Response(content=result.content, media_type="image/png")
 
 
 class ReportRequest(BaseModel):
@@ -599,11 +558,11 @@ class ReportRequest(BaseModel):
 
 @app.post("/shmoo/report")
 @app.post("/api/shmoo/report")
-def shmoo_report(req: ReportRequest = ReportRequest()):
-    return Response(content=MINIMAL_PDF, media_type="application/pdf")
+async def shmoo_report(req: ReportRequest):
+    result = await _shmoo_call("POST", "report", json=req.model_dump())
+    return Response(content=result.content, media_type="application/pdf")
 
 
-# ─────────────────────────────────────────────────────────────────────────────
 # Real-Time WebSocket Telemetry
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -611,75 +570,30 @@ def _ws_heartbeat(seq: int) -> dict:
     return {"kind": "heartbeat", "status": "ok", "sequence_number": seq}
 
 
-def _ws_die_event(seq: int) -> dict:
-    now = datetime.datetime.now().isoformat()
-    rand = random.random()
-    res = "pass" if rand > 0.12 else ("retest" if rand > 0.04 else "fail")
-    fail_code = "MARGINAL_TIMING" if res == "retest" else ("FREQ_MARGIN" if res == "fail" else None)
-    die_id = f"DIE-{(seq % 14):02d}-{(seq % 13):02d}"
-
-    event = {
-        "event_id": f"WS-{seq:06d}",
-        "event_type": "die_tested" if res == "pass" else f"die_{res}",
-        "timestamp": now,
-        "source": "local-ate",
-        "tester_id": "ADV-93K-01",
-        "site_id": "SITE-01",
-        "lot_id": "LOT-2026-A1",
-        "wafer_id": "WFR-9082",
-        "die_id": die_id,
-        "sequence_number": seq,
-        "payload": {
-            "x": seq % 14,
-            "y": seq % 13,
-            "bin": res,
-            "fail_code": fail_code,
-            "test_time_ms": random.randint(50, 110),
-            "confidence": round(random.uniform(0.90, 0.99), 2),
-            "yield_pct": 94.2,
-        },
-    }
-    test_event = None
-    if seq % 4 == 0:
-        test_event = {
-            "event_id": f"FLOOR-{seq:06d}",
-            "timestamp": now,
-            "severity": "INFO",
-            "event_type": "wafer_progress",
-            "source": "local-ate",
-            "source_agent": "ate_orchestrator",
-            "tester_id": "ADV-93K-01",
-            "site_id": "SITE-01",
-            "lot_id": "LOT-2026-A1",
-            "wafer_id": "WFR-9082",
-            "die_id": die_id,
-            "message": f"Local telemetry tick {seq} on wafer WFR-9082",
-            "metadata": {},
-            "acknowledged": False,
-            "sequence_number": seq,
-        }
-    return {"kind": "telemetry_event", "event": event, "test_event": test_event}
+def _ws_origin_allowed(websocket: WebSocket) -> bool:
+    origin = (websocket.headers.get("origin") or "").strip()
+    if origin in {"http://localhost:3000", "http://127.0.0.1:3000"} or origin in _EXTRA_CORS_ORIGINS:
+        return True
+    if os.environ.get("VERILUMEN_MULTI_CLIENT", "").strip() == "1" and origin:
+        fwd_host = (websocket.headers.get("x-forwarded-host") or websocket.headers.get("host") or "").split(",")[0].strip().lower()
+        if fwd_host and origin.lower() in {f"http://{fwd_host}", f"https://{fwd_host}"}:
+            return True
+    return False
 
 
 @app.websocket("/ws/test-floor")
 @app.websocket("/api/ws/test-floor")
 async def test_floor_ws(websocket: WebSocket):
+    if not _ws_origin_allowed(websocket):
+        await websocket.close(code=1008)
+        return
     await websocket.accept()
     seq = 0
     try:
         while True:
             seq += 1
-            if seq % 2 == 1:
-                await websocket.send_json(_ws_heartbeat(seq))
-            else:
-                msg = _ws_die_event(seq)
-                await websocket.send_json(msg)
-                # Queue floor test event for batched write-behind persistence
-                if msg.get("test_event"):
-                    try:
-                        TELEMETRY_QUEUE.put_nowait(msg["test_event"])
-                    except asyncio.QueueFull:
-                        pass
+            # No physical tester stream is attached. A heartbeat must never create a die result.
+            await websocket.send_json(_ws_heartbeat(seq))
             try:
                 await asyncio.wait_for(websocket.receive_text(), timeout=8.0)
             except asyncio.TimeoutError:
@@ -695,16 +609,16 @@ async def test_floor_ws(websocket: WebSocket):
 # ─────────────────────────────────────────────────────────────────────────────
 import httpx
 
-SHMOO_URL = "http://127.0.0.1:8006"
-TEST_TIME_URL = "http://127.0.0.1:8008"
-DTL_URL = "http://127.0.0.1:8001"
-RETEST_URL = "http://127.0.0.1:8002"
-STIL_URL = "http://127.0.0.1:8007"
-YIELD_URL = "http://127.0.0.1:8003"
-LOG_ANALYZER_URL = "http://127.0.0.1:8004"
-RA_ADVISOR_URL = "http://127.0.0.1:8005"
-STIL_PRIORITIZATION_URL = "http://127.0.0.1:8009"
-LOAD_BOARD_URL = "http://127.0.0.1:8010"
+SHMOO_URL = os.environ.get("SHMOO_URL", "http://127.0.0.1:8006").strip() or "http://127.0.0.1:8006"
+TEST_TIME_URL = os.environ.get("TEST_TIME_URL", "http://127.0.0.1:8008").strip() or "http://127.0.0.1:8008"
+DTL_URL = os.environ.get("DTL_URL", "http://127.0.0.1:8001").strip() or "http://127.0.0.1:8001"
+RETEST_URL = os.environ.get("RETEST_URL", "http://127.0.0.1:8002").strip() or "http://127.0.0.1:8002"
+STIL_URL = os.environ.get("STIL_URL", "http://127.0.0.1:8007").strip() or "http://127.0.0.1:8007"
+YIELD_URL = os.environ.get("YIELD_URL", "http://127.0.0.1:8003").strip() or "http://127.0.0.1:8003"
+LOG_ANALYZER_URL = os.environ.get("LOG_ANALYZER_URL", "http://127.0.0.1:8004").strip() or "http://127.0.0.1:8004"
+RA_ADVISOR_URL = os.environ.get("RA_ADVISOR_URL", "http://127.0.0.1:8005").strip() or "http://127.0.0.1:8005"
+STIL_PRIORITIZATION_URL = os.environ.get("STIL_PRIORITIZATION_URL", "http://127.0.0.1:8009").strip() or "http://127.0.0.1:8009"
+LOAD_BOARD_URL = os.environ.get("LOAD_BOARD_URL", "http://127.0.0.1:8010").strip() or "http://127.0.0.1:8010"
 
 import time as _time
 _MCP_HTTP_CLIENT: Optional[httpx.AsyncClient] = None
@@ -724,10 +638,16 @@ def _get_mcp_http_client() -> httpx.AsyncClient:
 
 
 MCP_REGISTERED_TOOLS = [
+    {"name": "ate_catalog", "agent": "Database", "description": "Stored dataset inventory",
+     "args": ["agent", "offset"], "readOnlyHint": True},
+    {"name": "ate_agent_results", "agent": "Database", "description": "Recorded inputs and results",
+     "args": ["agent", "run_id", "wafer_id", "lot_id"], "readOnlyHint": True},
+    {"name": "ate_test_time", "agent": "Database", "description": "Paired timing totals for one execution",
+     "args": ["comparison_id", "lot_id", "wafer_id"], "readOnlyHint": True},
     {
         "name": "suite_health",
         "agent": "Orchestrator",
-        "description": "Cached health probe across all 8 ATE microservices (supports refresh=true bypass)",
+        "description": "Cached health probe across all 10 ATE services (supports refresh=true bypass)",
         "args": ["refresh"],
         "readOnlyHint": True,
     },
@@ -755,7 +675,7 @@ MCP_REGISTERED_TOOLS = [
     {
         "name": "full_wafer_analysis",
         "agent": "Orchestrator",
-        "description": "Parallel multi-agent wafer triangulation across all 8 engines updating wafer resources",
+        "description": "Read recorded agent results for the specified wafer and lot",
         "args": ["wafer_id", "lot_id", "cost_per_hour"],
         "readOnlyHint": False,
     },
@@ -866,15 +786,27 @@ async def get_mcp_status(refresh: bool = False):
 
 
 @app.get("/api/mcp/local-model")
-async def get_local_model():
+async def get_local_model(model: Optional[str] = None):
     from mcp_router import local_model_status
-    return await local_model_status()
+    return await local_model_status(preferred_model=model)
+
+
+class CopilotHistoryTurn(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    sender: Literal["user", "assistant"]
+    text: str = Field(max_length=1500)
 
 
 class CopilotContext(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
+    comparison_id: Optional[str] = Field(None, max_length=96, pattern=r"^[A-Za-z0-9_.-]+$")
     wafer_id: Optional[str] = Field(None, max_length=64, pattern=r"^[A-Za-z0-9_][A-Za-z0-9_.-]*$")
     lot_id: Optional[str] = Field(None, max_length=64, pattern=r"^[A-Za-z0-9_][A-Za-z0-9_.-]*$")
+    rate_usd_hr: float = Field(100, ge=0, le=1e7)
+    dies_per_yr: int = Field(5000000, ge=0, le=10**12)
+    block_id: Optional[str] = Field(None, max_length=64, pattern=r"^[a-z0-9_]+$")
+    dataset_id: Optional[str] = Field(None, max_length=128, pattern=r"^[A-Za-z0-9_.-]+$")
+    history: Optional[List[CopilotHistoryTurn]] = Field(None, max_length=8)
 
 
 class CopilotQuery(BaseModel):
@@ -882,26 +814,37 @@ class CopilotQuery(BaseModel):
     query: str = Field(min_length=1, max_length=1500)
     context: Optional[CopilotContext] = None
     provider: Literal["local", "openai"] = "local"
-    model: Optional[str] = Field(None, max_length=80, pattern=r"^[a-zA-Z0-9._-]+$")
+    model: Optional[str] = Field(None, max_length=80, pattern=r"^[a-zA-Z0-9._:-]+$")
 
 
 class _RequestWindow:
-    """Shared per process. The desktop proxy may map all callers to localhost."""
+    """Rate limiter supporting single-host mode ('global') and per-client IP buckets."""
 
     def __init__(self, limit):
         self.limit = limit
         self.times = deque()
+        self._buckets: Dict[str, deque] = {}
         self.lock = Lock()
 
-    def admit(self):
+    def admit(self, key: str = "global"):
         with self.lock:
             now = _time.monotonic()
-            while self.times and now - self.times[0] >= 60:
-                self.times.popleft()
-            if len(self.times) >= self.limit:
+            bucket = self.times if key == "global" else self._buckets.setdefault(key, deque())
+            while bucket and now - bucket[0] >= 60:
+                bucket.popleft()
+            if len(bucket) >= self.limit:
                 return False
-            self.times.append(now)
+            bucket.append(now)
             return True
+
+
+def _rate_key(request: Request) -> str:
+    if os.environ.get("VERILUMEN_MULTI_CLIENT", "").strip() != "1":
+        return "global"
+    fwd = (request.headers.get("x-forwarded-for") or "").split(",")[0].strip()
+    if fwd:
+        return fwd
+    return request.client.host if request.client else "global"
 
 
 _chat_window = _RequestWindow(20)
@@ -925,18 +868,39 @@ async def copilot_chat(payload: CopilotQuery, request: Request):
     ):
         return JSONResponse(status_code=422, content={"mode": "unavailable",
                             "reply": "Enter the API key and model in MCP Config."})
-    if not _chat_window.admit() or not _inference_slot.acquire(blocking=False):
+    if not _chat_window.admit(_rate_key(request)):
+        return _busy()
+    multi_client = os.environ.get("VERILUMEN_MULTI_CLIENT", "").strip() == "1"
+    acquired = (
+        await asyncio.to_thread(_inference_slot.acquire, True, 5.0)
+        if multi_client
+        else _inference_slot.acquire(blocking=False)
+    )
+    if not acquired:
         return _busy()
     try:
+        started = audit_clock.monotonic()
         from mcp_router import route_and_execute
 
         context = payload.context or CopilotContext()
-        return await route_and_execute(
-            payload.query, health_reader=get_mcp_status,
-            wafer_id=context.wafer_id, lot_id=context.lot_id,
-            provider=payload.provider, model=payload.model, api_key=api_key,
+        answer = await route_and_execute(
+            payload.query,
+            health_reader=get_mcp_status,
+            wafer_id=context.wafer_id,
+            lot_id=context.lot_id,
+            comparison_id=context.comparison_id,
+            block_id=context.block_id,
+            rate_usd_hr=context.rate_usd_hr, dies_per_yr=context.dies_per_yr,
+            dataset_id=context.dataset_id,
+            history=[t.model_dump() for t in context.history] if context.history else None,
+            provider=payload.provider,
+            model=payload.model,
+            api_key=api_key,
         )
+        emit("copilot", payload.provider, answer["mode"], started)
+        return answer
     except Exception:
+        emit("copilot", payload.provider, "error", started)
         # Never include model payloads, environment values or SQL errors in responses.
         return {"reply": "Copilot could not retrieve a result.", "mode": "unavailable",
                 "data": None, "tools_called": [], "engine_used": None}
@@ -961,7 +925,31 @@ class CatalogArgs(BaseModel):
 
 
 # The local HTTP dashboard has a smaller surface than a trusted stdio MCP client.
-_HTTP_READS = {"suite_health": HealthArgs, "get_job_status": JobArgs, "list_context": CatalogArgs}
+class TimingArgs(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    comparison_id: Optional[str] = Field(None, max_length=96)
+    wafer_id: Optional[str] = Field(None, max_length=64)
+    lot_id: Optional[str] = Field(None, max_length=64)
+
+
+class LedgerArgs(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    agent: str = Field(max_length=32, pattern=r"^[a-z_]+$")
+    wafer_id: Optional[str] = Field(None, max_length=64)
+    lot_id: Optional[str] = Field(None, max_length=64)
+    run_id: Optional[str] = Field(None, max_length=64)
+
+
+class InventoryArgs(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    agent: Optional[str] = Field(None, max_length=32, pattern=r"^[a-z_]+$")
+    offset: int = Field(0, ge=0, le=1000000)
+    dataset_id: Optional[str] = Field(None, max_length=128, pattern=r"^[A-Za-z0-9_.-]+$")
+    filename: Optional[str] = Field(None, max_length=160, pattern=r"^[A-Za-z0-9_ .-]+$")
+
+
+_HTTP_READS = {"suite_health": HealthArgs, "get_job_status": JobArgs, "list_context": CatalogArgs,
+               "ate_catalog": InventoryArgs, "ate_agent_results": LedgerArgs, "ate_test_time": TimingArgs}
 
 
 @app.post("/api/mcp/tools/{tool_name}")
@@ -969,7 +957,7 @@ async def mcp_tool_proxy(tool_name: str, request: Request):
     schema = _HTTP_READS.get(tool_name)
     if schema is None:
         return JSONResponse({"ok": False, "error": "Tool unavailable over HTTP"}, status_code=403)
-    if not _tool_window.admit():
+    if not _tool_window.admit(_rate_key(request)):
         return _busy()
     try:
         raw = bytearray()
@@ -983,7 +971,9 @@ async def mcp_tool_proxy(tool_name: str, request: Request):
     try:
         import mcp_server as ms
 
-        if tool_name == "suite_health":
+        if tool_name in {"ate_catalog", "ate_test_time", "ate_agent_results"}:
+            result = await getattr(ms, tool_name)(**args.model_dump())
+        elif tool_name == "suite_health":
             result = await ms._probe_all_health(refresh=args.refresh)
         elif tool_name == "list_context":
             if args.agent != "all" and args.agent not in ms.AGENTS:
@@ -1003,4 +993,6 @@ async def mcp_tool_proxy(tool_name: str, request: Request):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    _host = os.environ.get("HOST", "127.0.0.1").strip() or "127.0.0.1"
+    _port = int(os.environ.get("PORT", "8000"))
+    uvicorn.run(app, host=_host, port=_port)

@@ -272,7 +272,7 @@ const FILTERS: EventFilterOptions = {
 };
 
 export function allowOfflineFallback(): boolean {
-  return true;
+  return false;
 }
 
 /** Map `/dashboard/summary` or `dashboard/summary` to a mock payload. */

@@ -12,6 +12,16 @@ from app.schemas import AnalyzeRequest
 from app.service import ApiError
 
 app = FastAPI(title="Load Board Configurator", version="0.9.0")
+
+from pathlib import Path as _SuitePath
+import sys as _suite_sys
+
+_packages = _SuitePath(__file__).resolve().parents[3] / "packages"
+if (_packages / "verilumen_db" / "capture.py").is_file():
+    if str(_packages) not in _suite_sys.path:
+        _suite_sys.path.insert(0, str(_packages))
+    from verilumen_db.capture import Capture
+    app.add_middleware(Capture, agent="load_board")
 app.add_middleware(CORSMiddleware, allow_origins=config.ALLOWED_ORIGINS, allow_methods=["GET", "POST"],
                    allow_headers=["Content-Type"], allow_credentials=False)
 

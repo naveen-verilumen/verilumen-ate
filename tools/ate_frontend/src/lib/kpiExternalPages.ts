@@ -2,17 +2,23 @@
  * External pages opened when an Optimization KPI card is clicked.
  * Replace via NEXT_PUBLIC_KPI_* env vars when needed.
  */
+const useProxy = process.env.NEXT_PUBLIC_EMBED_MODE === "proxy";
+const proxyBase = (process.env.NEXT_PUBLIC_AGENT_BASE_PATH || "/agents").replace(/\/$/, "");
+
 function loopbackOnly(url: string | undefined, fallback?: string): string | undefined {
   const value = url?.trim();
-  if (value && /^https?:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/i.test(value)) {
+  if (value && (/^https?:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/i.test(value) || value.startsWith("/agents/"))) {
     return value;
   }
   return fallback;
 }
 
+const agentUrl = (key: string, port: number, path = "") =>
+  useProxy ? `${proxyBase}/${key}${path || "/"}` : `http://127.0.0.1:${port}${path}`;
+
 export const SHMOO_VL_BASE =
-  loopbackOnly(process.env.NEXT_PUBLIC_KPI_M_BIST_SHMOO_URL, "http://127.0.0.1:8006") ??
-  "http://127.0.0.1:8006";
+  loopbackOnly(process.env.NEXT_PUBLIC_KPI_M_BIST_SHMOO_URL, agentUrl("shmoo", 8006)) ??
+  agentUrl("shmoo", 8006);
 
 /** Capability tabs + embedded metric ids (hidden KPIs powering the parent card). */
 export const SHMOO_CAPABILITIES = [
@@ -79,25 +85,25 @@ export function shmooCapabilityUrl(view: string): string {
 
 /** Combined Test Time Optimization — FastAPI serves built client on :8008. */
 export const TEST_TIME_OPT_URL =
-  loopbackOnly(process.env.NEXT_PUBLIC_KPI_TEST_TIME_URL, "http://127.0.0.1:8008") ??
-  "http://127.0.0.1:8008";
+  loopbackOnly(process.env.NEXT_PUBLIC_KPI_TEST_TIME_URL, agentUrl("test_time", 8008)) ??
+  agentUrl("test_time", 8008);
 
 /** DTL SPA served from FastAPI :8001 (unified frontend — no Vite :5174). */
 export const DTL_AGENT_URL =
   loopbackOnly(
     process.env.NEXT_PUBLIC_KPI_DTL_URL,
-    "http://127.0.0.1:8001/three-month",
-  ) ?? "http://127.0.0.1:8001/three-month";
+    agentUrl("dtl", 8001, "/three-month"),
+  ) ?? agentUrl("dtl", 8001, "/three-month");
 
 /** Retest SPA served from FastAPI :8002. */
 export const RETEST_URL =
-  loopbackOnly(process.env.NEXT_PUBLIC_KPI_RETEST_URL, "http://127.0.0.1:8002") ??
-  "http://127.0.0.1:8002";
+  loopbackOnly(process.env.NEXT_PUBLIC_KPI_RETEST_URL, agentUrl("retest", 8002)) ??
+  agentUrl("retest", 8002);
 
 /** Log Analyzer SPA served from FastAPI :8004. */
 export const LOG_ANALYZER_URL =
-  loopbackOnly(process.env.NEXT_PUBLIC_KPI_LOG_ANALYZER_URL, "http://127.0.0.1:8004") ??
-  "http://127.0.0.1:8004";
+  loopbackOnly(process.env.NEXT_PUBLIC_KPI_LOG_ANALYZER_URL, agentUrl("log_analyzer", 8004)) ??
+  agentUrl("log_analyzer", 8004);
 
 export const TEST_TIME_CAPABILITIES = [
   {
@@ -129,11 +135,11 @@ export const KPI_EXTERNAL_URLS: Record<string, string | undefined> = {
   test_time_reduction: TEST_TIME_OPT_URL,
   yield_improvement: loopbackOnly(
     process.env.NEXT_PUBLIC_KPI_YIELD_URL,
-    "http://127.0.0.1:8003",
+    agentUrl("yield", 8003),
   ),
   retest_reduction: loopbackOnly(
     process.env.NEXT_PUBLIC_KPI_RETEST_URL,
-    "http://127.0.0.1:8002",
+    agentUrl("retest", 8002),
   ),
   escape_prevention: loopbackOnly(process.env.NEXT_PUBLIC_KPI_ESCAPE_URL),
   vector_memory_optimization: loopbackOnly(

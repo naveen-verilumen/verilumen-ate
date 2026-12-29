@@ -1,12 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { setBlockId } from "@/lib/copilot";
 import {
   TEST_BLOCKS,
-  ALL_EIGHT_AGENTS_CORRELATION,
-  ESCAPE_RISK_PRESETS,
   type TestBlockDefinition,
-  type AgentCorrelationSummary,
 } from "@/lib/testTimeData";
 import { BlockDetailModal } from "./BlockDetailModal";
 import { BlockPassFailTable } from "./BlockPassFailTable";
@@ -14,7 +12,6 @@ import { BlockDetailsGrid } from "./BlockDetailsGrid";
 import {
   Clock,
   Zap,
-  Sliders,
   ShieldCheck,
   Cpu,
   Layers,
@@ -32,16 +29,20 @@ import type { AgentEmbedKey } from "@/lib/agentEmbedUrls";
 import { blockInteractions } from "./blockInteractions";
 
 export function TestTimeAnalyticsView({ onNavigate }: { onNavigate: (id: AgentEmbedKey) => void }) {
-  const [escapeRiskBudget, setEscapeRiskBudget] = useState<number>(0.05); // Default to nominal 0.05% (50 ppm) matching reference
   const [selectedBlockId, setSelectedBlockId] = useState<string>("fmax_search");
   const [activeModalBlockId, setActiveModalBlockId] = useState<string | null>(null);
   const [burdenRate, setBurdenRate] = useState<number>(100); // $100 / hour ATE tester rate
   const [diesPerYear, setDiesPerYear] = useState<number>(5_000_000); // 5M dies/year
 
-  // Compute live test times for all 12 blocks based on current escape-risk budget
+  useEffect(() => {
+    setBlockId(selectedBlockId, burdenRate, diesPerYear);
+    return () => setBlockId(undefined);
+  }, [selectedBlockId, burdenRate, diesPerYear]);
+
+  // Compute test times for all 12 blocks at nominal 50 ppm operating point
   const evaluatedBlocks = useMemo(() => {
     return TEST_BLOCKS.map((block) => {
-      const savedMs = block.calcSavedMs(escapeRiskBudget);
+      const savedMs = block.nominalSavedMs;
       const remainingMs = Math.max(0, block.baselineMs - savedMs);
       const savedPct = block.baselineMs > 0 ? (savedMs / block.baselineMs) * 100 : 0;
       return {
@@ -51,7 +52,7 @@ export function TestTimeAnalyticsView({ onNavigate }: { onNavigate: (id: AgentEm
         currentSavedPct: savedPct,
       };
     });
-  }, [escapeRiskBudget]);
+  }, []);
 
   // Aggregate suite totals
   const totalBaselineMs = useMemo(
@@ -88,69 +89,6 @@ export function TestTimeAnalyticsView({ onNavigate }: { onNavigate: (id: AgentEm
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
-      <div className="vl-surface-deep rounded-2xl p-6">
-        <div className="space-y-3">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <div className="flex items-center gap-2">
-                <Sliders className="h-4 w-4 text-[var(--cyan,#6bc1f2)]" />
-                <h3 className="text-sm font-bold text-white tracking-wide">Escape-risk budget</h3>
-              </div>
-              <p className="text-xs text-slate-400 mt-0.5">
-                The optimizer removes, subsamples or reorders tests until the predicted test escape reaches this budget.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-xs font-semibold text-[var(--cyan,#6bc1f2)] bg-sky-950/50 border border-sky-800/40 px-2.5 py-1 rounded-lg">
-                {(escapeRiskBudget * 100).toFixed(2)}% ({Math.round(escapeRiskBudget * 10000)} ppm)
-              </span>
-            </div>
-          </div>
-
-          {/* Interactive Range Slider */}
-          <div className="relative pt-1 pb-1">
-            <input
-              type="range"
-              min="0.00"
-              max="0.20"
-              step="0.005"
-              value={escapeRiskBudget}
-              onChange={(e) => setEscapeRiskBudget(parseFloat(e.target.value))}
-              className="w-full h-2.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[var(--cyan,#6bc1f2)] focus:outline-none transition-all"
-              style={{
-                background: `linear-gradient(to right, #6bc1f2 0%, #6bc1f2 ${
-                  (escapeRiskBudget / 0.20) * 100
-                }%, #1a2433 ${(escapeRiskBudget / 0.20) * 100}%, #1a2433 100%)`,
-              }}
-            />
-          </div>
-
-          {/* Presets Row */}
-          <div className="flex items-center justify-between gap-2 flex-wrap pt-1">
-            {ESCAPE_RISK_PRESETS.map((preset) => {
-              const isSelected = Math.abs(escapeRiskBudget - preset.value) < 0.004;
-              return (
-                <button
-                  key={preset.ppm}
-                  onClick={() => setEscapeRiskBudget(preset.value)}
-                  className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all flex items-center gap-1.5 border ${
-                    isSelected
-                      ? "bg-sky-500/20 border-[var(--cyan,#6bc1f2)] text-white shadow-sm"
-                      : "bg-[#05080e]/50 border-[var(--line,#1a2433)] text-slate-400 hover:text-slate-200 hover:bg-white/[0.03]"
-                  }`}
-                >
-                  <span>{preset.label}</span>
-                  <span className={`text-[10px] font-mono ${isSelected ? "text-[var(--cyan,#6bc1f2)]" : "text-slate-500"}`}>
-                    ({preset.badge})
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
       {/* ─────────────────────────────────────────────────────────────────────────────
           3. MAIN SECTION: TEST TIME BY BLOCK (MATCHING REFERENCE ARTIFACT CHART)
           ───────────────────────────────────────────────────────────────────────────── */}
@@ -160,7 +98,7 @@ export function TestTimeAnalyticsView({ onNavigate }: { onNavigate: (id: AgentEm
           <div>
             <div className="flex items-center justify-between border-b border-[var(--line,#1a2433)] pb-3 mb-4">
               <div>
-                <h3 className="text-base font-bold text-white tracking-wide">Test time by block</h3>
+                <h3 className="text-base font-bold text-white tracking-wide">Test time by block <span className="ml-2 text-xs font-medium text-sky-300">Demo · P72439</span></h3>
                 <p className="text-xs text-slate-400 mt-0.5">
                   Hatched segment is time the current selection removes. Click to inspect a block. Double-click to open details.
                 </p>
@@ -360,7 +298,7 @@ export function TestTimeAnalyticsView({ onNavigate }: { onNavigate: (id: AgentEm
                   <input
                     type="number"
                     value={burdenRate}
-                    onChange={(e) => setBurdenRate(Math.max(0, Number(e.target.value)))}
+                    onChange={(e) => setBurdenRate(Math.min(1e7, Math.max(0, Number(e.target.value))))}
                     className="w-full rounded border border-[var(--line,#1a2433)] bg-black/40 px-2.5 py-1.5 font-mono text-white text-xs"
                   />
                 </div>
@@ -372,7 +310,7 @@ export function TestTimeAnalyticsView({ onNavigate }: { onNavigate: (id: AgentEm
                     type="number"
                     step="500000"
                     value={diesPerYear}
-                    onChange={(e) => setDiesPerYear(Math.max(0, Number(e.target.value)))}
+                    onChange={(e) => setDiesPerYear(Math.min(1e12, Math.max(0, Math.floor(Number(e.target.value)))))}
                     className="w-full rounded border border-[var(--line,#1a2433)] bg-black/40 px-2.5 py-1.5 font-mono text-white text-xs"
                   />
                 </div>
@@ -410,115 +348,8 @@ export function TestTimeAnalyticsView({ onNavigate }: { onNavigate: (id: AgentEm
         onSelectBlock={setSelectedBlockId}
         onOpenBlock={setActiveModalBlockId}
         selectedBlockId={selectedBlockId}
-        escapeRiskBudget={escapeRiskBudget}
       />
 
-      {/* ─────────────────────────────────────────────────────────────────────────────
-          6. ALL EIGHT AUTONOMOUS ATE AGENTS CORRELATION & ATTRIBUTION MATRIX
-          ───────────────────────────────────────────────────────────────────────────── */}
-      <div className="vl-surface-deep rounded-2xl border border-[var(--line,#1a2433)] p-6 bg-[var(--panel,#0c121b)] shadow-xl">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line,#1a2433)] pb-4 mb-4">
-          <div>
-            <div className="flex items-center gap-2">
-              <Cpu className="h-4 w-4 text-[var(--cyan,#6bc1f2)]" />
-              <h3 className="text-base font-bold text-white tracking-wide">
-                8-Agent Correlation & Parameter Attribution Matrix
-              </h3>
-            </div>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Every integrated Verilumen agent mapped to its primary physical parameters, mathematical models, and verified test time contributions.
-            </p>
-          </div>
-
-          <span className="font-mono text-xs text-slate-400 bg-[#05080e] px-3 py-1 rounded-lg border border-[var(--line,#1a2433)]">
-            8 / 8 Autonomous Agents Active
-          </span>
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs border-collapse">
-            <thead>
-              <tr className="border-b border-[var(--line,#1a2433)] text-slate-500 font-mono text-[10px] uppercase tracking-wider">
-                <th className="py-2.5 px-3">Agent</th>
-                <th className="py-2.5 px-3">Primary Parameters</th>
-                <th className="py-2.5 px-3">Impacted Test Blocks</th>
-                <th className="py-2.5 px-3">Optimization Mechanism</th>
-                <th className="py-2.5 px-3 text-right">Nominal Saved</th>
-                <th className="py-2.5 px-3">Evidence Source</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--line,#1a2433)]">
-              {ALL_EIGHT_AGENTS_CORRELATION.map((agent) => (
-                <tr key={agent.agentId} className="hover:bg-white/[0.02] transition-colors">
-                  {/* Agent Name & Badge */}
-                  <td className="py-3 px-3 align-top">
-                    <div className="flex items-center gap-2">
-                      <span className="rounded bg-sky-950/70 border border-sky-800/40 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[var(--cyan,#6bc1f2)]">
-                        {agent.acronym}
-                      </span>
-                      <div>
-                        <div className="font-bold text-white">{agent.name}</div>
-                        <div className="text-[10px] text-slate-500">{agent.role}</div>
-                      </div>
-                    </div>
-                  </td>
-
-                  {/* Primary Parameters */}
-                  <td className="py-3 px-3 align-top font-mono text-[11px] text-slate-300">
-                    <div className="flex flex-wrap gap-1">
-                      {agent.primaryParameters.map((p, idx) => (
-                        <span
-                          key={idx}
-                          className="rounded bg-white/[0.04] px-1.5 py-0.5 border border-white/[0.08]"
-                        >
-                          {p}
-                        </span>
-                      ))}
-                    </div>
-                  </td>
-
-                  {/* Impacted Test Blocks */}
-                  <td className="py-3 px-3 align-top">
-                    <div className="flex flex-wrap gap-1">
-                      {agent.testBlocksImpacted.map((b, idx) => (
-                        <span
-                          key={idx}
-                          className="rounded bg-sky-950/40 text-sky-300 px-1.5 py-0.5 font-semibold text-[10px] border border-sky-800/30"
-                        >
-                          {b}
-                        </span>
-                      ))}
-                    </div>
-                  </td>
-
-                  {/* Mechanism */}
-                  <td className="py-3 px-3 align-top text-slate-400 max-w-xs leading-relaxed">
-                    {agent.mechanism}
-                  </td>
-
-                  {/* Nominal Saved */}
-                  <td className="py-3 px-3 align-top text-right font-mono font-bold text-white">
-                    {agent.nominalSavedMs > 0 ? (
-                      <span className="text-[var(--green,#6ee7a8)]">-{agent.nominalSavedMs} ms</span>
-                    ) : (
-                      <span className="text-slate-500">0 ms (Guardband)</span>
-                    )}
-                  </td>
-
-                  {/* Evidence Source */}
-                  <td className="py-3 px-3 align-top font-mono text-[10px] text-slate-400 max-w-[200px] truncate" title={agent.evidenceSource}>
-                    {agent.evidenceSource}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* ─────────────────────────────────────────────────────────────────────────────
-          7. BLOCK DETAIL POPUP MODAL (OPENED BY DOUBLE-CLICKING BAR, TABLE ROW, OR GRID CARD)
-          ───────────────────────────────────────────────────────────────────────────── */}
       <BlockDetailModal
         blockId={activeModalBlockId}
         onClose={() => setActiveModalBlockId(null)}
@@ -526,7 +357,6 @@ export function TestTimeAnalyticsView({ onNavigate }: { onNavigate: (id: AgentEm
           setSelectedBlockId(id);
           setActiveModalBlockId(id);
         }}
-        escapeRiskBudget={escapeRiskBudget}
       />
     </div>
   );

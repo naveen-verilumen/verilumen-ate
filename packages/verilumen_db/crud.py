@@ -47,7 +47,11 @@ async def get_dashboard_summary(session: AsyncSession) -> Dict[str, Any]:
         select(Wafer).order_by(desc(Wafer.updated_at)).limit(1)
     )
 
-    overall_yield = latest_wafer.final_yield_pct if latest_wafer else 94.2
+    from .ledger_models import Comparison, Timing
+    delta_ns = await session.scalar(select(func.sum(Timing.baseline_ns - Timing.optimized_ns))
+        .join(Comparison).where(Comparison.kind == "measured",
+                                Comparison.created_at >= _utcnow() - datetime.timedelta(hours=24)))
+    overall_yield = latest_wafer.final_yield_pct if latest_wafer else None
 
     # 2. KPIs
     kpis = await get_all_kpis(session)
@@ -67,25 +71,12 @@ async def get_dashboard_summary(session: AsyncSession) -> Dict[str, Any]:
     events_res = await session.scalars(events_stmt)
     recent_events = [format_event(e) for e in events_res]
 
-    active_wafer_dict = format_wafer(latest_wafer) if latest_wafer else {
-        "wafer_id": "WFR-9082",
-        "lot_id": "LOT-2026-A1",
-        "status": "COMPLETED",
-        "yield_pct": 94.2,
-        "total_dies": 180,
-        "tested_dies": 180,
-        "caption": "Lot 2026-A1 - Wafer 12 (300mm Silicon)",
-        "bin_counts": {"pass": 169, "retest": 6, "fail": 4, "reclass": 1},
-        "pass_count": 169,
-        "fail_count": 4,
-        "retest_count": 6,
-        "reclass_count": 1,
-    }
+    active_wafer_dict = format_wafer(latest_wafer) if latest_wafer else None
 
     return {
         "header": {
-            "lots_in_test": lots_in_test or 4,
-            "test_time_saved_hours": 142.5,
+            "lots_in_test": lots_in_test,
+            "test_time_saved_hours": None if delta_ns is None else float(delta_ns) / 3_600_000_000_000,
             "overall_yield_pct": overall_yield,
         },
         "active_wafer": active_wafer_dict,
@@ -96,13 +87,20 @@ async def get_dashboard_summary(session: AsyncSession) -> Dict[str, Any]:
             "items": limits,
         },
         "recent_events": recent_events,
-        "connection_hint": "Connected to Verilumen ATE Unified Database (SQLite WAL Core)",
+        "connection_hint": "Connected to the Verilumen ATE database",
     }
 
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Wafers & Dies
 # ─────────────────────────────────────────────────────────────────────────────
+
+def verified_fpy(w):
+    # The old seed kept a fixed FPY even after re-counting the generated dies.
+    if w.wafer_id == "WFR-9082" and w.lot_id == "LOT-2026-A1" and w.fpy_pct == 93.9 and w.tested_dies != 180:
+        return None
+    return w.fpy_pct
+
 
 def format_wafer(w: Wafer) -> Dict[str, Any]:
     return {
@@ -123,9 +121,9 @@ def format_wafer(w: Wafer) -> Dict[str, Any]:
         "fail_count": w.fail_dies,
         "retest_count": w.retest_dies,
         "reclass_count": w.reclass_dies,
-        "fpy_pct": w.fpy_pct,
-        "yield_pct": w.final_yield_pct or 94.2,
-        "final_yield_pct": w.final_yield_pct or 94.2,
+        "fpy_pct": verified_fpy(w),
+        "yield_pct": w.final_yield_pct,
+        "final_yield_pct": w.final_yield_pct,
         "bin_counts": w.bin_summary or {},
         "started_at": w.started_at.isoformat() if w.started_at else None,
         "completed_at": w.completed_at.isoformat() if w.completed_at else None,

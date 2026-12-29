@@ -1,13 +1,12 @@
 "use client";
 
-import { useState } from "react";
+
 import {
   FLOW_ORDER_BLOCKS,
   type TestBlockDefinition,
 } from "@/lib/testTimeData";
 import {
   AlertTriangle,
-  ChevronDown,
   Layers,
   CheckCircle2,
   MinusCircle,
@@ -26,7 +25,8 @@ export function BlockPassFailTable({
   onSelectBlock,
   selectedBlockId,
 }: BlockPassFailTableProps) {
-  const [selectedLot, setSelectedLot] = useState("P72439");
+  const continuity = FLOW_ORDER_BLOCKS.find(b => b.id === "continuity")!;
+
 
   // Summary counts across 12 blocks
   const passCount = FLOW_ORDER_BLOCKS.filter((b) => b.status === "pass").length;
@@ -44,7 +44,7 @@ export function BlockPassFailTable({
             <span>Block pass/fail status</span>
           </h3>
           <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">
-            Lot P72439 · 16,000 dies probed at WS1 · 15,587 pass every block (97.4%). Fail counts are checked against each block&apos;s expected count from 1.2M units.
+            Lot P72439 · 16,000 dies probed at WS1. Fail counts are checked against each block&apos;s expected count from 1.2M units.
           </p>
         </div>
 
@@ -65,18 +65,7 @@ export function BlockPassFailTable({
             </span>
           </div>
 
-          <div className="relative">
-            <select
-              value={selectedLot}
-              onChange={(e) => setSelectedLot(e.target.value)}
-              className="appearance-none rounded-lg border border-[var(--line-bright,#2c3a50)] bg-[#05080e] px-3 py-1.5 pr-8 font-mono text-xs text-slate-200 focus:outline-none focus:border-[var(--cyan,#6bc1f2)] cursor-pointer"
-            >
-              <option value="P72439">Lot P72439 - latest</option>
-              <option value="P72438">Lot P72438 (97.8% pass)</option>
-              <option value="P72437">Lot P72437 (96.9% pass)</option>
-            </select>
-            <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-          </div>
+          <span className="text-xs text-slate-400">Demo lot P72439</span>
         </div>
       </div>
 
@@ -239,7 +228,7 @@ export function BlockPassFailTable({
             <strong className="text-red-400 font-semibold font-mono">
               Continuity: fail.
             </strong>{" "}
-            Opens, VSS diode had 133 fails against 51 expected (limit 71). 68% of the block&apos;s fails are on site 6. This matches the probe-card contact issue flagged in Retest reduction: clean or replace PC-118 before the next lot.
+            {continuity.lotFail} failures against {continuity.lotExpectedFail} expected (limit {continuity.lotFailLimit}). Verify the site breakdown before attributing this to probe contact.
           </div>
         </div>
       </div>

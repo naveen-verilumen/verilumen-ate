@@ -34,9 +34,16 @@ def get_shmoo_api_key(*, create_if_missing: bool = False) -> str:
 
     import keyring
 
-    stored = keyring.get_password(KEYRING_SERVICE, SHMOO_KEYRING_USERNAME)
-    if stored and stored.strip():
-        return stored.strip()
+    try:
+        stored = keyring.get_password(KEYRING_SERVICE, SHMOO_KEYRING_USERNAME)
+        if stored and stored.strip():
+            return stored.strip()
+    except Exception:
+        if os.environ.get("VERILUMEN_DOCKER", "").strip() == "1":
+            if not create_if_missing:
+                raise RuntimeError("SHMOO_API_KEY is not configured in the Docker environment.") from None
+            return os.environ.setdefault("SHMOO_API_KEY", secrets.token_urlsafe(32))
+        raise
 
     if not create_if_missing:
         raise RuntimeError(
@@ -45,7 +52,12 @@ def get_shmoo_api_key(*, create_if_missing: bool = False) -> str:
         )
 
     token = secrets.token_urlsafe(32)
-    keyring.set_password(KEYRING_SERVICE, SHMOO_KEYRING_USERNAME, token)
+    try:
+        keyring.set_password(KEYRING_SERVICE, SHMOO_KEYRING_USERNAME, token)
+    except Exception:
+        if os.environ.get("VERILUMEN_DOCKER", "").strip() == "1":
+            return os.environ.setdefault("SHMOO_API_KEY", token)
+        raise
     return token
 
 

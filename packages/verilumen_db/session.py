@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 from typing import AsyncGenerator
 from sqlalchemy import event
+from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
     async_sessionmaker,
@@ -16,6 +17,7 @@ from sqlalchemy.ext.asyncio import (
 )
 
 from .models import Base
+from . import ledger_models  # noqa: F401 - register evidence tables for create_all
 
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 if os.environ.get("VERILUMEN_PACKAGED", "").strip() == "1":
@@ -33,21 +35,25 @@ APP_ENV = (os.environ.get("VERILUMEN_ENV") or os.environ.get("APP_ENV") or "deve
 
 def mask_database_url(url: str = DATABASE_URL) -> str:
     """Redact credentials when formatting DATABASE_URL for diagnostics or logs."""
-    if "://" not in url or "@" not in url:
-        return url
-    scheme, rest = url.split("://", 1)
-    creds, host_part = rest.rsplit("@", 1)
-    user = creds.split(":", 1)[0] if ":" in creds else creds
-    return f"{scheme}://{user}:***@{host_part}"
+    try:
+        return make_url(url).set(query={}).render_as_string(hide_password=True)
+    except Exception:
+        return "<invalid database URL>"
 
 
-engine_kwargs = {"echo": False, "future": True}
+engine_kwargs = {"echo": False, "future": True, "hide_parameters": True}
 if not IS_SQLITE:
-    if APP_ENV in ("production", "prod") and "ssl" not in DATABASE_URL.lower():
+    connection = make_url(DATABASE_URL)
+    if APP_ENV in ("production", "prod") and connection.query.get("ssl", connection.query.get("sslmode")) not in ("require", "verify-ca", "verify-full"):
         raise RuntimeError(
             "Production PostgreSQL DATABASE_URL must enforce TLS (e.g. ?ssl=require or ?sslmode=require). "
             f"Got: {mask_database_url(DATABASE_URL)}"
         )
+    if connection.drivername == "postgresql+asyncpg" and "sslmode" in connection.query:
+        query = dict(connection.query)
+        mode = query.pop("sslmode")
+        query.setdefault("ssl", mode)
+        DATABASE_URL = connection.set(query=query).render_as_string(hide_password=False)
     # Cloud PostgreSQL pooling (Neon / Supabase / AWS RDS with PgBouncer)
     engine_kwargs.update(
         {

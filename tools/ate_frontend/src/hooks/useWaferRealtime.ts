@@ -19,9 +19,13 @@ function isLoopbackWs(value: string): boolean {
   return /^wss?:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/i.test(value);
 }
 
-/** Desktop app only talks to the local ate_backend WebSocket. */
+/** Resolve WebSocket URL: relative path in Docker proxy mode, loopback in desktop mode. */
 function resolveWsBase(): string {
   const raw = (process.env.NEXT_PUBLIC_WS_URL || "").trim();
+  if (raw.startsWith("/") && typeof window !== "undefined") {
+    const wsProto = window.location.protocol === "https:" ? "wss:" : "ws:";
+    return `${wsProto}//${window.location.host}${raw}`;
+  }
   if (raw.startsWith("http://127.0.0.1") || raw.startsWith("http://localhost")) {
     return raw.replace(/^http/i, "ws");
   }
@@ -107,7 +111,7 @@ export function useWaferRealtime(waferId: string | null | undefined, enabled = t
         setStatus("OFFLINE");
         return;
       }
-      const url = `${base}?token=${encodeURIComponent(token)}`;
+      const url = base;
       ws = new WebSocket(url);
 
       ws.onopen = () => {

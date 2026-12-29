@@ -2,9 +2,9 @@
 Verilumen ATE MCP Server -- End-to-End Stdio Verification & Pre-flight Suite
 ===========================================================================
 Verifies:
-  1. Connectivity to all 8 ATE microservices + Windows Credential Manager secret.
+  1. Connectivity to all 10 ATE services + Windows Credential Manager secret.
   2. Clean stdio JSON-RPC startup with zero stdout pollution (stdout hygiene).
-  3. Tool consolidation (9 tools), Pydantic output_schema, concise summaries, and ToolAnnotations.
+  3. Tool consolidation (12 tools), Pydantic output_schema, concise summaries, and ToolAnnotations.
   4. Shared httpx client & cached suite_health behavior (live probe -> TTL cache hit).
   5. Subscribable resources (`ate://results/{agent}/latest`, `ate://wafer/{id}/summary`, `ate://jobs/{run_id}`).
   6. 10 engineering scenario prompts backed by live telemetry envelopes.
@@ -40,6 +40,8 @@ from verilumen_secrets import get_shmoo_api_key
 ROOT_DIR = Path(__file__).resolve().parent
 
 SERVICES = {
+    "prioritization (port 8009)": "http://127.0.0.1:8009/health",
+    "load_board     (port 8010)": "http://127.0.0.1:8010/health",
     "shmoo         (port 8006)": "http://127.0.0.1:8006/api/health",
     "test_time     (port 8008)": "http://127.0.0.1:8008/api/health",
     "dtl           (port 8001)": "http://127.0.0.1:8001/api/v1/health",
@@ -56,7 +58,10 @@ EXPECTED_READ_ONLY = {
     "run_analysis": False,
     "get_results": True,
     "explain_retest_decision": True,
-    "full_wafer_analysis": False,
+    "full_wafer_analysis": True,
+    "ate_agent_results": True,
+    "ate_catalog": True,
+    "ate_test_time": True,
     "generate_shmoo_report": False,
     "start_long_job": False,
     "get_job_status": True,
@@ -123,6 +128,17 @@ async def run_stdio_e2e(shmoo_token: str) -> None:
             assert ro is EXPECTED_READ_ONLY[t.name], (
                 f"Expected read_only_hint={EXPECTED_READ_ONLY[t.name]} on {t.name}, got {ro}"
             )
+
+        inventory = (await client.call_tool("ate_catalog", {})).structured_content
+        assert len(inventory["agents"]) == 10
+        for row in inventory["agents"]:
+            result = (await client.call_tool("ate_agent_results", {"agent": row["agent"]})).structured_content
+            assert result["agent"] == row["agent"]
+            assert len(result["runs"]) == min(10, row["runs"])
+        timing = (await client.call_tool("ate_test_time", {})).structured_content
+        assert "totals" in timing
+        if timing["totals"]:
+            assert sum(row["slots"] for row in timing["blocks"]) == timing["totals"]["slots"]
 
         # 2. Cached health check verification
         h_live = await client.call_tool("suite_health", {"refresh": True})
@@ -225,8 +241,11 @@ async def run_stdio_e2e(shmoo_token: str) -> None:
         # 7. Also verify full_wafer_analysis end-to-end
         full_res = await client.call_tool("full_wafer_analysis", {"wafer_id": "WFR-9082", "lot_id": "LOT-2024-001"})
         assert full_res.structured_content is not None
-        assert len(full_res.structured_content.get("agents_completed", [])) == 8
-        print("  [ OK ] full_wafer_analysis completed across all 8 agents")
+        matches = full_res.structured_content["results"]
+        assert set(matches) == set(full_res.structured_content["agents_completed"])
+        for row in matches.values():
+            assert row["wafer_id"] == "WFR-9082" and row["lot_id"] == "LOT-2024-001"
+        print(f"  [ OK ] full_wafer_analysis found {len(matches)} matching agent runs")
 
         # 8. Also verify generate_shmoo_report using Credential Manager SHMOO_API_KEY
         rep_res = await client.call_tool("generate_shmoo_report", {"text_mode": "template", "test_methodology": "MBIST"})

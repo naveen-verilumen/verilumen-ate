@@ -1,0 +1,132 @@
+# syntax=docker/dockerfile:1.7
+
+# ── Stage 1: Build all 8 Vite agent SPAs against shared @verilumen/ui tokens ─
+FROM node:20-alpine AS spa-builder
+WORKDIR /repo
+
+COPY packages/verilumen_ui ./packages/verilumen_ui
+
+# 1. DTL frontend
+COPY tools/dtl/frontend/package.json tools/dtl/frontend/package-lock.json ./tools/dtl/frontend/
+RUN npm ci --prefix tools/dtl/frontend
+COPY tools/dtl/frontend ./tools/dtl/frontend
+RUN npm run build --prefix tools/dtl/frontend
+
+# 2. Retest Reduction frontend
+COPY tools/retest_reduction/frontend/package.json tools/retest_reduction/frontend/package-lock.json ./tools/retest_reduction/frontend/
+RUN npm ci --prefix tools/retest_reduction/frontend
+COPY tools/retest_reduction/frontend ./tools/retest_reduction/frontend
+RUN npm run build --prefix tools/retest_reduction/frontend
+
+# 3. Yield Advisor frontend
+COPY Yeild-Adivisor/Yeild-Adivisor-main/frontend/package.json Yeild-Adivisor/Yeild-Adivisor-main/frontend/package-lock.json ./Yeild-Adivisor/Yeild-Adivisor-main/frontend/
+RUN npm ci --prefix "Yeild-Adivisor/Yeild-Adivisor-main/frontend"
+COPY Yeild-Adivisor/Yeild-Adivisor-main/frontend ./Yeild-Adivisor/Yeild-Adivisor-main/frontend
+RUN npm run build --prefix "Yeild-Adivisor/Yeild-Adivisor-main/frontend"
+
+# 4. Log Analyzer frontend
+COPY ["log analyzer/log analyzer/adaptive_scan_agent/frontend/package.json", "log analyzer/log analyzer/adaptive_scan_agent/frontend/package-lock.json", "log analyzer/log analyzer/adaptive_scan_agent/frontend/"]
+RUN npm ci --prefix "log analyzer/log analyzer/adaptive_scan_agent/frontend"
+COPY ["log analyzer/log analyzer/adaptive_scan_agent/frontend", "log analyzer/log analyzer/adaptive_scan_agent/frontend/"]
+RUN npm run build --prefix "log analyzer/log analyzer/adaptive_scan_agent/frontend"
+
+# 5. RA Advisor frontend
+COPY tools/ra_advisor/frontend/package.json tools/ra_advisor/frontend/package-lock.json ./tools/ra_advisor/frontend/
+RUN npm ci --prefix tools/ra_advisor/frontend
+COPY tools/ra_advisor/frontend ./tools/ra_advisor/frontend
+RUN npm run build --prefix tools/ra_advisor/frontend
+
+# 6. Test Time Opt client
+COPY tools/test_time_opt/client/package.json tools/test_time_opt/client/package-lock.json ./tools/test_time_opt/client/
+RUN npm ci --prefix tools/test_time_opt/client
+COPY tools/test_time_opt/client ./tools/test_time_opt/client
+RUN npm run build --prefix tools/test_time_opt/client
+
+# 7. STIL Prioritization frontend
+COPY tools/stil_prioritization/frontend/package.json tools/stil_prioritization/frontend/package-lock.json ./tools/stil_prioritization/frontend/
+RUN npm ci --prefix tools/stil_prioritization/frontend
+COPY tools/stil_prioritization/frontend ./tools/stil_prioritization/frontend
+RUN npm run build --prefix tools/stil_prioritization/frontend
+
+# 8. Load Board Configurator frontend
+COPY tools/load_board_configurator/frontend/package.json tools/load_board_configurator/frontend/package-lock.json ./tools/load_board_configurator/frontend/
+RUN npm ci --prefix tools/load_board_configurator/frontend
+COPY tools/load_board_configurator/frontend ./tools/load_board_configurator/frontend
+RUN npm run build --prefix tools/load_board_configurator/frontend
+
+
+# ── Stage 2: Build unified Python 3.11 ML + FastAPI + AsyncPG virtualenv ──────
+FROM python:3.11-slim AS py-builder
+WORKDIR /build
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH" \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+COPY desktop/requirements-desktop.txt ./requirements-desktop.txt
+RUN pip install --upgrade pip \
+    && pip install torch --index-url https://download.pytorch.org/whl/cpu \
+    && pip install -r requirements-desktop.txt "asyncpg>=0.29.0"
+
+
+# ── Stage 3: Lean runtime image hosting Hub (:8000) + 10 Agents (:8001-:8010) ─
+FROM python:3.11-slim AS runtime
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgomp1 \
+    curl \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=py-builder /opt/venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH" \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    VERILUMEN_UNIFIED=1 \
+    VERILUMEN_DOCKER=1 \
+    VERILUMEN_BIND_HOST=0.0.0.0
+
+# Core suite Python modules & shared internal packages
+COPY unified_backend.py verilumen_secrets.py mcp_router.py mcp_server.py mcp_schemas.py mcp_prompts.py mcp_jobs.py version.json ./
+COPY packages ./packages
+COPY desktop/scripts/bake_demo_cache.py ./desktop/scripts/bake_demo_cache.py
+
+# Backend agent modules, datasets, and hub backend
+COPY tools ./tools
+COPY still ./still
+COPY Yeild-Adivisor ./Yeild-Adivisor
+COPY ["log analyzer", "log analyzer"]
+COPY demo_datasets ./demo_datasets
+
+# Pre-built Vite SPA dist bundles from Stage 1
+COPY --from=spa-builder /repo/tools/dtl/frontend/dist ./tools/dtl/frontend/dist
+COPY --from=spa-builder /repo/tools/retest_reduction/frontend/dist ./tools/retest_reduction/frontend/dist
+COPY --from=spa-builder /repo/Yeild-Adivisor/Yeild-Adivisor-main/frontend/dist ./Yeild-Adivisor/Yeild-Adivisor-main/frontend/dist
+COPY --from=spa-builder ["/repo/log analyzer/log analyzer/adaptive_scan_agent/frontend/dist", "./log analyzer/log analyzer/adaptive_scan_agent/frontend/dist"]
+COPY --from=spa-builder /repo/tools/ra_advisor/frontend/dist ./tools/ra_advisor/frontend/dist
+COPY --from=spa-builder /repo/tools/test_time_opt/client/dist ./tools/test_time_opt/client/dist
+COPY --from=spa-builder /repo/tools/stil_prioritization/frontend/dist ./tools/stil_prioritization/frontend/dist
+COPY --from=spa-builder /repo/tools/load_board_configurator/frontend/dist ./tools/load_board_configurator/frontend/dist
+
+# Pre-bake Retest & DTL demo caches so cold starts are fast
+RUN python desktop/scripts/bake_demo_cache.py --demo-root demo_datasets --dtl-project tools/dtl \
+    && mkdir -p /app/.suite_logs /app/tools/shmoo_ml/uploads /app/tools/shmoo_ml/reports
+
+COPY docker/backend-entrypoint.sh /usr/local/bin/backend-entrypoint.sh
+RUN sed -i 's/\r$//' /usr/local/bin/backend-entrypoint.sh && chmod +x /usr/local/bin/backend-entrypoint.sh
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=15s --timeout=5s --start-period=60s --retries=6 \
+  CMD curl -fsS http://127.0.0.1:8000/api/ready >/dev/null \
+   && curl -fsS http://127.0.0.1:8006/api/health >/dev/null \
+   && curl -fsS http://127.0.0.1:8008/api/health >/dev/null \
+   && curl -fsS http://127.0.0.1:8009/health >/dev/null || exit 1
+
+ENTRYPOINT ["/usr/local/bin/backend-entrypoint.sh"]

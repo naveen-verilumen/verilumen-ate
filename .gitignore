@@ -70,3 +70,9 @@ Thumbs.db
 still/still/scratch/
 still/still/*.docx
 still/still/*.pdf
+
+/backups/ate-before-ledger-*.db
+
+/backups/*.db*
+
+.env.docker

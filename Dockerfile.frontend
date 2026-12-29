@@ -1,0 +1,50 @@
+# syntax=docker/dockerfile:1.7
+FROM node:20-alpine AS deps
+WORKDIR /app/tools/ate_frontend
+COPY tools/ate_frontend/package.json tools/ate_frontend/package-lock.json ./
+RUN npm ci
+
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY --from=deps /app/tools/ate_frontend/node_modules ./tools/ate_frontend/node_modules
+COPY packages/verilumen_ui ./packages/verilumen_ui
+COPY packages/verilumen_copilot ./packages/verilumen_copilot
+COPY tools/ate_frontend ./tools/ate_frontend
+RUN rm -f /app/tools/ate_frontend/.env /app/tools/ate_frontend/.env.local /app/tools/ate_frontend/.env.*.local
+
+WORKDIR /app/tools/ate_frontend
+
+ARG NEXT_PUBLIC_API_BASE_URL=/api
+ARG NEXT_PUBLIC_WS_URL=/ws/test-floor
+ARG NEXT_PUBLIC_EMBED_MODE=proxy
+ARG NEXT_PUBLIC_AGENT_BASE_PATH=/agents
+
+ENV NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL \
+    NEXT_PUBLIC_WS_URL=$NEXT_PUBLIC_WS_URL \
+    NEXT_PUBLIC_EMBED_MODE=$NEXT_PUBLIC_EMBED_MODE \
+    NEXT_PUBLIC_AGENT_BASE_PATH=$NEXT_PUBLIC_AGENT_BASE_PATH \
+    NEXT_TELEMETRY_DISABLED=1 \
+    DOCKER_BUILD=1
+
+RUN npm run build
+
+FROM node:20-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production \
+    NEXT_TELEMETRY_DISABLED=1 \
+    PORT=3000 \
+    HOSTNAME=0.0.0.0
+
+RUN addgroup -S nextjs && adduser -S nextjs -G nextjs
+
+COPY --from=builder /app/tools/ate_frontend/public ./public
+COPY --from=builder --chown=nextjs:nextjs /app/tools/ate_frontend/.next/standalone ./
+COPY --from=builder --chown=nextjs:nextjs /app/tools/ate_frontend/.next/static ./.next/static
+
+USER nextjs
+EXPOSE 3000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:3000/ >/dev/null || exit 1
+
+CMD ["node", "server.js"]

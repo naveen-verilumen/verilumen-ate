@@ -10,6 +10,16 @@ app = FastAPI(
     version="1.0.0"
 )
 
+from pathlib import Path as _SuitePath
+import sys as _suite_sys
+
+_packages = _SuitePath(__file__).resolve().parents[4] / "packages"
+if (_packages / "verilumen_db" / "capture.py").is_file():
+    if str(_packages) not in _suite_sys.path:
+        _suite_sys.path.insert(0, str(_packages))
+    from verilumen_db.capture import Capture
+    app.add_middleware(Capture, agent="retest")
+
 _RETEST_ORIGINS = [
     "http://127.0.0.1:3000",
     "http://localhost:3000",
@@ -77,4 +87,6 @@ except Exception as _exc:  # noqa: BLE001
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    _host = os.environ.get("HOST", "127.0.0.1").strip() or "127.0.0.1"
+    _port = int(os.environ.get("PORT", "8002"))
+    uvicorn.run(app, host=_host, port=_port)

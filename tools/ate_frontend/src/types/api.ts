@@ -18,8 +18,8 @@ export interface BinCounts {
 
 export interface HeaderStats {
   lots_in_test: number;
-  test_time_saved_hours: number;
-  overall_yield_pct: number;
+  test_time_saved_hours: number | null;
+  overall_yield_pct: number | null;
 }
 
 export interface DieOut {

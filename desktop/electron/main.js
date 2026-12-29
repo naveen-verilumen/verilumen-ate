@@ -242,7 +242,7 @@ async function createWindow() {
 
   await waitForHttp("http://127.0.0.1:3000/", 180000);
   try {
-    await waitForHttp("http://127.0.0.1:8000/api/dashboard/summary", 90000);
+    await waitForHttp("http://127.0.0.1:8000/api/ready", 90000);
   } catch (err) {
     fs.writeSync(logFd, `ate_backend not ready: ${String(err)}\n`);
   }

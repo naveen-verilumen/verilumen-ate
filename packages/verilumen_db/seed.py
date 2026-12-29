@@ -168,8 +168,8 @@ async def seed_database_if_empty(session: AsyncSession) -> bool:
         fail_dies=4,
         retest_dies=6,
         reclass_dies=1,
-        fpy_pct=93.9,
-        final_yield_pct=94.2,
+        fpy_pct=None,
+        final_yield_pct=None,
         bin_summary={"pass": 169, "retest": 6, "fail": 4, "reclass": 1},
         started_at=now - datetime.timedelta(hours=6),
         completed_at=now,
@@ -191,7 +191,7 @@ async def seed_database_if_empty(session: AsyncSession) -> bool:
     wafer.fail_dies = fail_n
     wafer.retest_dies = retest_n
     wafer.reclass_dies = reclass_n
-    wafer.final_yield_pct = round((pass_n / len(dies)) * 100.0, 1) if dies else 94.2
+    wafer.final_yield_pct = round((pass_n / len(dies)) * 100.0, 1) if dies else None
     wafer.bin_summary = {
         "pass": pass_n,
         "retest": retest_n,
