@@ -40,7 +40,7 @@ export function GanttChart({
 
   return (
     <div className="relative">
-      <div className="mb-3 flex flex-wrap gap-2 text-[0.72rem] text-muted">
+      <div className="mb-3 flex flex-wrap gap-2 text-[0.72rem] text-muted" data-testid="gantt-session-legend">
         {uniqueSessions(view).map((sessionIndex) => (
           <span key={sessionIndex} className="inline-flex items-center gap-1.5">
             <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: sessionColor(sessionIndex) }} />
@@ -60,7 +60,7 @@ export function GanttChart({
                     (item) =>
                       item.controllerId === row.controllerId &&
                       item.memoryId === period.memoryId &&
-                      item.sessionIndex === period.sessionIndex,
+                      item.sessionNumber === (period.sessionNumber ?? period.sessionIndex),
                   );
                   if (!interval) return null;
                   const selected = interval.id === selectedId;
@@ -68,22 +68,23 @@ export function GanttChart({
                     <button
                       key={interval.id}
                       type="button"
+                      data-testid={`gantt-bar-${interval.sessionNumber}-${interval.memoryId}`}
                       className={`absolute top-1.5 h-7 rounded-sm text-left text-[0.68rem] font-medium text-ink ${
                         selected ? "ring-2 ring-live" : ""
                       }`}
                       style={{
                         left: `${(interval.startMs / axis) * 100}%`,
                         width: `${Math.max((interval.durationMs / axis) * 100, 0.6)}%`,
-                        background: sessionColor(interval.sessionIndex),
+                        background: sessionColor(interval.sessionNumber),
                       }}
-                      aria-label={`${interval.memoryId} on ${interval.controllerId}, session ${interval.sessionIndex}`}
+                      aria-label={`${interval.memoryId} on ${interval.controllerId}, session ${interval.sessionNumber}`}
                       onClick={() => onSelect(interval)}
                       onMouseEnter={(event) => setHover({ interval, x: event.clientX, y: event.clientY })}
                       onMouseMove={(event) => setHover({ interval, x: event.clientX, y: event.clientY })}
                       onMouseLeave={() => setHover(null)}
                     >
                       <span className="block truncate px-1 leading-7">
-                        S{interval.sessionIndex} {interval.memoryId}
+                        S{interval.sessionNumber} {interval.memoryId}
                       </span>
                     </button>
                   );
@@ -436,7 +437,7 @@ function HoverTip({ interval, x, y }: { interval: MemoryInterval; x: number; y: 
       <div className="font-medium text-slate-100">{interval.memoryId}</div>
       <div className="mt-1 space-y-0.5 text-slate-300">
         <div>Controller {interval.controllerId}</div>
-        <div>Session {interval.sessionIndex}</div>
+        <div>Session {interval.sessionNumber}</div>
         <div>Domain {interval.domain}</div>
         <div>Start {formatMs(interval.startMs)}</div>
         <div>Completion {formatMs(interval.endMs)}</div>
@@ -452,5 +453,8 @@ function EmptyChart({ label }: { label: string }) {
 }
 
 function uniqueSessions(view: DerivedView): number[] {
-  return [...new Set(view.intervals.map((item) => item.sessionIndex))].sort((a, b) => a - b);
+  if (view.sessions.length > 0) {
+    return view.sessions.map((session) => session.sessionNumber);
+  }
+  return [...new Set(view.intervals.map((item) => item.sessionNumber))].sort((a, b) => a - b);
 }

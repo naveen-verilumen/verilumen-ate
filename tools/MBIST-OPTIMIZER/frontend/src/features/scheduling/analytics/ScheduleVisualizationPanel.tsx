@@ -79,7 +79,7 @@ export function ScheduleVisualizationPanel({
           <div aria-label="Scheduled task details" className="mt-3 grid gap-2 rounded-lg bg-slate-900/60 p-3 text-[0.75rem] text-slate-300 sm:grid-cols-2 lg:grid-cols-4">
             <Field label="Memory" value={selectedInterval.memoryId} />
             <Field label="Controller" value={selectedInterval.controllerId} />
-            <Field label="Session" value={String(selectedInterval.sessionIndex)} />
+            <Field label="Session" value={String(selectedInterval.sessionNumber)} />
             <Field label="Start" value={formatMs(selectedInterval.startMs)} />
             <Field label="Completion" value={formatMs(selectedInterval.endMs)} />
             <Field label="Duration" value={formatMs(selectedInterval.durationMs)} />
@@ -114,7 +114,12 @@ function chartItems(
   algorithmCode: string,
   executionMode: "auto" | "single",
 ): PMICComparisonItem[] {
-  if (executionMode === "auto" && comparison && comparison.algorithms.length > 0) return comparison.algorithms;
+  if (executionMode === "auto" && comparison && comparison.algorithms.length > 0) {
+    if (!schedule) return comparison.algorithms;
+    return comparison.algorithms.map((item) =>
+      item.algorithm === schedule.algorithm ? { ...item, sessions: schedule.sessions } : item,
+    );
+  }
   if (!schedule) return [];
   return [
     {

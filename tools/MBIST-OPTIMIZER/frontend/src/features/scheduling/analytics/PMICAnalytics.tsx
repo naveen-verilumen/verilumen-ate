@@ -41,6 +41,7 @@ import {
   parseAndValidateSupplyPowerLimits,
 } from "./supplyPowerHeadroom";
 import { ScheduleVisualizationPanel } from "./ScheduleVisualizationPanel";
+import { canonicalizeScheduleSessions } from "../../scheduling_visualization_lab/deriveSchedule";
 
 /**
  * Determine the Result column status:
@@ -381,6 +382,14 @@ export function PMICAnalytics({
   }
 
   const activeSchedule = unifiedResult?.schedule ?? null;
+  const canonicalSessions = useMemo(
+    () => canonicalizeScheduleSessions(activeSchedule?.sessions),
+    [activeSchedule?.sessions],
+  );
+  const selectedSessionEntry = useMemo(
+    () => canonicalSessions.find((entry) => entry.rawSessionIndex === detailSessionIndex) ?? null,
+    [canonicalSessions, detailSessionIndex],
+  );
   const activeComparison = unifiedResult?.comparison ?? null;
   const scenarioConfig = activeComparison?.scenario ?? null;
   const selectedAlgoObj = ALGORITHM_OPTIONS.find((a) => a.id === selectedAlgorithm);
@@ -907,8 +916,8 @@ export function PMICAnalytics({
       ) : null}
 
       {/* Schedule Sessions Grid */}
-      {hasOptimized && activeSchedule && activeSchedule.sessions.length > 0 ? (
-        <section className="space-y-4">
+      {hasOptimized && canonicalSessions.length > 0 ? (
+        <section className="space-y-4" data-testid="recommended-schedule-sessions">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-300">
@@ -923,13 +932,15 @@ export function PMICAnalytics({
           </div>
 
           {/* Sessions Grid */}
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
-            {activeSchedule.sessions.map((sess) => {
-              const isSelected = detailSessionIndex === sess.session_index;
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4" data-testid="session-cards-grid">
+            {canonicalSessions.map((entry) => {
+              const sess = entry.session;
+              const isSelected = detailSessionIndex === entry.rawSessionIndex;
               return (
                 <div
-                  key={sess.session_index}
-                  onClick={() => setDetailSessionIndex(isSelected ? null : sess.session_index)}
+                  key={entry.rawSessionIndex}
+                  data-testid={`session-card-${entry.sessionNumber}`}
+                  onClick={() => setDetailSessionIndex(isSelected ? null : entry.rawSessionIndex)}
                   className={`cursor-pointer rounded-xl border p-4 transition-all ${
                     isSelected
                       ? "border-accent bg-accent/15 shadow-[inset_0_0_0_1px_rgba(107,193,242,0.3)]"
@@ -938,7 +949,7 @@ export function PMICAnalytics({
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-sm font-bold text-accent">
-                      Session {sess.session_index + 1}
+                      Session {entry.sessionNumber}
                     </span>
                     <span className="rounded bg-slate-800 px-2 py-0.5 text-xs font-mono text-slate-300">
                       {formatDuration(sess.duration_ms, "ms")}
@@ -983,9 +994,10 @@ export function PMICAnalytics({
           </div>
 
           {/* Drilldown Table for Selected Session */}
-          {detailSessionIndex !== null ? (
+          {selectedSessionEntry ? (
             <SessionDrilldown
-              session={activeSchedule.sessions.find((s) => s.session_index === detailSessionIndex)!}
+              session={selectedSessionEntry.session}
+              sessionNumber={selectedSessionEntry.sessionNumber}
               scenario={scenarioConfig}
             />
           ) : null}
@@ -1189,7 +1201,7 @@ function ComparisonMatrix({
 }
 
 function AlgorithmScheduleDetail({ row }: { row: PMICComparisonItem }) {
-  const sessions = row.sessions ?? [];
+  const sessions = canonicalizeScheduleSessions(row.sessions);
   const solverApplies = row.solver_status !== "NOT_APPLICABLE";
   return (
     <div className="space-y-3">
@@ -1220,20 +1232,23 @@ function AlgorithmScheduleDetail({ row }: { row: PMICComparisonItem }) {
             </tr>
           </thead>
           <tbody className="divide-y divide-line/50 text-slate-300">
-            {sessions.map((session, index) => (
-              <tr key={`${row.algorithm}-${session.session_index}`}>
-                <td className="py-2 pr-3 font-mono">{index + 1}</td>
-                <td className="py-2 pr-3 font-mono">S{session.session_index}</td>
-                <td className="py-2 pr-3 font-mono">{session.memory_ids.join(", ")}</td>
-                <td className="py-2 pr-3 font-mono">
-                  {(session.memory_durations_us ?? []).length > 0
-                    ? (session.memory_durations_us ?? []).map((duration) => formatDuration(duration, "us")).join(", ")
-                    : "Unavailable"}
-                </td>
-                <td className="py-2 pr-3 font-mono">{session.total_power_mw.toFixed(2)} mW</td>
-                <td className="py-2 font-mono">{formatDuration(session.duration_ms, "ms")}</td>
-              </tr>
-            ))}
+            {sessions.map((entry, index) => {
+              const session = entry.session;
+              return (
+                <tr key={`${row.algorithm}-${entry.rawSessionIndex}`}>
+                  <td className="py-2 pr-3 font-mono">{index + 1}</td>
+                  <td className="py-2 pr-3 font-mono">S{entry.sessionNumber}</td>
+                  <td className="py-2 pr-3 font-mono">{session.memory_ids.join(", ")}</td>
+                  <td className="py-2 pr-3 font-mono">
+                    {(session.memory_durations_us ?? []).length > 0
+                      ? (session.memory_durations_us ?? []).map((duration) => formatDuration(duration, "us")).join(", ")
+                      : "Unavailable"}
+                  </td>
+                  <td className="py-2 pr-3 font-mono">{session.total_power_mw.toFixed(2)} mW</td>
+                  <td className="py-2 font-mono">{formatDuration(session.duration_ms, "ms")}</td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
@@ -1243,16 +1258,18 @@ function AlgorithmScheduleDetail({ row }: { row: PMICComparisonItem }) {
 
 function SessionDrilldown({
   session,
+  sessionNumber,
   scenario,
 }: {
   session: PMICSessionResponse;
+  sessionNumber: number;
   scenario: PMICScenarioConfigResponse | null;
 }) {
   return (
-    <div className="rounded-xl border border-accent/40 bg-panel p-5 space-y-4">
+    <div className="rounded-xl border border-accent/40 bg-panel p-5 space-y-4" data-testid="session-drilldown">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-sm font-semibold text-white">
-          Session {session.session_index + 1} Detailed Resource Breakdown
+          Session {sessionNumber} Detailed Resource Breakdown
         </h3>
         <div className="flex items-center gap-4 text-xs font-mono">
           <span>Duration: {formatDuration(session.duration_ms, "ms")}</span>

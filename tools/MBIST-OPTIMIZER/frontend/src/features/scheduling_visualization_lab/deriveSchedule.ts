@@ -1,11 +1,32 @@
 import type { PMICComparisonItem, PMICSessionResponse } from "../../types/pmicScheduling";
 
+export type CanonicalSession = {
+  sessionNumber: number;
+  rawSessionIndex: number;
+  session: PMICSessionResponse;
+};
+
+export function canonicalizeScheduleSessions(
+  sessions: readonly PMICSessionResponse[] | null | undefined,
+): CanonicalSession[] {
+  if (!sessions || sessions.length === 0) return [];
+  return [...sessions]
+    .sort((a, b) => a.session_index - b.session_index)
+    .map((session, index) => ({
+      sessionNumber: index + 1,
+      rawSessionIndex: session.session_index,
+      session,
+    }));
+}
+
 export type MemoryInterval = {
   id: string;
   memoryId: string;
   controllerId: string;
   domain: string;
   sessionIndex: number;
+  sessionNumber: number;
+  rawSessionIndex: number;
   startMs: number;
   endMs: number;
   durationMs: number;
@@ -14,6 +35,8 @@ export type MemoryInterval = {
 
 export type SessionSpan = {
   sessionIndex: number;
+  sessionNumber: number;
+  rawSessionIndex: number;
   startMs: number;
   endMs: number;
   durationMs: number;
@@ -28,6 +51,7 @@ export type ControllerPeriod = {
   kind: "busy" | "idle";
   memoryId?: string;
   sessionIndex?: number;
+  sessionNumber?: number;
   powerMw?: number;
 };
 
@@ -67,7 +91,7 @@ const CONTROLLER_ORDER = ["CTRL_SRAM_0", "CTRL_SRAM_1", "CTRL_SEQ_0", "CTRL_ANA_
 
 export function deriveSchedule(item: PMICComparisonItem, powerCapMw: number | null): DerivedView {
   const notes: string[] = [];
-  const sessionsIn = [...(item.sessions ?? [])].sort((a, b) => a.session_index - b.session_index);
+  const sessionsIn = canonicalizeScheduleSessions(item.sessions);
   let cursor = 0;
   const intervals: MemoryInterval[] = [];
   const sessions: SessionSpan[] = [];
@@ -77,22 +101,25 @@ export function deriveSchedule(item: PMICComparisonItem, powerCapMw: number | nu
     notes.push("This algorithm returned no sessions.");
   }
 
-  for (const session of sessionsIn) {
+  for (const entry of sessionsIn) {
+    const { session, sessionNumber, rawSessionIndex } = entry;
     const start = cursor;
     if (!isAligned(session)) {
       alignmentComplete = false;
       notes.push(
-        `Session ${session.session_index} does not align memory, controller, duration, and power lists. Those memories are left off the charts.`,
+        `Session ${sessionNumber} does not align memory, controller, duration, and power lists. Those memories are left off the charts.`,
       );
     } else {
       session.memory_ids.forEach((memoryId, index) => {
         const durationMs = session.memory_durations_us[index] / 1000;
         intervals.push({
-          id: `${session.session_index}:${memoryId}`,
+          id: `${sessionNumber}:${memoryId}`,
           memoryId,
           controllerId: session.controller_ids[index],
           domain: session.power_domains[index],
-          sessionIndex: session.session_index,
+          sessionIndex: sessionNumber,
+          sessionNumber,
+          rawSessionIndex,
           startMs: start,
           endMs: start + durationMs,
           durationMs,
@@ -101,7 +128,9 @@ export function deriveSchedule(item: PMICComparisonItem, powerCapMw: number | nu
       });
     }
     sessions.push({
-      sessionIndex: session.session_index,
+      sessionIndex: sessionNumber,
+      sessionNumber,
+      rawSessionIndex,
       startMs: start,
       endMs: start + session.duration_ms,
       durationMs: session.duration_ms,
@@ -188,6 +217,7 @@ function buildControllers(intervals: MemoryInterval[], axisEndMs: number): Contr
         kind: "busy",
         memoryId: item.memoryId,
         sessionIndex: item.sessionIndex,
+        sessionNumber: item.sessionNumber,
         powerMw: item.powerMw,
       });
       cursor = Math.max(cursor, item.endMs);
