@@ -26,6 +26,8 @@ export const AGENT_EMBED_URLS = {
   stil: target("stil", 8007),
   stil_prioritization: target("stil_prioritization", 8009),
   load_board: target("load_board", 8010),
+  dc_parametric: target("dc_parametric", 8011),
+  mbist_optimizer: target("mbist_optimizer", 8012),
   /** FastAPI serves the built client (and /api) on 8008 */
   test_time: target("test_time", 8008),
   yield: target("yield", 8003),

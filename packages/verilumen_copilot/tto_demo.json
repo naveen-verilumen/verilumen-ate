@@ -17,6 +17,11 @@
         "id": "shmoo",
         "name": "M-BIST Shmoo",
         "parameter": "Memory Voltage / Frequency Shmoo"
+      },
+      {
+        "id": "mbist_optimizer",
+        "name": "MBIST Optimizer",
+        "parameter": "Power-Aware Memory Scheduling & Cycle Power"
       }
     ],
     "primaryParameter": "SRAM Array March C- Vectors & Redundancy Allocation",
@@ -75,8 +80,8 @@
     ],
     "failsBySite": [],
     "flowPosition": {
-      "startMs": 1040,
-      "endMs": 1680,
+      "startMs": 789,
+      "endMs": 1429,
       "runsAfter": "Scan ATPG",
       "runsBefore": "Func @Vmin"
     },
@@ -237,8 +242,8 @@
       16
     ],
     "flowPosition": {
-      "startMs": 520,
-      "endMs": 1040,
+      "startMs": 269,
+      "endMs": 789,
       "runsAfter": "DC parametric",
       "runsBefore": "MBIST"
     },
@@ -385,8 +390,8 @@
       3
     ],
     "flowPosition": {
-      "startMs": 2420,
-      "endMs": 2590,
+      "startMs": 2169,
+      "endMs": 2339,
       "runsAfter": "Trim / fuse",
       "runsBefore": "End of Test Program"
     },
@@ -516,8 +521,8 @@
       4
     ],
     "flowPosition": {
-      "startMs": 2150,
-      "endMs": 2270,
+      "startMs": 1899,
+      "endMs": 2019,
       "runsAfter": "PLL lock",
       "runsBefore": "Trim / fuse"
     },
@@ -658,8 +663,8 @@
       8
     ],
     "flowPosition": {
-      "startMs": 1680,
-      "endMs": 2060,
+      "startMs": 1429,
+      "endMs": 1809,
       "runsAfter": "MBIST",
       "runsBefore": "PLL lock"
     },
@@ -768,8 +773,8 @@
       0
     ],
     "flowPosition": {
-      "startMs": 2060,
-      "endMs": 2060,
+      "startMs": 1809,
+      "endMs": 1809,
       "runsAfter": "Func @Vmin",
       "runsBefore": "PLL lock"
     },
@@ -822,8 +827,13 @@
     "flowOrder": 4,
     "instrumentHeader": "PPMU and device power supplies",
     "baselineMs": 310,
-    "nominalSavedMs": 0,
+    "nominalSavedMs": 251,
     "correlatedAgents": [
+      {
+        "id": "dc_parametric",
+        "name": "DC Parametric (B04)",
+        "parameter": "VOH, VOL, LDO settling & ground bounce"
+      },
       {
         "id": "dtl",
         "name": "Dynamic Test Limits",
@@ -896,7 +906,7 @@
     ],
     "flowPosition": {
       "startMs": 210,
-      "endMs": 520,
+      "endMs": 269,
       "runsAfter": "IDDQ",
       "runsBefore": "Scan ATPG"
     },
@@ -918,7 +928,7 @@
         "name": "Contact resistance PPMU",
         "conditions": "Force 10mA, measure Vdrop",
         "timeMs": 110,
-        "afterMs": 110,
+        "afterMs": "Not allocated",
         "fails12M": 1450,
         "onlyHere": 1420,
         "status": "Keep"
@@ -928,7 +938,7 @@
         "name": "Interconnect resistance",
         "conditions": "Four-wire Kelvin measurement",
         "timeMs": 100,
-        "afterMs": 100,
+        "afterMs": "Not allocated",
         "fails12M": 920,
         "onlyHere": 890,
         "status": "Candidate"
@@ -938,17 +948,17 @@
         "name": "Voh / Vol voltage levels",
         "conditions": "I/O pad threshold verify",
         "timeMs": 100,
-        "afterMs": 100,
+        "afterMs": "Not allocated",
         "fails12M": 540,
         "onlyHere": 530,
         "status": "Keep"
       }
     ],
     "optimizerRecommendation": {
-      "title": "Parametric Limit Dynamic Guardbanding",
-      "timeDelta": "0 ms",
-      "riskDelta": "0.0 DPM",
-      "description": "DTL applies limit tracking to predict contact wear before false fails occur."
+      "title": "Adaptive B04 Settling & Concurrent Loads",
+      "timeDelta": "-251 ms",
+      "riskDelta": "0 observed escapes in the benchmark",
+      "description": "Bundled DC Parametric benchmark reports 310 ms to 59 ms (80.97% reduction), with zero observed escapes across 561 test dice. DTL tracks resistance drift independently. Per-subtest optimized timings for this demo lot are not available."
     },
     "setupDetails": {
       "instrument": "PPMU and device power supplies",
@@ -958,7 +968,7 @@
     },
     "throughputImpact": {
       "annualTesterHours": "517 tester hours a year at 48M units",
-      "selectionSaving": "No saving (essential electrical health check)",
+      "selectionSaving": "418 tester hours/year in the bundled benchmark (48M units, 8 sites); estimate only",
       "measureRatio": "Measure is 83% of block time"
     }
   },
@@ -1164,8 +1174,8 @@
       0
     ],
     "flowPosition": {
-      "startMs": 2270,
-      "endMs": 2420,
+      "startMs": 2019,
+      "endMs": 2169,
       "runsAfter": "ADC linearity",
       "runsBefore": "Fmax search"
     },
@@ -1425,8 +1435,8 @@
       1
     ],
     "flowPosition": {
-      "startMs": 2060,
-      "endMs": 2150,
+      "startMs": 1809,
+      "endMs": 1899,
       "runsAfter": "Func @Vmin",
       "runsBefore": "ADC linearity"
     },

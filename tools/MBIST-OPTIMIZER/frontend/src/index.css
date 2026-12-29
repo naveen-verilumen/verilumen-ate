@@ -1,0 +1,229 @@
+@import "@verilumen/ui/tailwind.css";
+
+@source "./";
+@source "../index.html";
+
+:root {
+  --card: var(--panel);
+  --accent: var(--cyan);
+  --adaptive: var(--green);
+  --pass: var(--green);
+  --fail: var(--red);
+  --changed: var(--amber);
+  --current: var(--cyan);
+  --field: var(--panel-2);
+  --search: var(--bg);
+  --session: var(--panel-elevated);
+  --toolbar: var(--panel-2);
+  --subpanel: var(--panel-2);
+  --subpanel-alt: var(--panel-2);
+  --highlight: var(--panel-elevated);
+  --tooltip: var(--popup-panel);
+  --flow-node: var(--panel-elevated);
+  --line-strong: var(--line-bright);
+  --text-secondary: var(--text-soft);
+  --text-muted-alt: var(--muted-2);
+}
+
+@theme inline {
+  --color-ink: var(--bg);
+  --color-line: var(--line);
+  --color-accent: var(--cyan);
+  --color-adaptive: var(--green);
+  --color-pass: var(--green);
+  --color-fail: var(--red);
+  --color-warn: var(--amber);
+  --color-live: var(--cyan);
+  --color-muted: var(--muted);
+  --color-highlight: var(--panel-elevated);
+  --color-field: var(--panel-2);
+  --color-tooltip: var(--popup-panel);
+
+  --color-slate-50: var(--text-bright);
+  --color-slate-100: var(--text);
+  --color-slate-200: var(--text);
+  --color-slate-300: var(--text-soft);
+  --color-slate-400: var(--muted);
+  --color-slate-500: var(--text-dim);
+  --color-slate-600: var(--line-bright);
+  --color-slate-700: var(--line);
+  --color-slate-800: var(--panel-elevated);
+  --color-slate-900: var(--panel-2);
+  --color-slate-950: var(--bg);
+
+  --color-emerald-300: var(--green);
+  --color-emerald-400: var(--green);
+  --color-emerald-500: var(--green);
+
+  --color-rose-200: var(--red);
+  --color-rose-300: var(--red);
+  --color-rose-400: var(--red);
+  --color-rose-700: var(--red);
+  --color-rose-900: var(--red-dim);
+  --color-rose-950: var(--red-dim);
+
+  --color-red-100: var(--red);
+  --color-red-200: var(--red);
+  --color-red-300: var(--red);
+  --color-red-400: var(--red);
+  --color-red-500: var(--red);
+
+  --color-amber-100: var(--amber);
+  --color-amber-200: var(--amber);
+  --color-amber-300: var(--amber);
+  --color-amber-400: var(--amber);
+  --color-amber-500: var(--amber);
+
+  --color-cyan-300: var(--cyan);
+  --color-cyan-500: var(--cyan);
+  --color-sky-300: var(--cyan);
+  --color-sky-500: var(--cyan);
+  --color-blue-300: var(--text-soft);
+  --color-blue-500: var(--navy);
+  --color-indigo-300: var(--violet);
+  --color-indigo-500: var(--violet);
+}
+
+@theme {
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 0.86rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 0.86rem;
+  --text-base--line-height: 1.45;
+  --text-lg: 0.95rem;
+  --text-lg--line-height: 1.35;
+  --text-xl: 1.05rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.45rem;
+  --text-2xl--line-height: 1.25;
+  --text-3xl: 1.45rem;
+  --text-3xl--line-height: 1.25;
+
+  --font-weight-semibold: 650;
+  --font-weight-bold: 700;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --radius-3xl: 4px;
+
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 0 #0000;
+  --shadow-lg: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-xl: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-2xl: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+body {
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--line);
+  }
+
+  h1 {
+    font-family: var(--vl-font-display);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text-bright);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    background: transparent;
+  }
+
+  th {
+    text-align: left;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  th,
+  td {
+    padding: 0.4rem 0.35rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.55rem 0.7rem;
+  }
+
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: var(--subpanel);
+  }
+
+  .badge {
+    display: inline-block;
+    min-width: 3.2rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .badge-pass {
+    color: var(--green);
+    background: var(--green-dim);
+  }
+
+  .badge-fail {
+    color: var(--red);
+    background: var(--red-dim);
+  }
+
+  .badge-warn {
+    color: var(--amber);
+    background: var(--amber-dim);
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-donut {
+    align-items: center;
+  }
+
+  .chart-donut-plot {
+    width: 100%;
+    max-width: 12rem;
+    margin-inline: auto;
+  }
+}

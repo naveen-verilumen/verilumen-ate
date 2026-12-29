@@ -1,0 +1,432 @@
+{
+  "seed": 7,
+  "scenario_id": "experimental_power_and_controller",
+  "checkpoint": "ppo_experimental_power_and_controller_seed7.pt",
+  "reward_version": "A_close_duration",
+  "history": [
+    {
+      "metric_kind": "sampled_training_episode",
+      "seed": 7,
+      "update": 0,
+      "episode": 0,
+      "reward": -0.087007,
+      "episode_reward": -0.087007,
+      "makespan_us": 10769.32,
+      "makespan_ms": 10.769,
+      "sessions": 32,
+      "session_count": 32,
+      "feasible": true,
+      "feasibility_status": "feasible_under_configured_constraints",
+      "constraint_violations": 0,
+      "duplicate_memory_count": 0,
+      "unscheduled_memory_count": 0,
+      "power_validation": "enforced",
+      "rejected_actions": 0,
+      "close_diagnostics": {
+        "definition": "A close is premature when the action mask still allows at least one unscheduled memory to join. It is necessary when that count is zero. premature_makespan_share is the sum of premature session durations divided by the schedule makespan. It is not an estimate of the makespan that would remain if those closes were delayed.",
+        "replay_completed": true,
+        "replay_failure": null,
+        "close_count": 32,
+        "premature_close_count": 22,
+        "necessary_close_count": 10,
+        "premature_makespan_share": 0.704262,
+        "session_duration_us": {
+          "count": 32,
+          "mean": 336.54125,
+          "std": 158.893244,
+          "std_ddof": 1,
+          "min": 2.82,
+          "median": 450.56,
+          "max": 600.75
+        },
+        "closes": [
+          {
+            "session_index": 0,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 335,
+            "session_duration_us": 450.56,
+            "session_power_mw": 84.125,
+            "remaining_memories": 1156,
+            "session_size": 44
+          },
+          {
+            "session_index": 1,
+            "premature": false,
+            "necessary": true,
+            "remaining_legal_memories": 0,
+            "session_duration_us": 450.56,
+            "session_power_mw": 107.526,
+            "remaining_memories": 1092,
+            "session_size": 64
+          },
+          {
+            "session_index": 2,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 22,
+            "session_duration_us": 450.56,
+            "session_power_mw": 134.77,
+            "remaining_memories": 1030,
+            "session_size": 62
+          },
+          {
+            "session_index": 3,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 23,
+            "session_duration_us": 450.56,
+            "session_power_mw": 91.732,
+            "remaining_memories": 968,
+            "session_size": 62
+          },
+          {
+            "session_index": 4,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 17,
+            "session_duration_us": 450.56,
+            "session_power_mw": 111.03,
+            "remaining_memories": 906,
+            "session_size": 62
+          },
+          {
+            "session_index": 5,
+            "premature": false,
+            "necessary": true,
+            "remaining_legal_memories": 0,
+            "session_duration_us": 450.56,
+            "session_power_mw": 107.044,
+            "remaining_memories": 842,
+            "session_size": 64
+          },
+          {
+            "session_index": 6,
+            "premature": false,
+            "necessary": true,
+            "remaining_legal_memories": 0,
+            "session_duration_us": 450.56,
+            "session_power_mw": 119.523,
+            "remaining_memories": 778,
+            "session_size": 64
+          },
+          {
+            "session_index": 7,
+            "premature": false,
+            "necessary": true,
+            "remaining_legal_memories": 0,
+            "session_duration_us": 225.28,
+            "session_power_mw": 108.915,
+            "remaining_memories": 714,
+            "session_size": 64
+          },
+          {
+            "session_index": 8,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 58,
+            "session_duration_us": 450.56,
+            "session_power_mw": 99.846,
+            "remaining_memories": 655,
+            "session_size": 59
+          },
+          {
+            "session_index": 9,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 9,
+            "session_duration_us": 450.56,
+            "session_power_mw": 93.38,
+            "remaining_memories": 593,
+            "session_size": 62
+          },
+          {
+            "session_index": 10,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 122,
+            "session_duration_us": 300.37,
+            "session_power_mw": 82.735,
+            "remaining_memories": 547,
+            "session_size": 46
+          },
+          {
+            "session_index": 11,
+            "premature": false,
+            "necessary": true,
+            "remaining_legal_memories": 0,
+            "session_duration_us": 450.56,
+            "session_power_mw": 108.029,
+            "remaining_memories": 483,
+            "session_size": 64
+          },
+          {
+            "session_index": 12,
+            "premature": false,
+            "necessary": true,
+            "remaining_legal_memories": 0,
+            "session_duration_us": 225.28,
+            "session_power_mw": 102.448,
+            "remaining_memories": 420,
+            "session_size": 63
+          },
+          {
+            "session_index": 13,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 69,
+            "session_duration_us": 450.56,
+            "session_power_mw": 101.08,
+            "remaining_memories": 374,
+            "session_size": 46
+          },
+          {
+            "session_index": 14,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 4,
+            "session_duration_us": 600.75,
+            "session_power_mw": 130.239,
+            "remaining_memories": 314,
+            "session_size": 60
+          },
+          {
+            "session_index": 15,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 40,
+            "session_duration_us": 450.56,
+            "session_power_mw": 87.838,
+            "remaining_memories": 269,
+            "session_size": 45
+          },
+          {
+            "session_index": 16,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 3,
+            "session_duration_us": 450.56,
+            "session_power_mw": 98.151,
+            "remaining_memories": 216,
+            "session_size": 53
+          },
+          {
+            "session_index": 17,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 44,
+            "session_duration_us": 450.56,
+            "session_power_mw": 67.17,
+            "remaining_memories": 182,
+            "session_size": 34
+          },
+          {
+            "session_index": 18,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 6,
+            "session_duration_us": 450.56,
+            "session_power_mw": 63.42,
+            "remaining_memories": 140,
+            "session_size": 42
+          },
+          {
+            "session_index": 19,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 96,
+            "session_duration_us": 225.28,
+            "session_power_mw": 24.626,
+            "remaining_memories": 130,
+            "session_size": 10
+          },
+          {
+            "session_index": 20,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 19,
+            "session_duration_us": 300.37,
+            "session_power_mw": 46.862,
+            "remaining_memories": 101,
+            "session_size": 29
+          },
+          {
+            "session_index": 21,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 4,
+            "session_duration_us": 225.28,
+            "session_power_mw": 44.294,
+            "remaining_memories": 70,
+            "session_size": 31
+          },
+          {
+            "session_index": 22,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 5,
+            "session_duration_us": 225.28,
+            "session_power_mw": 29.761,
+            "remaining_memories": 49,
+            "session_size": 21
+          },
+          {
+            "session_index": 23,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 20,
+            "session_duration_us": 225.28,
+            "session_power_mw": 8.493,
+            "remaining_memories": 43,
+            "session_size": 6
+          },
+          {
+            "session_index": 24,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 6,
+            "session_duration_us": 56.32,
+            "session_power_mw": 30.687,
+            "remaining_memories": 29,
+            "session_size": 14
+          },
+          {
+            "session_index": 25,
+            "premature": false,
+            "necessary": true,
+            "remaining_legal_memories": 0,
+            "session_duration_us": 450.56,
+            "session_power_mw": 27.804,
+            "remaining_memories": 17,
+            "session_size": 12
+          },
+          {
+            "session_index": 26,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 3,
+            "session_duration_us": 300.37,
+            "session_power_mw": 9.593,
+            "remaining_memories": 13,
+            "session_size": 4
+          },
+          {
+            "session_index": 27,
+            "premature": false,
+            "necessary": true,
+            "remaining_legal_memories": 0,
+            "session_duration_us": 450.56,
+            "session_power_mw": 10.941,
+            "remaining_memories": 6,
+            "session_size": 7
+          },
+          {
+            "session_index": 28,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 1,
+            "session_duration_us": 112.64,
+            "session_power_mw": 3.159,
+            "remaining_memories": 4,
+            "session_size": 2
+          },
+          {
+            "session_index": 29,
+            "premature": true,
+            "necessary": false,
+            "remaining_legal_memories": 2,
+            "session_duration_us": 56.32,
+            "session_power_mw": 1.68,
+            "remaining_memories": 2,
+            "session_size": 2
+          },
+          {
+            "session_index": 30,
+            "premature": false,
+            "necessary": true,
+            "remaining_legal_memories": 0,
+            "session_duration_us": 2.82,
+            "session_power_mw": 1.387,
+            "remaining_memories": 1,
+            "session_size": 1
+          },
+          {
+            "session_index": 31,
+            "premature": false,
+            "necessary": true,
+            "remaining_legal_memories": 0,
+            "session_duration_us": 28.16,
+            "session_power_mw": 1.448,
+            "remaining_memories": 0,
+            "session_size": 1
+          }
+        ]
+      },
+      "production_generalization_claimed": false
+    }
+  ],
+  "update_metrics": [
+    {
+      "metric_kind": "ppo_update",
+      "skipped": false,
+      "policy_loss": -0.000329,
+      "value_loss": 0.000343,
+      "entropy": 5.142736,
+      "approximate_kl": -9.7e-05,
+      "clip_fraction": 0.0,
+      "advantage_mean": -0.002853,
+      "advantage_std": 0.014843,
+      "return_mean": 0.007618,
+      "return_std": 0.007361,
+      "gradient_norm": 0.027301,
+      "explained_variance": -3.065027,
+      "advantages_normalized_for_policy_loss": true,
+      "ppo_epochs": 2,
+      "epochs": [
+        {
+          "epoch": 0,
+          "policy_loss": -0.0,
+          "value_loss": 0.000228,
+          "entropy": 5.142732,
+          "approximate_kl": 0.0,
+          "clip_fraction": 0.0,
+          "gradient_norm": 0.017041,
+          "explained_variance": -3.065326
+        },
+        {
+          "epoch": 1,
+          "policy_loss": -0.000329,
+          "value_loss": 0.000343,
+          "entropy": 5.142736,
+          "approximate_kl": -9.7e-05,
+          "clip_fraction": 0.0,
+          "gradient_norm": 0.027301,
+          "explained_variance": -3.065027
+        }
+      ],
+      "definitions": {
+        "advantage_std": "population standard deviation (ddof=0) of unnormalized GAE advantages, the value compared with 1e-8 before normalization",
+        "return_std": "population standard deviation (ddof=0) of unnormalized returns, advantage plus value",
+        "scalar_losses": "last PPO epoch in this update; earlier epochs are listed under epochs",
+        "gradient_norm": "global L2 norm before clip_grad_norm_, from the last PPO epoch",
+        "approximate_kl": "mean(old_log_prob - new_log_prob) on actions sampled from the old policy",
+        "clip_fraction": "fraction of actions with abs(probability_ratio - 1) greater than clip_eps",
+        "explained_variance": "1 - variance(return - value) / variance(return) on the last epoch; null when return variance is 0"
+      },
+      "production_generalization_claimed": false,
+      "seed": 7,
+      "update": 0,
+      "source": "sampled_training_episodes_in_this_update",
+      "training_episode_count": 1,
+      "training_episode_reward_mean": -0.087007,
+      "training_episode_makespan_ms_mean": 10.769,
+      "training_session_count_mean": 32.0,
+      "training_constraint_violations_sum": 0
+    }
+  ],
+  "inference_evaluation": null,
+  "evaluation_separated_from_training_episodes": true,
+  "seed_changed_during_run": false,
+  "production_generalization_claimed": false,
+  "convergence_guaranteed": false
+}

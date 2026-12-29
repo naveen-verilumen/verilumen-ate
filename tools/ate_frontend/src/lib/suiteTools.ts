@@ -1,4 +1,4 @@
-import { CircuitBoard, Sliders, Search, ListOrdered, Activity, Cpu, RotateCcw, FileCode, Clock, TrendingUp, type LucideIcon } from "lucide-react";
+import { CircuitBoard, Gauge, Sliders, Search, ListOrdered, Activity, Cpu, RotateCcw, FileCode, Clock, Timer, TrendingUp, type LucideIcon } from "lucide-react";
 import type { AgentEmbedKey } from "./agentEmbedUrls";
 
 type SuiteTool = {
@@ -9,6 +9,10 @@ type SuiteTool = {
 };
 
 export const suiteTools: Record<AgentEmbedKey, SuiteTool> = {
+  dc_parametric: {
+    name: "DC Parametric (B04)", icon: Gauge,
+    query: "Summarize B04 DC parametric settling optimization, ground bounce risk, and saved test time",
+  },
   load_board: {
     name: "Load Board Configurator", icon: CircuitBoard,
     query: "Summarize V93000 load board slot utilization, pin compatibility, and multi-site risks",
@@ -54,6 +58,11 @@ export const suiteTools: Record<AgentEmbedKey, SuiteTool> = {
     name: "Yield Advisor", icon: TrendingUp,
     query: "Audit First Pass Yield and failure bin Pareto distribution",
     secondary: { label: "Yield Actions", query: "Show Yield Advisor recommendations and failing dies" },
+  },
+  mbist_optimizer: {
+    name: "MBIST Optimizer", icon: Timer,
+    query: "Explain power-aware MBIST memory scheduling and compare CP-SAT against heuristic makespan results",
+    secondary: { label: "Cycle Power", query: "Summarize cycle-level power analysis, supply headroom, and active March operations for this schedule" },
   },
 };
 

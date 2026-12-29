@@ -70,10 +70,10 @@ class Integrity(unittest.IsolatedAsyncioTestCase):
             self.assertIn("0.85V",data["reply"])
             self.assertIn("frequency",data["reply"])
             data = await self.ask("Summarize TTO dashboard savings and which block failed", block_id="fmax_search")
-            for value in ("3750", "2590", "1160", "192", "71", "97", "Continuity"):
+            for value in ("3750", "2339", "1411", "192", "71", "97", "Continuity"):
                 self.assertIn(value, data["reply"])
             data = await self.ask("Projected annual cost recovery", rate_usd_hr=100, dies_per_yr=3600000)
-            self.assertIn("116,000",data["reply"])
+            self.assertIn("141,100",data["reply"])
             self.assertEqual((await self.ask("Measured TTO",block_id="fmax_search"))["mode"],"missing")
         with patch.object(router, "_infer", return_value={"answer":"Saved 30.93%", "sources":["tto_dashboard"]}):
             self.assertEqual((await self.ask("Explain the Fmax search block"))["mode"],"unverified")

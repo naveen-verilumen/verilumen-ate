@@ -1,0 +1,8 @@
+{
+  "objective_id": "minimize_inventory_scheduling_makespan",
+  "global_power_cap_mw": null,
+  "global_power_cap_status": "unset",
+  "global_power_cap_origin": null,
+  "controller_constraint_enabled": false,
+  "zone_limits_mw": {}
+}

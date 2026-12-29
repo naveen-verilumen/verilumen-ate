@@ -1,0 +1,222 @@
+{
+  "dataset": "PMIC_B04_ML_Dataset_v3.xlsx",
+  "total_dice": 2800,
+  "artifact_size_mb": 3.354,
+  "tto_summary": {
+    "block_id": "dc_parametric",
+    "baseline_ms": 310.0,
+    "optimized_ms": 59.0,
+    "saved_ms": 251.0,
+    "reduction_pct": 80.97,
+    "d8_enabled": true,
+    "d8_raw_ms": 3.6,
+    "d8_net_ms": 0.0,
+    "serialized_d8_ms": 62.6,
+    "accuracy_budget_mv": 4.0,
+    "ground_bounce_limit_mv": 2.0,
+    "tester_hours_saved_per_year": 418,
+    "annual_volume_units": 48000000,
+    "sites": 8,
+    "die_time_ms": 3750.0,
+    "phase_progression_ms": {
+      "phase0_baseline": 310.0,
+      "phase1_settle_samples": 119.0,
+      "phase2_endpoint_loads": 81.0,
+      "phase3_concurrent": 59.0
+    },
+    "escape_risk_ppm": 0.0,
+    "test_escapes": 0,
+    "test_dies_count": 561
+  },
+  "stage1_slow_settle_gate": {
+    "algorithm": "XGBClassifier",
+    "threshold": 0.05,
+    "test_roc_auc": 1.0,
+    "test_pr_auc": 1.0,
+    "test_f1": 1.0,
+    "test_recall": 1.0,
+    "test_precision": 1.0,
+    "test_positives": 15,
+    "test_rows": 370
+  },
+  "stage2_settle_residual": {
+    "algorithm": "RandomForestRegressor",
+    "accuracy_budget_mv": 4.0,
+    "test_mae_mv": 0.7539,
+    "test_rmse_mv": 3.1082,
+    "non_slow_settle_max_mv": 1.3041,
+    "slow_settle_mae_mv": 10.5355,
+    "slow_settle_max_mv": 34.4973,
+    "within_4mv_pct": 97.57,
+    "test_r2": 0.9958
+  },
+  "stage3_ground_bounce": {
+    "risk_algorithm": "LogisticRegression",
+    "shift_algorithm": "Ridge",
+    "ground_bounce_limit_mv": 2.0,
+    "threshold": 0.95,
+    "test_roc_auc": 0.9989,
+    "test_pr_auc": 0.6114,
+    "test_f1": 0.5455,
+    "shift_test_mae_mv": 0.1465,
+    "shift_test_mean_mv": 1.0323,
+    "shift_test_max_mv": 2.11,
+    "shift_test_exceedances": 6,
+    "shift_test_rows": 4810
+  },
+  "settle_verification": [
+    {
+      "test_type": "VOH",
+      "baseline_ms": 2.0,
+      "optimized_ms": 0.8,
+      "earlier_ms": 0.7,
+      "non_slow_total": 750,
+      "earlier_gt_4mv": 2,
+      "optimized_gt_4mv": 0
+    },
+    {
+      "test_type": "VOL",
+      "baseline_ms": 1.4,
+      "optimized_ms": 0.7,
+      "earlier_ms": 0.6,
+      "non_slow_total": 750,
+      "earlier_gt_4mv": 457,
+      "optimized_gt_4mv": 0
+    },
+    {
+      "test_type": "LDO",
+      "baseline_ms": 10.0,
+      "optimized_ms": 4.5,
+      "earlier_ms": 4.0,
+      "non_slow_total": 375,
+      "earlier_gt_4mv": 2,
+      "optimized_gt_4mv": 0
+    }
+  ],
+  "midpoint_proof": [
+    {
+      "test_type": "VOH",
+      "midpoint_ma": 4.0,
+      "fail_alone_count": 0,
+      "total_die_pin_pairs": 7934
+    },
+    {
+      "test_type": "VOL",
+      "midpoint_ma": 4.0,
+      "fail_alone_count": 0,
+      "total_die_pin_pairs": 7934
+    },
+    {
+      "test_type": "LDO",
+      "midpoint_ma": 50.0,
+      "fail_alone_count": 0,
+      "total_die_pin_pairs": 2800
+    }
+  ],
+  "unique_catches_dataset": [
+    {
+      "test": "VOH",
+      "total_fails": 29,
+      "unique_catches": 29,
+      "shared_fails": 0,
+      "example_ecid": "SYN01-W01-X10Y25",
+      "example_detail": "SYN01-W01-X10Y25 (DOUT0 @ 8 mA) measured 2.3970 V"
+    },
+    {
+      "test": "VOL",
+      "total_fails": 16,
+      "unique_catches": 16,
+      "shared_fails": 0,
+      "example_ecid": "SYN01-W01-X16Y20",
+      "example_detail": "SYN01-W01-X16Y20 (DOUT0 @ 8 mA) measured 0.4553 V"
+    },
+    {
+      "test": "LDO",
+      "total_fails": 14,
+      "unique_catches": 14,
+      "shared_fails": 0,
+      "example_ecid": "SYN01-W01-X27Y11",
+      "example_detail": "SYN01-W01-X27Y11 (LDO1_OUT @ 100 mA) measured 1.7433 V"
+    },
+    {
+      "test": "Thresholds",
+      "total_fails": 14,
+      "unique_catches": 14,
+      "shared_fails": 0,
+      "example_ecid": "SYN01-W01-X08Y23",
+      "example_detail": "SYN01-W01-X08Y23 failed 0.99 V / 2.31 V dual-point input threshold check"
+    }
+  ],
+  "coverage_d7_d11": [
+    {
+      "id": "D7",
+      "name": "Input Hysteresis",
+      "status": "Excluded (WS1 Default)",
+      "insertion": "WS1 (25 \u00b0C)",
+      "limit_text": "\u2265 0.200 V",
+      "total_fails": 14,
+      "unique_catches": 14,
+      "dataset_dice": 2800,
+      "example_ecid": "SYN01-W01-X20Y12",
+      "example_value": "0.051 V",
+      "purpose": "Noisy/flickering input switching when rising vs. falling threshold gap is too small.",
+      "time_impact": "Adds WS1 time (extra rising + falling checks per pin). Excluded from default PHASE_3_PLUS_D8 target because it is optional in the spec and lacks measured ms cost, Final Test (FT) coverage confirmation, and real-silicon DPPM data \u2014 tracked for future sign-off."
+    },
+    {
+      "id": "D8",
+      "name": "Pull-Up / Pull-Down Current",
+      "status": "Included in WS1",
+      "insertion": "WS1 (25 \u00b0C)",
+      "limit_text": "25.0\u2013100.0 \u00b5A",
+      "total_fails": 14,
+      "unique_catches": 14,
+      "dataset_dice": 2800,
+      "example_ecid": "SYN01-W02-X10Y28",
+      "example_value": "118.31 \u00b5A",
+      "purpose": "Floating I/O pins from missing/bad internal pull resistors.",
+      "time_impact": "3.6 ms raw \u2014 0.0 ms net (overlapped inside LDO's 9.0 ms settle wait; 62.6 ms total if serialized). Explicitly required in the recommended PHASE_3_PLUS_D8 WS1 target."
+    },
+    {
+      "id": "D9",
+      "name": "Each Drive Strength",
+      "status": "Excluded (WS1 Default)",
+      "insertion": "WS1 (25 \u00b0C)",
+      "limit_text": "\u2265 0.000 V",
+      "total_fails": 15,
+      "unique_catches": 13,
+      "dataset_dice": 2800,
+      "example_ecid": "SYN01-W01-X20Y16",
+      "example_value": "-0.0636 V",
+      "purpose": "Output voltage margin failures in non-default programmable drive modes.",
+      "time_impact": "Adds WS1 time (repeats VOH/VOL checks per extra drive mode). Excluded from default PHASE_3_PLUS_D8 target because it is optional in the spec and awaits FT coverage + real-silicon DPPM/ms sign-off \u2014 tracked for future sign-off."
+    },
+    {
+      "id": "D10",
+      "name": "LDO Line Regulation",
+      "status": "Excluded (WS1 Default)",
+      "insertion": "WS1 (25 \u00b0C)",
+      "limit_text": "\u2264 5.0 mV/V",
+      "total_fails": 14,
+      "unique_catches": 13,
+      "dataset_dice": 2800,
+      "example_ecid": "SYN01-W01-X14Y15",
+      "example_value": "9.53 mV/V",
+      "purpose": "LDO output drift when input supply voltage steps up or down.",
+      "time_impact": "Adds WS1 time (supply step + extra LDO re-settle wait). Excluded from default PHASE_3_PLUS_D8 target because it is optional in the spec and awaits FT coverage + real-silicon DPPM/ms sign-off \u2014 tracked for future sign-off."
+    },
+    {
+      "id": "D11",
+      "name": "LDO at Hot",
+      "status": "Deferred to WS2 (Hot)",
+      "insertion": "WS2 (Hot)",
+      "limit_text": "1.764\u20131.836 V",
+      "total_fails": 14,
+      "unique_catches": 13,
+      "dataset_dice": 2800,
+      "example_ecid": "SYN01-W01-X11Y22",
+      "example_value": "1.7454 V",
+      "purpose": "LDO regulation failures under high-temperature leakage and droop.",
+      "time_impact": "0.0 ms WS1 impact \u2014 not skipped, just out of scope for 25 \u00b0C WS1; belongs in the hot wafer-sort stage (WS2)."
+    }
+  ]
+}

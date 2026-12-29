@@ -1,0 +1,107 @@
+{
+  "scenario_id": "experimental_power_and_controller",
+  "verdict": "worse",
+  "superior_claimed": false,
+  "promoted": false,
+  "seeds": [
+    {
+      "seed": 7,
+      "algorithm": "ppo_seed7",
+      "makespan_ms": 21.879,
+      "sessions": 114,
+      "feasible": true,
+      "constraint_violations": 0,
+      "maximum_session_power_mw": 116.238,
+      "average_session_power_mw": 18.77,
+      "runtime_s": 5.042596
+    },
+    {
+      "seed": 11,
+      "algorithm": "ppo_seed11",
+      "makespan_ms": 72.573,
+      "sessions": 1078,
+      "feasible": true,
+      "constraint_violations": 0,
+      "maximum_session_power_mw": 17.592,
+      "average_session_power_mw": 1.985,
+      "runtime_s": 3.950582
+    },
+    {
+      "seed": 19,
+      "algorithm": "ppo_seed19",
+      "makespan_ms": 28.674,
+      "sessions": 374,
+      "feasible": true,
+      "constraint_violations": 0,
+      "maximum_session_power_mw": 162.89,
+      "average_session_power_mw": 5.721,
+      "runtime_s": 4.680784
+    },
+    {
+      "seed": 42,
+      "algorithm": "ppo_seed42",
+      "makespan_ms": 36.43,
+      "sessions": 347,
+      "feasible": true,
+      "constraint_violations": 0,
+      "maximum_session_power_mw": 155.33,
+      "average_session_power_mw": 6.166,
+      "runtime_s": 4.689337
+    },
+    {
+      "seed": 123,
+      "algorithm": "ppo_seed123",
+      "makespan_ms": 11.837,
+      "sessions": 38,
+      "feasible": true,
+      "constraint_violations": 0,
+      "maximum_session_power_mw": 113.192,
+      "average_session_power_mw": 56.309,
+      "runtime_s": 5.489929
+    }
+  ],
+  "baselines": [
+    {
+      "seed": null,
+      "algorithm": "memory_id_first_fit",
+      "makespan_ms": 10.269,
+      "sessions": 29,
+      "feasible": true,
+      "constraint_violations": 0,
+      "maximum_session_power_mw": 137.541,
+      "average_session_power_mw": 73.784,
+      "runtime_s": 0.076989
+    },
+    {
+      "seed": null,
+      "algorithm": "first_fit_decreasing",
+      "makespan_ms": 3.175,
+      "sessions": 29,
+      "feasible": true,
+      "constraint_violations": 0,
+      "maximum_session_power_mw": 171.132,
+      "average_session_power_mw": 73.784,
+      "runtime_s": 0.072302
+    },
+    {
+      "seed": null,
+      "algorithm": "longest_processing_time",
+      "makespan_ms": 3.175,
+      "sessions": 29,
+      "feasible": true,
+      "constraint_violations": 0,
+      "maximum_session_power_mw": 170.124,
+      "average_session_power_mw": 73.784,
+      "runtime_s": 0.091856
+    }
+  ],
+  "inference_seed": 123,
+  "seed_variation": {
+    "seed_count": 5,
+    "makespan_min_ms": 11.837,
+    "makespan_max_ms": 72.573,
+    "makespan_range_ms": 60.736
+  },
+  "production_generalization_claimed": false,
+  "power_note": "Session power is a sum of synthetic test_power_mw, not measured silicon power."
+}

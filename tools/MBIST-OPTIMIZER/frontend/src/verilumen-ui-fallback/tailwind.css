@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Standalone fallback for @verilumen/ui/tailwind.css when the monorepo packages are absent. */
+:root,
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+  --bg: #05080e;
+  --panel: #0c121b;
+  --panel-2: #08101a;
+  --panel-elevated: #101826;
+  --line: #1a2433;
+  --line-bright: #2c3a50;
+  --text: #eef3f8;
+  --text-bright: #f2f7fc;
+  --text-soft: #9eb6d0;
+  --text-dim: #8fa6c0;
+  --muted: #8b9bb0;
+  --muted-2: #5a6a82;
+  --green: #6ee7a8;
+  --green-dim: rgba(110, 231, 168, 0.12);
+  --amber: #f2b155;
+  --amber-dim: rgba(242, 177, 85, 0.12);
+  --red: #f0667a;
+  --red-dim: rgba(240, 102, 122, 0.12);
+  --cyan: #6bc1f2;
+  --cyan-dim: rgba(107, 193, 242, 0.12);
+  --violet: #c4b5fd;
+  --violet-dim: rgba(167, 139, 250, 0.12);
+  --violet-muted: #b8a4e8;
+  --navy: #3b6ea8;
+  --popup-panel: #0a1220;
+  --vl-font-sans: "IBM Plex Sans", "Segoe UI", ui-sans-serif, sans-serif;
+  --vl-font-display: "Space Grotesk", "IBM Plex Sans", ui-sans-serif, sans-serif;
+  --vl-font-mono: "JetBrains Mono", "Consolas", ui-monospace, monospace;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background-color: var(--bg);
+  font-family: var(--vl-font-sans);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-panel: var(--panel);
+  --color-panel-deep: var(--panel-2);
+  --color-border: var(--line);
+  --color-cyan: var(--cyan);
+  --color-green: var(--green);
+  --color-amber: var(--amber);
+  --color-red: var(--red);
+  --color-violet: var(--violet);
+  --font-sans: "IBM Plex Sans", "Segoe UI", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", ui-monospace, monospace;
+  --font-display: "Space Grotesk", "IBM Plex Sans", ui-sans-serif, sans-serif;
+}

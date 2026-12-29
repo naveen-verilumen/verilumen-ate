@@ -14,6 +14,8 @@ One entrypoint starts:
   :8008  Test Time Opt FastAPI + SPA             ← child process
   :8009  STIL File Prioritization FastAPI + SPA  ← child process
   :8010  Load Board Configurator FastAPI + SPA   ← child process
+  :8011  DC Parametric (B04) FastAPI + SPA       ← child process
+  :8012  MBIST Optimizer FastAPI + SPA           ← child process
 
 Companions are **subprocesses** (not in-process threads). Loading every ML stack
 into one Python address space exhausted Windows pagefile on this machine and
@@ -284,6 +286,47 @@ def _start_all_companions() -> None:
                 **base_env,
                 "LBC_PORT": "8010",
                 "PYTHONPATH": str(lbc_dir) + os.pathsep + str(ROOT / "packages"),
+            },
+        ))
+
+    dc_dir = ROOT / "tools" / "dc_parametric"
+    if (dc_dir / "app.py").is_file():
+        specs.append((
+            "dc_parametric",
+            8011,
+            [
+                py, "-m", "uvicorn", "dc_parametric.app:app",
+                "--host", "127.0.0.1", "--port", "8011",
+            ],
+            dc_dir,
+            {
+                **base_env,
+                "DC_PARAMETRIC_PORT": "8011",
+                "PYTHONPATH": str(ROOT / "tools") + os.pathsep + str(ROOT / "packages"),
+            },
+        ))
+
+    mbist_backend_dir = ROOT / "tools" / "MBIST-OPTIMIZER" / "backend"
+    if (mbist_backend_dir / "app" / "main.py").is_file():
+        mbist_venv_py = (
+            mbist_backend_dir / ".venv" / "Scripts" / "python.exe"
+            if os.name == "nt"
+            else mbist_backend_dir / ".venv" / "bin" / "python"
+        )
+        mbist_py = str(mbist_venv_py) if mbist_venv_py.is_file() else py
+        specs.append((
+            "mbist_optimizer",
+            8012,
+            [
+                mbist_py, "-m", "uvicorn", "app.main:app",
+                "--host", "127.0.0.1", "--port", "8012",
+            ],
+            mbist_backend_dir,
+            {
+                **base_env,
+                "MBIST_SUITE_MODE": "1",
+                "MBIST_PORT": "8012",
+                "PYTHONPATH": str(mbist_backend_dir) + os.pathsep + str(ROOT / "packages"),
             },
         ))
 

@@ -12,6 +12,10 @@ export function buildBody(s: Store): AnalyzeBody {
   if (Object.keys(s.edits).length) b.card_overrides = s.edits;
   if (s.project.totalSlots !== null) b.total_slots = s.project.totalSlots;
   if (s.project.utility !== null) b.utility_lines = s.project.utility;
+  if (s.project.catalogProfile !== "default") b.catalog_profile = s.project.catalogProfile;
+  if (s.project.cardStrategy !== "cheapest_first") b.card_strategy = s.project.cardStrategy;
+  if (s.project.gangRank !== "legacy") b.gang_rank = s.project.gangRank;
+  if (s.project.strategy) b.strategy = s.project.strategy;
   return b;
 }
 
@@ -75,7 +79,7 @@ export default function Results() {
   const ready = !!s.defaults;
   return (
     <>
-      <Panel title="Configuration results" right={<button className={btnCls} disabled={busy || !ready} onClick={run}>{busy ? "Analysing… (up to ~10 s)" : "Run configurator"}</button>}>
+      <Panel title="Configuration results" right={<span className="flex items-center gap-2"><select aria-label="Packing strategy" className="rounded border border-line bg-panel2 px-1 text-sm" value={s.project.strategy ?? "capacity_first"} onChange={(e) => set({ project: { ...s.project, strategy: e.target.value as "capacity_first" | "site_affinity" }, result: null, job: null })}><option value="capacity_first">Packing: capacity first (default)</option><option value="site_affinity">Packing: site affinity</option></select><button className={btnCls} disabled={busy || !ready} onClick={run}>{busy ? "Analysing… (up to ~10 s)" : "Run configurator"}</button></span>}>
         <Err msg={err} />
         {!r && <div className="text-sm text-slate-400">Press <b>Run configurator</b>.</div>}
         {r && (
@@ -85,8 +89,11 @@ export default function Results() {
               <Metric label="Requested sites" value={r.target_sites} /><Metric label="Max sites (resources)" value={r.max_resource_sites} />
               <Metric label="Max sites (resources + sockets)" value={r.max_sites} /><Metric label="Recommended sites" value={r.recommended} />
             </div>
+            {r.rails_source === "missing" && <Err msg="Power was NOT checked: this pin list has no power rails. Enter them on the Pin-list page and run again." />}
+            {r.rails_source === "demo-confirmed" && <Err msg="Power results use the DEMO rails, not rails for this device." />}
             <p className="text-sm">{r.explanation}</p>
             <p className="mt-1 text-xs text-slate-400">{r.data_note}</p>
+            {r.strategy_used && <p className="mt-1 text-xs text-slate-400" data-testid="strategy-note">Packing strategy used: {r.strategy_used}{r.strategy_note ? " - " + r.strategy_note : ""}</p>}
           </>
         )}
       </Panel>
@@ -109,7 +116,8 @@ export default function Results() {
             </div>
             {tab === TABS[0] && <PinMap run={r.run_id} sites={r.recommended ?? 1} />}
             {tab === TABS[1] && <Table rows={r.cards} />}
-            {tab === TABS[2] && <><Table rows={r.power} /><div className="h-3" /><Table rows={r.railmap} height={300} /></>}
+            {tab === TABS[2] && r.rails_source === "missing" && <div className="text-sm text-warn">No power result: rails not provided.</div>}
+            {tab === TABS[2] && r.rails_source !== "missing" && <><Table rows={r.power} /><div className="h-3" /><Table rows={r.railmap} height={300} /></>}
             {tab === TABS[3] && <Table rows={allRisks(r, job)} sev="Severity" />}
             {tab === TABS[4] && (
               <>

@@ -14,3 +14,19 @@ class AnalyzeRequest(BaseModel):
     total_slots: Optional[int] = Field(None, ge=1, le=128)
     utility_lines: Optional[int] = Field(None, ge=0, le=512)
     use_advisor: bool = True
+    catalog_profile: str = Field("default", min_length=1, max_length=40, pattern=r"^[A-Za-z0-9_\-]+$")     # M1: which card set
+    card_strategy: Literal["cheapest_first", "spare_first", "fewest_slots"] = "cheapest_first"           # M2
+    gang_rank: Literal["legacy", "cost"] = "legacy"                                                      # M3
+    strategy: Literal["capacity_first", "site_affinity"] = "capacity_first"   # M5: packing strategy
+
+
+class RemapRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    mapping: Dict[str, str]                                          # field -> source column name ("" = not present)
+    sheet: Optional[str] = Field(None, max_length=64)
+
+
+class RailsRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    rails: Optional[list[Dict[str, object]]] = Field(None, max_length=64)
+    use_demo: bool = False

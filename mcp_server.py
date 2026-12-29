@@ -107,6 +107,8 @@ SERVICE_PORTS: Dict[str, int] = {
     "ra_advisor": 8005,
     "stil_prioritization": 8009,
     "load_board": 8010,
+    "dc_parametric": 8011,
+    "mbist_optimizer": 8012,
 }
 AGENTS: tuple[str, ...] = tuple(SERVICE_REGISTRY.keys())
 # These additional services provide health endpoints but no run_analysis handler.
@@ -114,6 +116,8 @@ HEALTH_REGISTRY = {
     **SERVICE_REGISTRY,
     "stil_prioritization": ("http://127.0.0.1:8009", "/health"),
     "load_board": ("http://127.0.0.1:8010", "/health"),
+    "dc_parametric": ("http://127.0.0.1:8011", "/health"),
+    "mbist_optimizer": ("http://127.0.0.1:8012", "/health"),
 }
 HEALTH_CACHE_TTL_SEC = 15.0
 
