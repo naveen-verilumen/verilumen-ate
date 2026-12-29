@@ -1,0 +1,32 @@
+{
+  "reward_version": "A_close_duration",
+  "seeds": [7, 11, 19, 42, 123],
+  "updates": 4,
+  "episodes_per_update": 2,
+  "learning_rate": 0.0003,
+  "clip_eps": 0.2,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "entropy_coef": 0.01,
+  "value_coef": 0.5,
+  "ppo_epochs": 2,
+  "max_grad_norm": 0.5,
+  "knn_k": 8,
+  "hidden_dim": 64,
+  "embed_dim": 32,
+  "categorical_embed": 8,
+  "evaluation_rollouts": 100,
+  "evaluation_rollout_seed_start": 40000,
+  "evaluation_methods": [
+    "greedy",
+    "sampled",
+    "best_of_10",
+    "best_of_50",
+    "best_of_100",
+    "first_fit_decreasing",
+    "longest_processing_time"
+  ],
+  "checkpoint_output_directory": "ppo_v2",
+  "evaluate_during_training": false,
+  "note": "Prepared PPO V2 budget. Training has not been started. Reward A is the environment close-duration reward. Potential shaping is not enabled. The training API loads this file only when configuration_version is v2. Callers that omit the version stay on technique1_training.json. Checkpoints are written under reports/technique1/ppo_v2 and are not published to the model registry. evaluate_during_training is false so sampled training episodes are not mixed with best-of-N inference. This budget matches the V1 pilot episode count so the new logs are comparable. It is not a claim that the run will beat FFD or LPT."
+}

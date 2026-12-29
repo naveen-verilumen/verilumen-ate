@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Complete Memory Profile — PMIC-7A-SYNTH-V1.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "architecture", "memories", "controllers", "algorithms", "timing", "power_profiles", "power_budgets"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "architecture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["architecture_version", "dataset_version", "chip_family", "model_qualification", "hardware_qualification", "irdrop_zone_limits"],
+      "properties": {
+        "architecture_version": {"$ref": "#/$defs/text", "properties": {"value": {"const": "PMIC-7A-SYNTH-V1.2"}}},
+        "dataset_version": {"$ref": "#/$defs/text"},
+        "chip_family": {"$ref": "#/$defs/text"},
+        "model_qualification": {"$ref": "#/$defs/text"},
+        "hardware_qualification": {"$ref": "#/$defs/text"},
+        "irdrop_zone_limits": {"$ref": "#/$defs/field", "properties": {"unit": {"const": "mW"}}}
+      }
+    },
+    "memories": {
+      "type": "object",
+      "propertyNames": {"minLength": 1},
+      "additionalProperties": {"$ref": "#/$defs/memory"}
+    },
+    "controllers": {
+      "type": "object",
+      "propertyNames": {"minLength": 1},
+      "additionalProperties": {"$ref": "#/$defs/controller"}
+    },
+    "algorithms": {
+      "type": "object",
+      "propertyNames": {"minLength": 1},
+      "additionalProperties": {"$ref": "#/$defs/algorithm"}
+    },
+    "timing": {"type": "array", "items": {"$ref": "#/$defs/timing"}},
+    "power_profiles": {"type": "array", "items": {"$ref": "#/$defs/power"}},
+    "power_budgets": {"type": "array", "items": {"$ref": "#/$defs/budget"}}
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "locator", "source_unit"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "locator": {"type": "string", "minLength": 1},
+        "source_unit": {"type": ["string", "null"]}
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit", "availability", "provenance", "sources", "reason"],
+      "properties": {
+        "value": {},
+        "unit": {"type": ["string", "null"]},
+        "availability": {"enum": ["KNOWN", "UNKNOWN", "CONFLICT"]},
+        "provenance": {"enum": ["SYNTHETIC", "ENGINEERING_SPECIFIED", "HARDWARE_MEASURED", "HARDWARE_VERIFIED", "UNKNOWN"]},
+        "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}, "uniqueItems": true},
+        "reason": {"type": ["string", "null"]}
+      },
+      "if": {"properties": {"availability": {"const": "KNOWN"}}},
+      "then": {
+        "properties": {
+          "value": {"not": {"type": "null"}},
+          "provenance": {"not": {"const": "UNKNOWN"}},
+          "sources": {"minItems": 1},
+          "reason": {"type": "null"}
+        }
+      },
+      "else": {
+        "properties": {
+          "value": {"type": "null"},
+          "provenance": {"const": "UNKNOWN"},
+          "reason": {"type": "string", "minLength": 1}
+        },
+        "if": {"properties": {"availability": {"const": "CONFLICT"}}},
+        "then": {"properties": {"sources": {"minItems": 2}}}
+      }
+    },
+    "text": {
+      "$ref": "#/$defs/field",
+      "properties": {"value": {"type": ["string", "null"], "minLength": 1}, "unit": {"type": "null"}}
+    },
+    "integer": {
+      "$ref": "#/$defs/field",
+      "properties": {"value": {"type": ["integer", "null"], "minimum": 1}, "unit": {"type": "string"}}
+    },
+    "number": {
+      "$ref": "#/$defs/field",
+      "properties": {"value": {"type": ["number", "null"], "minimum": 0}, "unit": {"type": "string"}}
+    },
+    "boolean": {
+      "$ref": "#/$defs/field",
+      "properties": {"value": {"type": ["boolean", "null"]}, "unit": {"type": "null"}}
+    },
+    "id_list": {
+      "$ref": "#/$defs/field",
+      "properties": {
+        "value": {"type": ["array", "null"], "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "unit": {"type": "null"}
+      }
+    },
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["memory_id", "memory_type", "bitcell", "words", "word_width", "capacity_bits", "functional_ports", "test_ports", "test_clock", "controller_id", "power_domain_id", "irdrop_zone", "named_bank_instance", "physical_parent_bank_id", "sub_bank_count", "sub_bank_address_map", "hardware_compatibility"],
+      "properties": {
+        "memory_id": {"$ref": "#/$defs/text"},
+        "memory_type": {"$ref": "#/$defs/text"},
+        "bitcell": {"$ref": "#/$defs/text"},
+        "words": {"$ref": "#/$defs/integer", "properties": {"unit": {"const": "word"}}},
+        "word_width": {"$ref": "#/$defs/integer", "properties": {"unit": {"const": "bit/word"}}},
+        "capacity_bits": {"$ref": "#/$defs/integer", "properties": {"unit": {"const": "bit"}}},
+        "functional_ports": {"$ref": "#/$defs/integer", "properties": {"unit": {"const": "port"}}},
+        "test_ports": {"$ref": "#/$defs/integer", "properties": {"unit": {"const": "port"}}},
+        "test_clock": {"$ref": "#/$defs/number", "properties": {"unit": {"const": "MHz"}}},
+        "controller_id": {"$ref": "#/$defs/text"},
+        "power_domain_id": {"$ref": "#/$defs/text"},
+        "irdrop_zone": {"$ref": "#/$defs/text"},
+        "named_bank_instance": {"$ref": "#/$defs/text"},
+        "physical_parent_bank_id": {"$ref": "#/$defs/text"},
+        "sub_bank_count": {"$ref": "#/$defs/integer", "properties": {"unit": {"const": "bank"}}},
+        "sub_bank_address_map": {"$ref": "#/$defs/field"},
+        "hardware_compatibility": {"$ref": "#/$defs/text"}
+      }
+    },
+    "controller": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["controller_id", "concurrency_limit", "bira_supported", "supported_algorithm_ids", "provisional_algorithm_ids"],
+      "properties": {
+        "controller_id": {"$ref": "#/$defs/text"},
+        "concurrency_limit": {"$ref": "#/$defs/integer", "properties": {"unit": {"const": "memory"}}},
+        "bira_supported": {"$ref": "#/$defs/boolean"},
+        "supported_algorithm_ids": {"$ref": "#/$defs/id_list"},
+        "provisional_algorithm_ids": {"$ref": "#/$defs/id_list"}
+      }
+    },
+    "algorithm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm_id", "name", "sequence", "ops_per_address", "catalog_qualification", "timing_eligibility", "simulator_support"],
+      "properties": {
+        "algorithm_id": {"$ref": "#/$defs/text"},
+        "name": {"$ref": "#/$defs/text"},
+        "sequence": {"$ref": "#/$defs/text"},
+        "ops_per_address": {"$ref": "#/$defs/integer", "properties": {"unit": {"const": "operation/address"}}},
+        "catalog_qualification": {"$ref": "#/$defs/text"},
+        "timing_eligibility": {"$ref": "#/$defs/text"},
+        "simulator_support": {"$ref": "#/$defs/text"}
+      }
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["memory_id", "algorithm_id", "model_id", "test_clock", "test_ports", "background_count", "total_cycles", "duration"],
+      "properties": {
+        "memory_id": {"$ref": "#/$defs/text"},
+        "algorithm_id": {"$ref": "#/$defs/text"},
+        "model_id": {"$ref": "#/$defs/text"},
+        "test_clock": {"$ref": "#/$defs/number", "properties": {"unit": {"const": "MHz"}}},
+        "test_ports": {"$ref": "#/$defs/integer", "properties": {"unit": {"const": "port"}}},
+        "background_count": {"$ref": "#/$defs/integer", "properties": {"unit": {"const": "background"}}},
+        "total_cycles": {"$ref": "#/$defs/integer", "properties": {"unit": {"const": "cycle"}}},
+        "duration": {"$ref": "#/$defs/number", "properties": {"unit": {"const": "us"}}}
+      }
+    },
+    "power": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["memory_id", "test_mode", "power_domain_id", "irdrop_zone", "active_power", "leakage_power", "nominal_voltage", "peak_current", "power_density"],
+      "properties": {
+        "memory_id": {"$ref": "#/$defs/text"},
+        "test_mode": {"$ref": "#/$defs/text"},
+        "power_domain_id": {"$ref": "#/$defs/text"},
+        "irdrop_zone": {"$ref": "#/$defs/text"},
+        "active_power": {"$ref": "#/$defs/number", "properties": {"unit": {"const": "mW"}}},
+        "leakage_power": {"$ref": "#/$defs/number", "properties": {"unit": {"const": "mW"}}},
+        "nominal_voltage": {"$ref": "#/$defs/number", "properties": {"unit": {"const": "V"}}},
+        "peak_current": {"$ref": "#/$defs/number", "properties": {"unit": {"const": "mA"}}},
+        "power_density": {"$ref": "#/$defs/number", "properties": {"unit": {"const": "mW/mm2"}}}
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scenario_id", "scope", "domain_id", "limit", "definition", "parameter"],
+      "properties": {
+        "scenario_id": {"$ref": "#/$defs/text"},
+        "scope": {"enum": ["GLOBAL", "DOMAIN"]},
+        "domain_id": {"type": ["object", "null"], "if": {"type": "object"}, "then": {"$ref": "#/$defs/text"}},
+        "limit": {"$ref": "#/$defs/number", "properties": {"unit": {"const": "mW"}}},
+        "definition": {"enum": ["ARCHITECTURE", "SCHEDULER"]},
+        "parameter": {"$ref": "#/$defs/text"}
+      },
+      "if": {"properties": {"scope": {"const": "DOMAIN"}}},
+      "then": {"properties": {"domain_id": {"type": "object"}}},
+      "else": {"properties": {"domain_id": {"type": "null"}}}
+    }
+  }
+}

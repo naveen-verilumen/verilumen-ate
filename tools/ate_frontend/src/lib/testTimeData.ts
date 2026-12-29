@@ -134,6 +134,11 @@ export const TEST_BLOCKS: TestBlockDefinition[] = [
         name: "M-BIST Shmoo",
         parameter: "Memory Voltage / Frequency Shmoo",
       },
+      {
+        id: "mbist_optimizer",
+        name: "MBIST Optimizer",
+        parameter: "Power-Aware Memory Scheduling & Cycle Power",
+      },
     ],
     primaryParameter: "SRAM Array March C- Vectors & Redundancy Allocation",
     parameterDefinition:

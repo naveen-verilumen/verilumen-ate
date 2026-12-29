@@ -1,0 +1,15 @@
+# Runtime dependencies for suite mode (MBIST_SUITE_MODE=1).
+# Covers Overview, Memory Scheduling, Cycle-Level Power Analysis, and Failure Analysis.
+# Suite mode does not load the legacy PPO engine, so torch and scikit-learn are not needed.
+# pydantic and httpx follow the handbook MCP pins in the repository root requirements-mcp.txt.
+fastapi==0.170.1
+uvicorn==0.58.0
+pydantic==2.13.5
+pydantic-settings==2.16.4
+jsonschema==4.26.0
+referencing==0.37.0
+pandas==3.1.2
+numpy==2.4.6
+scipy==1.17.1
+ortools==9.15.6755
+httpx==0.28.1

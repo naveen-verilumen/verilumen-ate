@@ -1,0 +1,102 @@
+{
+  "status": "completed",
+  "message": "Training completed on the synthetic inventory used for scheduling. That does not prove production generalization.",
+  "scenario_id": "configured",
+  "config": {
+    "seeds": [
+      7,
+      11,
+      19
+    ],
+    "updates": 1,
+    "episodes_per_update": 1,
+    "learning_rate": 0.0003,
+    "clip_eps": 0.2,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "entropy_coef": 0.01,
+    "value_coef": 0.5,
+    "ppo_epochs": 2,
+    "max_grad_norm": 0.5,
+    "knn_k": 8,
+    "hidden_dim": 64,
+    "embed_dim": 32,
+    "categorical_embed": 8
+  },
+  "history": [
+    {
+      "seed": 7,
+      "update": 0,
+      "episode": 0,
+      "reward": 0.018952,
+      "makespan_us": 2440.54,
+      "makespan_ms": 2.441,
+      "sessions": 7,
+      "feasible": true,
+      "feasibility_status": "assignment_complete_power_not_validated",
+      "constraint_violations": 0,
+      "duplicate_memory_count": 0,
+      "unscheduled_memory_count": 0,
+      "power_validation": "not_validated",
+      "production_generalization_claimed": false
+    },
+    {
+      "seed": 11,
+      "update": 0,
+      "episode": 0,
+      "reward": -0.012574,
+      "makespan_us": 4918.61,
+      "makespan_ms": 4.919,
+      "sessions": 14,
+      "feasible": true,
+      "feasibility_status": "assignment_complete_power_not_validated",
+      "constraint_violations": 0,
+      "duplicate_memory_count": 0,
+      "unscheduled_memory_count": 0,
+      "power_validation": "not_validated",
+      "production_generalization_claimed": false
+    },
+    {
+      "seed": 19,
+      "update": 0,
+      "episode": 0,
+      "reward": 0.006055,
+      "makespan_us": 3454.3,
+      "makespan_ms": 3.454,
+      "sessions": 14,
+      "feasible": true,
+      "feasibility_status": "assignment_complete_power_not_validated",
+      "constraint_violations": 0,
+      "duplicate_memory_count": 0,
+      "unscheduled_memory_count": 0,
+      "power_validation": "not_validated",
+      "production_generalization_claimed": false
+    }
+  ],
+  "checkpoints": [
+    "ppo_configured_seed7.pt",
+    "ppo_configured_seed11.pt",
+    "ppo_configured_seed19.pt"
+  ],
+  "production_ready": false,
+  "production_generalization_claimed": false,
+  "architecture": {
+    "encoder": "relational message passing, one layer, separate linear map per edge type",
+    "decoder": "pointer network over memory embeddings plus a learned close-session vector",
+    "critic": "MLP on remaining-memory mean, session mean, and four scalars",
+    "numeric_dim": 12,
+    "categorical_cardinalities": [
+      4,
+      3,
+      8,
+      16,
+      64
+    ],
+    "categorical_embed": 8,
+    "hidden_dim": 64,
+    "embed_dim": 32,
+    "relations": 4,
+    "optimizer": "Adam",
+    "device": "cpu"
+  }
+}
