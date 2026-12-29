@@ -1,0 +1,28 @@
+# Pinned dependencies for DC Parametric (B04) ML Agent
+# Matches Verilumen ATE Onboarding Handbook (Python 3.11.9, FastMCP 4.1.8)
+
+# Core ML & Data
+numpy==2.4.6
+pandas==3.0.6
+scipy==1.17.1
+scikit-learn==1.9.1
+xgboost==3.2.0
+lightgbm==4.7.0
+joblib==1.6.0
+openpyxl==3.1.5
+
+# Visualization
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# FastAPI Service
+fastapi==0.166.0
+uvicorn==0.56.0
+python-multipart==0.0.34
+
+# Handbook MCP Core Pins (reference only; do not modify repo root requirements-mcp.txt)
+fastmcp==4.1.8
+mcp==2.3.0
+keyring==25.7.0
+httpx==0.28.1
+pydantic==2.13.5

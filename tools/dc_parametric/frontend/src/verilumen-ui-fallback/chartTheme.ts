@@ -1,0 +1,44 @@
+export const VL_COLORS = {
+  bg: "#05080e",
+  panel: "#0c121b",
+  line: "#1a2433",
+  lineBright: "#2c3a50",
+  text: "#eef3f8",
+  textBright: "#f2f7fc",
+  textSoft: "#9eb6d0",
+  muted: "#8b9bb0",
+  muted2: "#5a6a82",
+  cyan: "#6bc1f2",
+  green: "#6ee7a8",
+  amber: "#f2b155",
+  navy: "#3b6ea8",
+} as const;
+
+export const VL_RECHARTS_TOOLTIP = {
+  contentStyle: {
+    backgroundColor: VL_COLORS.panel,
+    border: `1px solid ${VL_COLORS.lineBright}`,
+    borderRadius: "8px",
+    color: VL_COLORS.text,
+    fontFamily: '"JetBrains Mono", ui-monospace, monospace',
+    fontSize: "12px",
+    boxShadow: "0 16px 40px rgba(0, 0, 0, 0.55)",
+  },
+  labelStyle: {
+    color: VL_COLORS.textSoft,
+    fontWeight: 600,
+    marginBottom: "4px",
+  },
+  itemStyle: {
+    color: VL_COLORS.textBright,
+  },
+};
+
+export const VL_RECHARTS_AXIS = {
+  stroke: VL_COLORS.lineBright,
+  tick: {
+    fill: VL_COLORS.muted,
+    fontFamily: '"JetBrains Mono", ui-monospace, monospace',
+    fontSize: 11,
+  },
+};

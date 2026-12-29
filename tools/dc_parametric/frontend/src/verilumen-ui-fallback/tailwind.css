@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/*
+ * Standalone fallback for @verilumen/ui/tailwind.css.
+ * Inside the verilumen-ate monorepo, vite.config.ts resolves @verilumen/ui
+ * to ../../../packages/verilumen_ui which provides the bundled offline .woff2
+ * fonts (Space Grotesk, IBM Plex Sans, JetBrains Mono).
+ */
+
+:root,
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+  --bg: #05080e;
+  --panel: #0c121b;
+  --panel-2: #08101a;
+  --panel-elevated: #101826;
+  --line: #1a2433;
+  --line-bright: #2c3a50;
+  --text: #eef3f8;
+  --muted: #8b9bb0;
+  --muted-2: #5a6a82;
+  --green: #6ee7a8;
+  --green-dim: #6ee7a81f;
+  --amber: #f2b155;
+  --amber-dim: #f2b1551f;
+  --red: #f0667a;
+  --red-dim: #f0667a1f;
+  --cyan: #6bc1f2;
+  --cyan-dim: #6bc1f21f;
+  --navy: #3b6ea8;
+}
