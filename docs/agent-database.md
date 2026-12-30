@@ -2,7 +2,7 @@
 
 See the [validation and rollout plan](ate-validation-and-rollout.md) for scope checks, authentication and monitoring.
 
-The 1.1.7 hub and its ten companion applications share the SQLAlchemy connection configured by `packages/verilumen_db/session.py`. The development default is `verilumen_ate.db` in the repository root. The packaged app uses its own application data directory. A deployment using PostgreSQL must install the asyncpg driver and supply the same `DATABASE_URL` to the hub, MCP and all companions. Use the existing production TLS settings. Do not put credentials in source control.
+The 1.1.8 hub and its fourteen companion applications share the SQLAlchemy connection configured by `packages/verilumen_db/session.py`. The development default is `verilumen_ate.db` in the repository root. The packaged app uses its own application data directory. A deployment using PostgreSQL must install the asyncpg driver and supply the same `DATABASE_URL` to the hub, MCP and all companions. Use the existing production TLS settings. Do not put credentials in source control.
 
 ## Data flow
 
@@ -39,7 +39,7 @@ The example totals 100 ms baseline and 45 ms optimized, or 55% saved. The repair
 
 - A file contains a single run, lot, wafer and kind. Use a stable globally unique tester run ID and one of `measured`, `estimated` or `demo`. The importer does not authenticate the source's claim that a duration was measured.
 - Each unit, attempt and block has one owner. Give serial retests a new attempt number. For simultaneous sites, use one elapsed interval for the whole shared group. Collapse overlapping agent effects into a single final pair. Different block names cannot reveal physical overlap.
-- Use the agent IDs `load_board`, `dtl`, `log_analyzer`, `stil_prioritization`, `shmoo`, `ra_advisor`, `retest`, `stil`, `test_time` and `yield`.
+- Use the agent IDs `dc_parametric`, `mbist_optimizer`, `scan_chain_diagnosis`, `iddq_opt`, `load_board`, `dtl`, `log_analyzer`, `stil_prioritization`, `shmoo`, `ra_advisor`, `retest`, `stil`, `test_time` and `yield`.
 - File limit is 12 MB and 50,000 rows per run. Duplicate slots or a changed payload under an existing run ID are rejected. Replaying the same run does not increase totals.
 - Vector Memory uses full and selected pattern durations. RA Advisor uses modeled repair costs. Retest sums the per-event estimates, converts seconds to nanoseconds and checks the result against the reported batch totals. These independent comparisons are never silently added together.
 - No test duration is inferred from HTTP latency, pattern count, training time, or fixed ROI assumptions such as Shmoo's 82.8% sampling assumption. A tool without a timing pair can still supply stored results and contribute when a tester CSV provides a pair.

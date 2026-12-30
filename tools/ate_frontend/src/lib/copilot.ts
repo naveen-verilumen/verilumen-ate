@@ -84,5 +84,5 @@ export async function askCopilot(
   if (typeof data.reply !== "string" || !data.reply.trim()) {
     throw new Error("Copilot did not return an answer.");
   }
-  return data as { mode: string; reply: string; tools_called?: string[]; engine_used?: string };
+  return data as { mode: string; reply: string; tools_called?: string[]; sources?: string[]; engine_used?: string };
 }

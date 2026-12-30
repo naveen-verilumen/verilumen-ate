@@ -13,7 +13,7 @@
     "rc_HOLD",
     "rc_DEFECT"
   ],
-  "n_train": 1045,
-  "positive_rate": 0.8641148325358852,
+  "n_train": 1000,
+  "positive_rate": 0.858,
   "joblib": "confidence_classifier.joblib"
 }

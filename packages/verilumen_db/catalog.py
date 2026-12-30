@@ -19,10 +19,14 @@ from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from .ledger_models import Artifact, Chunk, Dataset
 from .session import AsyncSessionLocal, ROOT_DIR, init_db
 
-AGENTS = ("load_board", "dtl", "log_analyzer", "stil_prioritization", "shmoo",
-          "ra_advisor", "retest", "stil", "test_time", "yield")
+AGENTS = ("dc_parametric", "mbist_optimizer", "scan_chain_diagnosis", "iddq_opt", "load_board", "dtl",
+          "log_analyzer", "stil_prioritization", "shmoo", "ra_advisor", "retest", "stil", "test_time", "yield")
 LOG = "log analyzer/log analyzer"
 ROOTS = (
+    ("dc_parametric", "tools/dc_parametric/artifacts", "demo"),
+    ("mbist_optimizer", "tools/MBIST-OPTIMIZER/data", "demo"),
+    ("scan_chain_diagnosis", "tools/scan_chain_diagnosis/data", "demo"),
+    ("iddq_opt", "tools/iddq_opt/demo", "demo"),
     ("dtl", "demo_datasets/dtl", "demo"),
     ("dtl", "tools/dtl/artifacts", "reference"),
     ("retest", "demo_datasets/retest", "demo"),

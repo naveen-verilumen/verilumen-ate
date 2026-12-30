@@ -17,6 +17,7 @@ One entrypoint starts:
   :8011  DC Parametric (B04) FastAPI + SPA       ← child process
   :8012  MBIST Optimizer FastAPI + SPA           ← child process
   :8013  Scan Chain Diagnosis FastAPI + SPA      ← child process
+  :8014  IDDQ Optimizer FastAPI + SPA            ← child process
 
 Companions are **subprocesses** (not in-process threads). Loading every ML stack
 into one Python address space exhausted Windows pagefile on this machine and
@@ -345,6 +346,23 @@ def _start_all_companions() -> None:
                 **base_env,
                 "SCDA_PORT": "8013",
                 "PYTHONPATH": str(scd_dir) + os.pathsep + str(scd_dir / "src") + os.pathsep + str(ROOT / "packages"),
+            },
+        ))
+
+    iddq_dir = ROOT / "tools" / "iddq_opt"
+    if (iddq_dir / "server" / "app.py").is_file():
+        specs.append((
+            "iddq_opt",
+            8014,
+            [
+                py, "-m", "uvicorn", "server.app:app",
+                "--host", bind_host, "--port", "8014",
+            ],
+            iddq_dir,
+            {
+                **base_env,
+                "IDDQ_PORT": "8014",
+                "PYTHONPATH": str(iddq_dir) + os.pathsep + str(ROOT / "packages"),
             },
         ))
 

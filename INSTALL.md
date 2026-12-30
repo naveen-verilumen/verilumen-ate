@@ -14,19 +14,19 @@ Friends: download the installer from GitHub Releases (do not clone this repo):
 
 **https://github.com/naveen-verilumen/verilumen-ate/releases**
 
-File name: `Verilumen-ATE-Setup-1.1.7.exe`
+File name: `Verilumen-ATE-Setup-1.1.8.exe`
 
 Developers building locally will also find it at:
 
 ```
-desktop\dist\Verilumen-ATE-Setup-1.1.7.exe
+desktop\dist\Verilumen-ATE-Setup-1.1.8.exe
 ```
 
 ---
 
 ## Step 2 — Run the installer
 
-1. Double-click `Verilumen-ATE-Setup-1.1.7.exe`
+1. Double-click `Verilumen-ATE-Setup-1.1.8.exe`
 2. If Windows SmartScreen appears (“Windows protected your PC”), click **More info** → **Run anyway** (app is not code-signed)
 3. Choose install location (default suggestion: `C:\VERILUMEN`)
 4. Finish the wizard and launch **VERILUMEN ATE Intelligence**
@@ -75,6 +75,10 @@ From the dashboard, click any agent card. Demo data loads automatically.
 | Test Time  | 8008  | Vector memory & test time optimizer  |
 | STIL Prio  | 8009  | Historical STIL defect prioritization |
 | Load Board | 8010  | V93000 load board configurator        |
+| DC Param   | 8011  | DC Parametric (B04) TTO optimization  |
+| MBIST Opt  | 8012  | Power-aware MBIST scheduling          |
+| Scan Diag  | 8013  | Scan chain failure diagnosis (SCDA)   |
+| IDDQ Opt   | 8014  | IDDQ quiescent current & settling opt |
 
 ---
 
@@ -89,7 +93,7 @@ From the project root:
 Output installer:
 
 ```
-desktop\dist\Verilumen-ATE-Setup-1.1.7.exe
+desktop\dist\Verilumen-ATE-Setup-1.1.8.exe
 ```
 
 ---

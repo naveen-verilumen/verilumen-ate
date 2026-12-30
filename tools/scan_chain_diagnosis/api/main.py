@@ -54,6 +54,13 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+_packages = ROOT.parents[1] / "packages"
+if (_packages / "verilumen_db" / "capture.py").is_file():
+    if str(_packages) not in sys.path:
+        sys.path.insert(0, str(_packages))
+    from verilumen_db.capture import Capture
+    app.add_middleware(Capture, agent="scan_chain_diagnosis")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[

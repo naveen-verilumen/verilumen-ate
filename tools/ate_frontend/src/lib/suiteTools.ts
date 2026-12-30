@@ -1,4 +1,4 @@
-import { CircuitBoard, Gauge, Sliders, Search, ListOrdered, Activity, Cpu, RotateCcw, FileCode, Clock, Timer, TrendingUp, ScanLine, type LucideIcon } from "lucide-react";
+import { CircuitBoard, Gauge, Sliders, Search, ListOrdered, Activity, Cpu, RotateCcw, FileCode, Clock, Timer, TrendingUp, ScanLine, Zap, type LucideIcon } from "lucide-react";
 import type { AgentEmbedKey } from "./agentEmbedUrls";
 
 type SuiteTool = {
@@ -68,6 +68,11 @@ export const suiteTools: Record<AgentEmbedKey, SuiteTool> = {
     name: "Scan Chain Diagnosis", icon: ScanLine,
     query: "Summarize failing scan chains, suspected failing cells, chain breaks, and root-cause diagnosis findings",
     secondary: { label: "Shift vs Capture", query: "Compare shift vs capture failure modes and physical parameter correlations across failing chains" },
+  },
+  iddq_opt: {
+    name: "IDDQ Optimizer (B03)", icon: Zap,
+    query: "Summarize IDDQ settling time savings, escape risk, and hardware qualification results",
+    secondary: { label: "Delta IDDQ", query: "Explain IDDQ vector reduction, dwell settling curves, and quiescent current limits" },
   },
 };
 

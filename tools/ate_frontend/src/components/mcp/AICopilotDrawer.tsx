@@ -22,6 +22,7 @@ interface Message {
   sender: "user" | "assistant";
   text: string;
   toolsCalled?: string[];
+  references?: string[];
   timestamp: string;
   retry?: string;
 }
@@ -287,6 +288,7 @@ export function AICopilotDrawer({ mode = "drawer", model = { provider: "local" }
         text: data.reply,
         retry: ["busy", "unavailable", "unverified"].includes(data.mode) ? query : undefined,
         toolsCalled: data.tools_called || [],
+        references: data.sources?.filter(source => source.includes(".md · ")),
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
       };
 
@@ -374,6 +376,9 @@ export function AICopilotDrawer({ mode = "drawer", model = { provider: "local" }
 
                 <div className="font-sans text-sm leading-relaxed">
                   <FormattedMarkdown content={msg.text} />
+                  {msg.references?.map(source => (
+                    <div key={source} className="mt-2 break-words text-xs opacity-75">{source}</div>
+                  ))}
                 </div>
 
                 <div
@@ -571,6 +576,9 @@ export function AICopilotDrawer({ mode = "drawer", model = { provider: "local" }
 
                   <div className="font-sans text-[12.5px] leading-relaxed">
                     <FormattedMarkdown content={msg.text} />
+                    {msg.references?.map(source => (
+                      <div key={source} className="mt-2 break-words text-xs opacity-75">{source}</div>
+                    ))}
                   </div>
 
                   <div

@@ -124,6 +124,19 @@ async def model_pair(db, run_id, agent, outputs, origin, raw):
         if agent == "test_time":
             block = "vector_scan"
             slots = {("model", 1): (ns(outputs["full_ms"]), ns(outputs["lstm_ms"]))}
+        elif agent in ("dc_parametric", "mbist_optimizer", "iddq_opt"):
+            block = {"mbist_optimizer": "mbist", "iddq_opt": "iddq"}.get(agent, "dc_parametric")
+            if raw.get("status") != "ok" or raw.get("block_id") != block:
+                return
+            base, opt = ns(raw["baseline_ms"]), ns(raw["optimized_ms"])
+            # B04 rounds to 2 decimals, B06 to 5, B03 (IDDQ) to 1.
+            tolerance = 5 if block == "mbist" else (100_000 if block == "iddq" else 5000)
+            saved = Decimal(str(raw["saved_ms"])) * 1_000_000
+            if not saved.is_finite() or abs(base - opt - saved) > tolerance:
+                return
+            if block == "mbist" or raw.get("is_synthetic") or raw.get("source") == "demo":
+                origin = "demo"
+            slots = {("model", 1): (base, opt)}
         elif agent == "ra_advisor":
             block = "repair"
             if "die_history" in raw:

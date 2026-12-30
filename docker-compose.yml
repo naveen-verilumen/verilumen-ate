@@ -18,7 +18,7 @@ services:
       - ate_internal
 
   backend:
-    image: ${DOCKER_REGISTRY_USER:-verilumenlabs}/verilumen-ate-backend:${IMAGE_TAG:-1.1.7}
+    image: ${DOCKER_REGISTRY_USER:-verilumenlabs}/verilumen-ate-backend:${IMAGE_TAG:-1.1.8}
     build:
       context: .
       dockerfile: Dockerfile.backend
@@ -60,7 +60,7 @@ services:
       - ate_internal
 
   frontend:
-    image: ${DOCKER_REGISTRY_USER:-verilumenlabs}/verilumen-ate-frontend:${IMAGE_TAG:-1.1.7}
+    image: ${DOCKER_REGISTRY_USER:-verilumenlabs}/verilumen-ate-frontend:${IMAGE_TAG:-1.1.8}
     build:
       context: .
       dockerfile: Dockerfile.frontend
@@ -82,7 +82,7 @@ services:
       - ate_internal
 
   proxy:
-    image: ${DOCKER_REGISTRY_USER:-verilumenlabs}/verilumen-ate-proxy:${IMAGE_TAG:-1.1.7}
+    image: ${DOCKER_REGISTRY_USER:-verilumenlabs}/verilumen-ate-proxy:${IMAGE_TAG:-1.1.8}
     build:
       context: ./docker/nginx
       dockerfile: Dockerfile

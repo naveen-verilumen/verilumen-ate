@@ -17,6 +17,10 @@ from .session import AsyncSessionLocal, init_db
 
 log = logging.getLogger("verilumen.ledger")
 PATHS = {
+    "dc_parametric": r"/api/(tto/optimization|batch/analyze|analyze)",
+    "mbist_optimizer": r"/api/(tto/optimization|scheduling/pmic/(optimize|recommend|comparison|schedules/[\w-]+|cycle-power/analyze)|dashboard/overview|fault-risk/[\w/-]+)",
+    "scan_chain_diagnosis": r"/api/(tto/optimization|v1/diagnosis/(dashboard|export))",
+    "iddq_opt": r"/api/(tto/optimization|analyze|compare)",
     "shmoo": r"/api/(upload|demo/load)",
     "test_time": r"/api/(simulate|demo/simulate|simulate-default|analyze-fails)",
     "dtl": r"/api/v1/(analysis|recommendations)(/.*)?",
@@ -29,6 +33,11 @@ PATHS = {
     "load_board": r"/api/(analyze|demo|pinlist/validate|jobs/[\w-]+)",
 }
 DEMO_INPUTS = {
+    ("dc_parametric", "/api/tto/optimization"): "tools/dc_parametric/artifacts/metrics.json",
+    ("mbist_optimizer", "/api/tto/optimization"): "tools/MBIST-OPTIMIZER/data/PMIC Dataset/generated/",
+    ("scan_chain_diagnosis", "/api/tto/optimization"): "tools/scan_chain_diagnosis/data/",
+    ("scan_chain_diagnosis", "/api/v1/diagnosis/dashboard"): "tools/scan_chain_diagnosis/data/",
+    ("iddq_opt", "/api/tto/optimization"): "tools/iddq_opt/demo/",
     ("test_time", "/api/demo/simulate"): "demo_datasets/test_time/",
     ("shmoo", "/api/demo/load"): "demo_datasets/shmoo/",
     ("retest", "/api/analysis/demo/load"): "demo_datasets/retest/",
@@ -92,6 +101,10 @@ async def inputs_for(scope, spool, agent):
             for dataset in await db.scalars(stmt):
                 if dataset.source in linked:
                     continue
+                if agent == "mbist_optimizer" and dataset.source not in (
+                    prefix+"memory_catalog.csv", prefix+"power_profiles.csv"
+                ):
+                    continue
                 if agent == "yield" and path.split("/")[3] not in Path(dataset.source).parts:
                     continue
                 if agent == "log_analyzer" and not dataset.source.endswith("results.json"):
@@ -112,6 +125,8 @@ class Capture:
         self.app, self.agent, self.ready = app, agent, False
 
     async def __call__(self, scope, receive, send):
+        if os.environ.get("PYTEST_CURRENT_TEST") and not os.environ.get("DATABASE_URL"):
+            return await self.app(scope, receive, send)
         path = scope.get("path", "")
         if (scope["type"] != "http" or scope["method"] not in {"GET", "POST"} or
                 not re.fullmatch(PATHS[self.agent], path)):
@@ -136,7 +151,9 @@ class Capture:
                     self.ready = True
                 args, ids = await inputs_for(scope, request_body, self.agent)
                 demo = (os.environ.get("VERILUMEN_EXAMPLE_RUN") == "1" or any(key in path for key in ("/demo", "month12", "historical-validation"))
-                        or self.agent in ("stil_prioritization", "yield")
+                        or self.agent in ("stil_prioritization", "yield", "mbist_optimizer", "scan_chain_diagnosis")
+                        or (self.agent == "dc_parametric" and path == "/api/tto/optimization")
+                        or (self.agent == "iddq_opt" and (obj.get("source") == "demo" or path == "/api/tto/optimization" and obj.get("source") != "live"))
                         or (self.agent == "stil" and path == "/api/analyze" and ids)
                         or (self.agent == "ra_advisor" and not path.endswith("/predict")))
                 origin = "demo" if demo else ("upload" if ids and scope["method"] == "POST" else "agent")

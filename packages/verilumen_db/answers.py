@@ -104,7 +104,7 @@ async def database_answer(q, domains, lot_id=None, wafer_id=None, comparison_id=
     timing = re.search(r"\b(tto|test time|time sav(?:ed|ings?)|time did .*save|saved time|baseline_ms|optimized_ms)\b", q, re.I)
     if timing and not re.search(r"\b(how does|what is a|define|definition|how to)\b", q, re.I):
         if not (lot_id or wafer_id) and _tto_demo_block_question(q, block_id) and not comparison_id and not re.search(
-            r"\b(selected run|recorded runs?|measured|estimated|vector memory|vector compression|vector scan)\b",
+            r"\b(latest|stored|actual|ledger|selected run|recorded runs?|measured|estimated|vector memory|vector compression|vector scan)\b",
             q,
             re.I,
         ):

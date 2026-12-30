@@ -1,7 +1,9 @@
 """Targets and assumptions from the IDDQ optimization guide. These are planning values, not measurements."""
+import os
+
 AGENT_ID = "iddq_opt"
 BLOCK_ID = "iddq"  # B03
-PORT = 8011  # 8009 and 8010 are taken; DevOps must confirm
+PORT = int(os.environ.get("IDDQ_PORT", "8014"))  # Avoid :8011 (DC Parametric) in suite mode
 BASELINE_MS = {"mode_check": 0.0, "entry": 40.0, "base_vectors": 80.0, "coverage_vectors": 140.0}
 PHASE_MS = {
     1: {"mode_check": 0.1, "entry": 12.0, "base_vectors": 28.0, "coverage_vectors": 54.0},

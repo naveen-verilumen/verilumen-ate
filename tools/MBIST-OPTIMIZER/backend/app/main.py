@@ -54,6 +54,14 @@ def create_app(config: ServiceConfig | None = None) -> FastAPI:
         version="0.1.0",
         lifespan=lifespan,
     )
+    import sys as _suite_sys
+    _packages = PROJECT_ROOT.parents[1] / "packages"
+    if (_packages / "verilumen_db" / "capture.py").is_file():
+        if str(_packages) not in _suite_sys.path:
+            _suite_sys.path.insert(0, str(_packages))
+        from verilumen_db.capture import Capture
+        app.add_middleware(Capture, agent="mbist_optimizer")
+
     app.state.service = config
     app.add_middleware(
         CORSMiddleware,

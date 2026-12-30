@@ -39,6 +39,14 @@ MAX_BATCH_CSV_BYTES = 10 * 1024 * 1024  # 10 MB upload cap
 
 app = FastAPI(title="Verilumen DC Parametric (B04) TTO Agent", version="1.1.0")
 
+import sys as _suite_sys
+_packages = Path(__file__).resolve().parents[2] / "packages"
+if (_packages / "verilumen_db" / "capture.py").is_file():
+    if str(_packages) not in _suite_sys.path:
+        _suite_sys.path.insert(0, str(_packages))
+    from verilumen_db.capture import Capture
+    app.add_middleware(Capture, agent="dc_parametric")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,

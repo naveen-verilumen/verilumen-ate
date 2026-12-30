@@ -25,7 +25,7 @@ _cleaned = False
 
 SUITE_LOGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".suite_logs")
 os.makedirs(SUITE_LOGS, exist_ok=True)
-SERVICE_PORTS = [3000, 8000, 8001, 8002, 8003, 8004, 8005, 8006, 8007, 8008, 8009, 8010, 8011, 8012, 8013]
+SERVICE_PORTS = [3000, 8000, 8001, 8002, 8003, 8004, 8005, 8006, 8007, 8008, 8009, 8010, 8011, 8012, 8013, 8014]
 
 
 def _npm_cmd() -> str:
@@ -212,6 +212,7 @@ def main():
     dc_dir = os.path.join(root, "tools", "dc_parametric")
     mbist_dir = os.path.join(root, "tools", "MBIST-OPTIMIZER")
     scd_dir = os.path.join(root, "tools", "scan_chain_diagnosis")
+    iddq_dir = os.path.join(root, "tools", "iddq_opt")
 
     if unified:
         # Fresh clones don't track dist/ (gitignored); build any missing agent SPA once.
@@ -227,6 +228,7 @@ def main():
             (os.path.join(dc_dir, "frontend"), os.path.join(dc_dir, "frontend"), os.path.join(dc_dir, "frontend", "dist", "index.html"), "dc_parametric"),
             (os.path.join(mbist_dir, "frontend"), os.path.join(mbist_dir, "frontend"), os.path.join(mbist_dir, "frontend", "dist", "index.html"), "mbist_optimizer"),
             (os.path.join(scd_dir, "frontend"), os.path.join(scd_dir, "frontend"), os.path.join(scd_dir, "frontend", "dist", "index.html"), "scan_chain_diagnosis"),
+            (os.path.join(iddq_dir, "frontend"), os.path.join(iddq_dir, "frontend"), os.path.join(iddq_dir, "frontend", "dist", "index.html"), "iddq_opt"),
         ]
         for build_cwd, install_cwd, dist_index, label in spa_targets:
             if os.path.isdir(build_cwd) and not os.path.isfile(dist_index):
@@ -238,7 +240,7 @@ def main():
                 subprocess.run([npm, "run", "build"], cwd=build_cwd, check=False)
 
         print("\n[unified] Starting unified_backend on http://127.0.0.1:8000")
-        print("          (companions: :8001 :8002 :8003 :8004 :8005 :8006 :8007 :8008 :8009 :8010 :8011 :8012 :8013)")
+        print("          (companions: :8001 :8002 :8003 :8004 :8005 :8006 :8007 :8008 :8009 :8010 :8011 :8012 :8013 :8014)")
         try:
             _popen(
                 [
@@ -293,6 +295,7 @@ def main():
             f.write("NEXT_PUBLIC_KPI_DC_PARAMETRIC_URL=http://127.0.0.1:8011\n")
             f.write("NEXT_PUBLIC_KPI_MBIST_OPTIMIZER_URL=http://127.0.0.1:8012\n")
             f.write("NEXT_PUBLIC_KPI_SCAN_CHAIN_DIAGNOSIS_URL=http://127.0.0.1:8013\n")
+            f.write("NEXT_PUBLIC_KPI_IDDQ_OPT_URL=http://127.0.0.1:8014\n")
             f.write("NEXT_PUBLIC_OFFLINE=1\n")
 
         if not unified:
@@ -569,8 +572,40 @@ def main():
                     )
                 except Exception as e:
                     print(f"Failed to start Scan Chain Diagnosis Frontend: {e}")
+
+        if os.path.isfile(os.path.join(iddq_dir, "server", "app.py")):
+            print("[21] Starting IDDQ Optimizer Backend on http://127.0.0.1:8014 ...")
+            try:
+                iddq_env = {
+                    **service_env,
+                    "IDDQ_PORT": "8014",
+                    "PYTHONPATH": iddq_dir + os.pathsep + os.path.join(root, "packages"),
+                }
+                _popen(
+                    [sys.executable, "-m", "uvicorn", "server.app:app",
+                     "--host", "127.0.0.1", "--port", "8014"],
+                    cwd=iddq_dir,
+                    env=iddq_env,
+                    name="iddq_opt",
+                )
+            except Exception as e:
+                print(f"Failed to start IDDQ Optimizer Backend: {e}")
+
+            iddq_fe_dir = os.path.join(iddq_dir, "frontend")
+            if os.path.isdir(iddq_fe_dir):
+                print("[22] Starting IDDQ Optimizer React UI on http://127.0.0.1:5183 ...")
+                try:
+                    if not os.path.exists(os.path.join(iddq_fe_dir, "node_modules")):
+                        print("Installing node_modules for IDDQ Optimizer frontend...")
+                        subprocess.run([npm, "install"], cwd=iddq_fe_dir, check=False)
+                    _popen(
+                        [npm, "run", "dev", "--", "--port", "5183", "--host", "127.0.0.1"],
+                        cwd=iddq_fe_dir,
+                    )
+                except Exception as e:
+                    print(f"Failed to start IDDQ Optimizer Frontend: {e}")
     else:
-        print("[unified-ui] Skipping Vite :5173–5182 — agent SPAs served from FastAPI dist")
+        print("[unified-ui] Skipping Vite :5173–5183 — agent SPAs served from FastAPI dist")
 
     print("\nWarming up servers and checking ports...")
     wait_for_port(8000, timeout=30 if unified else 15)
@@ -589,6 +624,7 @@ def main():
         wait_for_port(8011, timeout=20)
         wait_for_port(8012, timeout=20)
         wait_for_port(8013, timeout=20)
+        wait_for_port(8014, timeout=20)
     else:
         wait_for_port(5174, timeout=15)
         wait_for_port(5175, timeout=15)
@@ -610,6 +646,8 @@ def main():
         wait_for_port(8012, timeout=20)
         wait_for_port(8013, timeout=20)
         wait_for_port(5182, timeout=15)
+        wait_for_port(8014, timeout=20)
+        wait_for_port(5183, timeout=15)
 
     print("\nOpening the central dashboard (agents open in-app from KPI cards):")
     print("  -> http://127.0.0.1:3000")

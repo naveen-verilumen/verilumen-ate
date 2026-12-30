@@ -8,17 +8,40 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+---
+
+## [1.1.8] - 2026-12-30
+
 ### Added
-- **Scan Chain Diagnosis Agent (`tools/scan_chain_diagnosis`, `:8013` / dev `:5182`)**:
-  - Added enterprise scan chain diagnosis agent (Tessent/compact log ingestion, STIL topology mapping, vectorized cell localization, root-cause ML classification, break detection, and diagnosis-only `GET /api/tto/optimization` for `scan_atpg` / `B05`).
-  - Wired monorepo shims (`@verilumen/ui`, `mount_spa`) and registered in `docs/sdlc/port-registry.md`, `unified_backend.py`, `run_suite.py`, `ate_backend.py`, `mcp_server.py`, `mcp_router.py`, `agentEmbedUrls.ts`, `suiteTools.ts`, and `packages/verilumen_copilot/tto_demo.json`.
 - **DC Parametric (B04) TTO-Block Agent (`tools/dc_parametric`, `:8011` / dev `:5181`)**:
-  - Added 3-stage ML pipeline (XGBoost slow-settle gate, RandomForest settling residual, LogisticRegression + Ridge ground-bounce monitor) reducing B04 test time from 310 ms to 59 ms (251 ms saved, 80.97% reduction, 0 escapes).
-  - Registered in `docs/sdlc/port-registry.md`, `unified_backend.py`, `run_suite.py`, `ate_backend.py`, `mcp_server.py`, `mcp_router.py`, `agentEmbedUrls.ts`, `suiteTools.ts`, and `testTimeData.ts` (B04 savings & click-to-navigate).
-- Updated Load Board Configurator to the latest version (pin setup, card catalog, file import).
-- **IDDQ Optimization Tool (`tools/iddq_opt`)**:
-  - Added an IDDQ optimization tool with Python backend, frontend interface, hardware and settling-time modules, comparison and quality analysis, and automated tests.
-  - Added demo dataset and release checklist.
+  - Added 3-stage ML pipeline reducing B04 test time in the bundled benchmark from 310 ms to 59 ms (251 ms saved, 80.97% reduction, 0 escapes), wired with ledger capture (`verilumen_db.capture`) and registered across `docs/sdlc/port-registry.md`, `unified_backend.py`, `run_suite.py`, `ate_backend.py`, `mcp_server.py`, `mcp_router.py`, `agentEmbedUrls.ts`, `suiteTools.ts`, and `packages/verilumen_copilot/tto_demo.json`.
+- **MBIST Optimizer (`tools/MBIST-OPTIMIZER`, `:8012`)**:
+  - Integrated power-aware MBIST scheduling and cycle-level power analysis on suite port `8012`, wired into `unified_backend.py`, `run_suite.py`, `ate_backend.py`, `mcp_server.py`, `mcp_router.py`, `agentEmbedUrls.ts`, `suiteTools.ts`, `tto_demo.json`, and `verilumen_db.capture`.
+- **Scan Chain Diagnosis Agent (`tools/scan_chain_diagnosis`, `:8013` / dev `:5182`)**:
+  - Added enterprise scan chain diagnosis agent (Tessent/compact log ingestion, STIL topology mapping, vectorized cell localization, root-cause classification, break detection, and diagnosis-only `GET /api/tto/optimization` for `scan_atpg` / `B05`) with `@verilumen/ui`, `mount_spa`, ledger capture, and suite registration.
+- **IDDQ Optimizer (`tools/iddq_opt`, `:8014` / dev `:5183`)**:
+  - Integrated IDDQ optimization (`B03`) with FastAPI backend, React frontend, hardware and settling-time modules, comparison and quality analysis, ledger capture, and TTO model timing capture (`packages/verilumen_db/timing.py`).
+- **7-Table Relational Agent Ledger & Evidence Inspector (`packages/verilumen_db/`)**:
+  - Added `ate_artifacts`, `ate_artifact_chunks`, `ate_datasets`, `ate_executions`, `ate_execution_files`, `ate_comparisons`, and `ate_timings` (`ledger_models.py`, `catalog.py`, `capture.py`, `timing.py`, `scopes.py`, `records.py`, `answers.py`, `api.py`), plus streaming CSV/STIL/WGL/LOG/XLSX inspection (`file_inspector.py`), `cli.py status`/`backup`, `RecordedRuns.tsx` (`Settings → Database & Runs`), `docs/agent-database.md`, `docs/ate-validation-and-rollout.md`, `docs/ATE_P0_P3.md`, `tests_agent_ledger.py`, `tests_ate_integrity.py`, and `scripts/check_ate_fixtures.py`.
+- **Local RAG Guide Retrieval & Verification (`packages/verilumen_copilot/retrieval.py`, `scripts/check_ate_guides.py`)**:
+  - Added conceptual local Markdown guide retrieval and the `ate_knowledge` read-only MCP tool (`mcp_server.py`, `mcp_router.py`), rendering document citations in `AICopilotDrawer.tsx` while keeping `private_docs/` gitignored.
+- **Multi-Client Docker Deployment (`docker-compose.yml`, `Dockerfile.backend`, `Dockerfile.frontend`, `docker/`)**:
+  - Added PostgreSQL 16 + Nginx reverse proxy + backend/frontend container setup with `docs/DOCKER_DEPLOYMENT.md` and `.env.docker.example`.
+
+### Changed
+- **Load Board Configurator (`#14`, `:8010`)**:
+  - Updated Load Board Configurator to the latest version (pin setup, card catalog, file import).
+- **Dashboard, Copilot & Suite Orchestration**:
+  - Restored classic **"Test time by block"** TTO view (`TestTimeAnalyticsView.tsx`) without the Escape-risk budget bar, added `tto_dashboard_context.py` demo bridge, automatic Ollama discovery/preload and model abstraction (`mcp_router.py`, `SettingsPage.tsx`), and registered all 14 suite agents across `docs/sdlc/port-registry.md`, `unified_backend.py`, `run_suite.py`, `ate_backend.py`, `mcp_server.py`, and `tools/ate_frontend/`.
+
+### Fixed
+- **IDDQ Port Allocation (`:8014` / dev `:5183`)**:
+  - Moved `tools/iddq_opt` default suite ports from `8011`/`5181` to `8014`/`5183` to avoid colliding with DC Parametric (`8011`/`5181`).
+- **Next.js Dev & Build Cache Isolation (`tools/ate_frontend/next.config.ts`, `run_suite.py`)**:
+  - Isolated `PHASE_DEVELOPMENT_SERVER` output into `.next-dev` (cleared cleanly on `run_suite.py` launch) so running `npm run build` cannot break a live `next dev` session with missing chunk errors (`Cannot find module './611.js'`).
+- **Hydration & Copilot Safety Checks**:
+  - Added `suppressHydrationWarning` to `tools/ate_frontend/src/app/layout.tsx` and refined Copilot scope/numeric evidence checks (`mcp_router.py`).
+
 ---
 
 ## [1.1.7] - 2026-12-21

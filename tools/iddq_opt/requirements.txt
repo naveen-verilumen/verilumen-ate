@@ -6,3 +6,9 @@ openpyxl==3.1.5
 pytest==9.2.0
 httpx==0.28.1
 pydantic==2.13.5
+
+# Suite results ledger
+sqlalchemy[asyncio]>=2.0,<3
+aiosqlite>=0.20
+asyncpg>=0.29
+greenlet>=3

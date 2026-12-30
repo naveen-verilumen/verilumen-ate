@@ -990,6 +990,11 @@
         "id": "dtl",
         "name": "Dynamic Test Limits",
         "parameter": "T_IDDQ Quiescent Current Limits"
+      },
+      {
+        "id": "iddq_opt",
+        "name": "IDDQ Optimizer (B03)",
+        "parameter": "IDDQ Settling Dwell & Vector Optimization"
       }
     ],
     "primaryParameter": "Quiescent Supply Current Across Multi-State Vectors",

@@ -29,6 +29,7 @@ export const AGENT_EMBED_URLS = {
   dc_parametric: target("dc_parametric", 8011),
   mbist_optimizer: target("mbist_optimizer", 8012),
   scan_chain_diagnosis: target("scan_chain_diagnosis", 8013),
+  iddq_opt: target("iddq_opt", 8014),
   /** FastAPI serves the built client (and /api) on 8008 */
   test_time: target("test_time", 8008),
   yield: target("yield", 8003),

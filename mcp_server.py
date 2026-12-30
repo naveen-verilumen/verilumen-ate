@@ -110,6 +110,7 @@ SERVICE_PORTS: Dict[str, int] = {
     "dc_parametric": 8011,
     "mbist_optimizer": 8012,
     "scan_chain_diagnosis": 8013,
+    "iddq_opt": 8014,
 }
 AGENTS: tuple[str, ...] = tuple(SERVICE_REGISTRY.keys())
 # These additional services provide health endpoints but no run_analysis handler.
@@ -120,6 +121,7 @@ HEALTH_REGISTRY = {
     "dc_parametric": ("http://127.0.0.1:8011", "/health"),
     "mbist_optimizer": ("http://127.0.0.1:8012", "/health"),
     "scan_chain_diagnosis": ("http://127.0.0.1:8013", "/health"),
+    "iddq_opt": ("http://127.0.0.1:8014", "/health"),
 }
 HEALTH_CACHE_TTL_SEC = 15.0
 
@@ -242,6 +244,7 @@ mcp = FastMCP(
     lifespan=_lifespan,
     instructions=(
         "You have access to the ATE agents and their stored data:\n"
+        "- ate_knowledge: Search local reference guides for ATE concepts.\n"
         "- ate_catalog, ate_agent_results, ate_test_time: read stored inputs, outputs and paired times.\n"
         "- `suite_health`: Cached health check across the suite.\n"
         "- `list_context`: Discover lots, wafers, dies, datasets, STIL files, RA archetypes, and scan pattern catalogs.\n"
@@ -1066,6 +1069,16 @@ async def ate_agent_results(agent: str, run_id: str | None = None, lot_id: str |
     from verilumen_db.records import runs_for
     canonical = "yield" if agent == "yield_advisor" else agent
     return {"agent": canonical, "runs": await runs_for(canonical, lot_id, wafer_id, run_id=run_id)}
+
+
+@mcp.tool(annotations=_READ_ONLY)
+@audited
+async def ate_knowledge(query: str) -> dict:
+    """Search local Verilumen guides for definitions. Excerpts are reference material only."""
+    from mcp_router import guide_evidence
+    docs = await asyncio.to_thread(guide_evidence, query)
+    return {"references": [{"subject":d["subject"], "citation":d["citation"], "excerpt":d["text"]}
+                           for d in docs.values()]}
 
 
 @mcp.tool(annotations=_READ_ONLY)

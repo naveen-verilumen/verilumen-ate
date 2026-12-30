@@ -13,7 +13,14 @@ from iddq_opt import config as C
 from iddq_opt import compare, hardware, quality, session
 
 ROOT = Path(__file__).resolve().parents[1]
-HUB = ["http://127.0.0.1:3000", "http://localhost:3000"]
+HUB = [
+    "http://127.0.0.1:3000",
+    "http://localhost:3000",
+    "http://127.0.0.1:8014",
+    "http://localhost:8014",
+    "http://127.0.0.1:5183",
+    "http://localhost:5183",
+]
 EXTRA = [o.strip() for o in os.getenv("VERILUMEN_CORS_ORIGINS", "").split(",") if o.strip() and o.strip() != "*"]
 MAX_UPLOAD_BYTES = 20 * 1024 * 1024
 
@@ -25,6 +32,14 @@ async def lifespan(app):
 
 
 app = FastAPI(title="IDDQ Optimizer", lifespan=lifespan)
+
+_packages = ROOT.parents[1] / "packages"
+if (_packages / "verilumen_db" / "capture.py").is_file():
+    if str(_packages) not in sys.path:
+        sys.path.insert(0, str(_packages))
+    from verilumen_db.capture import Capture
+    app.add_middleware(Capture, agent="iddq_opt")
+
 app.add_middleware(CORSMiddleware, allow_origins=HUB + EXTRA, allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type"])
 
 
